@@ -16,10 +16,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=857cc53c31">
-  <link rel="stylesheet" href="shop.css">
+  <link rel="stylesheet" href="shop.css?v=e4bbf38cdc">
   <script defer src="../media.js"></script>
   <script defer src="../social-icons.js"></script>
-  <script defer src="shop.js"></script>
+  <script defer src="shop.js?v=22f7f49ba6"></script>
 </head>
 <body class="grl-shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -48,11 +48,11 @@
         <p>Grapevine Rocks Live <span aria-hidden="true">★</span> Grapevine, Texas</p>
         <h1 id="shop-title">Honky-Tonk <em>After Dark.</em></h1>
         <p class="merch-intro">For Main Street nights and the sets you stay late for.</p>
-        <a class="merch-button" id="hero-link" href="#collection">See the artwork <span aria-hidden="true">↓</span></a>
+        <a class="merch-button" id="hero-link" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="merch-poster">
-        <img src="../assets/merch/grapevine-after-dark-tee-detail.webp" alt="Grapevine After Dark: the lead artwork from the Honky-Tonk After Dark collection." fetchpriority="high">
-        <figcaption><span>GRAPEVINE ROCKS LIVE</span><span aria-hidden="true">★</span><span>COLLECTION 01</span></figcaption>
+        <img src="../assets/merch/grapevine-after-dark-tee-product-front.webp" width="400" height="400" alt="Digital product mockup of the Grapevine After Dark Tee." fetchpriority="high">
+        <figcaption><span>GRAPEVINE AFTER DARK TEE</span><span aria-hidden="true">★</span><span>COLLECTION 01</span></figcaption>
       </figure>
     </div>
   </section>
@@ -60,24 +60,27 @@
     <p class="sheet-eyebrow">GRL MERCH</p>
     <h2 id="collection-title">The collection</h2>
     <p id="merch-ordering">Online ordering isn’t open yet.</p>
-    <p class="merch-art-note">These are the original GRL designs, not photos of the finished merch. Open a piece for a closer look.</p>
-    <p id="merch-status" role="status">Loading the collection…</p>
+    <p class="merch-art-note">Take a closer look at how each design appears on its product. Images are digital product mockups.</p>
+    <p id="merch-status" role="status">Loading the products…</p>
     <div id="merch-filters" hidden>
       <label for="merch-category">Browse by category</label>
       <select id="merch-category"><option value="">All items</option></select>
     </div>
     <div id="merch-products" class="merch-grid"></div>
-    <div id="merch-checkout-note" hidden>Sizes, colors, shipping, and final pricing are shown in the shop before you order.</div>
-    <a id="merch-store" class="merch-button" hidden>Open the merch store <span aria-hidden="true">↗</span></a>
     <noscript><p>Turn on JavaScript to view this collection.</p></noscript>
   </section>
   <dialog class="art-dialog" id="art-dialog" aria-labelledby="art-title">
     <div class="art-dialog-head">
-      <div><p class="sheet-eyebrow">GRL DESIGN ARTWORK</p><h2 id="art-title"></h2></div>
-      <form method="dialog"><button class="merch-button" autofocus aria-label="Close artwork">Close <span aria-hidden="true">×</span></button></form>
+      <div><p class="sheet-eyebrow">GRL MERCH</p><h2 id="art-title"></h2></div>
+      <form method="dialog"><button class="merch-button" autofocus aria-label="Close product details">Close <span aria-hidden="true">×</span></button></form>
     </div>
-    <div class="art-dialog-image"><img id="art-detail" alt=""></div>
-    <a class="art-open-full" id="art-original">Open full-size artwork</a>
+    <div class="product-dialog-media"><img id="art-detail" alt=""></div>
+    <div id="product-dialog-views"></div>
+    <div class="product-dialog-copy">
+      <p id="product-description"></p>
+      <dl id="product-specs" class="product-specs"></dl>
+      <a class="art-open-full" id="art-original">See the original design artwork</a>
+    </div>
   </dialog>
 </main>
 <footer class="footer">

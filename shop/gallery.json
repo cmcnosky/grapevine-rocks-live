@@ -7,7 +7,27 @@
     "detail": "../assets/merch/grapevine-after-dark-tee-detail.webp",
     "width": 397,
     "height": 520,
-    "artAlt": "Original design artwork for Grapevine After Dark Tee"
+    "artAlt": "Original design artwork for Grapevine After Dark Tee",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/grapevine-after-dark-tee-product-front.webp",
+        "width": 400,
+        "height": 400,
+        "alt": "Front digital mockup of Grapevine After Dark Tee"
+      }
+    ],
+    "subtitle": "Next Level 6210",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Next Level 6210"
+      },
+      {
+        "label": "Options in the collection",
+        "value": "4 colors and 6 sizes listed; options vary by combination."
+      }
+    ]
   },
   {
     "title": "Last Stop: South Main Tee",
@@ -17,7 +37,27 @@
     "detail": "../assets/merch/last-stop-south-main-tee-detail.webp",
     "width": 415,
     "height": 520,
-    "artAlt": "Original design artwork for Last Stop: South Main Tee"
+    "artAlt": "Original design artwork for Last Stop: South Main Tee",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/last-stop-south-main-tee-product-front.webp",
+        "width": 400,
+        "height": 400,
+        "alt": "Front digital mockup of Last Stop: South Main Tee"
+      }
+    ],
+    "subtitle": "Next Level 6210",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Next Level 6210"
+      },
+      {
+        "label": "Options in the collection",
+        "value": "4 colors and 9 sizes listed; options vary by combination."
+      }
+    ]
   },
   {
     "title": "The Marquee Tee",
@@ -27,7 +67,27 @@
     "detail": "../assets/merch/the-marquee-tee-detail.webp",
     "width": 412,
     "height": 520,
-    "artAlt": "Original design artwork for The Marquee Tee"
+    "artAlt": "Original design artwork for The Marquee Tee",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/the-marquee-tee-product-front.webp",
+        "width": 400,
+        "height": 400,
+        "alt": "Front digital mockup of The Marquee Tee"
+      }
+    ],
+    "subtitle": "Next Level 6210",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Next Level 6210"
+      },
+      {
+        "label": "Options in the collection",
+        "value": "4 colors and 9 sizes listed; options vary by combination."
+      }
+    ]
   },
   {
     "title": "Two Sides of Main Tee",
@@ -37,7 +97,36 @@
     "detail": "../assets/merch/two-sides-of-main-tee-detail.webp",
     "width": 416,
     "height": 520,
-    "artAlt": "Original design artwork for Two Sides of Main Tee"
+    "artAlt": "Original design artwork for Two Sides of Main Tee",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/two-sides-of-main-tee-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Two Sides of Main Tee in pale blue",
+        "full": "../assets/merch/two-sides-of-main-tee-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/two-sides-of-main-tee-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of Two Sides of Main Tee in pale blue",
+        "full": "../assets/merch/two-sides-of-main-tee-product-back-large.webp"
+      }
+    ],
+    "subtitle": "Next Level 6210",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Next Level 6210"
+      },
+      {
+        "label": "Options in the collection",
+        "value": "4 colors and 7 sizes listed; options vary by combination."
+      }
+    ]
   },
   {
     "title": "Find Your Next Show Tee",
@@ -47,7 +136,36 @@
     "detail": "../assets/merch/find-your-next-show-tee-detail.webp",
     "width": 361,
     "height": 520,
-    "artAlt": "Original design artwork for Find Your Next Show Tee"
+    "artAlt": "Original design artwork for Find Your Next Show Tee",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/find-your-next-show-tee-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Find Your Next Show Tee",
+        "full": "../assets/merch/find-your-next-show-tee-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/find-your-next-show-tee-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of Find Your Next Show Tee",
+        "full": "../assets/merch/find-your-next-show-tee-product-back-large.webp"
+      }
+    ],
+    "subtitle": "Next Level 6210",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Next Level 6210"
+      },
+      {
+        "label": "Options in the collection",
+        "value": "4 colors and 9 sizes listed; options vary by combination."
+      }
+    ]
   },
   {
     "title": "Turn It Up Boxy Tee",
@@ -57,7 +175,36 @@
     "detail": "../assets/merch/turn-it-up-boxy-tee-detail.webp",
     "width": 520,
     "height": 462,
-    "artAlt": "Original design artwork for Turn It Up Boxy Tee"
+    "artAlt": "Original design artwork for Turn It Up Boxy Tee",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/turn-it-up-boxy-tee-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Turn It Up Boxy Tee",
+        "full": "../assets/merch/turn-it-up-boxy-tee-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/turn-it-up-boxy-tee-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of Turn It Up Boxy Tee",
+        "full": "../assets/merch/turn-it-up-boxy-tee-product-back-large.webp"
+      }
+    ],
+    "subtitle": "Comfort Colors 3023CL",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Comfort Colors 3023CL"
+      },
+      {
+        "label": "Sizes listed",
+        "value": "5 sizes"
+      }
+    ]
   },
   {
     "title": "Stay for the Last Set Hoodie",
@@ -67,7 +214,36 @@
     "detail": "../assets/merch/stay-for-the-last-set-hoodie-detail.webp",
     "width": 484,
     "height": 520,
-    "artAlt": "Original design artwork for Stay for the Last Set Hoodie"
+    "artAlt": "Original design artwork for Stay for the Last Set Hoodie",
+    "views": [
+      {
+        "label": "Back",
+        "src": "../assets/merch/stay-for-the-last-set-hoodie-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of Stay for the Last Set Hoodie",
+        "full": "../assets/merch/stay-for-the-last-set-hoodie-product-back-large.webp"
+      },
+      {
+        "label": "Front",
+        "src": "../assets/merch/stay-for-the-last-set-hoodie-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Stay for the Last Set Hoodie",
+        "full": "../assets/merch/stay-for-the-last-set-hoodie-product-front-large.webp"
+      }
+    ],
+    "subtitle": "Lane Seven LS14001",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Lane Seven LS14001"
+      },
+      {
+        "label": "Sizes listed",
+        "value": "6 sizes"
+      }
+    ]
   },
   {
     "title": "Sound Check Crewneck",
@@ -77,7 +253,36 @@
     "detail": "../assets/merch/sound-check-crewneck-detail.webp",
     "width": 520,
     "height": 410,
-    "artAlt": "Original design artwork for Sound Check Crewneck"
+    "artAlt": "Original design artwork for Sound Check Crewneck",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/sound-check-crewneck-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Sound Check Crewneck",
+        "full": "../assets/merch/sound-check-crewneck-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/sound-check-crewneck-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of Sound Check Crewneck",
+        "full": "../assets/merch/sound-check-crewneck-product-back-large.webp"
+      }
+    ],
+    "subtitle": "Comfort Colors 1566",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Comfort Colors 1566"
+      },
+      {
+        "label": "Sizes listed",
+        "value": "6 sizes"
+      }
+    ]
   },
   {
     "title": "The Encore Long Sleeve",
@@ -87,7 +292,36 @@
     "detail": "../assets/merch/the-encore-long-sleeve-detail.webp",
     "width": 486,
     "height": 520,
-    "artAlt": "Original design artwork for The Encore Long Sleeve"
+    "artAlt": "Original design artwork for The Encore Long Sleeve",
+    "views": [
+      {
+        "label": "Back",
+        "src": "../assets/merch/the-encore-long-sleeve-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of The Encore Long Sleeve",
+        "full": "../assets/merch/the-encore-long-sleeve-product-back-large.webp"
+      },
+      {
+        "label": "Front",
+        "src": "../assets/merch/the-encore-long-sleeve-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of The Encore Long Sleeve",
+        "full": "../assets/merch/the-encore-long-sleeve-product-front-large.webp"
+      }
+    ],
+    "subtitle": "Comfort Colors 6014",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Comfort Colors 6014"
+      },
+      {
+        "label": "Sizes listed",
+        "value": "6 sizes"
+      }
+    ]
   },
   {
     "title": "Front Row Tank",
@@ -97,7 +331,36 @@
     "detail": "../assets/merch/front-row-tank-detail.webp",
     "width": 334,
     "height": 520,
-    "artAlt": "Original design artwork for Front Row Tank"
+    "artAlt": "Original design artwork for Front Row Tank",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/front-row-tank-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Front Row Tank",
+        "full": "../assets/merch/front-row-tank-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/front-row-tank-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of Front Row Tank",
+        "full": "../assets/merch/front-row-tank-product-back-large.webp"
+      }
+    ],
+    "subtitle": "Comfort Colors 9360",
+    "specs": [
+      {
+        "label": "Garment",
+        "value": "Comfort Colors 9360"
+      },
+      {
+        "label": "Sizes listed",
+        "value": "7 sizes"
+      }
+    ]
   },
   {
     "title": "GRL Star Dad Cap",
@@ -107,7 +370,23 @@
     "detail": "../assets/merch/grl-star-dad-cap-detail.webp",
     "width": 520,
     "height": 250,
-    "artAlt": "Original design artwork for GRL Star Dad Cap"
+    "artAlt": "Original design artwork for GRL Star Dad Cap",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/grl-star-dad-cap-product-front.webp",
+        "width": 400,
+        "height": 400,
+        "alt": "Front digital mockup of GRL Star Dad Cap"
+      }
+    ],
+    "subtitle": "Yupoong 6245CM",
+    "specs": [
+      {
+        "label": "Style",
+        "value": "Yupoong 6245CM"
+      }
+    ]
   },
   {
     "title": "GRL Roadcase Trucker",
@@ -117,7 +396,32 @@
     "detail": "../assets/merch/grl-roadcase-trucker-detail.webp",
     "width": 520,
     "height": 268,
-    "artAlt": "Original design artwork for GRL Roadcase Trucker"
+    "artAlt": "Original design artwork for GRL Roadcase Trucker",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/grl-roadcase-trucker-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of GRL Roadcase Trucker",
+        "full": "../assets/merch/grl-roadcase-trucker-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/grl-roadcase-trucker-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of GRL Roadcase Trucker",
+        "full": "../assets/merch/grl-roadcase-trucker-product-back-large.webp"
+      }
+    ],
+    "subtitle": "Richardson 112",
+    "specs": [
+      {
+        "label": "Style",
+        "value": "Richardson 112"
+      }
+    ]
   },
   {
     "title": "Night Shift Beanie",
@@ -127,7 +431,24 @@
     "detail": "../assets/merch/night-shift-beanie-detail.webp",
     "width": 520,
     "height": 395,
-    "artAlt": "Original design artwork for Night Shift Beanie"
+    "artAlt": "Original design artwork for Night Shift Beanie",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/night-shift-beanie-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Night Shift Beanie",
+        "full": "../assets/merch/night-shift-beanie-product-front-large.webp"
+      }
+    ],
+    "subtitle": "Yupoong 1501KC",
+    "specs": [
+      {
+        "label": "Style",
+        "value": "Yupoong 1501KC"
+      }
+    ]
   },
   {
     "title": "Main Street Ticket Canvas Tote",
@@ -137,7 +458,32 @@
     "detail": "../assets/merch/main-street-ticket-canvas-tote-detail.webp",
     "width": 434,
     "height": 520,
-    "artAlt": "Original design artwork for Main Street Ticket Canvas Tote"
+    "artAlt": "Original design artwork for Main Street Ticket Canvas Tote",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/main-street-ticket-canvas-tote-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Main Street Ticket Canvas Tote",
+        "full": "../assets/merch/main-street-ticket-canvas-tote-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/main-street-ticket-canvas-tote-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of Main Street Ticket Canvas Tote",
+        "full": "../assets/merch/main-street-ticket-canvas-tote-product-back-large.webp"
+      }
+    ],
+    "subtitle": "Liberty Bags OAD113",
+    "specs": [
+      {
+        "label": "Style",
+        "value": "Liberty Bags OAD113"
+      }
+    ]
   },
   {
     "title": "Main Street After Dark Art Print",
@@ -147,7 +493,17 @@
     "detail": "../assets/merch/main-street-after-dark-art-print-detail.webp",
     "width": 347,
     "height": 520,
-    "artAlt": "Original design artwork for Main Street After Dark Art Print"
+    "artAlt": "Original design artwork for Main Street After Dark Art Print",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/main-street-after-dark-art-print-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Main Street After Dark Art Print",
+        "full": "../assets/merch/main-street-after-dark-art-print-product-front-large.webp"
+      }
+    ]
   },
   {
     "title": "One More Song Can Cooler",
@@ -157,7 +513,25 @@
     "detail": "../assets/merch/one-more-song-can-cooler-detail.webp",
     "width": 486,
     "height": 520,
-    "artAlt": "Original design artwork for One More Song Can Cooler"
+    "artAlt": "Original design artwork for One More Song Can Cooler",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/one-more-song-can-cooler-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of One More Song Can Cooler",
+        "full": "../assets/merch/one-more-song-can-cooler-product-front-large.webp"
+      },
+      {
+        "label": "Back",
+        "src": "../assets/merch/one-more-song-can-cooler-product-back.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Back digital mockup of One More Song Can Cooler",
+        "full": "../assets/merch/one-more-song-can-cooler-product-back-large.webp"
+      }
+    ]
   },
   {
     "title": "After Dark Up Too Early Mug",
@@ -167,7 +541,25 @@
     "detail": "../assets/merch/after-dark-up-too-early-mug-detail.webp",
     "width": 520,
     "height": 174,
-    "artAlt": "Original design artwork for After Dark Up Too Early Mug"
+    "artAlt": "Original design artwork for After Dark Up Too Early Mug",
+    "views": [
+      {
+        "label": "Left side",
+        "src": "../assets/merch/after-dark-up-too-early-mug-product-left.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Left side digital mockup of After Dark Up Too Early Mug in white with a red accent",
+        "full": "../assets/merch/after-dark-up-too-early-mug-product-left-large.webp"
+      },
+      {
+        "label": "Right side",
+        "src": "../assets/merch/after-dark-up-too-early-mug-product-right.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Right side digital mockup of After Dark Up Too Early Mug in white with a red accent",
+        "full": "../assets/merch/after-dark-up-too-early-mug-product-right-large.webp"
+      }
+    ]
   },
   {
     "title": "One More Round Bottle Opener",
@@ -177,7 +569,16 @@
     "detail": "../assets/merch/one-more-round-bottle-opener-detail.webp",
     "width": 520,
     "height": 520,
-    "artAlt": "Original design artwork for One More Round Bottle Opener"
+    "artAlt": "Original design artwork for One More Round Bottle Opener",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/one-more-round-bottle-opener-product-front.webp",
+        "width": 400,
+        "height": 400,
+        "alt": "Front digital mockup of One More Round Bottle Opener"
+      }
+    ]
   },
   {
     "title": "Side A Record Coaster",
@@ -187,7 +588,17 @@
     "detail": "../assets/merch/side-a-record-coaster-detail.webp",
     "width": 520,
     "height": 520,
-    "artAlt": "Original design artwork for Side A Record Coaster"
+    "artAlt": "Original design artwork for Side A Record Coaster",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/side-a-record-coaster-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Side A Record Coaster",
+        "full": "../assets/merch/side-a-record-coaster-product-front-large.webp"
+      }
+    ]
   },
   {
     "title": "GRL After Dark Vinyl Sticker",
@@ -197,7 +608,17 @@
     "detail": "../assets/merch/grl-after-dark-vinyl-sticker-detail.webp",
     "width": 520,
     "height": 520,
-    "artAlt": "Original design artwork for GRL After Dark Vinyl Sticker"
+    "artAlt": "Original design artwork for GRL After Dark Vinyl Sticker",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/grl-after-dark-vinyl-sticker-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of GRL After Dark Vinyl Sticker",
+        "full": "../assets/merch/grl-after-dark-vinyl-sticker-product-front-large.webp"
+      }
+    ]
   },
   {
     "title": "GRL Star Flash Pin",
@@ -207,7 +628,17 @@
     "detail": "../assets/merch/grl-star-flash-pin-detail.webp",
     "width": 520,
     "height": 520,
-    "artAlt": "Original design artwork for GRL Star Flash Pin"
+    "artAlt": "Original design artwork for GRL Star Flash Pin",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/grl-star-flash-pin-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of GRL Star Flash Pin",
+        "full": "../assets/merch/grl-star-flash-pin-product-front-large.webp"
+      }
+    ]
   },
   {
     "title": "Palace Neon Magnet",
@@ -217,7 +648,17 @@
     "detail": "../assets/merch/palace-neon-magnet-detail.webp",
     "width": 520,
     "height": 319,
-    "artAlt": "Original design artwork for Palace Neon Magnet"
+    "artAlt": "Original design artwork for Palace Neon Magnet",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/palace-neon-magnet-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Palace Neon Magnet",
+        "full": "../assets/merch/palace-neon-magnet-product-front-large.webp"
+      }
+    ]
   },
   {
     "title": "GRL Backstage Pass Keyring",
@@ -227,7 +668,17 @@
     "detail": "../assets/merch/grl-backstage-pass-keyring-detail.webp",
     "width": 383,
     "height": 520,
-    "artAlt": "Original design artwork for GRL Backstage Pass Keyring"
+    "artAlt": "Original design artwork for GRL Backstage Pass Keyring",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/grl-backstage-pass-keyring-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of GRL Backstage Pass Keyring",
+        "full": "../assets/merch/grl-backstage-pass-keyring-product-front-large.webp"
+      }
+    ]
   },
   {
     "title": "Palace in Lights Ceramic Ornament",
@@ -237,6 +688,16 @@
     "detail": "../assets/merch/palace-in-lights-ceramic-ornament-detail.webp",
     "width": 520,
     "height": 520,
-    "artAlt": "Original design artwork for Palace in Lights Ceramic Ornament"
+    "artAlt": "Original design artwork for Palace in Lights Ceramic Ornament",
+    "views": [
+      {
+        "label": "Front",
+        "src": "../assets/merch/palace-in-lights-ceramic-ornament-product-front.webp",
+        "width": 420,
+        "height": 420,
+        "alt": "Front digital mockup of Palace in Lights Ceramic Ornament",
+        "full": "../assets/merch/palace-in-lights-ceramic-ornament-product-front-large.webp"
+      }
+    ]
   }
 ]
