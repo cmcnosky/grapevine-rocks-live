@@ -1,0 +1,242 @@
+[
+  {
+    "title": "Grapevine After Dark Tee",
+    "category": "Tees",
+    "description": "The collection’s headline tee: Grapevine After Dark, framed like a late-night gig poster.",
+    "art": "../assets/merch/grapevine-after-dark-tee.webp",
+    "detail": "../assets/merch/grapevine-after-dark-tee-detail.webp",
+    "width": 397,
+    "height": 520,
+    "artAlt": "Original design artwork for Grapevine After Dark Tee"
+  },
+  {
+    "title": "Last Stop: South Main Tee",
+    "category": "Tees",
+    "description": "The Palace and Lancaster at sunset, framed in hot pink with lilac shadows across South Main.",
+    "art": "../assets/merch/last-stop-south-main-tee.webp",
+    "detail": "../assets/merch/last-stop-south-main-tee-detail.webp",
+    "width": 415,
+    "height": 520,
+    "artAlt": "Original design artwork for Last Stop: South Main Tee"
+  },
+  {
+    "title": "The Marquee Tee",
+    "category": "Tees",
+    "description": "A marquee-inspired design that puts Grapevine in the spotlight.",
+    "art": "../assets/merch/the-marquee-tee.webp",
+    "detail": "../assets/merch/the-marquee-tee-detail.webp",
+    "width": 412,
+    "height": 520,
+    "artAlt": "Original design artwork for The Marquee Tee"
+  },
+  {
+    "title": "Two Sides of Main Tee",
+    "category": "Tees",
+    "description": "Two separate South Main views, Tolbert’s and Willhoite’s, paired under a pink-and-orange sky.",
+    "art": "../assets/merch/two-sides-of-main-tee.webp",
+    "detail": "../assets/merch/two-sides-of-main-tee-detail.webp",
+    "width": 416,
+    "height": 520,
+    "artAlt": "Original design artwork for Two Sides of Main Tee"
+  },
+  {
+    "title": "Find Your Next Show Tee",
+    "category": "Tees",
+    "description": "Colorful signal lines and a lightning bolt turn the GRL invitation into a gig-night graphic.",
+    "art": "../assets/merch/find-your-next-show-tee.webp",
+    "detail": "../assets/merch/find-your-next-show-tee-detail.webp",
+    "width": 361,
+    "height": 520,
+    "artAlt": "Original design artwork for Find Your Next Show Tee"
+  },
+  {
+    "title": "Turn It Up Boxy Tee",
+    "category": "Tees",
+    "description": "An amplifier dial and lightning bolt, with pink and electric-purple accents.",
+    "art": "../assets/merch/turn-it-up-boxy-tee.webp",
+    "detail": "../assets/merch/turn-it-up-boxy-tee-detail.webp",
+    "width": 520,
+    "height": 462,
+    "artAlt": "Original design artwork for Turn It Up Boxy Tee"
+  },
+  {
+    "title": "Stay for the Last Set Hoodie",
+    "category": "Tops & Layers",
+    "description": "The hoodie for the set you meant to leave before.",
+    "art": "../assets/merch/stay-for-the-last-set-hoodie.webp",
+    "detail": "../assets/merch/stay-for-the-last-set-hoodie-detail.webp",
+    "width": 484,
+    "height": 520,
+    "artAlt": "Original design artwork for Stay for the Last Set Hoodie"
+  },
+  {
+    "title": "Sound Check Crewneck",
+    "category": "Tops & Layers",
+    "description": "A mixing board after dark, with cream lettering over pink, orange, and lilac faders.",
+    "art": "../assets/merch/sound-check-crewneck.webp",
+    "detail": "../assets/merch/sound-check-crewneck-detail.webp",
+    "width": 520,
+    "height": 410,
+    "artAlt": "Original design artwork for Sound Check Crewneck"
+  },
+  {
+    "title": "The Encore Long Sleeve",
+    "category": "Tops & Layers",
+    "description": "A record under a neon arc and cream-and-orange Encore lettering across the back.",
+    "art": "../assets/merch/the-encore-long-sleeve.webp",
+    "detail": "../assets/merch/the-encore-long-sleeve-detail.webp",
+    "width": 486,
+    "height": 520,
+    "artAlt": "Original design artwork for The Encore Long Sleeve"
+  },
+  {
+    "title": "Front Row Tank",
+    "category": "Tops & Layers",
+    "description": "A narrow front print with cream-and-hot-pink lettering and bright sound bars.",
+    "art": "../assets/merch/front-row-tank.webp",
+    "detail": "../assets/merch/front-row-tank-detail.webp",
+    "width": 334,
+    "height": 520,
+    "artAlt": "Original design artwork for Front Row Tank"
+  },
+  {
+    "title": "GRL Star Dad Cap",
+    "category": "Hats",
+    "description": "The GRL star in a compact mark that keeps the spotlight on the lettering.",
+    "art": "../assets/merch/grl-star-dad-cap.webp",
+    "detail": "../assets/merch/grl-star-dad-cap-detail.webp",
+    "width": 520,
+    "height": 250,
+    "artAlt": "Original design artwork for GRL Star Dad Cap"
+  },
+  {
+    "title": "GRL Roadcase Trucker",
+    "category": "Hats",
+    "description": "An orange star and lilac lightning on a dark cap face, with pink and scarlet accents.",
+    "art": "../assets/merch/grl-roadcase-trucker.webp",
+    "detail": "../assets/merch/grl-roadcase-trucker-detail.webp",
+    "width": 520,
+    "height": 268,
+    "artAlt": "Original design artwork for GRL Roadcase Trucker"
+  },
+  {
+    "title": "Night Shift Beanie",
+    "category": "Hats",
+    "description": "The Night Shift mark and GRL star on a beanie built around a small graphic.",
+    "art": "../assets/merch/night-shift-beanie.webp",
+    "detail": "../assets/merch/night-shift-beanie-detail.webp",
+    "width": 520,
+    "height": 395,
+    "artAlt": "Original design artwork for Night Shift Beanie"
+  },
+  {
+    "title": "Main Street Ticket Canvas Tote",
+    "category": "Bags & Prints",
+    "description": "Dance-hall ticket stubs on natural canvas: Pick a Band, Find a Room, and Make a Night of It.",
+    "art": "../assets/merch/main-street-ticket-canvas-tote.webp",
+    "detail": "../assets/merch/main-street-ticket-canvas-tote-detail.webp",
+    "width": 434,
+    "height": 520,
+    "artAlt": "Original design artwork for Main Street Ticket Canvas Tote"
+  },
+  {
+    "title": "Main Street After Dark Art Print",
+    "category": "Bags & Prints",
+    "description": "A Grapevine night out in gig-poster form, with the bold colors of Honky-Tonk After Dark.",
+    "art": "../assets/merch/main-street-after-dark-art-print.webp",
+    "detail": "../assets/merch/main-street-after-dark-art-print-detail.webp",
+    "width": 347,
+    "height": 520,
+    "artAlt": "Original design artwork for Main Street After Dark Art Print"
+  },
+  {
+    "title": "One More Song Can Cooler",
+    "category": "Drinkware & Bar",
+    "description": "A can cooler for when the band says there’s time for one more.",
+    "art": "../assets/merch/one-more-song-can-cooler.webp",
+    "detail": "../assets/merch/one-more-song-can-cooler-detail.webp",
+    "width": 486,
+    "height": 520,
+    "artAlt": "Original design artwork for One More Song Can Cooler"
+  },
+  {
+    "title": "After Dark Up Too Early Mug",
+    "category": "Drinkware & Bar",
+    "description": "A morning mug for the night you stayed through the last set.",
+    "art": "../assets/merch/after-dark-up-too-early-mug.webp",
+    "detail": "../assets/merch/after-dark-up-too-early-mug-detail.webp",
+    "width": 520,
+    "height": 174,
+    "artAlt": "Original design artwork for After Dark Up Too Early Mug"
+  },
+  {
+    "title": "One More Round Bottle Opener",
+    "category": "Drinkware & Bar",
+    "description": "A bar-cart souvenir with a name that sounds like the end of the night.",
+    "art": "../assets/merch/one-more-round-bottle-opener.webp",
+    "detail": "../assets/merch/one-more-round-bottle-opener-detail.webp",
+    "width": 520,
+    "height": 520,
+    "artAlt": "Original design artwork for One More Round Bottle Opener"
+  },
+  {
+    "title": "Side A Record Coaster",
+    "category": "Drinkware & Bar",
+    "description": "A scarlet record label with lilac grooves, cream lettering, and amber sparks.",
+    "art": "../assets/merch/side-a-record-coaster.webp",
+    "detail": "../assets/merch/side-a-record-coaster-detail.webp",
+    "width": 520,
+    "height": 520,
+    "artAlt": "Original design artwork for Side A Record Coaster"
+  },
+  {
+    "title": "GRL After Dark Vinyl Sticker",
+    "category": "Small Goods",
+    "description": "A vinyl sticker with the punch of a tiny GRL gig poster.",
+    "art": "../assets/merch/grl-after-dark-vinyl-sticker.webp",
+    "detail": "../assets/merch/grl-after-dark-vinyl-sticker-detail.webp",
+    "width": 520,
+    "height": 520,
+    "artAlt": "Original design artwork for GRL After Dark Vinyl Sticker"
+  },
+  {
+    "title": "GRL Star Flash Pin",
+    "category": "Small Goods",
+    "description": "The GRL star as a small accent for a jacket or bag.",
+    "art": "../assets/merch/grl-star-flash-pin.webp",
+    "detail": "../assets/merch/grl-star-flash-pin-detail.webp",
+    "width": 520,
+    "height": 520,
+    "artAlt": "Original design artwork for GRL Star Flash Pin"
+  },
+  {
+    "title": "Palace Neon Magnet",
+    "category": "Small Goods",
+    "description": "A small neon take on Grapevine’s Palace for your fridge.",
+    "art": "../assets/merch/palace-neon-magnet.webp",
+    "detail": "../assets/merch/palace-neon-magnet-detail.webp",
+    "width": 520,
+    "height": 319,
+    "artAlt": "Original design artwork for Palace Neon Magnet"
+  },
+  {
+    "title": "GRL Backstage Pass Keyring",
+    "category": "Small Goods",
+    "description": "A backstage-pass souvenir with festival wristband stripes. Not an event credential.",
+    "art": "../assets/merch/grl-backstage-pass-keyring.webp",
+    "detail": "../assets/merch/grl-backstage-pass-keyring-detail.webp",
+    "width": 383,
+    "height": 520,
+    "artAlt": "Original design artwork for GRL Backstage Pass Keyring"
+  },
+  {
+    "title": "Palace in Lights Ceramic Ornament",
+    "category": "Small Goods",
+    "description": "The Palace and Lancaster at dusk, framed in cream against purple ceramic.",
+    "art": "../assets/merch/palace-in-lights-ceramic-ornament.webp",
+    "detail": "../assets/merch/palace-in-lights-ceramic-ornament-detail.webp",
+    "width": 520,
+    "height": 520,
+    "artAlt": "Original design artwork for Palace in Lights Ceramic Ornament"
+  }
+]
