@@ -147,7 +147,9 @@
     s.name +
     "</h3></div></a>";
   const profileLinks = () =>
-    social.profiles.map((p) => external(p.label, p.url)).join(" · ");
+    window.GRLProfileIcons
+      ? '<span class="grl-social-icons">' + window.GRLProfileIcons(social.profiles) + "</span>"
+      : social.profiles.map((p) => external(p.label, p.url)).join(" · ");
   const visibleSeries = () =>
     series.filter(
       (item) =>
@@ -319,7 +321,7 @@
           "</section>"
         : "") +
       (social.profiles.length
-        ? '<p class="notice">Find GRL on ' + profileLinks() + ".</p>"
+        ? '<p class="notice">Find GRL on social<br>' + profileLinks() + "</p>"
         : "") +
       "</div>"
     );
@@ -358,7 +360,7 @@
         ? button("Browse the music guide", "#guide")
         : "") +
       (social.profiles.length
-        ? "<p>Find Grapevine Rocks Live on " + profileLinks() + ".</p>"
+        ? "<p>Find Grapevine Rocks Live on social<br>" + profileLinks() + "</p>"
         : "") +
       "</section></div></div>"
     );
@@ -747,7 +749,6 @@
   nav.addEventListener("click", (e) => {
     if (e.target.closest("a")) closeMenu();
   });
-  document.getElementById("social-links").innerHTML = profileLinks();
   function render(options = {}) {
     closeMenu();
     let [route, id = ""] = location.hash.slice(1).split("/");

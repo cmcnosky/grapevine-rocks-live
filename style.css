@@ -1161,3 +1161,34 @@ html:not(.site-ready) #primary, html:not(.site-ready) .menu-toggle, html:not(.si
   background: transparent;
 }
 .grl-event-kicker .grl-source-link { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 4px; }
+
+/* Verified GRL profile links share one local vector logo treatment. */
+.grl-social-icons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.foot-social.grl-social-icons { display: flex; gap: .5rem; }
+.grl-social-icons .grl-social-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.grl-social-icon svg { width: 22px; height: 22px; fill: currentColor; }
+.grl-social-icons .grl-social-instagram { color: #a21c58; }
+.grl-social-icons .grl-social-facebook { color: #174da6; }
+.grl-social-icons .grl-social-youtube { color: #be061b; }
+.grl-social-icons .grl-social-icon:hover { background: var(--lilac); color: var(--ink); }
