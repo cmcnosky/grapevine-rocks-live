@@ -33,6 +33,28 @@ function el(type, className, content) {
   if (content) node.textContent = content;
   return node;
 }
+// Match grid breakpoints in shop.css; choose native pixels for high-density screens.
+const cardSizes = "(max-width: 31rem) 90vw, (max-width: 58rem) 44vw, (max-width: 94rem) 29vw, 440px";
+const detailSizes = "(max-width: 58rem) 89vw, 820px";
+function imageCandidates(view, includeFull) {
+  const candidates = Array.isArray(view.responsive) ? view.responsive : [];
+  const valid = candidates.filter(candidate =>
+    localArt(candidate?.src) && Number.isInteger(candidate.width) && candidate.width > 0
+  );
+  if (includeFull && view.full && Number.isInteger(view.fullWidth)) {
+    valid.push({src: view.full, width: view.fullWidth});
+  }
+  return [...new Map(valid.map(c => [c.width, c])).values()]
+    .sort((a,b) => a.width-b.width).map(c => c.src + " " + c.width + "w").join(", ");
+}
+function setPhoto(image, view, detail = false) {
+  image.alt = view.alt;
+  image.width = detail && view.fullWidth ? view.fullWidth : view.width;
+  image.height = detail && view.fullHeight ? view.fullHeight : view.height;
+  image.sizes = detail ? detailSizes : cardSizes;
+  image.srcset = imageCandidates(view, detail);
+  image.src = detail && view.full ? view.full : view.src;
+}
 function viewButtons(product, selected, change) {
   const group = el("div", "product-views");
   group.setAttribute("role", "group");
@@ -69,8 +91,8 @@ function showProduct(event, product, index) {
   byId("product-description").textContent = product.description;
   const large = byId("art-detail");
   const update = (i) => {
-    large.alt = product.views[i].alt;
-    large.src = product.views[i].full || product.views[i].src;
+    setPhoto(large, product.views[i], true);
+    byId("product-photo-full").href = product.views[i].full || product.views[i].src;
   };
   update(index);
   byId("product-dialog-views").replaceChildren(viewButtons(product, index, update));
@@ -91,10 +113,7 @@ function card(product) {
       selected = i;
       const view = product.views[i];
       photoLink.href = view.full || view.src;
-      image.alt = view.alt;
-      image.src = view.src;
-      image.width = view.width;
-      image.height = view.height;
+      setPhoto(image, view);
     };
     update(0);
     photoLink.addEventListener("click", (event) => showProduct(event, product, selected));
