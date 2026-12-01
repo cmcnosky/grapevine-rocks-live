@@ -95,6 +95,7 @@ function showProduct(event, product, index) {
   byId("product-dialog-views").replaceChildren(viewButtons(product, index, update));
   byId("art-original").href = product.detail;
   renderSpecs(product);
+  document.dispatchEvent(new CustomEvent("grl:product", {detail: product.title}));
   dialog.showModal();
 }
 function card(product, priority=false) {
@@ -114,7 +115,9 @@ function card(product, priority=false) {
     };
     update(0);
     photoLink.addEventListener("click", (event) => showProduct(event, product, selected));
-    photoLink.append(image);
+    const action = el("span", "product-enlarge", "Details & options ↗");
+    action.setAttribute("aria-hidden", "true");
+    photoLink.append(image, action);
     item.append(photoLink);
   } else {
     item.append(el("div", "product-not-shown", "Product look not available"));

@@ -1,0 +1,874 @@
+[
+  {
+    "id": "after-dark-womens",
+    "title": "Grapevine After Dark - Women's Fitted Tee",
+    "model": "After Dark · Next Level NL6610",
+    "fitted": true,
+    "options": [
+      {
+        "color": "Black",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1803,
+          "S": 1803,
+          "M": 1803,
+          "L": 1803,
+          "XL": 1803,
+          "2XL": 2060,
+          "3XL": 2318
+        }
+      }
+    ],
+    "displayName": "Women’s fitted"
+  },
+  {
+    "id": "after-dark-mens",
+    "title": "Grapevine After Dark | Men’s Semi-Slim Tee",
+    "model": "After Dark · District DT6000",
+    "fitted": true,
+    "options": [
+      {
+        "color": "New Navy",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "XL"
+        ],
+        "prices": {
+          "XS": 2159,
+          "S": 2159,
+          "M": 2159,
+          "XL": 2159
+        }
+      },
+      {
+        "color": "Charcoal Heather",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 2159,
+          "S": 2159,
+          "M": 2159,
+          "2XL": 2346,
+          "3XL": 2624
+        }
+      }
+    ],
+    "displayName": "Men’s semi-slim"
+  },
+  {
+    "id": "grapevine-after-dark-tee",
+    "title": "Grapevine After Dark Tee",
+    "options": [
+      {
+        "color": "CVC Black",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "S": 1606,
+          "M": 1606,
+          "L": 1606,
+          "XL": 1606,
+          "2XL": 1863,
+          "3XL": 2040
+        }
+      },
+      {
+        "color": "CVC Charcoal",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "S": 1606,
+          "M": 1606,
+          "L": 1606,
+          "XL": 1606,
+          "2XL": 1863,
+          "3XL": 2040
+        }
+      },
+      {
+        "color": "CVC Midnight Navy",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "S": 1606,
+          "M": 1606,
+          "L": 1606,
+          "XL": 1606,
+          "2XL": 1863,
+          "3XL": 2040
+        }
+      },
+      {
+        "color": "Dark Heather Grey",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "S": 1606,
+          "M": 1606,
+          "L": 1606,
+          "XL": 1606,
+          "2XL": 1863,
+          "3XL": 2040
+        }
+      }
+    ]
+  },
+  {
+    "id": "stay-for-the-last-set-hoodie",
+    "title": "Stay for the Last Set Hoodie",
+    "options": [
+      {
+        "color": "Black",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "S": 3330,
+          "M": 3330,
+          "L": 3330,
+          "XL": 3330,
+          "2XL": 3616,
+          "3XL": 3738
+        }
+      }
+    ]
+  },
+  {
+    "id": "sound-check-crewneck",
+    "title": "Sound Check Crewneck",
+    "options": [
+      {
+        "color": "Pepper",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "S": 4836,
+          "M": 4836,
+          "L": 4836,
+          "XL": 4836,
+          "2XL": 5640,
+          "3XL": 6468
+        }
+      }
+    ]
+  },
+  {
+    "id": "the-encore-long-sleeve",
+    "title": "The Encore Long Sleeve",
+    "options": [
+      {
+        "color": "Black",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "S": 2794,
+          "M": 2794,
+          "L": 2794,
+          "XL": 2794,
+          "2XL": 3094,
+          "3XL": 3415
+        }
+      }
+    ]
+  },
+  {
+    "id": "front-row-tank",
+    "title": "Front Row Tank",
+    "options": [
+      {
+        "color": "Black",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 2478,
+          "S": 2478,
+          "M": 2478,
+          "L": 2478,
+          "XL": 2478,
+          "2XL": 2784,
+          "3XL": 3090
+        }
+      }
+    ]
+  },
+  {
+    "id": "turn-it-up-boxy-tee",
+    "title": "Turn It Up Boxy Tee",
+    "options": [
+      {
+        "color": "Ivory",
+        "sizes": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL"
+        ],
+        "prices": {
+          "S": 2391,
+          "M": 2391,
+          "L": 2391,
+          "XL": 2391,
+          "2XL": 2833
+        }
+      }
+    ]
+  },
+  {
+    "id": "the-marquee-tee",
+    "title": "The Marquee Tee",
+    "options": [
+      {
+        "color": "CVC Black",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394,
+          "4XL": 2764,
+          "5XL": 3008
+        }
+      },
+      {
+        "color": "CVC Espresso",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2395
+        }
+      },
+      {
+        "color": "CVC Midnight Navy",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2395,
+          "4XL": 2764,
+          "5XL": 3008
+        }
+      },
+      {
+        "color": "Heather Forest Green",
+        "sizes": [
+          "XS",
+          "S",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394
+        }
+      }
+    ]
+  },
+  {
+    "id": "two-sides-of-main-tee",
+    "title": "Two Sides of Main Tee",
+    "options": [
+      {
+        "color": "CVC Cream",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394
+        }
+      },
+      {
+        "color": "CVC Ice Blue",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394
+        }
+      },
+      {
+        "color": "CVC Mint",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394
+        }
+      },
+      {
+        "color": "CVC Sand",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394
+        }
+      }
+    ]
+  },
+  {
+    "id": "last-stop-south-main-tee",
+    "title": "Last Stop: South Main Tee",
+    "options": [
+      {
+        "color": "CVC Black",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394,
+          "4XL": 2764,
+          "5XL": 3008
+        }
+      },
+      {
+        "color": "CVC Cream",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394
+        }
+      },
+      {
+        "color": "CVC Indigo",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL",
+          "4XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394,
+          "4XL": 2766
+        }
+      },
+      {
+        "color": "CVC Storm",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2395
+        }
+      }
+    ]
+  },
+  {
+    "id": "find-your-next-show-tee",
+    "title": "Find Your Next Show Tee",
+    "options": [
+      {
+        "color": "CVC Black",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL",
+          "4XL",
+          "5XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394,
+          "4XL": 2764,
+          "5XL": 3008
+        }
+      },
+      {
+        "color": "CVC Charcoal",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL",
+          "4XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394,
+          "4XL": 2764
+        }
+      },
+      {
+        "color": "CVC Cream",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2394
+        }
+      },
+      {
+        "color": "CVC Teal",
+        "sizes": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "prices": {
+          "XS": 1730,
+          "S": 1730,
+          "M": 1730,
+          "L": 1730,
+          "XL": 1730,
+          "2XL": 2111,
+          "3XL": 2395
+        }
+      }
+    ]
+  },
+  {
+    "id": "grl-star-dad-cap",
+    "title": "GRL Star Dad Cap",
+    "options": [
+      {
+        "color": "Black",
+        "sizes": [
+          "One size"
+        ],
+        "prices": {
+          "One size": 2634
+        }
+      }
+    ]
+  },
+  {
+    "id": "grl-roadcase-trucker",
+    "title": "GRL Roadcase Trucker",
+    "options": [
+      {
+        "color": "Black / White",
+        "sizes": [
+          "One size"
+        ],
+        "prices": {
+          "One size": 2558
+        }
+      }
+    ]
+  },
+  {
+    "id": "night-shift-beanie",
+    "title": "Night Shift Beanie",
+    "options": [
+      {
+        "color": "Spruce",
+        "sizes": [
+          "One size"
+        ],
+        "prices": {
+          "One size": 1908
+        }
+      }
+    ]
+  },
+  {
+    "id": "main-street-ticket-canvas-tote",
+    "title": "Main Street Ticket Canvas Tote",
+    "options": [
+      {
+        "color": "Natural",
+        "sizes": [
+          "15″ × 16″"
+        ],
+        "prices": {
+          "15″ × 16″": 1246
+        }
+      }
+    ]
+  },
+  {
+    "id": "main-street-after-dark-art-print",
+    "title": "Main Street After Dark Art Print",
+    "options": [
+      {
+        "color": "Matte paper",
+        "sizes": [
+          "12″ × 18″"
+        ],
+        "prices": {
+          "12″ × 18″": 986
+        }
+      }
+    ],
+    "choiceLabel": "Finish"
+  },
+  {
+    "id": "one-more-song-can-cooler",
+    "title": "One More Song Can Cooler",
+    "options": [
+      {
+        "color": "Standard design",
+        "sizes": [
+          "Regular Can"
+        ],
+        "prices": {
+          "Regular Can": 624
+        }
+      }
+    ],
+    "fixedDesign": true
+  },
+  {
+    "id": "after-dark-up-too-early-mug",
+    "title": "After Dark Up Too Early Mug",
+    "options": [
+      {
+        "color": "Black handle and interior",
+        "sizes": [
+          "11 oz"
+        ],
+        "prices": {
+          "11 oz": 806
+        }
+      }
+    ]
+  },
+  {
+    "id": "one-more-round-bottle-opener",
+    "title": "One More Round Bottle Opener",
+    "options": [
+      {
+        "color": "White",
+        "sizes": [
+          "One size"
+        ],
+        "prices": {
+          "One size": 1078
+        }
+      }
+    ]
+  },
+  {
+    "id": "side-a-record-coaster",
+    "title": "Side A Record Coaster",
+    "options": [
+      {
+        "color": "Standard design",
+        "sizes": [
+          "4″ × 4″ · round cork"
+        ],
+        "prices": {
+          "4″ × 4″ · round cork": 873
+        }
+      }
+    ],
+    "fixedDesign": true
+  },
+  {
+    "id": "grl-after-dark-vinyl-sticker",
+    "title": "GRL After Dark Vinyl Sticker",
+    "options": [
+      {
+        "color": "White surface",
+        "sizes": [
+          "3″ × 3″ square"
+        ],
+        "prices": {
+          "3″ × 3″ square": 429
+        }
+      }
+    ]
+  },
+  {
+    "id": "grl-star-flash-pin",
+    "title": "GRL Star Flash Pin",
+    "options": [
+      {
+        "color": "Standard design",
+        "sizes": [
+          "2.25″"
+        ],
+        "prices": {
+          "2.25″": 306
+        }
+      }
+    ],
+    "fixedDesign": true
+  },
+  {
+    "id": "palace-neon-magnet",
+    "title": "Palace Neon Magnet",
+    "options": [
+      {
+        "color": "Standard design",
+        "sizes": [
+          "5.5″ × 3.5″ · 1 piece"
+        ],
+        "prices": {
+          "5.5″ × 3.5″ · 1 piece": 821
+        }
+      }
+    ],
+    "fixedDesign": true
+  },
+  {
+    "id": "grl-backstage-pass-keyring",
+    "title": "GRL Backstage Pass Keyring",
+    "options": [
+      {
+        "color": "Silver",
+        "sizes": [
+          "One size"
+        ],
+        "prices": {
+          "One size": 883
+        }
+      }
+    ]
+  },
+  {
+    "id": "palace-in-lights-ceramic-ornament",
+    "title": "Palace in Lights Ceramic Ornament",
+    "options": [
+      {
+        "color": "Standard design",
+        "sizes": [
+          "One size · circle"
+        ],
+        "prices": {
+          "One size · circle": 793
+        }
+      }
+    ],
+    "fixedDesign": true
+  }
+]

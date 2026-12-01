@@ -1,0 +1,166 @@
+"use strict";
+(() => {
+const dom = (id) => document.getElementById(id);
+const make = (tag,text,classes) => {
+  const el=document.createElement(tag);if(text)el.textContent=text;if(classes)el.className=classes;return el;
+};
+const announce = (message) => { dom("cart-announcer").textContent=message; };
+const button = (name, handler, classes) => {
+  const el=make("button",name,classes);el.type="button";el.addEventListener("click",handler);return el;
+};
+const keyName="grl-cart-v1";
+const catalog=new Map();
+const byTitle=new Map();
+const cart=new Map();
+const keyFor=(id,color,size)=>JSON.stringify([id,color,size]);
+const variant=(p,color,size)=>p?.options.some(option=>option.color===color&&option.sizes.includes(size));
+const priceOf=(product,color,size)=>product?.options.find(o=>o.color===color)?.prices?.[size];
+const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
+let persistent=true;
+function refreshCount() {
+  const count=[...cart.values()].reduce((a,x)=>a+x.qty,0);
+  dom("cart-count").textContent=String(count);
+}
+function restore() {
+  let raw;
+  try { raw=localStorage.getItem(keyName); } catch { persistent=false; }
+  let parsed=[];try { parsed=JSON.parse(raw||"[]"); } catch {}
+  if(!Array.isArray(parsed))return;
+  for(const row of parsed) {
+    if(!row||!variant(catalog.get(row.id),row.color,row.size)||!Number.isInteger(row.qty)||row.qty<1||row.qty>99)continue;
+    cart.set(keyFor(row.id,row.color,row.size),row);
+  }
+}
+function persist() {
+  try { localStorage.setItem(keyName,JSON.stringify([...cart.values()])); } catch { persistent=false; }
+  refreshCount();
+}
+function renderCart(focusKey,focusControl) {
+  const list=dom("cart-lines");
+  list.replaceChildren();
+  dom("cart-storage-note").textContent=(persistent?"Saved on this device. ":"Saved for this visit only. ")+"Checkout isn’t open yet. No order is sent.";
+  const count=[...cart.values()].reduce((a,x)=>a+x.qty,0);
+  const values=[...cart.values()].map(row=>[priceOf(catalog.get(row.id),row.color,row.size),row.qty]);
+  const complete=values.length&&values.every(([cents])=>Number.isSafeInteger(cents));
+  const subtotal=complete?values.reduce((sum,[cents,qty])=>sum+cents*qty,0):0;
+  dom("cart-total").textContent=count ? count+(count===1?" item":" items")+(complete?" · Item subtotal "+usd.format(subtotal/100)+" before tax or shipping":""):"Your cart is empty.";
+  let restoreFocus;
+  for (const [id,row] of cart) {
+    const product=catalog.get(row.id);
+    const item=make("li",null,"cart-line");
+    const price=priceOf(product,row.color,row.size);
+    item.append(make("h3",product.title),make("p",row.color+" · "+row.size+(Number.isSafeInteger(price)?" · "+usd.format(price/100)+" each":""),"cart-line-opts"));
+    const controls=make("div",null,"cart-line-controls");
+    function change(qty) {
+      if(qty<1)cart.delete(id);else cart.set(id,{...row,qty});
+      persist();renderCart(id,qty>=99?"minus":qty===1?"plus":focusControl);
+      announce(qty<1?product.title+" removed.":"Quantity for "+product.title+" is "+qty+".");
+    }
+    const dec=button("−",()=>{focusControl="minus";change(row.qty-1)});
+    const inc=button("+",()=>{focusControl="plus";change(row.qty+1)});
+    const remove=button("Remove",()=>change(0));
+    dec.disabled=row.qty<=1;inc.disabled=row.qty>=99;
+    dec.setAttribute("aria-label","Decrease quantity for "+product.title+" "+row.color+" "+row.size);
+    inc.setAttribute("aria-label","Increase quantity for "+product.title+" "+row.color+" "+row.size);
+    remove.setAttribute("aria-label","Remove "+product.title+" "+row.color+" "+row.size);
+    controls.append(dec,make("span",String(row.qty)),inc,remove);item.append(controls);list.append(item);
+    if(id===focusKey)restoreFocus=focusControl==="minus"&&!dec.disabled?dec:!inc.disabled?inc:remove;
+  }
+  if(focusKey)(restoreFocus||list.querySelector("button:not([disabled])")||dom("cart-dialog").querySelector("button")).focus();
+}
+function openCart() {
+  for(const id of ["art-dialog","fitted-dialog"]) if(dom(id).open)dom(id).close();
+  renderCart();dom("cart-dialog").showModal();
+}
+function formFor(panel,p,hasPhoto) {
+  panel.replaceChildren();
+  if(!p) {
+    panel.append(make("p","Size and color options aren’t listed for this item yet."));
+    return;
+  }
+  const form=make("form",null,"variant-form");
+  if(hasPhoto)form.append(make("p","Product photo shows a mockup and may not match your selected color."));
+  const colorLabel=make("label",p.choiceLabel||"Color");
+  const sizeLabel=make("label","Size");
+  const color=make("select");color.required=true;
+  const size=make("select");size.required=true;
+  function option(text,value) { const el=make("option",text);el.value=value;return el; }
+  const blankColor=option("Choose a color","");color.append(blankColor);
+  for(const entry of p.options)color.append(option(entry.color,entry.color));
+  const add=make("button","Add to cart","merch-button");add.type="submit";add.disabled=true;
+  const update = () => {
+    size.replaceChildren(option("Choose a size",""));
+    const choices=p.options.find(opt=>opt.color===color.value)?.sizes||[];
+    for(const choice of choices)size.append(option(choice,choice));
+    size.disabled=!choices.length;
+    add.disabled=true;
+    confirmation.textContent="";
+  };
+  color.addEventListener("change",update);
+  size.addEventListener("change",()=>{
+    add.disabled=!variant(p,color.value,size.value);
+    const price=priceOf(p,color.value,size.value);
+    confirmation.textContent=Number.isSafeInteger(price)?usd.format(price/100)+" before tax or shipping":"";
+  });
+  colorLabel.append(color);sizeLabel.append(size);
+  if(p.fixedDesign){colorLabel.hidden=true;color.value=p.options[0].color;}
+  const actions=make("div",null,"cart-form-actions");
+  actions.append(add,button("View cart",openCart,"merch-button cart-secondary"));
+  const confirmation=make("p","");confirmation.setAttribute("role","status");
+  form.append(colorLabel,sizeLabel,actions,confirmation);
+  update();
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!variant(p,color.value,size.value))return;
+    const key=keyFor(p.id,color.value,size.value);
+    const row=cart.get(key);
+    if(row?.qty>=99){confirmation.textContent="This option is already at the 99-item limit.";return;}
+    cart.set(key,{id:p.id,color:color.value,size:size.value,qty:(row?.qty||0)+1});
+    persist();
+    confirmation.textContent="Added "+p.title+" · "+color.value+" · "+size.value+".";
+  });
+  panel.append(form);
+}
+document.addEventListener("grl:product",e=>formFor(dom("photo-variant-panel"),byTitle.get(e.detail),true));
+dom("cart-open").addEventListener("click",openCart);
+async function mount() {
+  let data=[];
+  try {
+    const res=await fetch("variants.json",{cache:"no-cache",credentials:"same-origin"});
+    if(!res.ok)throw Error("missing");
+    data=await res.json();
+    if(!Array.isArray(data))throw Error("format");
+  } catch { return; }
+  for(const p of data) {
+    if(!p||typeof p.id!=="string"||typeof p.title!=="string"||catalog.has(p.id)||!Array.isArray(p.options))continue;
+    const seen=new Set();
+    const choices=p.options.filter(o=>o&&typeof o.color==="string"&&o.color.trim()&&Array.isArray(o.sizes)&&o.sizes.some(s=>typeof s==="string"&&s.trim())&&!seen.has(o.color)&&seen.add(o.color))
+      .map(o=>{
+        const sizes=[...new Set(o.sizes.filter(s=>typeof s==="string"&&s.trim()))];
+        const prices=Object.fromEntries(sizes.filter(s=>Number.isSafeInteger(o.prices?.[s])&&o.prices[s]>=0&&o.prices[s]<100000).map(s=>[s,o.prices[s]]));
+        return {color:o.color,sizes,prices};
+      });
+    if(!choices.length)continue;
+    const product={...p,options:choices};catalog.set(p.id,product);
+    byTitle.set(p.title,product);
+  }
+  restore();
+  refreshCount();
+  dom("cart-open").hidden=false;
+  for(const p of catalog.values()) {
+    if(!p.fitted)continue;
+    const article=make("article",null,"fitted-option");
+    article.append(make("h3",p.displayName||p.title),make("p",p.model),button("Choose color & size",()=>{
+      dom("fitted-product-title").textContent=p.title;
+      formFor(dom("fitted-variant-panel"),p,false);
+      dom("fitted-dialog").showModal();
+    },"merch-button"));
+    dom("fitted-cards").append(article);
+  }
+  if(dom("fitted-cards").childElementCount) {
+    dom("fitted").hidden=false;
+    document.querySelector(".cart-fitted-link").hidden=false;
+  }
+}
+mount();
+})();

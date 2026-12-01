@@ -16,10 +16,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=857cc53c31">
-  <link rel="stylesheet" href="shop.css?v=rack-01">
+  <link rel="stylesheet" href="shop.css?v=cart-01">
   <script defer src="../media.js"></script>
   <script defer src="../social-icons.js"></script>
-  <script defer src="shop.js?v=rack-01"></script>
+  <script defer src="shop.js?v=cart-01"></script>
+  <script defer src="cart.js?v=cart-01"></script>
 </head>
 <body class="grl-shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,15 +47,21 @@
     <div class="wrap">
       <p class="rack-kicker">GRL Merch <span aria-hidden="true">★</span> Grapevine, Texas</p>
       <h1>Honky-Tonk <em>After Dark.</em></h1>
-      <p id="merch-ordering">Browse the collection. Online ordering isn’t open yet.</p>
+      <button type="button" id="cart-open" class="merch-button rack-cart" hidden>Cart <span id="cart-count">0</span></button>
+      <p id="merch-ordering">Build your cart. Checkout isn’t open yet.</p>
     </div>
   </header>
   <div class="wrap rack-body">
     <nav class="rack-nav" aria-label="Shop categories">
+      <a href="#fitted" class="cart-fitted-link" hidden>Fitted tees</a>
       <a href="#shirts">Shirts &amp; fleece</a><a href="#hats">Hats</a>
       <a href="#prints-bags">Prints &amp; bags</a><a href="#small-goods">Small goods</a>
     </nav>
     <p id="merch-status" class="rack-status" role="status">Loading the collection…</p>
+    <section class="rack-section" id="fitted" aria-labelledby="fitted-title" hidden>
+      <header class="rack-section-head"><h2 id="fitted-title">Fitted tees</h2></header>
+      <div id="fitted-cards" class="fitted-cards"></div>
+    </section>
     <section class="rack-section" id="shirts" aria-labelledby="shirts-title">
       <header class="rack-section-head"><h2 id="shirts-title">Shirts &amp; fleece</h2><span data-count></span></header>
       <div class="merch-grid"></div>
@@ -97,6 +104,7 @@
     <div class="product-dialog-media"><img id="art-detail" alt=""></div>
     <div id="product-dialog-views"></div>
     <div class="product-dialog-copy">
+      <div id="photo-variant-panel"></div>
       <p id="product-description"></p>
       <p class="rack-dialog-note">Digital product mockup</p>
       <dl id="product-specs" class="product-specs"></dl>
@@ -104,6 +112,19 @@
       <a class="art-open-full" id="art-original">See the original design artwork</a>
     </div>
   </dialog>
+  <dialog id="fitted-dialog" class="art-dialog" aria-labelledby="fitted-product-title">
+    <div class="art-dialog-head"><div><p class="sheet-eyebrow">GRL Fitted Tees</p><h2 id="fitted-product-title"></h2></div><form method="dialog"><button class="merch-button" autofocus>Close</button></form></div>
+    <div class="product-dialog-copy" id="fitted-variant-panel"></div>
+  </dialog>
+  <dialog id="cart-dialog" class="art-dialog" aria-labelledby="local-cart-title">
+    <div class="art-dialog-head"><h2 id="local-cart-title">Your GRL cart</h2><form method="dialog"><button class="merch-button" autofocus>Close</button></form></div>
+    <div class="cart-dialog-body">
+      <p id="cart-storage-note">Saved on this device. Checkout isn’t open yet.</p>
+      <p id="cart-total"></p>
+      <ul id="cart-lines"></ul>
+    </div>
+  </dialog>
+  <p role="status" class="sr" id="cart-announcer"></p>
 </main>
 <footer class="footer">
       <div class="foot-inner">
