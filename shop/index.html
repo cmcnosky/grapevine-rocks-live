@@ -16,10 +16,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=857cc53c31">
-  <link rel="stylesheet" href="shop.css?v=95e6a7dd60">
+  <link rel="stylesheet" href="shop.css?v=rack-01">
   <script defer src="../media.js"></script>
   <script defer src="../social-icons.js"></script>
-  <script defer src="shop.js?v=c9ccbd444e"></script>
+  <script defer src="shop.js?v=rack-01"></script>
 </head>
 <body class="grl-shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,27 +42,23 @@
       </div>
     </header>
 <main id="main" tabindex="-1">
-  <section class="merch-hero" aria-labelledby="shop-title">
-    <div class="wrap merch-bill">
-      <div class="merch-title">
-        <p>Grapevine Rocks Live <span aria-hidden="true">★</span> Grapevine, Texas</p>
-        <h1 id="shop-title">Honky-Tonk <em>After Dark.</em></h1>
-        <p class="merch-intro">For Main Street nights and the sets you stay late for.</p>
-        <a class="merch-button" id="hero-link" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
-      </div>
-      <figure class="merch-poster">
-        <img src="../assets/merch/grapevine-after-dark-tee-product-front-480.webp" srcset="../assets/merch/grapevine-after-dark-tee-product-front-480.webp 480w, ../assets/merch/grapevine-after-dark-tee-product-front-880.webp 880w, ../assets/merch/grapevine-after-dark-tee-product-front-1320.webp 1320w, ../assets/merch/grapevine-after-dark-tee-product-front-full.webp 2048w" sizes="(max-width: 42rem) 88vw, (max-width: 94rem) 43vw, 620px" width="480" height="480" alt="Digital product mockup of the Grapevine After Dark Tee." fetchpriority="high">
-        <figcaption><span>GRAPEVINE AFTER DARK TEE</span><span aria-hidden="true">★</span><span>COLLECTION 01</span></figcaption>
-      </figure>
+  <header class="rack-head">
+    <div class="wrap">
+      <p class="rack-kicker">GRL Merch <span aria-hidden="true">★</span> Grapevine, Texas</p>
+      <h1>Honky-Tonk <em>After Dark.</em></h1>
+      <p id="merch-ordering">Browse the collection. Online ordering isn’t open yet.</p>
     </div>
-  </section>
-  <section id="collection" class="wrap merch-collection" aria-labelledby="collection-title">
-    <p class="sheet-eyebrow">GRL MERCH</p>
-    <h2 id="collection-title">The collection</h2>
-    <p id="merch-ordering">Online ordering isn’t open yet.</p>
-    <p class="merch-art-note">Take a closer look at how each design appears on its product. Images are digital product mockups.</p>
-    <aside class="tee-fit" aria-labelledby="tee-fit-title">
-      <h3 id="tee-fit-title">Find your tee fit</h3>
+  </header>
+  <div class="wrap rack-body">
+    <nav class="rack-nav" aria-label="Shop categories">
+      <a href="#shirts">Shirts &amp; fleece</a><a href="#hats">Hats</a>
+      <a href="#prints-bags">Prints &amp; bags</a><a href="#small-goods">Small goods</a>
+    </nav>
+    <p id="merch-status" class="rack-status" role="status">Loading the collection…</p>
+    <section class="rack-section" id="shirts" aria-labelledby="shirts-title">
+      <header class="rack-section-head"><h2 id="shirts-title">Shirts &amp; fleece</h2><span data-count></span></header>
+      <div class="merch-grid"></div>
+      <details class="tee-fit"><summary>Find your tee fit <span>3 cuts compared</span></summary><div class="tee-fit-body">
       <dl>
         <div>
           <dt>Unisex <span>Next Level 6210</span></dt>
@@ -79,15 +75,20 @@
         </div>
       </dl>
       <p>The two Next Level cuts are lightweight 4.3 oz cotton-poly tees (60% cotton, 40% polyester). Compare with a tee you like, laid flat and measured across the chest. Actual measurements can vary.</p>
-    </aside>
-    <p id="merch-status" role="status">Loading the products…</p>
-    <div id="merch-filters" hidden>
-      <label for="merch-category">Browse by category</label>
-      <select id="merch-category"><option value="">All items</option></select>
-    </div>
-    <div id="merch-products" class="merch-grid"></div>
-    <noscript><p>Turn on JavaScript to view this collection.</p></noscript>
-  </section>
+    </div></details>
+    </section>
+    <section class="rack-section" id="hats" aria-labelledby="hats-title">
+      <header class="rack-section-head"><h2 id="hats-title">Hats</h2><span data-count></span></header><div class="merch-grid"></div>
+    </section>
+    <section class="rack-section" id="prints-bags" aria-labelledby="prints-bags-title">
+      <header class="rack-section-head"><h2 id="prints-bags-title">Prints &amp; bags</h2><span data-count></span></header><div class="merch-grid"></div>
+    </section>
+    <section class="rack-section" id="small-goods" aria-labelledby="small-goods-title">
+      <header class="rack-section-head"><h2 id="small-goods-title">Small goods</h2><span data-count></span></header><div class="merch-grid"></div>
+    </section>
+    <p class="rack-disclaimer">Images are digital product mockups.</p>
+    <noscript><p>Turn on JavaScript to view the merchandise.</p></noscript>
+  </div>
   <dialog class="art-dialog" id="art-dialog" aria-labelledby="art-title">
     <div class="art-dialog-head">
       <div><p class="sheet-eyebrow">GRL MERCH</p><h2 id="art-title"></h2></div>
@@ -97,6 +98,7 @@
     <div id="product-dialog-views"></div>
     <div class="product-dialog-copy">
       <p id="product-description"></p>
+      <p class="rack-dialog-note">Digital product mockup</p>
       <dl id="product-specs" class="product-specs"></dl>
       <a class="art-open-full" id="product-photo-full">Open full-resolution product image</a>
       <a class="art-open-full" id="art-original">See the original design artwork</a>

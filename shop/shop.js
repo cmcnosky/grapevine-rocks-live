@@ -2,9 +2,6 @@
 
 const byId = (id) => document.getElementById(id);
 const status = byId("merch-status");
-const products = byId("merch-products");
-const filters = byId("merch-filters");
-const select = byId("merch-category");
 const dialog = byId("art-dialog");
 const nav = byId("primary");
 const menu = document.querySelector(".menu-toggle");
@@ -34,7 +31,7 @@ function el(type, className, content) {
   return node;
 }
 // Match grid breakpoints in shop.css; choose native pixels for high-density screens.
-const cardSizes = "(max-width: 31rem) 90vw, (max-width: 58rem) 44vw, (max-width: 94rem) 29vw, 440px";
+const cardSizes = "(max-width: 42rem) 43vw, (max-width: 62rem) 28vw, (max-width: 94rem) 21vw, 320px";
 const detailSizes = "(max-width: 58rem) 89vw, 820px";
 function imageCandidates(view, includeFull) {
   const candidates = Array.isArray(view.responsive) ? view.responsive : [];
@@ -100,14 +97,14 @@ function showProduct(event, product, index) {
   renderSpecs(product);
   dialog.showModal();
 }
-function card(product) {
+function card(product, priority=false) {
   const item = el("article", "merch-card");
   let selected = 0;
   if (product.views.length) {
     const photoLink = el("a", "product-media");
     photoLink.setAttribute("aria-label", "See product details for " + product.title);
     const image = el("img", "product-photo");
-    image.loading = "lazy";
+    image.loading = priority ? "eager" : "lazy";
     image.decoding = "async";
     const update = (i) => {
       selected = i;
@@ -118,18 +115,13 @@ function card(product) {
     update(0);
     photoLink.addEventListener("click", (event) => showProduct(event, product, selected));
     photoLink.append(image);
-    const overlay = el("span", "product-enlarge", "View product ↗");
-    overlay.setAttribute("aria-hidden", "true");
-    photoLink.append(overlay);
     item.append(photoLink);
-    if (product.views.length > 1) item.append(viewButtons(product, 0, update));
   } else {
     item.append(el("div", "product-not-shown", "Product look not available"));
   }
   const copy = el("div", "merch-card-copy");
-  copy.append(el("p", "sheet-eyebrow", product.category), el("h3", "", product.title));
+  copy.append(el("h3", "", product.title));
   if (product.subtitle) copy.append(el("p", "product-subtitle", product.subtitle));
-  if (product.description) copy.append(el("p", "", product.description));
   item.append(copy);
   return item;
 }
@@ -146,20 +138,23 @@ async function mount() {
           .map(v => ({...v, full: localArt(v.full)})) : [],
       }));
     if (!entries.length) throw new Error("No gallery products");
-    const categories = [...new Set(entries.map((p) => p.category))].sort();
-    for (const category of categories) {
-      const option = el("option", "", category);
-      option.value = category;
-      select.append(option);
+    const sections = {
+      "Tees":"shirts", "Tops & Layers":"shirts", "Hats":"hats", "Bags & Prints":"prints-bags",
+      "Drinkware & Bar":"small-goods", "Small Goods":"small-goods"
+    };
+    const groups = new Map();
+    for (const product of entries) {
+      const id = sections[product.category] || "small-goods";
+      if (!groups.has(id)) groups.set(id, []);
+      groups.get(id).push(product);
     }
-    filters.hidden = categories.length < 2;
-    function render() {
-      const list = select.value ? entries.filter((p) => p.category === select.value) : entries;
-      products.replaceChildren(...list.map(card));
-      status.textContent = list.length + (list.length === 1 ? " product" : " products");
+    for (const [id, group] of groups) {
+      const section = byId(id);
+      section.querySelector("[data-count]").textContent = String(group.length).padStart(2, "0");
+      section.querySelector(".merch-grid").replaceChildren(...group.map((product, i) => card(product, id === "shirts" && i < 2)));
     }
-    select.addEventListener("change", render);
-    render();
+    status.textContent = entries.length + " products in the collection";
+    status.classList.add("sr");
   } catch {
     status.textContent = "The collection couldn’t load. Try refreshing the page.";
   }
