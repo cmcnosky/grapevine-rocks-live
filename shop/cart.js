@@ -82,8 +82,8 @@ function formFor(panel,p,hasPhoto) {
   if(hasPhoto&&p.options.length===1&&!p.fixedDesign)form.append(make("p","The catalog mockup may show a different color."));
   const colorLabel=make("label",p.choiceLabel||"Color");
   const sizeLabel=make("label","Size");
-  const color=make("select");color.required=true;
-  const size=make("select");size.required=true;
+  const color=make("select");color.required=true;color.setAttribute("aria-label",p.choiceLabel||"Color");
+  const size=make("select");size.required=true;size.setAttribute("aria-label","Size");
   function option(text,value) { const el=make("option",text);el.value=value;return el; }
   const blankColor=option("Choose a color","");color.append(blankColor);
   for(const entry of p.options)color.append(option(entry.color,entry.color));
