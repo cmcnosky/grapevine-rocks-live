@@ -79,7 +79,7 @@ function formFor(panel,p,hasPhoto) {
     return;
   }
   const form=make("form",null,"variant-form");
-  if(hasPhoto)form.append(make("p","Product photo shows a mockup and may not match your selected color."));
+  if(hasPhoto&&p.options.length===1&&!p.fixedDesign)form.append(make("p","The catalog mockup may show a different color."));
   const colorLabel=make("label",p.choiceLabel||"Color");
   const sizeLabel=make("label","Size");
   const color=make("select");color.required=true;
@@ -96,7 +96,7 @@ function formFor(panel,p,hasPhoto) {
     add.disabled=true;
     confirmation.textContent="";
   };
-  color.addEventListener("change",update);
+  color.addEventListener("change",()=>{update();window.GRLVisuals?.choose(p.title,color.value);});
   size.addEventListener("change",()=>{
     add.disabled=!variant(p,color.value,size.value);
     const price=priceOf(p,color.value,size.value);
@@ -108,6 +108,8 @@ function formFor(panel,p,hasPhoto) {
   actions.append(add,button("View cart",openCart,"merch-button cart-secondary"));
   const confirmation=make("p","");confirmation.setAttribute("role","status");
   form.append(colorLabel,sizeLabel,actions,confirmation);
+  const remembered=window.GRLVisuals?.get(p.title);
+  if(remembered)color.value=remembered;
   update();
   form.addEventListener("submit",event=>{
     event.preventDefault();
@@ -144,6 +146,7 @@ async function mount() {
     const product={...p,options:choices};catalog.set(p.id,product);
     byTitle.set(p.title,product);
   }
+  window.GRLVisuals?.catalog(catalog.values());
   restore();
   refreshCount();
   dom("cart-open").hidden=false;
@@ -152,9 +155,11 @@ async function mount() {
     const article=make("article",null,"fitted-option");
     article.append(make("h3",p.displayName||p.title),make("p",p.model),button("Choose color & size",()=>{
       dom("fitted-product-title").textContent=p.title;
+      window.GRLVisuals?.fitted(p);
       formFor(dom("fitted-variant-panel"),p,false);
       dom("fitted-dialog").showModal();
     },"merch-button"));
+    window.GRLVisuals?.fitCard(p,article);
     dom("fitted-cards").append(article);
   }
   if(dom("fitted-cards").childElementCount) {

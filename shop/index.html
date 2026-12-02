@@ -16,12 +16,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=857cc53c31">
-  <link rel="stylesheet" href="shop.css?v=cart-01">
+  <link rel="stylesheet" href="shop.css?v=colors-01">
   <script defer src="../media.js"></script>
   <script defer src="../social-icons.js"></script>
-  <script defer src="shop.js?v=cart-01"></script>
-  <script defer src="cart.js?v=cart-01"></script>
-  <link rel="stylesheet" href="../pick.css?v=grl-pick-01">
+  <script defer src="visuals.js?v=colors-01"></script>
+  <script defer src="shop.js?v=colors-01"></script>
+  <script defer src="cart.js?v=colors-01"></script>
+  <link rel="stylesheet" href="../pick.css?v=grl-pick-02">
 </head>
 <body class="grl-shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -102,12 +103,12 @@
       <div><p class="sheet-eyebrow">GRL MERCH</p><h2 id="art-title"></h2></div>
       <form method="dialog"><button class="merch-button" autofocus aria-label="Close product details">Close <span aria-hidden="true">×</span></button></form>
     </div>
-    <div class="product-dialog-media"><img id="art-detail" alt=""></div>
+    <div class="product-dialog-media"><img id="art-detail" alt=""><div id="photo-color-preview" hidden></div></div>
     <div id="product-dialog-views"></div>
     <div class="product-dialog-copy">
       <div id="photo-variant-panel"></div>
       <p id="product-description"></p>
-      <p class="rack-dialog-note">Digital product mockup</p>
+      <p class="rack-dialog-note" id="photo-mockup-note">Digital product mockup</p>
       <dl id="product-specs" class="product-specs"></dl>
       <a class="art-open-full" id="product-photo-full">Open full-resolution product image</a>
       <a class="art-open-full" id="art-original">See the original design artwork</a>
@@ -115,6 +116,7 @@
   </dialog>
   <dialog id="fitted-dialog" class="art-dialog" aria-labelledby="fitted-product-title">
     <div class="art-dialog-head"><div><p class="sheet-eyebrow">GRL Fitted Tees</p><h2 id="fitted-product-title"></h2></div><form method="dialog"><button class="merch-button" autofocus>Close</button></form></div>
+    <div id="fitted-color-preview" hidden></div>
     <div class="product-dialog-copy" id="fitted-variant-panel"></div>
   </dialog>
   <dialog id="cart-dialog" class="art-dialog" aria-labelledby="local-cart-title">

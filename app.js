@@ -166,7 +166,15 @@
       .map((show) => show.date)
       .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))
       .sort();
-    if (!dates.length) return "Grapevine, Texas";
+    const today = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Chicago",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+    const datePart = (type) => today.find((item) => item.type === type).value;
+    const todayLocal = [datePart("year"), datePart("month"), datePart("day")].join("-");
+    if (!dates.length || dates.at(-1) < todayLocal) return "Grapevine, Texas";
     const first = dates[0],
       last = dates.at(-1),
       firstYear = first.slice(0, 4),

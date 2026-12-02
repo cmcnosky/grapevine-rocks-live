@@ -95,6 +95,7 @@ function showProduct(event, product, index) {
   byId("product-dialog-views").replaceChildren(viewButtons(product, index, update));
   byId("art-original").href = product.detail;
   renderSpecs(product);
+  window.GRLVisuals?.photo(product);
   document.dispatchEvent(new CustomEvent("grl:product", {detail: product.title}));
   dialog.showModal();
 }
@@ -126,6 +127,7 @@ function card(product, priority=false) {
   copy.append(el("h3", "", product.title));
   if (product.subtitle) copy.append(el("p", "product-subtitle", product.subtitle));
   item.append(copy);
+  window.GRLVisuals?.card(product, item);
   return item;
 }
 async function mount() {
