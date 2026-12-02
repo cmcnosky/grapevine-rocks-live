@@ -53,7 +53,7 @@
     if(art && /^\.\.\/assets\/merch\/[a-z\d_-]+\.(?:webp|png)$/i.test(art)){
       const img=tag("img","variant-print");img.src=art;img.alt="";img.loading="lazy";img.decoding="async";stage.append(img);
     }
-    figure.append(stage,tag("figcaption","variant-caption",color+" · "+(art?"Color illustration":"Color illustration · print not shown")));
+    figure.append(stage);
     figure.setAttribute("aria-label",title+" in "+color+", illustration, not a product photo");
     return figure;
   }
@@ -82,11 +82,9 @@
     if(illustration) {
       const kind=mode==="fitted"?(product.id.includes("womens")?"womens":"mens"):"regular";
       host.append(figure(product.title,color,kind,mode==="fitted"?null:product.art));
-      host.append(tag("p","variant-modal-note","Garment color is approximate on screen. This is an illustration, not a product photo."));
     }
     if(mode==="photo") {
       for(const id of ["art-detail","product-photo-full","product-dialog-views"])if(dom(id))dom(id).hidden=!!illustration;
-      if(dom("photo-mockup-note"))dom("photo-mockup-note").hidden=!!illustration;
     }
   }
   function choose(title,color) {

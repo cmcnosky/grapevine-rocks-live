@@ -537,7 +537,6 @@ window.GRLPhotos = {
     },
     "tolberts": {
       "alt": "Tolbert's Restaurant and Chili Parlor storefront in sunshine, with the hanging sign, tall red corner sign and Grapevine mural.",
-      "caption": "Daylight photo illustration",
       "credit": "Original photo: Tolbert's Restaurant & Chili Parlor",
       "grade": "none",
       "height": 998,

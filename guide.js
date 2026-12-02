@@ -1025,9 +1025,9 @@
   function creditedPhoto(photo, className, surface = "detail") {
     if (!photo) return "";
     return '<figure class="grl-photo ' + className + '">' + photoImage(photo, false, surface) +
-      '<figcaption>' + (photo.caption ? '<span>' + escapeHTML(photo.caption) + '</span>' : '') + '<a class="grl-credit" href="' + escapeHTML(safeURL(photo.source)) +
+      '<figcaption>' + '<a class="grl-credit" href="' + escapeHTML(safeURL(photo.source)) +
       '" target="_blank" rel="noreferrer">' + escapeHTML(photo.credit) + '</a>' +
-      '<a class="grl-full-photo" href="' + escapeHTML(photo.src) + '" target="_blank" rel="noreferrer">Full photo</a>' +
+      '<a class="grl-full-photo" href="' + escapeHTML(photo.src) + '" target="_blank" rel="noreferrer">Open image</a>' +
       (photo.license && photo.licenseUrl ? '<a href="' + escapeHTML(safeURL(photo.licenseUrl)) + '" target="_blank" rel="noreferrer">' + escapeHTML(photo.license) + '</a>' : '') + '</figcaption></figure>';
   }
 
