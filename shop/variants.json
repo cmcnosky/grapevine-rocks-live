@@ -1,7 +1,7 @@
 [
   {
     "id": "after-dark-womens",
-    "title": "Grapevine After Dark - Women's Fitted Tee",
+    "title": "Grapevine After Dark Tee No. 1",
     "model": "After Dark · Next Level NL6610",
     "fitted": true,
     "options": [
@@ -27,11 +27,11 @@
         }
       }
     ],
-    "displayName": "Women’s fitted"
+    "displayName": "After Dark Tee No. 1"
   },
   {
     "id": "after-dark-mens",
-    "title": "Grapevine After Dark | Men’s Semi-Slim Tee",
+    "title": "Grapevine After Dark Tee No. 2",
     "model": "After Dark · District DT6000",
     "fitted": true,
     "options": [
@@ -68,7 +68,7 @@
         }
       }
     ],
-    "displayName": "Men’s semi-slim"
+    "displayName": "After Dark Tee No. 2"
   },
   {
     "id": "grapevine-after-dark-tee",
