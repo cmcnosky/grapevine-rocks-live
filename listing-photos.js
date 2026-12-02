@@ -536,16 +536,17 @@ window.GRLPhotos = {
       "width": 748
     },
     "tolberts": {
-      "alt": "Tolbert's Restaurant and Chili Parlor storefront and Grapevine mural on South Main Street.",
-      "credit": "Tolbert's Restaurant & Chili Parlor",
-      "grade": "dusk",
-      "height": 861,
-      "position": "50% 50%",
+      "alt": "Tolbert's Restaurant and Chili Parlor storefront in sunshine, with the hanging sign, tall red corner sign and Grapevine mural.",
+      "caption": "Daylight photo illustration",
+      "credit": "Original photo: Tolbert's Restaurant & Chili Parlor",
+      "grade": "none",
+      "height": 998,
+      "position": "43% 50%",
       "source": "https://tolbertsrestaurant.com/",
-      "src": "assets/photos/venues/tolberts.webp",
-      "thumb": "assets/photos/thumbs/venues/tolberts.webp",
+      "src": "assets/photos/venues/tolberts-daylight.webp",
+      "thumb": "assets/photos/thumbs/venues/tolberts-daylight.webp",
       "thumbWidth": 600,
-      "width": 1360
+      "width": 1575
     },
     "willhoites": {
       "alt": "Willhoite's Restaurant brick storefront with green signs and a historic red gas pump on South Main Street in Grapevine.",
