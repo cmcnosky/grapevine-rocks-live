@@ -1,0 +1,29 @@
+/* Separate production-art review from the unchanged order catalog. */
+.stage-collection{margin-block:clamp(1rem,3vw,2rem);padding:clamp(.9rem,2.7vw,2rem);background:linear-gradient(130deg,#351c1a,#542219 55%,#2b1b2d);color:#fff2d5;border:1px solid #e7a16f;box-shadow:.22rem .28rem 0 #211612;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.85rem 1.4rem}
+.stage-kicker{margin:0;color:#ffc658;letter-spacing:.075em;text-transform:uppercase;font:800 .79rem/1.3 var(--mono)}
+.stage-copy h2{margin:.16em 0 .2em;font:900 clamp(2.65rem,6vw,5.15rem)/.86 var(--display);letter-spacing:-.017em;text-transform:uppercase}
+.stage-copy>p:not(.stage-kicker){margin:0;max-width:44ch;color:#fff2d5;font-size:.94rem;line-height:1.4}
+.stage-current-link{display:inline-flex;align-items:center;min-height:44px;color:#ffc658;font-weight:850;line-height:1.15;text-underline-offset:.23em}
+.stage-current-link:hover{color:#fff2d5}
+.stage-collection a:focus-visible,.stage-collection summary:focus-visible{outline:3px solid #ffc658;outline-offset:3px}
+.stage-teasers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;align-self:end}
+.stage-collection:has(.stage-details[open]) .stage-teasers{display:none}
+.stage-collection:has(.stage-details[open]) .stage-copy{grid-column:1/-1}
+.stage-art-card{margin:0;display:grid;min-width:0;gap:.2rem;text-align:left}
+.stage-art-card>a{min-width:0;display:grid;place-items:center;aspect-ratio:1;padding:7%;background:#fff2d5;border:1px solid #e7a16f;overflow:hidden}
+.stage-art-card>a:hover{border-color:#ffc658;background:#fff8ea}
+.stage-art-card img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.stage-art-card figcaption{font:800 .84rem/1.3 var(--body);padding:.12rem .14rem .2rem;color:#fff2d5}
+.stage-details{grid-column:1/-1}
+.stage-details summary{min-height:44px;padding:.65rem .75rem;background:#ffc658;color:#211612;font-weight:900;cursor:pointer}
+.stage-details[open] summary{background:#e7a16f}
+.stage-full-art{display:grid;gap:1.15rem;padding-top:.72rem}
+.stage-full-art h3{font:900 2.05rem/.95 var(--display);text-transform:uppercase;margin:.4rem 0 .45rem;color:#fff2d5}
+.stage-art-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.stage-current-title{scroll-margin-top:1rem;font:900 clamp(2rem,4.7vw,3.5rem)/.94 var(--display);margin:1.35rem 0 .26rem;text-transform:uppercase}
+.stage-current-note{font-size:.9rem;line-height:1.45;margin:0 0 .6rem;max-width:67ch}
+@media(max-width:46rem){.stage-collection{grid-template-columns:1fr;gap:.6rem}.stage-art-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:35rem){.stage-art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-teasers .stage-art-card figcaption{font-size:.74rem}}
+/* Retain the visibility of cream-only embroidery artwork on cloth-dark previews. */
+.stage-art-dark>a{background:#312421}
+.stage-art-dark>a:hover{background:#3d2523}
