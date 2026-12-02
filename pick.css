@@ -126,3 +126,21 @@ body {background:var(--paper);color:var(--ink)}
 .pick-hero .text-link {text-decoration-color:var(--pick-neon)}
 .tv-band .top-line .kicker,.tv-band .series-card .tag{color:var(--pick-violet)}
 .tv-band .series-card .card-body {border-top-color:var(--pick-violet)}
+
+/* Stage-amber backdrop; keep the content and product surfaces neutral. */
+:root { --grl-amber-bg:#e7a16f; --grl-amber-light:#f3bc8a; --grl-amber-deep:#481d16; }
+body { background:var(--grl-amber-bg); }
+.pick-hero {
+  background:radial-gradient(ellipse at 74% 28%,#74331c 0%,#542219 40%,#2b1718 82%);
+  border-bottom-color:#823718;
+}
+.rack-head {
+  background:radial-gradient(ellipse at 81% 32%,#68301c 0%,#4c2019 43%,#291718 89%);
+}
+.pagehead { background:linear-gradient(110deg,#f5c69c,#e8a069); }
+.tv-band { background:var(--grl-amber-light); border-color:#8b4a31; }
+.rack-nav,.rack-section,.top-line,.grl-event-list,.grl-event-row { border-color:#955332; }
+.grl-page,.home-guide { --grl-line:#955332; }
+:where(a,button,input,select,textarea,[tabindex]):focus-visible { outline-color:#5d241b; }
+.rack-head :focus-visible,
+.pick-hero .hero-actions a:focus-visible,.mast a:focus-visible,.mast button:focus-visible,.footer a:focus-visible { outline-color:var(--pick-gold); }
