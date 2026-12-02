@@ -261,7 +261,7 @@
       esc(editionLabel()) +
       '</p><h1>Grapevine<br><span>After Dark.</span></h1><p>Find a band, pick a room, and make a night of it. Your field guide to live music in Grapevine, Texas.</p><div class="hero-actions">' +
       button("Explore the music guide", "#guide") +
-      '<a class="text-link" href="#tv">Explore GRL TV</a><a class="text-link hero-merch-link" href="shop/">Explore GRL Merch</a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt=""><img class="pick-stage-badge" src="assets/grl-pick-badge.webp" width="676" height="740" alt="Grapevine Rocks Live guitar-pick badge"><figcaption><span>LIVE MUSIC ★ LOCAL BANDS</span><span>GRAPEVINE, TX</span></figcaption></figure></div></section>' +
+      '<a class="text-link" href="#tv">Explore GRL TV</a><a class="text-link hero-merch-link" href="shop/">Explore GRL Merch</a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt="Illustrated guitarist under pink and orange stage lights"><figcaption><span>LIVE MUSIC ★ LOCAL BANDS</span><span>GRAPEVINE, TX</span></figcaption></figure></div></section>' +
       '<div class="music-strip"><ul class="wrap" aria-label="Music covered"><li>Rock</li><li>Country</li><li>Blues</li><li>Americana</li><li>Pop</li></ul></div>' +
       '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">On the bill</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
       window.GRLGuide.homeRows() +

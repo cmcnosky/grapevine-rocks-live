@@ -21,7 +21,7 @@ body {background:var(--paper);color:var(--ink)}
 .mast nav a:hover,.mast nav a[aria-current="page"] {color:var(--pick-gold);text-decoration-color:var(--pick-red)}
 .mast nav .nav-cta,.mast nav .nav-cta:hover {background:transparent;color:var(--pick-gold);border:1px solid var(--pick-gold);box-shadow:none}
 .mast .menu-toggle {color:var(--cream);background:var(--pick-night);border-color:var(--pick-dust)}
-.pick-hero {color:var(--cream);background:radial-gradient(ellipse at 78% 44%,#413023 0%,#251a16 37%,#140f0e 76%);border-bottom:1px solid #590f1a}
+.pick-hero {color:var(--cream);background:radial-gradient(ellipse at 78% 44%,#33213d 0%,#211824 37%,#141214 76%);border-bottom:1px solid #590f1a}
 .pick-hero::before {opacity:.17;background-blend-mode:multiply}
 .pick-hero .hero-in {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:clamp(1.2rem,3.8vw,4.4rem);padding-block:clamp(2.35rem,5vw,5.4rem)}
 .pick-hero .edition {color:var(--pick-gold);letter-spacing:.105em}
@@ -35,9 +35,7 @@ body {background:var(--paper);color:var(--ink)}
 .pick-hero .hero-actions .btn:hover {box-shadow:4px 4px 0 var(--pick-red)}
 .pick-hero .text-link {color:var(--cream);text-decoration-color:var(--pick-red)}
 .pick-stage {margin:0;isolation:isolate;position:relative;min-height:clamp(285px,36vw,500px);display:grid;place-items:center;overflow:hidden;border-radius:1.2rem .3rem 1.2rem .3rem;border:1px solid #a76e39;box-shadow:0 0 0 5px #180d0c,0 0 0 6px #7e2425}
-.pick-stage .pick-stage-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 49%;filter:saturate(.52) sepia(.28) brightness(.73)}
-.pick-stage::after {content:"";position:absolute;inset:0;background:linear-gradient(125deg,#220a0a22,#1a0f0b63 48%,#140d09aa);z-index:0;pointer-events:none}
-.pick-stage .pick-stage-badge {position:relative;z-index:1;width:min(57%,335px);height:auto;filter:drop-shadow(0 10px 15px #120808bf);transform:rotate(-8deg);margin:.5rem 0 2.2rem}
+.pick-stage .pick-stage-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 49%;filter:none}
 .pick-stage figcaption {position:absolute;bottom:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;gap:.4rem .75rem;flex-wrap:wrap;padding:.6rem .85rem;color:var(--cream);background:#16100fee;border-top:1px solid #a76e39;font:700 var(--label-size)/1.25 var(--mono);letter-spacing:.06em}
 .pick-stage figcaption span:last-child {color:var(--pick-gold)}
 .music-strip {background:var(--pick-gold);border-block:2px solid var(--ink)}
@@ -75,9 +73,8 @@ body {background:var(--paper);color:var(--ink)}
 .grl-event-kicker,.grl-venue-card-top {color:var(--pick-rust)}
 .grl-show-poster {border-color:var(--pick-rust)}
 .grl-button:not(.grl-button--outline) {box-shadow:2px 2px 0 #6e3022}
-.rack-head {background:radial-gradient(ellipse at 85% 60%,#4c2b1d,#201413 49%,#161110 100%);color:var(--cream);border-bottom-color:var(--pick-red)}
-.rack-head .wrap {position:relative;padding-right:min(25vw,240px)}
-.rack-head .wrap::after {content:"";background:url(assets/grl-pick-badge.webp) center / contain no-repeat;position:absolute;right:clamp(.15rem,2vw,1.7rem);top:50%;width:clamp(65px,15vw,168px);aspect-ratio:.9;transform:translateY(-40%) rotate(-9deg);pointer-events:none}
+.rack-head {background:radial-gradient(ellipse at 85% 60%,#37213b,#211826 49%,#171419 100%);color:var(--cream);border-bottom-color:var(--pick-red)}
+.rack-head .wrap {position:relative;padding-right:0}
 .rack-head .rack-kicker,.rack-head .rack-kicker::before {color:var(--pick-gold)}
 .rack-head h1 {color:var(--cream);text-shadow:2px 3px 0 var(--pick-rust)}
 .rack-head h1 em {color:var(--pick-gold)}
@@ -105,7 +102,6 @@ body {background:var(--paper);color:var(--ink)}
   .pick-hero .hero-in {grid-template-columns:minmax(0,1fr);gap:1.7rem;padding-block:2rem 1.8rem}
   .pick-hero h1 {font-size:clamp(3.6rem,11.2vw,6.25rem)}
   .pick-stage {min-height:clamp(228px,56vw,380px);margin-inline:5px}
-  .pick-stage .pick-stage-badge {width:min(49%,242px);margin-bottom:1.7rem}
   .home-merch .home-merch-in {grid-template-columns:minmax(0,1fr)}
   .home-merch .home-merch-art {width:100%;max-width:24rem;justify-self:start}
 }
@@ -116,12 +112,17 @@ body {background:var(--paper);color:var(--ink)}
   .pick-hero .hero-actions .btn {justify-self:start}
   .pick-stage figcaption {font-size:.72rem}
   .rack-head .wrap {padding-right:0}
-  .rack-head .wrap::after {width:3.3rem;top:.6rem;right:.1rem;transform:rotate(-9deg);opacity:.67}
-  .rack-head .rack-kicker {padding-right:3.6rem}
 }
 @media(prefers-reduced-motion:reduce) { .pick-hero *,.rack-head * {scroll-behavior:auto} }
 /* Keep the logotype on two intentional lines, including before the display font loads. */
 .pick-hero h1 {white-space:nowrap;overflow-wrap:normal;font-size:clamp(3.1rem,6.35vw,7.7rem)}
 @media(max-width:49rem){.pick-hero h1{font-size:clamp(3rem,10vw,6.25rem)}}
 @media(max-width:27rem){.pick-hero h1{font-size:clamp(2.5rem,11vw,4.1rem)}}
-@media(min-width:49.01rem) { .pick-stage .pick-stage-badge {justify-self:end;margin-inline-end:clamp(1.3rem,4.1vw,4.2rem);width:min(50%,305px)} }
+
+/* Keep Jaime’s nightlife notes alongside the pick’s scarlet and gold. */
+:root {--pick-neon:#ff51ad;--pick-violet:#711ea0}
+.pick-stage {border-color:#9666a4;box-shadow:0 0 0 5px #17111b,0 0 0 6px #873583}
+.pick-stage figcaption {background:#19121bf2;border-top-color:#9567a0}
+.pick-hero .text-link {text-decoration-color:var(--pick-neon)}
+.tv-band .top-line .kicker,.tv-band .series-card .tag{color:var(--pick-violet)}
+.tv-band .series-card .card-body {border-top-color:var(--pick-violet)}
