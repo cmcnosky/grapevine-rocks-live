@@ -72,14 +72,13 @@ function openCart() {
   for(const id of ["art-dialog","fitted-dialog"]) if(dom(id).open)dom(id).close();
   renderCart();dom("cart-dialog").showModal();
 }
-function formFor(panel,p,hasPhoto) {
+function formFor(panel,p) {
   panel.replaceChildren();
   if(!p) {
     panel.append(make("p","Size and color options aren’t listed for this item yet."));
     return;
   }
   const form=make("form",null,"variant-form");
-  if(hasPhoto&&p.options.length===1&&!p.fixedDesign)form.append(make("p","The catalog mockup may show a different color."));
   const colorLabel=make("label",p.choiceLabel||"Color");
   const sizeLabel=make("label","Size");
   const color=make("select");color.required=true;color.setAttribute("aria-label",p.choiceLabel||"Color");
@@ -123,7 +122,7 @@ function formFor(panel,p,hasPhoto) {
   });
   panel.append(form);
 }
-document.addEventListener("grl:product",e=>formFor(dom("photo-variant-panel"),byTitle.get(e.detail),true));
+document.addEventListener("grl:product",e=>formFor(dom("photo-variant-panel"),byTitle.get(e.detail)));
 dom("cart-open").addEventListener("click",openCart);
 async function mount() {
   let data=[];
@@ -156,7 +155,7 @@ async function mount() {
     article.append(make("h3",p.displayName||p.title),button("Choose color & size",()=>{
       dom("fitted-product-title").textContent=p.title;
       window.GRLVisuals?.fitted(p);
-      formFor(dom("fitted-variant-panel"),p,false);
+      formFor(dom("fitted-variant-panel"),p);
       dom("fitted-dialog").showModal();
     },"merch-button"));
     window.GRLVisuals?.fitCard(p,article);
