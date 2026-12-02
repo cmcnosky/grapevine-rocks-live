@@ -128,7 +128,7 @@ dom("cart-open").addEventListener("click",openCart);
 async function mount() {
   let data=[];
   try {
-    const res=await fetch("variants.json",{cache:"no-cache",credentials:"same-origin"});
+    const res=await fetch("variants.json?v=basic-merch-01",{cache:"no-cache",credentials:"same-origin"});
     if(!res.ok)throw Error("missing");
     data=await res.json();
     if(!Array.isArray(data))throw Error("format");
@@ -153,7 +153,7 @@ async function mount() {
   for(const p of catalog.values()) {
     if(!p.fitted)continue;
     const article=make("article",null,"fitted-option");
-    article.append(make("h3",p.displayName||p.title),make("p",p.model),button("Choose color & size",()=>{
+    article.append(make("h3",p.displayName||p.title),button("Choose color & size",()=>{
       dom("fitted-product-title").textContent=p.title;
       window.GRLVisuals?.fitted(p);
       formFor(dom("fitted-variant-panel"),p,false);
@@ -164,7 +164,6 @@ async function mount() {
   }
   if(dom("fitted-cards").childElementCount) {
     dom("fitted").hidden=false;
-    document.querySelector(".cart-fitted-link").hidden=false;
   }
 }
 mount();

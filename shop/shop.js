@@ -85,7 +85,6 @@ function showProduct(event, product, index) {
   if (!dialog.showModal || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
   event.preventDefault();
   byId("art-title").textContent = product.title;
-  byId("product-description").textContent = product.description;
   const large = byId("art-detail");
   const update = (i) => {
     setPhoto(large, product.views[i], true);
@@ -94,7 +93,6 @@ function showProduct(event, product, index) {
   update(index);
   byId("product-dialog-views").replaceChildren(viewButtons(product, index, update));
   byId("art-original").href = product.detail;
-  renderSpecs(product);
   window.GRLVisuals?.photo(product);
   document.dispatchEvent(new CustomEvent("grl:product", {detail: product.title}));
   dialog.showModal();
@@ -132,7 +130,7 @@ function card(product, priority=false) {
 }
 async function mount() {
   try {
-    const response = await fetch("gallery.json", { cache: "no-cache", credentials: "same-origin" });
+    const response = await fetch("gallery.json?v=basic-merch-01", { cache: "no-cache", credentials: "same-origin" });
     if (!response.ok) throw new Error("Merch data unavailable");
     const gallery = await response.json();
     const entries = gallery.filter(p => p && clean(p.title) && clean(p.category) && localArt(p.detail))

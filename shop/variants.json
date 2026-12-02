@@ -1,7 +1,7 @@
 [
   {
     "id": "after-dark-womens",
-    "title": "Grapevine After Dark Tee No. 1",
+    "title": "Shirt 1",
     "model": "After Dark · Next Level NL6610",
     "fitted": true,
     "options": [
@@ -27,11 +27,11 @@
         }
       }
     ],
-    "displayName": "After Dark Tee No. 1"
+    "displayName": "Shirt 1"
   },
   {
     "id": "after-dark-mens",
-    "title": "Grapevine After Dark Tee No. 2",
+    "title": "Shirt 2",
     "model": "After Dark · District DT6000",
     "fitted": true,
     "options": [
@@ -68,11 +68,11 @@
         }
       }
     ],
-    "displayName": "After Dark Tee No. 2"
+    "displayName": "Shirt 2"
   },
   {
     "id": "grapevine-after-dark-tee",
-    "title": "Grapevine After Dark Tee",
+    "title": "Shirt 3",
     "options": [
       {
         "color": "CVC Black",
@@ -154,7 +154,7 @@
   },
   {
     "id": "stay-for-the-last-set-hoodie",
-    "title": "Stay for the Last Set Hoodie",
+    "title": "Hoodie",
     "options": [
       {
         "color": "Black",
@@ -179,7 +179,7 @@
   },
   {
     "id": "sound-check-crewneck",
-    "title": "Sound Check Crewneck",
+    "title": "Sweatshirt",
     "options": [
       {
         "color": "Pepper",
@@ -204,7 +204,7 @@
   },
   {
     "id": "the-encore-long-sleeve",
-    "title": "The Encore Long Sleeve",
+    "title": "Shirt 8",
     "options": [
       {
         "color": "Black",
@@ -229,7 +229,7 @@
   },
   {
     "id": "front-row-tank",
-    "title": "Front Row Tank",
+    "title": "Tank",
     "options": [
       {
         "color": "Black",
@@ -256,7 +256,7 @@
   },
   {
     "id": "turn-it-up-boxy-tee",
-    "title": "Turn It Up Boxy Tee",
+    "title": "Shirt 9",
     "options": [
       {
         "color": "Ivory",
@@ -279,7 +279,7 @@
   },
   {
     "id": "the-marquee-tee",
-    "title": "The Marquee Tee",
+    "title": "Shirt 4",
     "options": [
       {
         "color": "CVC Black",
@@ -375,7 +375,7 @@
   },
   {
     "id": "two-sides-of-main-tee",
-    "title": "Two Sides of Main Tee",
+    "title": "Shirt 5",
     "options": [
       {
         "color": "CVC Cream",
@@ -465,7 +465,7 @@
   },
   {
     "id": "last-stop-south-main-tee",
-    "title": "Last Stop: South Main Tee",
+    "title": "Shirt 6",
     "options": [
       {
         "color": "CVC Black",
@@ -561,7 +561,7 @@
   },
   {
     "id": "find-your-next-show-tee",
-    "title": "Find Your Next Show Tee",
+    "title": "Shirt 7",
     "options": [
       {
         "color": "CVC Black",
@@ -657,7 +657,7 @@
   },
   {
     "id": "grl-star-dad-cap",
-    "title": "GRL Star Dad Cap",
+    "title": "Hat 1",
     "options": [
       {
         "color": "Black",
@@ -672,7 +672,7 @@
   },
   {
     "id": "grl-roadcase-trucker",
-    "title": "GRL Roadcase Trucker",
+    "title": "Hat 2",
     "options": [
       {
         "color": "Black / White",
@@ -687,7 +687,7 @@
   },
   {
     "id": "night-shift-beanie",
-    "title": "Night Shift Beanie",
+    "title": "Beanie",
     "options": [
       {
         "color": "Spruce",
@@ -702,7 +702,7 @@
   },
   {
     "id": "main-street-ticket-canvas-tote",
-    "title": "Main Street Ticket Canvas Tote",
+    "title": "Bag",
     "options": [
       {
         "color": "Natural",
@@ -717,7 +717,7 @@
   },
   {
     "id": "main-street-after-dark-art-print",
-    "title": "Main Street After Dark Art Print",
+    "title": "Print",
     "options": [
       {
         "color": "Matte paper",
@@ -733,7 +733,7 @@
   },
   {
     "id": "one-more-song-can-cooler",
-    "title": "One More Song Can Cooler",
+    "title": "Can cooler",
     "options": [
       {
         "color": "Standard design",
@@ -749,7 +749,7 @@
   },
   {
     "id": "after-dark-up-too-early-mug",
-    "title": "After Dark Up Too Early Mug",
+    "title": "Mug",
     "options": [
       {
         "color": "Black handle and interior",
@@ -764,7 +764,7 @@
   },
   {
     "id": "one-more-round-bottle-opener",
-    "title": "One More Round Bottle Opener",
+    "title": "Bottle opener",
     "options": [
       {
         "color": "White",
@@ -779,7 +779,7 @@
   },
   {
     "id": "side-a-record-coaster",
-    "title": "Side A Record Coaster",
+    "title": "Coaster",
     "options": [
       {
         "color": "Standard design",
@@ -795,7 +795,7 @@
   },
   {
     "id": "grl-after-dark-vinyl-sticker",
-    "title": "GRL After Dark Vinyl Sticker",
+    "title": "Sticker",
     "options": [
       {
         "color": "White surface",
@@ -810,7 +810,7 @@
   },
   {
     "id": "grl-star-flash-pin",
-    "title": "GRL Star Flash Pin",
+    "title": "Pin",
     "options": [
       {
         "color": "Standard design",
@@ -826,7 +826,7 @@
   },
   {
     "id": "palace-neon-magnet",
-    "title": "Palace Neon Magnet",
+    "title": "Magnet",
     "options": [
       {
         "color": "Standard design",
@@ -842,7 +842,7 @@
   },
   {
     "id": "grl-backstage-pass-keyring",
-    "title": "GRL Backstage Pass Keyring",
+    "title": "Keyring",
     "options": [
       {
         "color": "Silver",
@@ -857,7 +857,7 @@
   },
   {
     "id": "palace-in-lights-ceramic-ornament",
-    "title": "Palace in Lights Ceramic Ornament",
+    "title": "Ornament",
     "options": [
       {
         "color": "Standard design",

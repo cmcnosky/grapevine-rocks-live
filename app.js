@@ -259,18 +259,18 @@
     return (
       '<section class="hero pick-hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow edition">' +
       esc(editionLabel()) +
-      '</p><h1>Grapevine<br><span>After Dark.</span></h1><p>Find a band, pick a room, and make a night of it. Your field guide to live music in Grapevine, Texas.</p><div class="hero-actions">' +
+      '</p><h1>Live Music<br><span>in Grapevine</span></h1><p>Shows, venues, and local bands in Grapevine, Texas.</p><div class="hero-actions">' +
       button("Explore the music guide", "#guide") +
       '<a class="text-link" href="#tv">Explore GRL TV</a><a class="text-link hero-merch-link" href="shop/">Explore GRL Merch</a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt="Illustrated guitarist under pink and orange stage lights"><figcaption><span>LIVE MUSIC ★ LOCAL BANDS</span><span>GRAPEVINE, TX</span></figcaption></figure></div></section>' +
       '<div class="music-strip"><ul class="wrap" aria-label="Music covered"><li>Rock</li><li>Country</li><li>Blues</li><li>Americana</li><li>Pop</li></ul></div>' +
-      '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">On the bill</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
+      '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Shows</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
       window.GRLGuide.homeRows() +
       '</div><p class="home-original">Read the original <a href="https://www.instagram.com/p/Df6zjpSFMKI/">GRL weekend guide on Instagram</a> or explore <a href="#events">community events</a>.</p></div></section>' +
-      '<section class="home-merch" aria-labelledby="home-merch-title"><div class="wrap home-merch-in"><div class="home-merch-copy"><p class="kicker">GRL Merch ★ Grapevine, Texas</p><h2 class="display" id="home-merch-title">Wear it loud.</h2><p>Graphic tees, gig-poster art, and gear for the nights you stay for the last set.</p><a class="btn ink" href="shop/">Shop GRL merch <span aria-hidden="true">→</span></a></div><figure class="home-merch-art"><img src="assets/grl-fitted-pick-tees.webp" width="1250" height="833" loading="lazy" decoding="async" alt="Two black T-shirts with the Grapevine Rocks Live guitar-pick badge."><figcaption>GRL GUITAR-PICK TEES · DESIGN MOCKUP</figcaption></figure></div></section>' +
+      '<section class="home-merch" aria-labelledby="home-merch-title"><div class="wrap home-merch-in"><div class="home-merch-copy"><p class="kicker">Grapevine Rocks Live</p><h2 class="display" id="home-merch-title">Merch</h2><a class="btn ink" href="shop/">Shop GRL merch <span aria-hidden="true">→</span></a></div><figure class="home-merch-art"><img src="assets/grl-fitted-pick-tees.webp" width="1250" height="833" loading="lazy" decoding="async" alt="Two black T-shirts with the Grapevine Rocks Live guitar-pick badge."><figcaption>Shirts · mockup</figcaption></figure></div></section>' +
       '<section class="band tv-band"><div class="wrap"><div class="top-line"><div><p class="kicker">Original programming</p><h2 class="display">GRL TV</h2></div><a class="text-link" href="#tv">Browse all series</a></div><div class="card-grid">' +
       visibleSeries().slice(0, 3).map(card).join("") +
       "</div></div></section>" +
-      '<section class="band newsletter-call updates-call"><div class="wrap"><div><p class="eyebrow">Take the guide with you</p><h2 class="display">Follow the music.</h2><p>Subscribe to the public calendar or follow GRL for new guides, performances and local stories.</p></div>' +
+      '<section class="band newsletter-call updates-call"><div class="wrap"><div><p class="eyebrow">Calendar</p><h2 class="display">Follow GRL</h2><p>Subscribe to the public calendar or follow GRL for new guides, performances and local stories.</p></div>' +
       button("Follow the guide", "#updates", "ink") +
       "</div></section>"
     );

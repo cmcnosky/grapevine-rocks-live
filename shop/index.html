@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#181413">
   <title>GRL Merch | Grapevine Rocks Live</title>
-  <meta name="description" content="Graphic tees, hats and gig-poster merchandise from Grapevine Rocks Live.">
+  <meta name="description" content="Grapevine Rocks Live merchandise.">
   <link rel="canonical" href="https://cmcnosky.github.io/grapevine-rocks-live/shop/">
-  <meta property="og:title" content="Wear It Loud | GRL Merch">
+  <meta property="og:title" content="Shop | GRL Merch">
   <meta property="og:description" content="The merchandise collection from Grapevine Rocks Live.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cmcnosky.github.io/grapevine-rocks-live/shop/">
   <meta property="og:image" content="https://cmcnosky.github.io/grapevine-rocks-live/assets/grl-pick-shop-share.jpg">
-  <meta property="og:image:alt" content="Two black Grapevine Rocks Live tees with scarlet and gold guitar-pick graphics.">
+  <meta property="og:image:alt" content="Two black GRL shirts.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=857cc53c31">
@@ -20,8 +20,8 @@
   <script defer src="../media.js"></script>
   <script defer src="../social-icons.js"></script>
   <script defer src="visuals.js?v=colors-01"></script>
-  <script defer src="shop.js?v=colors-01"></script>
-  <script defer src="cart.js?v=colors-02"></script>
+  <script defer src="shop.js?v=basic-merch-01"></script>
+  <script defer src="cart.js?v=basic-merch-01"></script>
   <link rel="stylesheet" href="../pick.css?v=grl-pick-03">
 </head>
 <body class="grl-shop">
@@ -48,42 +48,42 @@
   <header class="rack-head">
     <div class="wrap">
       <p class="rack-kicker">GRL Merch <span aria-hidden="true">★</span> Grapevine, Texas</p>
-      <h1>Wear it <em>loud.</em></h1>
+      <h1>Shop</h1>
       <button type="button" id="cart-open" class="merch-button rack-cart" hidden>Cart <span id="cart-count">0</span></button>
       <p id="merch-ordering">Build your cart. Checkout isn’t open yet.</p>
     </div>
   </header>
   <div class="wrap rack-body">
     <nav class="rack-nav" aria-label="Shop categories">
-      <a href="#fitted" class="cart-fitted-link" hidden>After Dark tees</a>
-      <a href="#shirts">Shirts &amp; fleece</a><a href="#hats">Hats</a>
-      <a href="#prints-bags">Prints &amp; bags</a><a href="#small-goods">Small goods</a>
+
+      <a href="#fitted">Shirts</a><a href="#hats">Hats</a>
+      <a href="#prints-bags">Bags &amp; prints</a><a href="#small-goods">Accessories</a>
     </nav>
     <p id="merch-status" class="rack-status" role="status">Loading the collection…</p>
     <section class="rack-section" id="fitted" aria-labelledby="fitted-title" hidden>
-      <header class="rack-section-head"><h2 id="fitted-title">After Dark tees</h2></header>
+      <header class="rack-section-head"><h2 id="fitted-title">Shirts</h2></header>
       <div id="fitted-cards" class="fitted-cards"></div>
       <details class="tee-fit"><summary>Size guide <span>Chest widths, laid flat</span></summary><div class="tee-fit-body">
       <dl>
         <div>
-          <dt>Classic tees <span>Next Level 6210</span></dt>
+          <dt>Shirts 3–7</dt>
           <dd>Medium is <strong>20.5 in.</strong> across when laid flat.</dd>
         </div>
         <div>
-          <dt>After Dark Tee No. 1 <span>Next Level NL6610</span></dt>
+          <dt>Shirt 1</dt>
           <dd>Medium is <strong>17.25 in.</strong> across when laid flat.</dd>
         </div>
         <div>
-          <dt>After Dark Tee No. 2 <span>District DT6000</span></dt>
+          <dt>Shirt 2</dt>
           <dd>Medium is <strong>19.72 in.</strong> across when laid flat.</dd>
-          <dd class="tee-fit-colors">Color options: New Navy and Charcoal Heather.</dd>
+          
         </div>
       </dl>
-      <p>The two Next Level tees are lightweight 4.3 oz cotton-poly tees (60% cotton, 40% polyester). Compare with a tee you like, laid flat and measured across the chest. Actual measurements can vary.</p>
+      <p>Compare with a tee you like, laid flat and measured across the chest. Actual measurements can vary.</p>
     </div></details>
     </section>
     <section class="rack-section" id="shirts" aria-labelledby="shirts-title">
-      <header class="rack-section-head"><h2 id="shirts-title">Shirts &amp; fleece</h2><span data-count></span></header>
+      <header class="rack-section-head"><h2 id="shirts-title">Shirts, hoodies &amp; tanks</h2><span data-count></span></header>
       <div class="merch-grid"></div>
 
     </section>
@@ -94,7 +94,7 @@
       <header class="rack-section-head"><h2 id="prints-bags-title">Prints &amp; bags</h2><span data-count></span></header><div class="merch-grid"></div>
     </section>
     <section class="rack-section" id="small-goods" aria-labelledby="small-goods-title">
-      <header class="rack-section-head"><h2 id="small-goods-title">Small goods</h2><span data-count></span></header><div class="merch-grid"></div>
+      <header class="rack-section-head"><h2 id="small-goods-title">Accessories</h2><span data-count></span></header><div class="merch-grid"></div>
     </section>
     <p class="rack-disclaimer">Images are digital product mockups.</p>
     <noscript><p>Turn on JavaScript to view the merchandise.</p></noscript>
@@ -108,9 +108,9 @@
     <div id="product-dialog-views"></div>
     <div class="product-dialog-copy">
       <div id="photo-variant-panel"></div>
-      <p id="product-description"></p>
+
       <p class="rack-dialog-note" id="photo-mockup-note">Digital product mockup</p>
-      <dl id="product-specs" class="product-specs"></dl>
+
       <a class="art-open-full" id="product-photo-full">Open full-resolution product image</a>
       <a class="art-open-full" id="art-original">See the original design artwork</a>
     </div>
