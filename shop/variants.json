@@ -27,7 +27,11 @@
         }
       }
     ],
-    "displayName": "Shirt 1"
+    "displayName": "Shirt 1",
+    "stageViews": {
+      "Black": "../assets/stage-product/after-dark-womens--black.webp"
+    },
+    "stageArt": "../assets/stage-amber/after-dark-womens-stage-amber.webp"
   },
   {
     "id": "after-dark-mens",
@@ -68,7 +72,12 @@
         }
       }
     ],
-    "displayName": "Shirt 2"
+    "displayName": "Shirt 2",
+    "stageViews": {
+      "New Navy": "../assets/stage-product/after-dark-mens--new-navy.webp",
+      "Charcoal Heather": "../assets/stage-product/after-dark-mens--charcoal-heather.webp"
+    },
+    "stageArt": "../assets/stage-amber/after-dark-mens-stage-amber.webp"
   },
   {
     "id": "grapevine-after-dark-tee",

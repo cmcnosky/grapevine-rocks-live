@@ -2,1210 +2,592 @@
   {
     "title": "Shirt 3",
     "category": "Tees",
-    "art": "../assets/merch/grapevine-after-dark-tee.webp",
-    "detail": "../assets/merch/grapevine-after-dark-tee-detail.webp",
-    "width": 397,
-    "height": 520,
+    "art": "../assets/stage-amber/grapevine-after-dark-tee-stage-amber.webp",
+    "detail": "../assets/stage-amber/grapevine-after-dark-tee-stage-amber.webp",
+    "width": 607,
+    "height": 820,
     "artAlt": "Artwork for Shirt 3",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/grapevine-after-dark-tee-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 3 · Front",
-        "responsive": [
-          {
-            "src": "../assets/merch/grapevine-after-dark-tee-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/grapevine-after-dark-tee-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/grapevine-after-dark-tee-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "full": "../assets/merch/grapevine-after-dark-tee-product-front-full.webp",
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/grapevine-after-dark-tee--cvc-black.webp",
+        "full": "../assets/stage-product/grapevine-after-dark-tee--cvc-black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Shirt 3 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "CVC Black": "../assets/stage-product/grapevine-after-dark-tee--cvc-black.webp",
+      "CVC Charcoal": "../assets/stage-product/grapevine-after-dark-tee--cvc-charcoal.webp",
+      "CVC Midnight Navy": "../assets/stage-product/grapevine-after-dark-tee--cvc-midnight-navy.webp",
+      "Dark Heather Grey": "../assets/stage-product/grapevine-after-dark-tee--dark-heather-grey.webp"
+    }
   },
   {
     "title": "Shirt 6",
     "category": "Tees",
-    "art": "../assets/merch/last-stop-south-main-tee.webp",
-    "detail": "../assets/merch/last-stop-south-main-tee-detail.webp",
-    "width": 415,
-    "height": 520,
+    "art": "../assets/stage-amber/last-stop-south-main-tee-stage-amber.webp",
+    "detail": "../assets/stage-amber/last-stop-south-main-tee-stage-amber.webp",
+    "width": 607,
+    "height": 820,
     "artAlt": "Artwork for Shirt 6",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/last-stop-south-main-tee-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 6 · Front",
-        "responsive": [
-          {
-            "src": "../assets/merch/last-stop-south-main-tee-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/last-stop-south-main-tee-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/last-stop-south-main-tee-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "full": "../assets/merch/last-stop-south-main-tee-product-front-full.webp",
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/last-stop-south-main-tee--cvc-black.webp",
+        "full": "../assets/stage-product/last-stop-south-main-tee--cvc-black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Shirt 6 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "CVC Black": "../assets/stage-product/last-stop-south-main-tee--cvc-black.webp",
+      "CVC Cream": "../assets/stage-product/last-stop-south-main-tee--cvc-cream.webp",
+      "CVC Indigo": "../assets/stage-product/last-stop-south-main-tee--cvc-indigo.webp",
+      "CVC Storm": "../assets/stage-product/last-stop-south-main-tee--cvc-storm.webp"
+    }
   },
   {
     "title": "Shirt 4",
     "category": "Tees",
-    "art": "../assets/merch/the-marquee-tee.webp",
-    "detail": "../assets/merch/the-marquee-tee-detail.webp",
-    "width": 412,
-    "height": 520,
+    "art": "../assets/stage-amber/the-marquee-tee-stage-amber.webp",
+    "detail": "../assets/stage-amber/the-marquee-tee-stage-amber.webp",
+    "width": 655,
+    "height": 820,
     "artAlt": "Artwork for Shirt 4",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/the-marquee-tee-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 4 · Front",
-        "responsive": [
-          {
-            "src": "../assets/merch/the-marquee-tee-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/the-marquee-tee-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/the-marquee-tee-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "full": "../assets/merch/the-marquee-tee-product-front-full.webp",
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/the-marquee-tee--cvc-black.webp",
+        "full": "../assets/stage-product/the-marquee-tee--cvc-black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Shirt 4 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "CVC Black": "../assets/stage-product/the-marquee-tee--cvc-black.webp",
+      "CVC Espresso": "../assets/stage-product/the-marquee-tee--cvc-espresso.webp",
+      "CVC Midnight Navy": "../assets/stage-product/the-marquee-tee--cvc-midnight-navy.webp",
+      "Heather Forest Green": "../assets/stage-product/the-marquee-tee--heather-forest-green.webp"
+    }
   },
   {
     "title": "Shirt 5",
     "category": "Tees",
-    "art": "../assets/merch/two-sides-of-main-tee.webp",
-    "detail": "../assets/merch/two-sides-of-main-tee-detail.webp",
-    "width": 416,
-    "height": 520,
+    "art": "../assets/stage-amber/two-sides-of-main-tee-stage-amber.webp",
+    "detail": "../assets/stage-amber/two-sides-of-main-tee-stage-amber.webp",
+    "width": 737,
+    "height": 820,
     "artAlt": "Artwork for Shirt 5",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/two-sides-of-main-tee-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 5 · Front",
-        "full": "../assets/merch/two-sides-of-main-tee-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/two-sides-of-main-tee-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/two-sides-of-main-tee-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/two-sides-of-main-tee-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/two-sides-of-main-tee-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 5 · Back",
-        "full": "../assets/merch/two-sides-of-main-tee-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/two-sides-of-main-tee-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/two-sides-of-main-tee-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/two-sides-of-main-tee-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/two-sides-of-main-tee--cvc-cream.webp",
+        "full": "../assets/stage-product/two-sides-of-main-tee--cvc-cream.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Shirt 5 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "CVC Cream": "../assets/stage-product/two-sides-of-main-tee--cvc-cream.webp",
+      "CVC Ice Blue": "../assets/stage-product/two-sides-of-main-tee--cvc-ice-blue.webp",
+      "CVC Mint": "../assets/stage-product/two-sides-of-main-tee--cvc-mint.webp",
+      "CVC Sand": "../assets/stage-product/two-sides-of-main-tee--cvc-sand.webp"
+    }
   },
   {
     "title": "Shirt 7",
     "category": "Tees",
-    "art": "../assets/merch/find-your-next-show-tee.webp",
-    "detail": "../assets/merch/find-your-next-show-tee-detail.webp",
-    "width": 361,
-    "height": 520,
+    "art": "../assets/stage-amber/find-your-next-show-tee-stage-amber.webp",
+    "detail": "../assets/stage-amber/find-your-next-show-tee-stage-amber.webp",
+    "width": 722,
+    "height": 820,
     "artAlt": "Artwork for Shirt 7",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/find-your-next-show-tee-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 7 · Front",
-        "full": "../assets/merch/find-your-next-show-tee-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/find-your-next-show-tee-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/find-your-next-show-tee-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/find-your-next-show-tee-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/find-your-next-show-tee-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 7 · Back",
-        "full": "../assets/merch/find-your-next-show-tee-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/find-your-next-show-tee-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/find-your-next-show-tee-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/find-your-next-show-tee-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/find-your-next-show-tee--cvc-black.webp",
+        "full": "../assets/stage-product/find-your-next-show-tee--cvc-black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Shirt 7 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "CVC Black": "../assets/stage-product/find-your-next-show-tee--cvc-black.webp",
+      "CVC Charcoal": "../assets/stage-product/find-your-next-show-tee--cvc-charcoal.webp",
+      "CVC Cream": "../assets/stage-product/find-your-next-show-tee--cvc-cream.webp",
+      "CVC Teal": "../assets/stage-product/find-your-next-show-tee--cvc-teal.webp"
+    }
   },
   {
     "title": "Shirt 9",
     "category": "Tees",
-    "art": "../assets/merch/turn-it-up-boxy-tee.webp",
-    "detail": "../assets/merch/turn-it-up-boxy-tee-detail.webp",
-    "width": 520,
-    "height": 462,
+    "art": "../assets/stage-amber/turn-it-up-boxy-tee-stage-amber.webp",
+    "detail": "../assets/stage-amber/turn-it-up-boxy-tee-stage-amber.webp",
+    "width": 760,
+    "height": 778,
     "artAlt": "Artwork for Shirt 9",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/turn-it-up-boxy-tee-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 9 · Front",
-        "full": "../assets/merch/turn-it-up-boxy-tee-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/turn-it-up-boxy-tee-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/turn-it-up-boxy-tee-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/turn-it-up-boxy-tee-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/turn-it-up-boxy-tee-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 9 · Back",
-        "full": "../assets/merch/turn-it-up-boxy-tee-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/turn-it-up-boxy-tee-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/turn-it-up-boxy-tee-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/turn-it-up-boxy-tee-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/turn-it-up-boxy-tee--ivory.webp",
+        "full": "../assets/stage-product/turn-it-up-boxy-tee--ivory.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Shirt 9 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Ivory": "../assets/stage-product/turn-it-up-boxy-tee--ivory.webp"
+    }
   },
   {
     "title": "Hoodie",
     "category": "Tops & Layers",
-    "art": "../assets/merch/stay-for-the-last-set-hoodie.webp",
-    "detail": "../assets/merch/stay-for-the-last-set-hoodie-detail.webp",
-    "width": 484,
-    "height": 520,
+    "art": "../assets/stage-amber/stay-for-the-last-set-hoodie-stage-amber.webp",
+    "detail": "../assets/stage-amber/stay-for-the-last-set-hoodie-stage-amber.webp",
+    "width": 760,
+    "height": 718,
     "artAlt": "Artwork for Hoodie",
     "views": [
       {
-        "label": "Back",
-        "src": "../assets/merch/stay-for-the-last-set-hoodie-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Hoodie · Back",
-        "full": "../assets/merch/stay-for-the-last-set-hoodie-product-back-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/stay-for-the-last-set-hoodie-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/stay-for-the-last-set-hoodie-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/stay-for-the-last-set-hoodie-product-back-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
-      },
-      {
         "label": "Front",
-        "src": "../assets/merch/stay-for-the-last-set-hoodie-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Hoodie · Front",
-        "full": "../assets/merch/stay-for-the-last-set-hoodie-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/stay-for-the-last-set-hoodie-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/stay-for-the-last-set-hoodie-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/stay-for-the-last-set-hoodie-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/stay-for-the-last-set-hoodie--black.webp",
+        "full": "../assets/stage-product/stay-for-the-last-set-hoodie--black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Hoodie · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Black": "../assets/stage-product/stay-for-the-last-set-hoodie--black.webp"
+    }
   },
   {
     "title": "Sweatshirt",
     "category": "Tops & Layers",
-    "art": "../assets/merch/sound-check-crewneck.webp",
-    "detail": "../assets/merch/sound-check-crewneck-detail.webp",
-    "width": 520,
-    "height": 410,
+    "art": "../assets/stage-amber/sound-check-crewneck-stage-amber.webp",
+    "detail": "../assets/stage-amber/sound-check-crewneck-stage-amber.webp",
+    "width": 760,
+    "height": 588,
     "artAlt": "Artwork for Sweatshirt",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/sound-check-crewneck-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Sweatshirt · Front",
-        "full": "../assets/merch/sound-check-crewneck-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/sound-check-crewneck-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/sound-check-crewneck-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/sound-check-crewneck-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/sound-check-crewneck-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Sweatshirt · Back",
-        "full": "../assets/merch/sound-check-crewneck-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/sound-check-crewneck-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/sound-check-crewneck-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/sound-check-crewneck-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/sound-check-crewneck--pepper.webp",
+        "full": "../assets/stage-product/sound-check-crewneck--pepper.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Sweatshirt · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Pepper": "../assets/stage-product/sound-check-crewneck--pepper.webp"
+    }
   },
   {
     "title": "Shirt 8",
     "category": "Tops & Layers",
-    "art": "../assets/merch/the-encore-long-sleeve.webp",
-    "detail": "../assets/merch/the-encore-long-sleeve-detail.webp",
-    "width": 486,
-    "height": 520,
+    "art": "../assets/stage-amber/the-encore-long-sleeve-stage-amber.webp",
+    "detail": "../assets/stage-amber/the-encore-long-sleeve-stage-amber.webp",
+    "width": 502,
+    "height": 820,
     "artAlt": "Artwork for Shirt 8",
     "views": [
       {
         "label": "Back",
-        "src": "../assets/merch/the-encore-long-sleeve-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 8 · Back",
-        "full": "../assets/merch/the-encore-long-sleeve-product-back-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/the-encore-long-sleeve-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/the-encore-long-sleeve-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/the-encore-long-sleeve-product-back-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
-      },
-      {
-        "label": "Front",
-        "src": "../assets/merch/the-encore-long-sleeve-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Shirt 8 · Front",
-        "full": "../assets/merch/the-encore-long-sleeve-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/the-encore-long-sleeve-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/the-encore-long-sleeve-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/the-encore-long-sleeve-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/the-encore-long-sleeve--black.webp",
+        "full": "../assets/stage-product/the-encore-long-sleeve--black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Shirt 8 · Back"
       }
-    ]
+    ],
+    "stageViews": {
+      "Black": "../assets/stage-product/the-encore-long-sleeve--black.webp"
+    }
   },
   {
     "title": "Tank",
     "category": "Tops & Layers",
-    "art": "../assets/merch/front-row-tank.webp",
-    "detail": "../assets/merch/front-row-tank-detail.webp",
-    "width": 334,
-    "height": 520,
+    "art": "../assets/stage-amber/front-row-tank-stage-amber.webp",
+    "detail": "../assets/stage-amber/front-row-tank-stage-amber.webp",
+    "width": 350,
+    "height": 820,
     "artAlt": "Artwork for Tank",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/front-row-tank-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Tank · Front",
-        "full": "../assets/merch/front-row-tank-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/front-row-tank-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/front-row-tank-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/front-row-tank-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/front-row-tank-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Tank · Back",
-        "full": "../assets/merch/front-row-tank-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/front-row-tank-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/front-row-tank-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/front-row-tank-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/front-row-tank--black.webp",
+        "full": "../assets/stage-product/front-row-tank--black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Tank · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Black": "../assets/stage-product/front-row-tank--black.webp"
+    }
   },
   {
     "title": "Hat 1",
     "category": "Hats",
-    "art": "../assets/merch/grl-star-dad-cap.webp",
-    "detail": "../assets/merch/grl-star-dad-cap-detail.webp",
-    "width": 520,
-    "height": 250,
+    "art": "../assets/stage-amber/grl-star-dad-cap-stage-amber.webp",
+    "detail": "../assets/stage-amber/grl-star-dad-cap-stage-amber.webp",
+    "width": 760,
+    "height": 363,
     "artAlt": "Artwork for Hat 1",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/grl-star-dad-cap-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Hat 1 · Front",
-        "responsive": [
-          {
-            "src": "../assets/merch/grl-star-dad-cap-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/grl-star-dad-cap-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/grl-star-dad-cap-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "full": "../assets/merch/grl-star-dad-cap-product-front-1200.webp",
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/grl-star-dad-cap--black.webp",
+        "full": "../assets/stage-product/grl-star-dad-cap--black.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Hat 1 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Black": "../assets/stage-product/grl-star-dad-cap--black.webp"
+    }
   },
   {
     "title": "Hat 2",
     "category": "Hats",
-    "art": "../assets/merch/grl-roadcase-trucker.webp",
-    "detail": "../assets/merch/grl-roadcase-trucker-detail.webp",
-    "width": 520,
-    "height": 268,
+    "art": "../assets/stage-amber/grl-roadcase-trucker-stage-amber.webp",
+    "detail": "../assets/stage-amber/grl-roadcase-trucker-stage-amber.webp",
+    "width": 760,
+    "height": 346,
     "artAlt": "Artwork for Hat 2",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/grl-roadcase-trucker-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Hat 2 · Front",
-        "full": "../assets/merch/grl-roadcase-trucker-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/grl-roadcase-trucker-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/grl-roadcase-trucker-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/grl-roadcase-trucker-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/grl-roadcase-trucker-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Hat 2 · Back",
-        "full": "../assets/merch/grl-roadcase-trucker-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/grl-roadcase-trucker-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/grl-roadcase-trucker-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/grl-roadcase-trucker-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/grl-roadcase-trucker--black-white.webp",
+        "full": "../assets/stage-product/grl-roadcase-trucker--black-white.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Hat 2 · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Black / White": "../assets/stage-product/grl-roadcase-trucker--black-white.webp"
+    }
   },
   {
     "title": "Beanie",
     "category": "Hats",
-    "art": "../assets/merch/night-shift-beanie.webp",
-    "detail": "../assets/merch/night-shift-beanie-detail.webp",
-    "width": 520,
-    "height": 395,
+    "art": "../assets/stage-amber/night-shift-beanie-stage-amber.webp",
+    "detail": "../assets/stage-amber/night-shift-beanie-stage-amber.webp",
+    "width": 760,
+    "height": 340,
     "artAlt": "Artwork for Beanie",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/night-shift-beanie-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Beanie · Front",
-        "full": "../assets/merch/night-shift-beanie-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/night-shift-beanie-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/night-shift-beanie-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/night-shift-beanie-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/night-shift-beanie--spruce.webp",
+        "full": "../assets/stage-product/night-shift-beanie--spruce.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Beanie · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Spruce": "../assets/stage-product/night-shift-beanie--spruce.webp"
+    }
   },
   {
     "title": "Bag",
     "category": "Bags & Prints",
-    "art": "../assets/merch/main-street-ticket-canvas-tote.webp",
-    "detail": "../assets/merch/main-street-ticket-canvas-tote-detail.webp",
-    "width": 434,
-    "height": 520,
+    "art": "../assets/stage-amber/main-street-ticket-canvas-tote-stage-amber.webp",
+    "detail": "../assets/stage-amber/main-street-ticket-canvas-tote-stage-amber.webp",
+    "width": 747,
+    "height": 820,
     "artAlt": "Artwork for Bag",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/main-street-ticket-canvas-tote-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Bag · Front",
-        "full": "../assets/merch/main-street-ticket-canvas-tote-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/main-street-ticket-canvas-tote-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/main-street-ticket-canvas-tote-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/main-street-ticket-canvas-tote-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/main-street-ticket-canvas-tote-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Bag · Back",
-        "full": "../assets/merch/main-street-ticket-canvas-tote-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/main-street-ticket-canvas-tote-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/main-street-ticket-canvas-tote-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/main-street-ticket-canvas-tote-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/main-street-ticket-canvas-tote--natural.webp",
+        "full": "../assets/stage-product/main-street-ticket-canvas-tote--natural.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Bag · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Natural": "../assets/stage-product/main-street-ticket-canvas-tote--natural.webp"
+    }
   },
   {
     "title": "Print",
     "category": "Bags & Prints",
-    "art": "../assets/merch/main-street-after-dark-art-print.webp",
-    "detail": "../assets/merch/main-street-after-dark-art-print-detail.webp",
-    "width": 347,
-    "height": 520,
+    "art": "../assets/stage-amber/main-street-after-dark-art-print-stage-amber.webp",
+    "detail": "../assets/stage-amber/main-street-after-dark-art-print-stage-amber.webp",
+    "width": 547,
+    "height": 820,
     "artAlt": "Artwork for Print",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/main-street-after-dark-art-print-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Print · Front",
-        "full": "../assets/merch/main-street-after-dark-art-print-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/main-street-after-dark-art-print-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/main-street-after-dark-art-print-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/main-street-after-dark-art-print-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/main-street-after-dark-art-print--matte-paper.webp",
+        "full": "../assets/stage-product/main-street-after-dark-art-print--matte-paper.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Print · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Matte paper": "../assets/stage-product/main-street-after-dark-art-print--matte-paper.webp"
+    }
   },
   {
     "title": "Can cooler",
     "category": "Drinkware & Bar",
-    "art": "../assets/merch/one-more-song-can-cooler.webp",
-    "detail": "../assets/merch/one-more-song-can-cooler-detail.webp",
-    "width": 486,
-    "height": 520,
+    "art": "../assets/stage-amber/one-more-song-can-cooler-stage-amber.webp",
+    "detail": "../assets/stage-amber/one-more-song-can-cooler-stage-amber.webp",
+    "width": 354,
+    "height": 820,
     "artAlt": "Artwork for Can cooler",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/one-more-song-can-cooler-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Can cooler · Front",
-        "full": "../assets/merch/one-more-song-can-cooler-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/one-more-song-can-cooler-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/one-more-song-can-cooler-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/one-more-song-can-cooler-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
-      },
-      {
-        "label": "Back",
-        "src": "../assets/merch/one-more-song-can-cooler-product-back-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Can cooler · Back",
-        "full": "../assets/merch/one-more-song-can-cooler-product-back-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/one-more-song-can-cooler-product-back-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/one-more-song-can-cooler-product-back-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/one-more-song-can-cooler-product-back-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/one-more-song-can-cooler--standard-design.webp",
+        "full": "../assets/stage-product/one-more-song-can-cooler--standard-design.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Can cooler · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Standard design": "../assets/stage-product/one-more-song-can-cooler--standard-design.webp"
+    }
   },
   {
     "title": "Mug",
     "category": "Drinkware & Bar",
-    "art": "../assets/merch/after-dark-up-too-early-mug.webp",
-    "detail": "../assets/merch/after-dark-up-too-early-mug-detail.webp",
-    "width": 520,
-    "height": 174,
+    "art": "../assets/stage-amber/after-dark-up-too-early-mug-stage-amber.webp",
+    "detail": "../assets/stage-amber/after-dark-up-too-early-mug-stage-amber.webp",
+    "width": 760,
+    "height": 260,
     "artAlt": "Artwork for Mug",
     "views": [
       {
-        "label": "Left side",
-        "src": "../assets/merch/after-dark-up-too-early-mug-product-left-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Mug · Left side",
-        "full": "../assets/merch/after-dark-up-too-early-mug-product-left-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/after-dark-up-too-early-mug-product-left-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/after-dark-up-too-early-mug-product-left-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/after-dark-up-too-early-mug-product-left-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
-      },
-      {
-        "label": "Right side",
-        "src": "../assets/merch/after-dark-up-too-early-mug-product-right-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Mug · Right side",
-        "full": "../assets/merch/after-dark-up-too-early-mug-product-right-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/after-dark-up-too-early-mug-product-right-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/after-dark-up-too-early-mug-product-right-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/after-dark-up-too-early-mug-product-right-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "label": "Front",
+        "src": "../assets/stage-product/after-dark-up-too-early-mug--black-handle-and-interior.webp",
+        "full": "../assets/stage-product/after-dark-up-too-early-mug--black-handle-and-interior.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Mug · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Black handle and interior": "../assets/stage-product/after-dark-up-too-early-mug--black-handle-and-interior.webp"
+    }
   },
   {
     "title": "Bottle opener",
     "category": "Drinkware & Bar",
-    "art": "../assets/merch/one-more-round-bottle-opener.webp",
-    "detail": "../assets/merch/one-more-round-bottle-opener-detail.webp",
-    "width": 520,
-    "height": 520,
+    "art": "../assets/stage-amber/one-more-round-bottle-opener-stage-amber.webp",
+    "detail": "../assets/stage-amber/one-more-round-bottle-opener-stage-amber.webp",
+    "width": 760,
+    "height": 760,
     "artAlt": "Artwork for Bottle opener",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/one-more-round-bottle-opener-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Bottle opener · Front",
-        "responsive": [
-          {
-            "src": "../assets/merch/one-more-round-bottle-opener-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/one-more-round-bottle-opener-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/one-more-round-bottle-opener-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "full": "../assets/merch/one-more-round-bottle-opener-product-front-full.webp",
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/one-more-round-bottle-opener--white.webp",
+        "full": "../assets/stage-product/one-more-round-bottle-opener--white.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Bottle opener · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "White": "../assets/stage-product/one-more-round-bottle-opener--white.webp"
+    }
   },
   {
     "title": "Coaster",
     "category": "Drinkware & Bar",
-    "art": "../assets/merch/side-a-record-coaster.webp",
-    "detail": "../assets/merch/side-a-record-coaster-detail.webp",
-    "width": 520,
-    "height": 520,
+    "art": "../assets/stage-amber/side-a-record-coaster-stage-amber.webp",
+    "detail": "../assets/stage-amber/side-a-record-coaster-stage-amber.webp",
+    "width": 760,
+    "height": 760,
     "artAlt": "Artwork for Coaster",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/side-a-record-coaster-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Coaster · Front",
-        "full": "../assets/merch/side-a-record-coaster-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/side-a-record-coaster-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/side-a-record-coaster-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/side-a-record-coaster-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/side-a-record-coaster--standard-design.webp",
+        "full": "../assets/stage-product/side-a-record-coaster--standard-design.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Coaster · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Standard design": "../assets/stage-product/side-a-record-coaster--standard-design.webp"
+    }
   },
   {
     "title": "Sticker",
     "category": "Small Goods",
-    "art": "../assets/merch/grl-after-dark-vinyl-sticker.webp",
-    "detail": "../assets/merch/grl-after-dark-vinyl-sticker-detail.webp",
-    "width": 520,
-    "height": 520,
+    "art": "../assets/stage-amber/grl-after-dark-vinyl-sticker-stage-amber.webp",
+    "detail": "../assets/stage-amber/grl-after-dark-vinyl-sticker-stage-amber.webp",
+    "width": 760,
+    "height": 760,
     "artAlt": "Artwork for Sticker",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/grl-after-dark-vinyl-sticker-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Sticker · Front",
-        "full": "../assets/merch/grl-after-dark-vinyl-sticker-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/grl-after-dark-vinyl-sticker-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/grl-after-dark-vinyl-sticker-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/grl-after-dark-vinyl-sticker-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/grl-after-dark-vinyl-sticker--white-surface.webp",
+        "full": "../assets/stage-product/grl-after-dark-vinyl-sticker--white-surface.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Sticker · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "White surface": "../assets/stage-product/grl-after-dark-vinyl-sticker--white-surface.webp"
+    }
   },
   {
     "title": "Pin",
     "category": "Small Goods",
-    "art": "../assets/merch/grl-star-flash-pin.webp",
-    "detail": "../assets/merch/grl-star-flash-pin-detail.webp",
-    "width": 520,
-    "height": 520,
+    "art": "../assets/stage-amber/grl-star-flash-pin-stage-amber.webp",
+    "detail": "../assets/stage-amber/grl-star-flash-pin-stage-amber.webp",
+    "width": 760,
+    "height": 760,
     "artAlt": "Artwork for Pin",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/grl-star-flash-pin-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Pin · Front",
-        "full": "../assets/merch/grl-star-flash-pin-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/grl-star-flash-pin-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/grl-star-flash-pin-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/grl-star-flash-pin-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/grl-star-flash-pin--standard-design.webp",
+        "full": "../assets/stage-product/grl-star-flash-pin--standard-design.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Pin · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Standard design": "../assets/stage-product/grl-star-flash-pin--standard-design.webp"
+    }
   },
   {
     "title": "Magnet",
     "category": "Small Goods",
-    "art": "../assets/merch/palace-neon-magnet.webp",
-    "detail": "../assets/merch/palace-neon-magnet-detail.webp",
-    "width": 520,
-    "height": 319,
+    "art": "../assets/stage-amber/palace-neon-magnet-stage-amber.webp",
+    "detail": "../assets/stage-amber/palace-neon-magnet-stage-amber.webp",
+    "width": 760,
+    "height": 484,
     "artAlt": "Artwork for Magnet",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/palace-neon-magnet-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Magnet · Front",
-        "full": "../assets/merch/palace-neon-magnet-product-front-1200.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/palace-neon-magnet-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/palace-neon-magnet-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/palace-neon-magnet-product-front-1200.webp",
-            "width": 1200,
-            "height": 1200
-          }
-        ],
-        "fullWidth": 1200,
-        "fullHeight": 1200
+        "src": "../assets/stage-product/palace-neon-magnet--standard-design.webp",
+        "full": "../assets/stage-product/palace-neon-magnet--standard-design.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Magnet · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Standard design": "../assets/stage-product/palace-neon-magnet--standard-design.webp"
+    }
   },
   {
     "title": "Keyring",
     "category": "Small Goods",
-    "art": "../assets/merch/grl-backstage-pass-keyring.webp",
-    "detail": "../assets/merch/grl-backstage-pass-keyring-detail.webp",
-    "width": 383,
-    "height": 520,
+    "art": "../assets/stage-amber/grl-backstage-pass-keyring-stage-amber.webp",
+    "detail": "../assets/stage-amber/grl-backstage-pass-keyring-stage-amber.webp",
+    "width": 563,
+    "height": 820,
     "artAlt": "Artwork for Keyring",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/grl-backstage-pass-keyring-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Keyring · Front",
-        "full": "../assets/merch/grl-backstage-pass-keyring-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/grl-backstage-pass-keyring-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/grl-backstage-pass-keyring-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/grl-backstage-pass-keyring-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/grl-backstage-pass-keyring--silver.webp",
+        "full": "../assets/stage-product/grl-backstage-pass-keyring--silver.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Keyring · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Silver": "../assets/stage-product/grl-backstage-pass-keyring--silver.webp"
+    }
   },
   {
     "title": "Ornament",
     "category": "Small Goods",
-    "art": "../assets/merch/palace-in-lights-ceramic-ornament.webp",
-    "detail": "../assets/merch/palace-in-lights-ceramic-ornament-detail.webp",
-    "width": 520,
-    "height": 520,
+    "art": "../assets/stage-amber/palace-in-lights-ceramic-ornament-stage-amber.webp",
+    "detail": "../assets/stage-amber/palace-in-lights-ceramic-ornament-stage-amber.webp",
+    "width": 760,
+    "height": 760,
     "artAlt": "Artwork for Ornament",
     "views": [
       {
         "label": "Front",
-        "src": "../assets/merch/palace-in-lights-ceramic-ornament-product-front-480.webp",
-        "width": 480,
-        "height": 480,
-        "alt": "Ornament · Front",
-        "full": "../assets/merch/palace-in-lights-ceramic-ornament-product-front-full.webp",
-        "responsive": [
-          {
-            "src": "../assets/merch/palace-in-lights-ceramic-ornament-product-front-480.webp",
-            "width": 480,
-            "height": 480
-          },
-          {
-            "src": "../assets/merch/palace-in-lights-ceramic-ornament-product-front-880.webp",
-            "width": 880,
-            "height": 880
-          },
-          {
-            "src": "../assets/merch/palace-in-lights-ceramic-ornament-product-front-1320.webp",
-            "width": 1320,
-            "height": 1320
-          }
-        ],
-        "fullWidth": 2048,
-        "fullHeight": 2048
+        "src": "../assets/stage-product/palace-in-lights-ceramic-ornament--standard-design.webp",
+        "full": "../assets/stage-product/palace-in-lights-ceramic-ornament--standard-design.webp",
+        "width": 864,
+        "height": 700,
+        "fullWidth": 864,
+        "fullHeight": 700,
+        "alt": "Ornament · Front"
       }
-    ]
+    ],
+    "stageViews": {
+      "Standard design": "../assets/stage-product/palace-in-lights-ceramic-ornament--standard-design.webp"
+    }
   }
 ]

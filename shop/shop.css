@@ -155,3 +155,7 @@
 .fitted-visual{border:1px solid var(--ink);margin-bottom:.55rem}
 .fitted-option .variant-card-control{margin-top:.5rem;padding:0}
 .variant-form select{font-size:clamp(.85rem,2.6vw,1.02rem)}
+/* New design illustrations are the main catalog image; no separate design gallery. */
+.product-media:has(img[src*="/stage-product/"]),.fitted-visual{background:#f8eee1}
+.fitted-stage-image{display:block;width:100%;object-fit:contain;height:auto;aspect-ratio:864/700}
+#fitted-color-preview .fitted-stage-image{max-height:47dvh}

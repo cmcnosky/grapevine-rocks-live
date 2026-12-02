@@ -61,6 +61,21 @@
     const known=verifiedDefaults.get(product?.title), current=product?.views?.[0]?.src;
     return known?.color===color&&typeof current==="string"&&current===known.src;
   }
+  function stageSrc(product,color) {
+    const choices=product?.stageViews;
+    if(!choices||typeof choices!=="object")return null;
+    const url=color?choices[color]:Object.values(choices)[0];
+    return typeof url==="string"&&/^\.\.\/assets\/stage-product\/[a-z\d_-]+\.webp$/i.test(url)?url:null;
+  }
+  function stageImg(img,product,color) {
+    const src=stageSrc(product,color);
+    img.hidden=!src;
+    if(!src)return;
+    img.removeAttribute("srcset");
+    img.removeAttribute("sizes");
+    img.width=864;img.height=700;img.src=src;
+    img.alt=product.title+(color?" · "+color:"")+" · new design illustration";
+  }
   function syncCard(title) {
     const entry=cards.get(title), p=products.get(title), color=selections.get(title)||"";
     if(!entry)return;
@@ -68,6 +83,10 @@
     if(!entry.media)return;
     entry.media.querySelector(".variant-figure")?.remove();
     const original=entry.media.querySelector(".product-photo");
+    if(p?.stageViews&&original) {
+      stageImg(original,p,color);
+      return;
+    }
     const illustration=!!(p&&color&&palette.has(color)&&(entry.fitted||!exact(p,color)));
     if(original)original.hidden=illustration;
     if(illustration)entry.media.prepend(figure(p.title,color,entry.fitted?(p.id.includes("womens")?"womens":"mens"):"regular",entry.fitted?null:p.art));
@@ -77,6 +96,24 @@
     const {product, mode}=active, color=selections.get(product.title)||"";
     const host=mode==="fitted"?dom("fitted-color-preview"):dom("photo-color-preview");
     if(!host)return;
+    if(product.stageViews) {
+      const src=stageSrc(product,color);
+      if(mode==="photo") {
+        stageImg(dom("art-detail"),product,color);
+        dom("product-photo-full").hidden=!src;
+        if(src)dom("product-photo-full").href=src;
+        dom("product-dialog-views").hidden=true;
+        host.hidden=true;
+      } else {
+        host.replaceChildren();
+        host.hidden=!src;
+        if(src) {
+          const img=tag("img","fitted-stage-image");
+          stageImg(img,product,color);host.append(img);
+        }
+      }
+      return;
+    }
     const illustration=color&&palette.has(color)&&(mode==="fitted"||(variants.get(product.title)?.options.length>1&&!exact(product,color)));
     host.replaceChildren();host.hidden=!illustration;
     if(illustration) {
@@ -96,7 +133,7 @@
   }
   function attachControl(title){
     const entry=cards.get(title), p=variants.get(title);
-    if(!entry||!entry.media||!p||entry.select||p.options.length<2||!p.options.every(o=>palette.has(o.color)))return;
+    if(!entry||!entry.media||!p||entry.select||p.options.length<2||!p.options.every(o=>stageSrc(products.get(title),o.color)||palette.has(o.color)))return;
     const label=tag("label","variant-card-control");
     const select=tag("select");
     select.setAttribute("aria-label","Preview color for "+title);
@@ -118,8 +155,10 @@
     photo(product) { active={product,mode:"photo"};syncModal(); },
     fitCard(product,card) {
       const media=tag("div","fitted-visual");card.insertBefore(media,card.firstElementChild);
+      if(stageSrc(product,""))media.append(tag("img","product-photo fitted-stage-image"));
       products.set(product.title,product);cards.set(product.title,{card,media,fitted:true});
       attachControl(product.title);
+      syncCard(product.title);
     },
     fitted(product) { active={product,mode:"fitted"};syncModal(); },
   };

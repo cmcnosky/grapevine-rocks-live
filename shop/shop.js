@@ -22,7 +22,7 @@ document.addEventListener("keydown", event => {
 const clean = (value) => (typeof value === "string" ? value.trim() : "");
 const localArt = (value) => {
   const input = clean(value);
-  return /^\.\.\/assets\/merch\/[a-z\d][a-z\d_-]*\.(avif|webp|jpg|png)$/i.test(input) ? input : null;
+  return /^\.\.\/assets\/(?:merch|stage-amber|stage-product)\/[a-z\d][a-z\d_-]*\.(avif|webp|jpg|png)$/i.test(input) ? input : null;
 };
 function el(type, className, content) {
   const node = document.createElement(type);
