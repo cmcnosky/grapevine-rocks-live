@@ -251,6 +251,61 @@
     }
   }
 
+  function isPublicHttpUrl(value) {
+    if (!isHttpUrl(value)) return false;
+    const url = new URL(value);
+    return !url.username && !url.password;
+  }
+
+  const bandProfileFields = [
+    ["officialUrl", "Official profile link", "url", 500],
+    ["bio", "Biography", "textarea", 2400],
+    ["listenUrl", "Listening link", "url", 500],
+    ["siteUrl", "Band website", "url", 500],
+    ["photoUrl", "Photo link", "url", 500],
+    ["photoAlt", "Photo description", "text", 220],
+    ["photoCredit", "Photo credit", "text", 140],
+  ];
+
+  function bandProfileKey(value) {
+    return typeof value === "string" ? value.trim().normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase("en-US") : "";
+  }
+
+  function profileText(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function bandProfileIssue(profile) {
+    if (!profile || typeof profile !== "object" || Array.isArray(profile) ||
+        !bandProfileKey(profile.artist) || profile.artist.length > 140)
+      return ["artist", "Use a band name of 140 characters or fewer."];
+    let fields = 0;
+    for (const [key, label, type, max] of bandProfileFields) {
+      const value = profile[key];
+      if (value === undefined) continue;
+      if (typeof value !== "string" || value.length > max)
+        return [key, label + " must be " + max + " characters or fewer."];
+      if (!value.trim()) continue;
+      if (type === "url" && !isPublicHttpUrl(value))
+        return [key, label + " must be a complete web address without login details."];
+      if (key === "photoUrl" && new URL(value).protocol !== "https:")
+        return [key, "Use an HTTPS photo link."];
+      fields++;
+    }
+    if (profileText(profile.photoUrl) && !profileText(profile.photoAlt))
+      return ["photoAlt", "Add a short description of the photo for people who cannot see it."];
+    if (!profileText(profile.photoUrl) && (profileText(profile.photoAlt) || profileText(profile.photoCredit)))
+      return ["photoUrl", "Add a photo link or clear the photo description and credit."];
+    if (!fields) return ["officialUrl", "Add at least one public link, biography or photo."];
+    return null;
+  }
+
+  function findBandProfile(catalog, artist) {
+    const key = bandProfileKey(artist);
+    if (!key || !Array.isArray(catalog?.bandProfiles)) return null;
+    return catalog.bandProfiles.find(profile => bandProfileKey(profile?.artist) === key) || null;
+  }
+
   function validateCatalog(catalog, expectedRevision) {
     const fail = (message) => {
       throw new Error(message);
@@ -324,6 +379,8 @@
         fail("A show has an invalid checked date.");
       if (!Array.isArray(show.sources) || !show.sources.length)
         fail("Every show needs at least one source.");
+      if (show.status !== undefined && show.status !== "cancelled")
+        fail("A show has an unsupported status.");
       for (const source of show.sources) {
         if (
           !source ||
@@ -333,6 +390,17 @@
           !isHttpUrl(source.url)
         )
           fail("Every show source needs a label and a complete web address.");
+      }
+    }
+    if (catalog.bandProfiles !== undefined) {
+      if (!Array.isArray(catalog.bandProfiles)) fail("Band profiles must be a list.");
+      const keys = new Set();
+      for (const profile of catalog.bandProfiles) {
+        const issue = bandProfileIssue(profile);
+        if (issue) fail("Band profile for " + (profileText(profile?.artist) || "unnamed band") + ": " + issue[1]);
+        const key = bandProfileKey(profile.artist);
+        if (keys.has(key)) fail("Use one band profile for " + profile.artist + ".");
+        keys.add(key);
       }
     }
   }
@@ -803,6 +871,8 @@
     body.append(top, heading);
     if (show.artist && show.artist !== show.title)
       body.append(makeElement("p", "library-card-byline", show.artist));
+    if (show.status === "cancelled")
+      body.append(makeElement("p", "owner-listing-label owner-listing-label--cancelled", "Cancelled"));
     const details = makeElement("div", "library-card-details");
     details.append(
       makeElement("span", "", showTimeLabel(show) || "Time not set"),
@@ -827,11 +897,16 @@
       libraryAction("Edit", "edit-show", show.id, label),
       libraryAction("Duplicate", "duplicate-show", show.id, label),
     );
-    if (publishedRecord("show", show.id))
+    if (publishedRecord("show", show.id)) {
       actions.append(publicRecordLink("show", show.id, "View live", label));
-    actions.append(
-      libraryAction("Remove", "remove-show", show.id, label, true),
-    );
+      actions.append(
+        show.status === "cancelled"
+          ? libraryAction("Restore show", "restore-show", show.id, label)
+          : libraryAction("Mark cancelled", "cancel-show", show.id, label, true),
+      );
+    } else {
+      actions.append(libraryAction("Remove draft", "remove-show", show.id, label, true));
+    }
     card.append(media, body, actions);
     elements.showsList.append(card);
   }
@@ -913,6 +988,8 @@
     heading.id = headingId;
     card.setAttribute("aria-labelledby", headingId);
     body.append(top, heading);
+    if (venue.partner === true)
+      body.append(makeElement("p", "owner-listing-label", "Venue partner"));
     if (venue.address)
       body.append(makeElement("p", "library-card-address", venue.address));
     if (venue.description)
@@ -1022,6 +1099,9 @@
     venueId: "venue", startDate: "start date", endDate: "end date", sourceCheckedDate: "source check date",
     verifiedAt: "verification date", time: "start time", endTime: "end time", sourceStatus: "source status",
     genres: "genre", features: "features", photo: "photo", url: "website", sources: "sources",
+    status: "show status", partner: "venue partner", artistBio: "artist bio", listenUrl: "listen link",
+    officialUrl: "official profile link", siteUrl: "band website", photoUrl: "photo link",
+    photoAlt: "photo description", photoCredit: "photo credit",
   };
 
   function changedFields(oldRecord, record) {
@@ -1046,6 +1126,15 @@
         changes.push({ name: record.title || record.name || record.id, action: "Removed", detail: noun });
       }
     }
+    const previousBands = new Map((state.publishedCatalog.bandProfiles || []).map(profile => [bandProfileKey(profile.artist), profile]));
+    for (const profile of state.catalog.bandProfiles || []) {
+      const key = bandProfileKey(profile.artist);
+      const published = previousBands.get(key);
+      const fields = published ? changedFields(published, profile) : [];
+      if (!published || fields.length) changes.push({ name: profile.artist, action: published ? "Edited" : "Added", detail: ["Band profile", ...fields].join(" · ") });
+      previousBands.delete(key);
+    }
+    for (const profile of previousBands.values()) changes.push({ name: profile.artist, action: "Removed", detail: "Band profile" });
     const edition = editionFormChanged() ? { ...state.catalog.edition, ...editionFormValues() } : state.catalog.edition;
     const fields = changedFields(state.publishedCatalog.edition, edition);
     if (fields.length) changes.push({ name: "Guide edition", action: "Edited", detail: fields.join(" · ") });
@@ -1081,6 +1170,8 @@
       const time = makeElement("span", "desk-show-time", formatTime(record.time) || "Time TBA");
       const content = makeElement("div", "desk-show-name");
       content.append(makeElement("strong", "", record.title), makeElement("span", "", venueName(record.venueId)));
+      if (record.status === "cancelled")
+        content.append(makeElement("span", "owner-listing-label owner-listing-label--cancelled", "Cancelled"));
       const edit = makeElement("button", "desk-link", "Edit");
       edit.type = "button";
       edit.dataset.deskEdit = record.id;
@@ -1433,6 +1524,7 @@
       record.id = uniqueId("show");
       record.date = "";
       record.verifiedAt = "";
+      delete record.status;
     }
     state.returnFocus = document.activeElement;
     state.editor = {
@@ -1489,6 +1581,11 @@
         parent: basics.grid,
       });
       addVenueSelect(record.venueId, basics.grid);
+      if (existing)
+        addField({
+          name: "record-id", label: "Show ID", value: record.id, readonly: true,
+          help: "Use this ID in an import to change this listing without making a duplicate.", parent: basics.grid,
+        });
 
       const schedule = editorSection(
         "show-schedule",
@@ -1555,6 +1652,21 @@
         placeholder: "What should someone know before heading out?",
         help: "Optional. Keep it short and specific.",
         parent: presentation.grid,
+      });
+
+      const artist = editorSection(
+        "show-artist", "Artist profile",
+        "Use an approved biography and the artist’s official listening link.",
+        true,
+      );
+      sections.push({ section: artist.section, label: "Artist" });
+      addField({
+        name: "artistBio", label: "Artist biography", value: record.artistBio,
+        type: "textarea", full: true, maxLength: 1200, parent: artist.grid,
+      });
+      addField({
+        name: "listenUrl", label: "Official listening link", value: record.listenUrl,
+        type: "url", full: true, maxLength: 2000, parent: artist.grid,
       });
 
       const verification = editorSection(
@@ -1624,6 +1736,14 @@
         placeholder: "https://",
         parent: basics.grid,
       });
+      const partner = makeElement("label", "owner-check full-field");
+      const partnerControl = document.createElement("input");
+      partnerControl.type = "checkbox";
+      partnerControl.name = "partner";
+      partnerControl.value = "yes";
+      partnerControl.checked = record.partner === true;
+      partner.append(partnerControl, makeElement("span", "", "Highlight as a confirmed venue partner"));
+      basics.grid.append(partner);
 
       const presentation = editorSection(
         "venue-presentation",
@@ -1780,6 +1900,16 @@
         ])
           updated[field] = String(data.get(field) || "").trim();
         updated.sources = sourcesFromEditor();
+        for (const field of ["artistBio", "listenUrl"]) {
+          const value = String(data.get(field) || "").trim();
+          if (value) updated[field] = value;
+          else delete updated[field];
+        }
+        if (updated.listenUrl && !isHttpUrl(updated.listenUrl))
+          throw editorFailure(
+            "The listening link must begin with http:// or https://.",
+            elements.editorFields.querySelector("#edit-listenUrl"),
+          );
         if (!isDate(updated.date) || !isTime(updated.time))
           throw editorFailure(
             "Enter a valid show date and start time.",
@@ -1800,6 +1930,8 @@
       } else {
         for (const field of ["name", "address", "url", "description"])
           updated[field] = String(data.get(field) || "").trim();
+        if (data.get("partner") === "yes") updated.partner = true;
+        else delete updated.partner;
         if (!isHttpUrl(updated.url))
           throw editorFailure(
             "The venue website must begin with http:// or https://.",
@@ -1892,7 +2024,7 @@
 
   async function removeShow(id) {
     const show = shows().find((item) => item.id === id);
-    if (!show) return;
+    if (!show || publishedRecord("show", id)) return;
     const approved = await confirmAction({
       title: "Remove show?",
       message:
@@ -1905,6 +2037,25 @@
     renderCatalog();
     setStatus("Show removed. Publish changes when ready.");
     elements.addShow.focus();
+  }
+
+  async function setShowCancellation(id, cancelled) {
+    const show = shows().find((item) => item.id === id);
+    if (!show || cancelled === (show.status === "cancelled")) return;
+    const approved = await confirmAction({
+      title: cancelled ? "Mark show cancelled?" : "Restore this show?",
+      message: cancelled
+        ? "The details and link stay intact. Publish to show the cancellation on the guide."
+        : "Publish to remove the cancellation notice. Confirm the booking is going ahead before publishing.",
+      label: cancelled ? "Mark cancelled" : "Restore show",
+      danger: cancelled,
+    });
+    if (!approved || !shows().includes(show)) return;
+    if (cancelled) show.status = "cancelled";
+    else delete show.status;
+    renderCatalog();
+    setStatus(cancelled ? "Cancellation staged. Publish when ready." : "Restoration staged. Publish when ready.");
+    [...elements.showsList.querySelectorAll("button[data-id]")].find(button => button.dataset.id === id)?.focus();
   }
 
   async function removeVenue(id) {
@@ -2111,6 +2262,8 @@
         );
     }
     if (action === "remove-show") removeShow(id);
+    if (action === "cancel-show") setShowCancellation(id, true);
+    if (action === "restore-show") setShowCancellation(id, false);
     if (action === "edit-venue") openEditor("venue", id);
     if (action === "remove-venue") removeVenue(id);
     if (action === "filter-shows") filterShowsByVenue(id);
@@ -2130,8 +2283,968 @@
     selectTab(order[next], true);
   }
 
+  const scheduleColumns = {
+    id: "id", showid: "id", eventid: "id",
+    date: "date", showdate: "date", eventdate: "date",
+    time: "time", start: "time", starttime: "time",
+    end: "endTime", endtime: "endTime",
+    venue: "venue", venueid: "venue", venuename: "venue", location: "venue",
+    artist: "artist", band: "artist", performer: "artist", act: "artist",
+    title: "title", show: "title", event: "title",
+    genre: "genres", genres: "genres",
+    cover: "cover", admission: "cover",
+    source: "source", sourceurl: "source", url: "source", link: "source",
+    sourcelabel: "sourceLabel", verifiedat: "verifiedAt", lastchecked: "verifiedAt",
+    summary: "summary", description: "summary", status: "status",
+  };
+  const scheduleDefaults = ["date", "time", "venue", "artist", "source", "endTime", "cover"];
+
+  function importRows(raw) {
+    const input = String(raw).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+    if (!input.trim()) throw new Error("Paste your schedule or choose a file.");
+    if (input.length > 100000) throw new Error("Keep the schedule under 100 KB.");
+    let quoted = false;
+    const separators = { ",": 0, "\t": 0, "|": 0 };
+    for (let i = 0; i < input.length; i++) {
+      const char = input[i];
+      if (char === '"') quoted = !quoted;
+      else if (!quoted && Object.hasOwn(separators, char)) separators[char]++;
+      else if (!quoted && char === "\n" && Object.values(separators).some(Boolean)) break;
+    }
+    const delimiter = Object.keys(separators).sort((a, b) => separators[b] - separators[a])[0];
+    const rows = [];
+    let fields = [], cell = "", line = 1, rowLine = 1, closed = false;
+    quoted = false;
+    const finishCell = () => {
+      fields.push(cell.trim());
+      cell = "";
+      closed = false;
+    };
+    const finishRow = () => {
+      finishCell();
+      if (fields.some(Boolean)) rows.push({ cells: fields, line: rowLine });
+      fields = [];
+      rowLine = line + 1;
+    };
+    for (let i = 0; i < input.length; i++) {
+      const char = input[i];
+      if (quoted) {
+        if (char === '"' && input[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else if (char === '"') {
+          quoted = false;
+          closed = true;
+        } else {
+          cell += char;
+          if (char === "\n") line++;
+        }
+      } else if (char === delimiter) finishCell();
+      else if (char === "\n") {
+        finishRow();
+        line++;
+      } else if (char === '"' && !cell.trim() && !closed) {
+        quoted = true;
+        cell = "";
+      } else if (closed && !/\s/.test(char)) {
+        throw new Error("Check the quotes on row " + rowLine + ".");
+      } else {
+        cell += char;
+      }
+    }
+    if (quoted) throw new Error("An opening quote on row " + rowLine + " is not closed.");
+    finishRow();
+    const headers = rows[0]?.cells.map(cell => scheduleColumns[cell.toLowerCase().replace(/[^a-z]/g, "")] || "");
+    const hasHeader = headers?.filter(Boolean).length >= 3;
+    const columns = hasHeader ? headers : scheduleDefaults;
+    if (hasHeader) {
+      if (!["date", "time", "venue", "artist", "source"].every(key => columns.includes(key)))
+        throw new Error("Use columns for date, time, venue, artist and source URL.");
+      const namedColumns = columns.filter(Boolean);
+      if (new Set(namedColumns).size !== namedColumns.length)
+        throw new Error("Each column name can only appear once.");
+      rows.shift();
+    }
+    if (!rows.length) throw new Error("The schedule has no show rows.");
+    if (rows.length > 150) throw new Error("Import no more than 150 shows at a time.");
+    return rows.map(row => {
+      const data = Object.fromEntries(columns.filter(Boolean).map(key => [key, ""]));
+      columns.forEach((key, index) => { if (key) data[key] = row.cells[index] || ""; });
+      return { line: row.line, data, tooMany: row.cells.slice(columns.length).some(Boolean) };
+    });
+  }
+
+  function importDate(raw) {
+    const short = /^([01]?\d)\/([0-3]?\d)\/(\d{4})$/.exec(raw);
+    const date = short ? short[3] + "-" + short[1].padStart(2, "0") + "-" + short[2].padStart(2, "0") : raw;
+    return isDate(date) ? date : "";
+  }
+
+  function importTime(raw) {
+    const time = String(raw || "").toLowerCase().replace(/[.\s]/g, "");
+    const parts = /^(\d{1,2})(?::([0-5]\d))?(am|pm)$/.exec(time);
+    if (parts) {
+      const hour = Number(parts[1]);
+      if (hour < 1 || hour > 12) return "";
+      return String(hour % 12 + (parts[3] === "pm" ? 12 : 0)).padStart(2, "0") + ":" + (parts[2] || "00");
+    }
+    const military = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(time);
+    return military ? military[1].padStart(2, "0") + ":" + military[2] : "";
+  }
+
+  function scheduleName(value) {
+    return String(value || "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+      .replace(/[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  }
+
+  function scheduleKey(record) {
+    return [record.date, record.time, record.venueId, scheduleName(record.artist)].join("|");
+  }
+
+  function planSchedule(raw) {
+    const items = [];
+    const stored = shows();
+    const plannedIds = new Set();
+    const plannedKeys = new Set();
+    for (const row of importRows(raw)) {
+      const data = row.data;
+      const headline = data.title || data.artist || "Untitled show";
+      const report = (kind, reason, record = null, details = "") =>
+        items.push({ line: row.line, kind, reason, record, details, label: headline });
+      const fail = reason => report("error", reason);
+      if (row.tooMany) { fail("This row has extra columns. Quote values that contain a separator."); continue; }
+      const date = importDate(data.date);
+      const time = importTime(data.time);
+      const endTime = importTime(data.endTime);
+      const verifiedAt = importDate(data.verifiedAt);
+      const venueMatches = venues().filter(venue =>
+        venue.id.toLowerCase() === data.venue.toLowerCase() ||
+        scheduleName(venue.name) === scheduleName(data.venue));
+      const venue = venueMatches[0];
+      const errors = [];
+      if (!date) errors.push("Use YYYY-MM-DD or M/D/YYYY.");
+      if (!time) errors.push("Use a start time such as 7:30 PM or 19:30.");
+      if (data.endTime && !endTime) errors.push("Check the end time.");
+      if (data.verifiedAt && !verifiedAt) errors.push("Check the source review date.");
+      if (venueMatches.length !== 1) errors.push(venueMatches.length > 1
+        ? "More than one venue matches; use the venue’s exact ID."
+        : "Venue not found. Use its exact name or add it in Venues first.");
+      if (!data.artist) errors.push("Add the artist or act.");
+      if (!isPublicHttpUrl(data.source) || data.source.length > 2000)
+        errors.push("Add the complete public source link.");
+      if (data.id && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.id))
+        errors.push("Use a show ID with lowercase letters, numbers and hyphens only.");
+      const status = (data.status || "").toLowerCase();
+      if (!["", "active", "scheduled", "cancelled", "canceled"].includes(status))
+        errors.push("Leave status blank or use Cancelled.");
+      if (errors.length) { fail(errors.join(" ")); continue; }
+
+      const key = scheduleKey({ date, time, venueId: venue.id, artist: data.artist });
+      const exact = stored.filter(show => scheduleKey(show) === key);
+      const byId = data.id && stored.find(show => show.id === data.id);
+      const details = formatDate(date) + " · " + formatTime(time) + " · " + venue.name;
+      if (exact.length > 1 || (byId && exact.length && exact[0].id !== byId.id) || (data.id && !byId && exact.length)) {
+        fail("This row conflicts with an existing show. Check the show ID and listing before retrying.");
+        continue;
+      }
+      const existing = byId || exact[0];
+      if (!existing && !data.id && stored.some(show => show.date === date && show.venueId === venue.id &&
+        scheduleName(show.artist) === scheduleName(data.artist))) {
+        fail("That act already has a show here on this date at a different time. Use its show ID to change the time, or a new ID for a second set.");
+        continue;
+      }
+      const id = existing?.id || data.id || ["show", date, time.replace(":", ""), venue.id,
+        scheduleName(data.artist).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "act"].join("-");
+      if ((!existing && stored.some(show => show.id === id)) || plannedIds.has(id) || plannedKeys.has(key)) {
+        report("skip", "Duplicate or conflicting row; the first listing is kept.", null, details);
+        continue;
+      }
+      plannedIds.add(id);
+      plannedKeys.add(key);
+      if (existing?.status === "cancelled") {
+        report("skip", "Already cancelled. Use Restore show in the editor if it is going ahead.", null, details);
+        continue;
+      }
+      const shouldCancel = /^cancel+ed$/.test(status);
+      if (!existing && shouldCancel) {
+        report("skip", "There is no matching show to cancel.", null, details);
+        continue;
+      }
+      if (shouldCancel && scheduleKey(existing) !== key) {
+        fail("The cancellation does not match that show’s current details. Use Mark cancelled on its listing.");
+        continue;
+      }
+      const record = existing ? clone(existing) : {
+        id, title: data.artist, artist: data.artist, genres: "Live music", cover: "Not listed",
+        endTime: "", summary: "", sourceStatus: "GRL guide", sourceNote: "", verifiedAt: "", sources: [],
+      };
+      if (shouldCancel) {
+        record.status = "cancelled";
+      } else {
+        Object.assign(record, { date, time, artist: data.artist, venueId: venue.id });
+        for (const key of ["title", "genres", "cover", "summary", "verifiedAt", "endTime"])
+          if (data[key]) record[key] = key === "endTime" ? endTime : key === "verifiedAt" ? verifiedAt : data[key];
+      }
+      if (!record.sources.some(source => source.url === data.source))
+        record.sources.push({ label: data.sourceLabel || "Schedule source", url: data.source });
+      const changed = existing ? changedFields(existing, record) : [];
+      if (existing && !changed.length) report("skip", "Already matches this row.", null, details);
+      else report(existing ? "update" : "add", existing ? changed.join(", ") : "New show", record, details);
+    }
+    return items;
+  }
+
+  function installScheduleImport() {
+    const overviewButton = makeElement("button", "secondary-button", "Import schedule");
+    const showsButton = makeElement("button", "secondary-button", "Import schedule");
+    overviewButton.type = showsButton.type = "button";
+    desk("desk-add-show").parentElement.append(overviewButton);
+    const buttons = makeElement("div", "owner-import-buttons");
+    elements.addShow.before(buttons);
+    buttons.append(elements.addShow, showsButton);
+    const dialog = makeElement("dialog", "modal owner-import-dialog");
+    dialog.setAttribute("aria-labelledby", "owner-import-title");
+    const form = makeElement("form", "owner-import-form");
+    const top = makeElement("div", "owner-import-head");
+    const title = makeElement("h2", "", "Import a schedule");
+    title.id = "owner-import-title";
+    const close = makeElement("button", "secondary-button", "Close");
+    close.type = "button";
+    top.append(title, close);
+    const entry = makeElement("div", "owner-import-entry");
+    const intro = makeElement("p", "", "Paste spreadsheet rows, choose a CSV, or type one show per line. Include date, local start time, existing venue name, artist, and source URL. Review and stage the rows first; they go live only when you click Publish.");
+    const sample = makeElement("details", "owner-import-example");
+    sample.append(makeElement("summary", "", "Column order and example"), makeElement("pre", "",
+      "date | time | venue | artist | source URL\n2026-12-19 | 7:30 PM | Sample Venue | Example Band | https://example.com/show"));
+    sample.append(makeElement("p", "", "Use YYYY-MM-DD, a time such as 7:30 PM or 19:30, and an official link for each show. Optional columns: title, end time, cover, genre, verified at, show ID, status. Use the show ID from the editor or catalog download to move an existing show."));
+    const areaLabel = makeElement("label", "", "Schedule text");
+    areaLabel.htmlFor = "owner-import-text";
+    const area = makeElement("textarea");
+    area.id = "owner-import-text";
+    area.rows = 6;
+    area.spellcheck = false;
+    area.maxLength = 100000;
+    area.placeholder = "Paste schedule here";
+    const fileLabel = makeElement("label", "", "Or choose a CSV, TSV, or text file");
+    fileLabel.htmlFor = "owner-import-file";
+    const file = makeElement("input");
+    file.id = "owner-import-file";
+    file.type = "file";
+    file.accept = ".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain";
+    const preview = makeElement("button", "secondary-button", "Review schedule");
+    preview.type = "submit";
+    entry.append(intro, sample, areaLabel, area, fileLabel, file, preview);
+    const result = makeElement("div", "owner-import-result");
+    const feedback = makeElement("p", "owner-import-feedback");
+    feedback.setAttribute("aria-live", "polite");
+    feedback.tabIndex = -1;
+    const list = makeElement("ul", "owner-import-review");
+    const editionOption = makeElement("label", "owner-check owner-import-edition");
+    const editionBox = makeElement("input");
+    editionBox.type = "checkbox";
+    editionOption.append(editionBox, makeElement("span", "", "Set guide edition dates to span the selected shows"));
+    editionOption.hidden = true;
+    const stage = makeElement("button", "primary-button", "Stage selected shows");
+    stage.type = "button";
+    stage.hidden = true;
+    result.append(feedback, editionOption, stage, list);
+    form.append(top, entry, result);
+    dialog.append(form);
+    document.body.append(dialog);
+
+    let planned = [], snapshot = null, fileVersion = 0, focusOrigin = null;
+    function resetReview(message = "") {
+      planned = [];
+      snapshot = null;
+      list.replaceChildren();
+      feedback.textContent = message;
+      editionBox.checked = false;
+      editionOption.hidden = stage.hidden = true;
+    }
+    const showDialog = event => {
+      if (!state.catalog || state.busy || state.conflict) return;
+      if (!venues().length) { setWorkspaceAlert("Add a venue before importing shows."); return; }
+      focusOrigin = event.currentTarget;
+      if (!dialog.open) dialog.showModal();
+      area.focus();
+    };
+    overviewButton.addEventListener("click", showDialog);
+    showsButton.addEventListener("click", showDialog);
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => focusOrigin?.focus());
+    area.addEventListener("input", () => { fileVersion++; resetReview(); });
+    file.addEventListener("change", async () => {
+      const version = ++fileVersion;
+      const selected = file.files?.[0];
+      if (!selected) return;
+      if (selected.size > 100000) {
+        file.value = "";
+        resetReview("Choose a schedule file under 100 KB.");
+        return;
+      }
+      try {
+        const content = await selected.text();
+        if (version !== fileVersion) return;
+        area.value = content;
+        resetReview("File loaded. Review the schedule to check each row.");
+      } catch (_error) {
+        if (version === fileVersion) resetReview("The file could not be read. Try pasting its rows.");
+      } finally {
+        if (version === fileVersion) file.value = "";
+      }
+    });
+    function selectedItems() {
+      return planned.filter(item => item.check?.checked);
+    }
+    function updateStage() {
+      const count = selectedItems().length;
+      stage.disabled = !count;
+      stage.textContent = count ? "Stage " + count + (count === 1 ? " show" : " shows") : "Stage selected shows";
+    }
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      resetReview();
+      if (!state.catalog || state.busy || state.conflict) {
+        feedback.textContent = "Reload the current catalog before importing.";
+        return;
+      }
+      try {
+        planned = planSchedule(area.value);
+        snapshot = JSON.stringify(state.catalog);
+      } catch (error) {
+        feedback.textContent = error.message;
+        feedback.focus();
+        return;
+      }
+      const labels = { add: "Add", update: "Update", skip: "Skip", error: "Fix" };
+      const counts = { add: 0, update: 0, skip: 0, error: 0 };
+      for (const item of planned) {
+        counts[item.kind]++;
+        const row = makeElement("li", "owner-import-row");
+        const copy = makeElement(item.record ? "label" : "div", "owner-import-line");
+        if (item.record) {
+          item.check = makeElement("input");
+          item.check.type = "checkbox";
+          item.check.checked = true;
+          item.check.addEventListener("change", updateStage);
+          copy.append(item.check);
+        }
+        const name = makeElement("span", "owner-import-row-copy");
+        name.append(makeElement("strong", "", labels[item.kind] + " · Row " + item.line + " · " + item.label));
+        if (item.details) name.append(makeElement("span", "", item.details));
+        name.append(makeElement("span", "", item.reason));
+        copy.append(name);
+        row.dataset.importKind = item.kind;
+        row.append(copy);
+        list.append(row);
+      }
+      feedback.textContent = counts.add + " to add · " + counts.update + " to update · " + counts.skip + " skipped · " + counts.error + " to fix";
+      editionOption.hidden = stage.hidden = !planned.some(item => item.record);
+      updateStage();
+      feedback.scrollIntoView({ block: "start" });
+      feedback.focus({ preventScroll: true });
+    });
+    stage.addEventListener("click", () => {
+      if (!state.catalog || state.busy || state.conflict || JSON.stringify(state.catalog) !== snapshot) {
+        resetReview("The working catalog has changed. Review the schedule again.");
+        return;
+      }
+      const chosen = selectedItems();
+      if (!chosen.length) return;
+      const working = clone(state.catalog);
+      const collection = working[state.showKey];
+      const locations = new Map(collection.map((record, index) => [record.id, index]));
+      for (const item of chosen) {
+        const index = locations.get(item.record.id);
+        if (index === undefined) collection.push(item.record);
+        else collection[index] = item.record;
+      }
+      if (editionBox.checked && editionFormChanged()) {
+        feedback.textContent = "Save or discard the edition form, then review the import again.";
+        feedback.focus();
+        return;
+      }
+      if (editionBox.checked) {
+        const dates = chosen.map(item => item.record.date).sort();
+        working.edition.startDate = dates[0];
+        working.edition.endDate = dates.at(-1);
+        working.edition.label = dates.length === 1 || dates[0] === dates.at(-1)
+          ? formatDate(dates[0]) : formatDate(dates[0]) + " – " + formatDate(dates.at(-1));
+      }
+      try { validateCatalog(working, state.revision); }
+      catch (error) { feedback.textContent = error.message; feedback.focus(); return; }
+      state.catalog = working;
+      if (editionBox.checked) renderEdition();
+      renderCatalog();
+      area.value = "";
+      resetReview();
+      dialog.close();
+      setStatus(chosen.length + (chosen.length === 1 ? " show staged." : " shows staged.") + " Review and publish when ready.");
+    });
+  }
+
+  function submittedBandFields(item) {
+    const data = {};
+    for (const [key] of bandProfileFields) {
+      const value = key === "photoUrl" ? profileText(item.uploadedPhotoUrl) || profileText(item[key]) : profileText(item[key]);
+      if (value) data[key] = value;
+    }
+    return data;
+  }
+
+  function installBandProfileEditor(isInboxActive) {
+    const dialog = makeElement("dialog", "modal owner-import-dialog owner-profile-dialog");
+    dialog.setAttribute("aria-labelledby", "owner-profile-title");
+    const head = makeElement("header", "owner-import-head");
+    const title = makeElement("h2", "", "Review band profile");
+    title.id = "owner-profile-title";
+    const back = makeElement("button", "secondary-button", "Back");
+    back.setAttribute("aria-label", "Back to inbox");
+    back.type = "button";
+    head.append(title, back);
+    const form = makeElement("form", "owner-import-form owner-profile-form");
+    form.noValidate = true;
+    const entry = makeElement("div", "owner-import-entry");
+    const name = makeElement("h3", "owner-profile-name");
+    const context = makeElement("p", "", "Check the official link to make sure this is the right band. You can correct the proposed details before staging them.");
+    const link = makeElement("a", "guide-link", "Open submitted official link");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const privateBox = makeElement("div", "owner-profile-private");
+    const privateNote = makeElement("p", "owner-inbox-note");
+    const preview = makeElement("button", "secondary-button", "Preview private photo");
+    preview.type = "button";
+    const previewNote = makeElement("p", "field-help", "This upload stays private unless you publish a profile that uses it.");
+    const previewStatus = makeElement("p", "field-help");
+    previewStatus.setAttribute("aria-live", "polite");
+    const canvas = makeElement("canvas");
+    canvas.setAttribute("role", "img");
+    canvas.hidden = true;
+    privateBox.append(makeElement("strong", "", "Private to the inbox"), privateNote, preview, previewNote, previewStatus, canvas);
+    const fieldset = makeElement("fieldset", "owner-profile-fields");
+    fieldset.append(makeElement("legend", "", "Public fields"), makeElement("p", "field-help", "These are the only details staged for the guide. Review and click Publish to make them live."));
+    const inputs = {};
+    for (const [key, label, type, max] of bandProfileFields) {
+      const id = "owner-band-" + key;
+      const inputLabel = makeElement("label", "", label);
+      inputLabel.htmlFor = id;
+      const input = makeElement(type === "textarea" ? "textarea" : "input");
+      if (type === "textarea") input.rows = 4;
+      else input.type = type;
+      input.id = id;
+      input.maxLength = max;
+      inputs[key] = input;
+      fieldset.append(inputLabel, input);
+    }
+    const feedback = makeElement("p", "owner-import-feedback");
+    feedback.setAttribute("role", "alert");
+    const stage = makeElement("button", "primary-button", "Stage profile edits");
+    stage.type = "submit";
+    entry.append(name, context, link, privateBox, fieldset, feedback, stage);
+    form.append(entry);
+    dialog.append(head, form);
+    document.body.append(dialog);
+    let current = null, photoAbort = null;
+
+    function error(message, field) {
+      feedback.textContent = message;
+      if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+    }
+
+    function close() {
+      photoAbort?.abort();
+      dialog.close();
+    }
+
+    back.addEventListener("click", close);
+    dialog.addEventListener("cancel", event => { event.preventDefault(); close(); });
+    dialog.addEventListener("close", () => {
+      current = null;
+      privateNote.textContent = "";
+      for (const input of Object.values(inputs)) input.value = "";
+      canvas.hidden = true;
+      canvas.width = canvas.height = 1;
+    });
+    form.addEventListener("input", event => {
+      feedback.textContent = "";
+      event.target.removeAttribute("aria-invalid");
+    });
+    preview.addEventListener("click", async () => {
+      const review = current;
+      if (!review || !review.item.uploadedPhotoUrl || !isInboxActive() || !dialog.open || photoAbort) return;
+      const controller = photoAbort = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      preview.disabled = true;
+      previewStatus.textContent = "Loading the private image…";
+      try {
+        const response = await adapter().request("/submissions/" + encodeURIComponent(String(review.item.id)) + "/photo", {
+          headers: { Accept: "image/jpeg,image/png,image/webp", Authorization: "Bearer " + state.token },
+          signal: controller.signal,
+        });
+        if (!response.ok || !/^image\/(jpeg|png|webp)(?:;|$)/i.test(response.headers.get("Content-Type") || "")) throw new Error("Unavailable image");
+        const bitmap = await createImageBitmap(await response.blob());
+        try {
+          if (current !== review || !isInboxActive() || !dialog.open) return;
+          const scale = Math.min(1, 720 / Math.max(bitmap.width, bitmap.height));
+          canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+          canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+          canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+          canvas.setAttribute("aria-label", profileText(inputs.photoAlt.value) || "Submitted band photo");
+          canvas.hidden = false;
+          previewStatus.textContent = "Private preview. Not published by this action.";
+        } finally { bitmap.close(); }
+      } catch (_error) {
+        if (current === review && isInboxActive() && dialog.open) previewStatus.textContent = "The private photo could not load. Try again before approving it.";
+      } finally {
+        window.clearTimeout(timer);
+        if (photoAbort === controller) photoAbort = null;
+        if (current === review && dialog.open) preview.disabled = !canvas.hidden;
+      }
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const review = current;
+      if (!review || !dialog.open || !isInboxActive() || state.busy || state.conflict) return;
+      if (review.catalog !== state.catalog || review.revision !== state.revision) {
+        error("The catalog changed while reviewing. Go back and reopen the profile.");
+        return;
+      }
+      const profile = { artist: review.artist };
+      for (const [key] of bandProfileFields) {
+        const value = profileText(inputs[key].value);
+        if (value) profile[key] = value;
+        else delete profile[key];
+      }
+      const issue = bandProfileIssue(profile);
+      if (issue) { error(issue[1], inputs[issue[0]]); return; }
+      const working = clone(state.catalog);
+      const profiles = working.bandProfiles || (working.bandProfiles = []);
+      const index = profiles.findIndex(entry => bandProfileKey(entry.artist) === bandProfileKey(profile.artist));
+      if (index < 0) profiles.push(profile);
+      else if (changedFields(profiles[index], profile).length) profiles[index] = profile;
+      try { validateCatalog(working, state.revision); }
+      catch (problem) { error(problem.message); return; }
+      state.catalog = working;
+      renderCatalog();
+      close();
+      review.onStage(profile);
+    });
+    return {
+      isOpen: () => dialog.open,
+      open(item, onStage) {
+        if (dialog.open || !isInboxActive() || !state.catalog || state.conflict) return;
+        const existing = findBandProfile(state.catalog, item.artist);
+        const artist = existing?.artist || profileText(item.artist);
+        const submitted = submittedBandFields(item);
+        current = { item, onStage, artist, catalog: state.catalog, revision: state.revision };
+        name.textContent = artist || "Unnamed band";
+        const official = isPublicHttpUrl(submitted.officialUrl) ? submitted.officialUrl : "";
+        link.hidden = !official;
+        if (official) link.href = official;
+        else link.removeAttribute("href");
+        privateBox.hidden = !item.notes && !item.uploadedPhotoUrl;
+        privateNote.hidden = !item.notes;
+        privateNote.textContent = profileText(item.notes);
+        preview.hidden = previewNote.hidden = !item.uploadedPhotoUrl;
+        preview.disabled = false;
+        canvas.hidden = true;
+        previewStatus.textContent = feedback.textContent = "";
+        const newPhoto = submitted.photoUrl && submitted.photoUrl !== existing?.photoUrl;
+        for (const [key] of bandProfileFields) {
+          inputs[key].removeAttribute("aria-invalid");
+          const relatedToPreviousPhoto = newPhoto && (key === "photoAlt" || key === "photoCredit");
+          inputs[key].value = profileText(submitted[key]) || (relatedToPreviousPhoto ? "" : profileText(existing?.[key]));
+        }
+        dialog.showModal();
+        dialog.scrollTop = 0;
+        back.focus();
+      },
+    };
+  }
+
+  function installVenueInbox() {
+    const trigger = makeElement("button", "secondary-button", "Venue & band inbox");
+    trigger.type = "button";
+    desk("desk-add-show").parentElement.append(trigger);
+    const dialog = makeElement("dialog", "modal owner-import-dialog owner-inbox-dialog");
+    dialog.setAttribute("aria-labelledby", "owner-inbox-title");
+    const layout = makeElement("div", "owner-inbox-layout");
+    const top = makeElement("div", "owner-import-head");
+    const title = makeElement("h2", "", "Submission inbox");
+    title.id = "owner-inbox-title";
+    const close = makeElement("button", "secondary-button", "Close");
+    close.type = "button";
+    top.append(title, close);
+    const toolbar = makeElement("div", "owner-inbox-toolbar");
+    const intro = makeElement("p", "", "Review venue requests and band profiles. Staging a submission does not publish it. Inbox notes are private.");
+    const refresh = makeElement("button", "secondary-button", "Refresh");
+    refresh.type = "button";
+    toolbar.append(intro, refresh);
+    const notice = makeElement("p", "owner-import-feedback");
+    notice.setAttribute("aria-live", "polite");
+    const list = makeElement("ul", "owner-import-review owner-inbox-list");
+    layout.append(top, toolbar, notice, list);
+    dialog.append(layout);
+    document.body.append(dialog);
+    let requests = [], activeLoad = 0, busy = false, ownerToken = "";
+    const stagedBands = new Map();
+    const activeRequests = () => requests.filter(item => item && !["processed", "dismissed"].includes(item.status));
+    const bandEdit = installBandProfileEditor(() => dialog.open && state.token === ownerToken);
+
+    function bandState(item) {
+      const draft = findBandProfile(state.catalog, item.artist);
+      const live = findBandProfile(state.publishedCatalog, item.artist);
+      const staged = stagedBands.get(String(item.id));
+      const submitted = submittedBandFields(item);
+      const exactFields = bandProfileFields.filter(([key]) => submitted[key]);
+      const liveMatches = live && draft && !changedFields(live, draft).length && (
+        (staged && !changedFields(live, staged).length) ||
+        (exactFields.length && exactFields.every(([key]) => live[key] === submitted[key]))
+      );
+      if (liveMatches) return { canProcess: true, label: "Published profile verified" };
+      if (staged && draft && !changedFields(draft, staged).length)
+        return { canProcess: false, label: "Staged in the draft · not published" };
+      return { canProcess: false, label: "Needs approval" };
+    }
+
+    function reviewBand(item) {
+      bandEdit.open(item, profile => {
+        stagedBands.set(String(item.id), clone(profile));
+        dialog.close();
+        const updated = bandState(item).canProcess;
+        setStatus(updated
+          ? "That band profile already matches the published guide. Mark the request processed in the inbox."
+          : "Band profile staged. Review and publish when ready. The inbox request is still open.");
+      });
+    }
+    function copyRequest(item) {
+      const venue = venues().filter(place =>
+        place.id === item.venueId || scheduleName(place.name) === scheduleName(item.venueName));
+      const url = String(item.sourceURL || item.sourceUrl || "");
+      const artist = String(item.artist || "").trim();
+      dialog.close();
+      openEditor("show", "", { seed: {
+        id: uniqueId("show"), title: artist, artist, venueId: venue.length === 1 ? venue[0].id : "",
+        date: importDate(item.date), time: importTime(item.time), endTime: importTime(item.endTime),
+        genres: "Live music", cover: "Not listed", summary: "", sourceStatus: "GRL guide",
+        sourceNote: "", verifiedAt: "", sources: isPublicHttpUrl(url) ? [{ label: "Venue source", url }] : [],
+      }});
+      setStatus("Show form filled where possible. Check the details before saving. The inbox request is still open.");
+    }
+    async function markRequest(item, status) {
+      if (busy || !state.token || !dialog.open) return;
+      const band = item.kind === "band";
+      if (band && status === "processed" && !bandState(item).canProcess) return;
+      const token = state.token;
+      const confirmed = await confirmAction({
+        title: status === "processed" ? "Mark request processed?" : "Dismiss this request?",
+        message: status === "processed"
+          ? band ? "This closes the inbox request. The published band profile will not change."
+            : "Do this after checking that the show has been handled. This does not publish or update a show."
+          : band ? "This closes the band request. Any profile you already staged or published is kept."
+            : "This closes the venue request without changing the guide.",
+        label: status === "processed" ? "Mark processed" : "Dismiss request",
+        danger: status === "dismissed",
+      });
+      if (!confirmed || token !== state.token || !dialog.open || busy ||
+          (band && status === "processed" && !bandState(item).canProcess)) return;
+      busy = true;
+      render();
+      try {
+        await request("/submissions/" + encodeURIComponent(String(item.id)) + "/review", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+        if (state.token !== token || !dialog.open) return;
+        item.status = status;
+        stagedBands.delete(String(item.id));
+        notice.textContent = status === "processed" ? "Request marked processed." : "Request dismissed.";
+      } catch (error) {
+        if (state.token !== token || !dialog.open) return;
+        notice.textContent = errorMessage(error);
+      } finally {
+        if (state.token === token && dialog.open) { busy = false; render(); refresh.focus(); }
+      }
+    }
+    function render() {
+      list.replaceChildren();
+      refresh.disabled = busy;
+      const pending = activeRequests();
+      if (!pending.length && !busy) {
+        list.append(makeElement("li", "owner-import-row", "No requests to review."));
+        return;
+      }
+      for (const item of pending) {
+        if (!/^[a-zA-Z0-9_-]+$/.test(String(item.id || ""))) continue;
+        const band = item.kind === "band";
+        const approval = band ? bandState(item) : null;
+        const row = makeElement("li", "owner-import-row owner-inbox-row");
+        row.append(makeElement("strong", "", String(item.artist || (band ? "Unnamed band" : "Unnamed show"))));
+        if (band) {
+          row.append(makeElement("p", "owner-listing-label", "Band profile · " + approval.label));
+          const submitted = submittedBandFields(item);
+          const summary = bandProfileFields.filter(([key]) => submitted[key]).map(([, label]) => label);
+          if (summary.length) row.append(makeElement("p", "", "Proposed public fields: " + summary.join(", ") + "."));
+        } else {
+          row.append(makeElement("p", "", [
+            item.venueName || "Venue not supplied", formatDate(item.date), showTimeLabel(item),
+          ].filter(Boolean).join(" · ")));
+        }
+        if (item.receivedAt) {
+          const stamp = new Date(item.receivedAt);
+          if (!Number.isNaN(stamp.valueOf()))
+            row.append(makeElement("p", "field-help", "Received " + new Intl.DateTimeFormat("en-US", {
+              timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short",
+            }).format(stamp) + " CT"));
+        }
+        if (item.notes) row.append(makeElement("p", "owner-inbox-note", "Private note: " + String(item.notes)));
+        const url = String(item.sourceURL || item.sourceUrl || "");
+        if (!band && isPublicHttpUrl(url)) {
+          const link = makeElement("a", "guide-link", "Open submitted source");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          row.append(link);
+        }
+        const actions = makeElement("div", "owner-import-buttons");
+        const copy = makeElement("button", "primary-button", band ? "Review profile" : "Copy to show form");
+        const done = makeElement("button", "secondary-button", "Mark processed");
+        const dismiss = makeElement("button", "secondary-button", "Dismiss");
+        copy.type = done.type = dismiss.type = "button";
+        copy.disabled = done.disabled = dismiss.disabled = busy;
+        if (band) {
+          copy.disabled ||= state.conflict;
+          done.disabled ||= !approval.canProcess || state.conflict;
+        }
+        copy.addEventListener("click", () => band ? reviewBand(item) : copyRequest(item));
+        done.addEventListener("click", () => markRequest(item, "processed"));
+        dismiss.addEventListener("click", () => markRequest(item, "dismissed"));
+        actions.append(copy, done, dismiss);
+        row.append(actions);
+        list.append(row);
+      }
+    }
+    async function loadInbox() {
+      const version = ++activeLoad, token = state.token;
+      if (!token || !dialog.open) return;
+      busy = true;
+      notice.textContent = "Loading submissions…";
+      render();
+      try {
+        const payload = await request("/submissions");
+        if (version !== activeLoad || token !== state.token || !dialog.open) return;
+        if (!Array.isArray(payload.submissions)) throw new Error("Invalid submission inbox.");
+        requests = payload.submissions;
+        const count = activeRequests().length;
+        notice.textContent = count + (count === 1 ? " request to review." : " requests to review.");
+      } catch (error) {
+        if (version !== activeLoad || token !== state.token || !dialog.open) return;
+        requests = [];
+        notice.textContent = error.status === 401 || error.status === 403
+          ? "Log in again to open the inbox." : "The submission inbox could not load. Try refreshing.";
+      } finally {
+        if (version === activeLoad && token === state.token && dialog.open) { busy = false; render(); }
+      }
+    }
+    trigger.addEventListener("click", () => {
+      if (!state.catalog || !state.token || state.busy) return;
+      if (state.token !== ownerToken) stagedBands.clear();
+      ownerToken = state.token;
+      requests = [];
+      dialog.showModal();
+      close.focus();
+      loadInbox();
+    });
+    refresh.addEventListener("click", loadInbox);
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => {
+      activeLoad++;
+      busy = false;
+      requests = [];
+      if (!elements.editorDialog.open && !bandEdit.isOpen()) trigger.focus();
+    });
+  }
+
+  function installSocialCaption() {
+    const trigger = makeElement("button", "desk-link", "Copy published lineup");
+    trigger.type = "button";
+    desk("desk-export").after(trigger);
+    const dialog = makeElement("dialog", "modal owner-import-dialog");
+    dialog.setAttribute("aria-labelledby", "owner-caption-title");
+    const top = makeElement("div", "owner-import-head");
+    const title = makeElement("h2", "", "Published lineup");
+    title.id = "owner-caption-title";
+    const close = makeElement("button", "secondary-button", "Close");
+    close.type = "button";
+    top.append(title, close);
+    const box = makeElement("div", "owner-import-entry");
+    const intro = makeElement("p", "", "Copy the next seven days from the published guide. Nothing posts to social media automatically.");
+    const label = makeElement("label", "", "Caption");
+    label.htmlFor = "owner-caption-text";
+    const area = makeElement("textarea");
+    area.id = "owner-caption-text";
+    area.rows = 10;
+    area.readOnly = true;
+    const status = makeElement("p", "owner-import-feedback");
+    status.setAttribute("aria-live", "polite");
+    const copy = makeElement("button", "primary-button", "Copy caption");
+    copy.type = "button";
+    box.append(intro, label, area, status, copy);
+    dialog.append(top, box);
+    document.body.append(dialog);
+    trigger.addEventListener("click", () => {
+      if (!state.publishedCatalog || state.busy) return;
+      const published = state.publishedCatalog;
+      const today = localDate();
+      const end = new Date(today + "T00:00:00Z");
+      end.setUTCDate(end.getUTCDate() + 6);
+      const endDate = end.toISOString().slice(0, 10);
+      const dates = new Map();
+      for (const show of [...(published.events || published.shows || [])].sort((a,b) => compareShowRecords(a,b,"soonest"))) {
+        if (show.status === "cancelled" || show.date < today || show.date > endDate) continue;
+        const venue = published.venues.find(place => place.id === show.venueId);
+        if (!venue) continue;
+        if (!dates.has(show.date)) dates.set(show.date, []);
+        dates.get(show.date).push(showTimeLabel(show) + " · " + show.title + " at " + venue.name);
+      }
+      const url = new URL("../#guide", window.location.href).href;
+      area.value = dates.size
+        ? ["Live music in Grapevine", ...[...dates].map(([date, lines]) => formatDate(date) + "\n" + lines.join("\n")), "On the guide: " + url].join("\n\n")
+        : "";
+      status.textContent = dates.size ? "" : "No upcoming published shows in the next seven days.";
+      copy.disabled = !dates.size;
+      dialog.showModal();
+      close.focus();
+    });
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => trigger.focus());
+    copy.addEventListener("click", async () => {
+      area.focus();
+      area.select();
+      try {
+        await window.navigator.clipboard.writeText(area.value);
+        status.textContent = "Caption copied.";
+      } catch (_error) {
+        status.textContent = "Caption selected. Use your device’s Copy command.";
+      }
+    });
+  }
+
+  function installPublishedHistory() {
+    const trigger = makeElement("button", "desk-link", "Published history");
+    trigger.type = "button";
+    desk("desk-export").after(trigger);
+    const dialog = makeElement("dialog", "modal owner-import-dialog");
+    dialog.setAttribute("aria-labelledby", "owner-history-title");
+    const layout = makeElement("div", "owner-inbox-layout");
+    const top = makeElement("div", "owner-import-head");
+    const title = makeElement("h2", "", "Published history");
+    title.id = "owner-history-title";
+    const close = makeElement("button", "secondary-button", "Close");
+    close.type = "button";
+    top.append(title, close);
+    const toolbar = makeElement("div", "owner-inbox-toolbar");
+    toolbar.append(makeElement("p", "", "Undo a published change by restoring an earlier revision. It goes live immediately as a new revision. Nothing is deleted from history."));
+    const message = makeElement("p", "owner-import-feedback");
+    message.setAttribute("aria-live", "polite");
+    const list = makeElement("ul", "owner-import-review owner-inbox-list");
+    layout.append(top, toolbar, message, list);
+    dialog.append(layout);
+    document.body.append(dialog);
+    let loading = 0;
+    async function restore(entry) {
+      if (!state.token || state.busy || state.conflict || hasChanges()) {
+        message.textContent = "Publish or discard local draft changes, and reload the latest revision before restoring.";
+        return;
+      }
+      const revision = state.revision, token = state.token;
+      const approved = await confirmAction({
+        title: "Restore revision " + entry.revision + "?",
+        message: "This publishes the older catalog as a new revision. Public listings will change immediately.",
+        label: "Restore and publish",
+        danger: true,
+      });
+      if (!approved || !dialog.open || state.token !== token || state.revision !== revision || state.busy || state.conflict || hasChanges()) return;
+      setBusy(true, "Restoring a published revision…");
+      close.disabled = true;
+      for (const button of list.querySelectorAll("button")) button.disabled = true;
+      message.textContent = "Restoring revision " + entry.revision + "…";
+      try {
+        const payload = await request("/revisions/" + entry.revision + "/restore", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ revision }),
+        });
+        if (!Number.isInteger(payload.revision) || payload.revision <= revision)
+          throw new ApiError(0, { reason: "invalid-revision" });
+        validateCatalog(payload.catalog, payload.revision);
+        useCatalog(payload);
+        dialog.close();
+        setStatus("Restored revision " + entry.revision + " as published revision " + state.revision + ".");
+      } catch (error) {
+        if (error.status === 409 || error.status === 412) {
+          state.conflict = true;
+          elements.conflictPanel.hidden = false;
+          elements.conflictCopy.textContent = "The published catalog changed while you were reviewing history. Reload the latest version before restoring.";
+          message.textContent = "History has changed. Close this window and reload the latest catalog before restoring.";
+        } else {
+          message.textContent = errorMessage(error) + " Reload the catalog to check the latest publication before retrying.";
+        }
+      } finally {
+        close.disabled = false;
+        setBusy(false);
+      }
+    }
+    trigger.addEventListener("click", async () => {
+      if (!state.token || !state.catalog || state.busy) return;
+      const version = ++loading, token = state.token;
+      list.replaceChildren();
+      message.textContent = "Loading publication history…";
+      dialog.showModal();
+      close.focus();
+      try {
+        const payload = await request("/revisions");
+        if (loading !== version || state.token !== token || !dialog.open) return;
+        if (!Array.isArray(payload.revisions)) throw new Error("Invalid revision history.");
+        const records = payload.revisions.filter(entry => Number.isInteger(entry?.revision) && entry.revision >= 0);
+        const blocked = hasChanges() || state.conflict || state.busy;
+        message.textContent = blocked
+          ? "Finish or discard the working draft and reload if needed before restoring."
+          : records.length ? "" : "No earlier publications are available.";
+        for (const entry of records) {
+          const row = makeElement("li", "owner-import-row owner-inbox-row");
+          row.append(makeElement("strong", "", "Revision " + entry.revision + (entry.revision === state.revision ? " · Current" : "")));
+          const date = new Date(entry.publishedAt || "");
+          if (!Number.isNaN(date.valueOf())) row.append(makeElement("p", "", new Intl.DateTimeFormat("en-US", {
+            timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short",
+          }).format(date) + " CT"));
+          if (entry.revision < state.revision) {
+            const button = makeElement("button", "secondary-button", "Restore revision " + entry.revision);
+            button.type = "button";
+            button.disabled = blocked;
+            button.addEventListener("click", () => restore(entry));
+            row.append(button);
+          }
+          list.append(row);
+        }
+      } catch (error) {
+        if (loading === version && state.token === token && dialog.open)
+          message.textContent = error.status === 401 || error.status === 403
+            ? "Log in again to view published history."
+            : "Publication history could not load. Close this window and try again.";
+      }
+    });
+    close.addEventListener("click", () => { if (!state.busy) dialog.close(); });
+    dialog.addEventListener("cancel", event => { if (state.busy) event.preventDefault(); });
+    dialog.addEventListener("close", () => { loading++; trigger.focus(); });
+  }
+
 
   clearLegacyAccessKey();
+  installScheduleImport();
+  installVenueInbox();
+  installSocialCaption();
+  installPublishedHistory();
+  desk("desk-change-list").before(makeElement("p", "field-help", "These are draft changes. They do not appear on the public guide until you publish them."));
   elements.loginForm.addEventListener("submit", signIn);
   elements.signOut.addEventListener("click", signOut);
   elements.publish.addEventListener("click", publishCatalog);

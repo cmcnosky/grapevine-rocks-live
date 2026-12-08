@@ -27,8 +27,8 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:napolis-dathan-martin-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T153000
 SUMMARY:Dathan Martin
 DESCRIPTION:Dathan Martin at Napoli’s Italian Restaurant.\nEnd time not
@@ -42,8 +42,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hop-sting-bobby-falk-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T180000
 DTEND;TZID=America/Chicago:20261120T210000
 SUMMARY:Bobby Falk Group
@@ -60,8 +60,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-dusty-moats-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T190000
 DTEND;TZID=America/Chicago:20261120T210000
 SUMMARY:Dusty Moats
@@ -77,8 +77,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-vin-corey-breedlove-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T190000
 DTEND;TZID=America/Chicago:20261120T220000
 SUMMARY:Corey Breedlove
@@ -92,8 +92,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rock-brews-chasing-angels-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T190000
 SUMMARY:Chasing Angels
 DESCRIPTION:Chasing Angels at Rock & Brews Grapevine.\nEnd time not liste
@@ -107,8 +107,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:grapevine-elks-brent-rozell-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T191500
 SUMMARY:Brent Rozell & The Soulmates
 DESCRIPTION:Brent Rozell & The Soulmates at Grapevine Elks Lodge #2483.\n
@@ -122,8 +122,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ajs-josh-ingram-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T193000
 SUMMARY:Josh Ingram
 DESCRIPTION:Josh Ingram at AJ’s on Main.\nEnd time not listed.\nSource:
@@ -135,8 +135,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-ford-nelson-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T193000
 DTEND;TZID=America/Chicago:20261120T223000
 SUMMARY:Ford Nelson
@@ -152,8 +152,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-aautumn-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T193000
 DTEND;TZID=America/Chicago:20261120T223000
 SUMMARY:Aautumn
@@ -169,8 +169,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:vfw-dan-shinedling-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T200000
 SUMMARY:Dan Shinedling
 DESCRIPTION:Dan Shinedling at Airport Cities VFW Post 10454.\nEnd time no
@@ -184,8 +184,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-alternatives-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T210000
 DTEND;TZID=America/Chicago:20261120T235900
 SUMMARY:The Alternatives
@@ -202,8 +202,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-strangle-love-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T210000
 DTEND;TZID=America/Chicago:20261121T010000
 SUMMARY:Strangle Love
@@ -219,8 +219,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-dj-mike-b-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261120T220000
 SUMMARY:DJ Mike B
 DESCRIPTION:DJ Mike B at Chill Bar & Grill.\nEnd time not listed.\nSource
@@ -232,8 +232,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-halftones-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T190000
 DTEND;TZID=America/Chicago:20261121T210000
 SUMMARY:The Halftones
@@ -249,8 +249,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bohemian-bull-shannon-morales-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T190000
 DTEND;TZID=America/Chicago:20261121T220000
 SUMMARY:Shannon Morales & The Max
@@ -264,8 +264,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rock-brews-8-tracks-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T190000
 SUMMARY:The 8 Tracks
 DESCRIPTION:The 8 Tracks at Rock & Brews Grapevine.\nEnd time not listed.
@@ -278,8 +278,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:grape-vine-springs-road-trip-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T190000
 DTEND;TZID=America/Chicago:20261121T210000
 SUMMARY:Road Trip
@@ -295,8 +295,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ajs-christian-haworth-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T193000
 SUMMARY:Christian Haworth
 DESCRIPTION:Christian Haworth at AJ’s on Main.\nEnd time not listed.\nS
@@ -308,8 +308,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-sylvester-jones-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T193000
 DTEND;TZID=America/Chicago:20261121T223000
 SUMMARY:Sylvester Jones Jr.
@@ -326,8 +326,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-aautumn-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T193000
 DTEND;TZID=America/Chicago:20261121T223000
 SUMMARY:Aautumn
@@ -343,8 +343,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:vfw-jd-monson-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T200000
 SUMMARY:JD Monson
 DESCRIPTION:JD Monson at Airport Cities VFW Post 10454.\nEnd time not lis
@@ -358,8 +358,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-cherry-bomb-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T210000
 DTEND;TZID=America/Chicago:20261121T235900
 SUMMARY:Cherry Bomb
@@ -376,8 +376,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-strangle-love-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T210000
 DTEND;TZID=America/Chicago:20261122T010000
 SUMMARY:Strangle Love
@@ -393,8 +393,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-dj-junior-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261121T220000
 SUMMARY:DJ Junior in the Mix
 DESCRIPTION:DJ Junior in the Mix at Chill Bar & Grill.\nEnd time not list
@@ -407,8 +407,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ajs-brendon-preece-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261122T130000
 SUMMARY:Brendon Preece
 DESCRIPTION:Brendon Preece at AJ’s on Main.\nEnd time not listed.\nSour
@@ -420,8 +420,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-country-dead-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261122T143000
 DTEND;TZID=America/Chicago:20261122T173000
 SUMMARY:The Country Dead
@@ -440,8 +440,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bohemian-bull-blues-jam-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261122T170000
 DTEND;TZID=America/Chicago:20261122T200000
 SUMMARY:Blues at the Bull
@@ -455,8 +455,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-jordan-whitmore-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261122T190000
 DTEND;TZID=America/Chicago:20261122T210000
 SUMMARY:Jordan Whitmore
@@ -472,8 +472,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-guy-patrick-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261122T190000
 SUMMARY:Guy Patrick
 DESCRIPTION:Guy Patrick at Willhoite’s Restaurant.\nEnd time not listed
@@ -487,8 +487,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-sunday-karaoke-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261122T220000
 SUMMARY:Sunday Karaoke
 DESCRIPTION:Sunday Karaoke at Chill Bar & Grill.\nEnd time not listed.\nS
@@ -500,8 +500,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-andrea-venezio-2026-11-23@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261123T190000
 DTEND;TZID=America/Chicago:20261123T213000
 SUMMARY:Andrea Venezio
@@ -515,8 +515,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-chaz-marie-band-2026-11-24@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261124T193000
 DTEND;TZID=America/Chicago:20261124T220000
 SUMMARY:Chaz Marie Band
@@ -531,8 +531,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-miller-jam-2026-11-25@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261125T200000
 DTEND;TZID=America/Chicago:20261125T233000
 SUMMARY:The Miller Jam
@@ -546,8 +546,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-michael-2026-11-26@cmcnosky.github.io
-DTSTAMP:20261121T002130Z
-SEQUENCE:2
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
 DTSTART;TZID=America/Chicago:20261126T193000
 DTEND;TZID=America/Chicago:20261126T213000
 SUMMARY:Michael
@@ -557,6 +557,795 @@ LOCATION:Chez Fabien Bistro\, 316 South Main Street\, Grapevine\, TX 7605
  1
 CATEGORIES:Live music
 URL:https://chezfabienbistro.com/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-zoe-cimino-band-2026-12-08@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261208T193000
+DTEND;TZID=America/Chicago:20261208T214500
+SUMMARY:Zoe Cimino Band
+DESCRIPTION:Zoe Cimino Band at Tolbert’s Restaurant & Chili Parlor.\nSo
+ urce: Tolbert’s official calendar — https://tolbertsrestaurant.com/c
+ alendar/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Classic rock\, blues and soul
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:rock-and-brews-josh-flores-2026-12-09@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261209T180000
+DTEND;TZID=America/Chicago:20261209T210000
+SUMMARY:Josh Flores
+DESCRIPTION:Josh Flores at Rock & Brews Grapevine.\nSource: Rock & Brews 
+ Grapevine’s official music flyer — https://www.rockandbrews.com/grap
+ evine-promotions
+LOCATION:Rock & Brews Grapevine\, 520 West State Highway 114\, Grapevine\
+ , TX 76051
+CATEGORIES:Live music
+URL:https://www.rockandbrews.com/grapevine-promotions
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-shaken-not-stirred-2026-12-09@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261209T200000
+DTEND;TZID=America/Chicago:20261209T224500
+SUMMARY:Shaken Not Stirred
+DESCRIPTION:Shaken Not Stirred at Tolbert’s Restaurant & Chili Parlor.\
+ nSource: Tolbert’s official calendar — https://tolbertsrestaurant.co
+ m/calendar/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:James Bond tribute / jazz
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-hudsy-2026-12-09@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261209T200000
+SUMMARY:Hudsy
+DESCRIPTION:Hudsy at Willhoite’s Restaurant.\nEnd time not listed.\nSou
+ rce: Hudsy’s Bandsintown listing — https://www.bandsintown.com/e/109
+ 109728-hudsy-at-willhoite%27s\nSource: KenRan Productions event (public 
+ mirror) — https://happeningnext.com/event/hudsy-live-at-willhoites-eid
+ 3a0edlwjkx
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Live music
+URL:https://www.bandsintown.com/e/109109728-hudsy-at-willhoite%27s
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-fabien-michael-mazey-2026-12-10@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261210T193000
+DTEND;TZID=America/Chicago:20261210T213000
+SUMMARY:Michael Mazey
+DESCRIPTION:Michael Mazey at Chez Fabien Bistro.\nSource: Chez Fabien’s
+  official music listings — https://chezfabienbistro.com/
+LOCATION:Chez Fabien Bistro\, 316 South Main Street\, Grapevine\, TX 7605
+ 1
+CATEGORIES:Live music
+URL:https://chezfabienbistro.com/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:piaf-sylvester-jones-2026-12-10@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261210T193000
+DTEND;TZID=America/Chicago:20261210T213000
+SUMMARY:Sylvester Jones
+DESCRIPTION:Sylvester Jones at PIAF Kitchen + Wine + Bar.\nSource: PIAF
+ ’s official music listings — https://piafkitchen.com/
+LOCATION:PIAF Kitchen + Wine + Bar\, 129 South Main Street\, Suite 130\, 
+ Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://piafkitchen.com/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-rumble-kings-2026-12-10@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261210T200000
+DTEND;TZID=America/Chicago:20261210T224500
+SUMMARY:Rumble Kings
+DESCRIPTION:Rumble Kings at Tolbert’s Restaurant & Chili Parlor.\nSourc
+ e: Tolbert’s official calendar — https://tolbertsrestaurant.com/cale
+ ndar/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Rock & roll
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hop-and-sting-green-lincoln-2026-12-11@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261211T180000
+DTEND;TZID=America/Chicago:20261211T200000
+SUMMARY:Green Lincoln
+DESCRIPTION:Green Lincoln at Hop & Sting Brewing Co.\nSource: Hop & Sting
+ ’s public event calendar — https://calendar.google.com/calendar/ical
+ /40eb12e8067f150ae4284675d2127ea0d6ff26231291996303b201af64c5ea84%40grou
+ p.calendar.google.com/public/basic.ics\nSource: Hop & Sting’s official
+  taproom calendar page — https://hopandsting.myshopify.com/pages/food-
+ truck-schedule
+LOCATION:Hop & Sting Brewing Co.\, 906 Jean Street\, Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://calendar.google.com/calendar/ical/40eb12e8067f150ae4284675d21
+ 27ea0d6ff26231291996303b201af64c5ea84%40group.calendar.google.com/public
+ /basic.ics
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-vin-lobby-corey-breedlove-2026-12-11@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261211T190000
+DTEND;TZID=America/Chicago:20261211T220000
+SUMMARY:Corey Breedlove | Live in the Living Room
+DESCRIPTION:Corey Breedlove | Live in the Living Room at Hotel Vin Lobby 
+ Lounge.\nSource: Hotel Vin’s official event page — https://www.hotel
+ vin.com/events/grapevine/corey-breedlove--live-in-the-living-room-133352
+ 19
+LOCATION:Hotel Vin Lobby Lounge\, 215 East Dallas Road\, Grapevine\, TX 7
+ 6051
+CATEGORIES:Live music
+URL:https://www.hotelvin.com/events/grapevine/corey-breedlove--live-in-th
+ e-living-room-13335219
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:third-rail-gen-x-blossoms-2026-12-11@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261211T190000
+DTEND;TZID=America/Chicago:20261211T210000
+SUMMARY:Gen X Blossoms
+DESCRIPTION:Live in the Holly Jolly Bar.\nSource: Harvest Hall’s offici
+ al Eventbrite listing — https://www.eventbrite.com/e/gen-x-blossoms-li
+ ve-in-the-holly-jolly-bar-tickets-2003930434875
+LOCATION:Third Rail at Harvest Hall\, 815 South Main Street\, Grapevine\,
+  TX 76051
+CATEGORIES:Alternative rock
+URL:https://www.eventbrite.com/e/gen-x-blossoms-live-in-the-holly-jolly-b
+ ar-tickets-2003930434875
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-fabien-ford-nelson-2026-12-11@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261211T193000
+DTEND;TZID=America/Chicago:20261211T223000
+SUMMARY:Ford Nelson
+DESCRIPTION:Ford Nelson at Chez Fabien Bistro.\nSource: Chez Fabien’s o
+ fficial event page — https://chezfabienbistro.com/events/ford-nelson-1
+ 54/
+LOCATION:Chez Fabien Bistro\, 316 South Main Street\, Grapevine\, TX 7605
+ 1
+CATEGORIES:Live music
+URL:https://chezfabienbistro.com/events/ford-nelson-154/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:piaf-michael-mazey-2026-12-11@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261211T193000
+DTEND;TZID=America/Chicago:20261211T223000
+SUMMARY:Michael Mazey
+DESCRIPTION:Michael Mazey at PIAF Kitchen + Wine + Bar.\nSource: PIAF’s
+  official event page — https://piafkitchen.com/events/michael/
+LOCATION:PIAF Kitchen + Wine + Bar\, 129 South Main Street\, Suite 130\, 
+ Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://piafkitchen.com/events/michael/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-fossil-rock-2026-12-11@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261211T210000
+DTEND;TZID=America/Chicago:20261211T235900
+SUMMARY:Fossil Rock
+DESCRIPTION:Fossil Rock at Tolbert’s Restaurant & Chili Parlor.\nSource
+ : Tolbert’s official calendar — https://tolbertsrestaurant.com/calen
+ dar/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Classic rock
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-triple-lindy-2026-12-11@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261211T210000
+SUMMARY:Triple Lindy
+DESCRIPTION:Triple Lindy at Willhoite’s Restaurant.\nEnd time not liste
+ d.\nSource: Triple Lindy’s official tour date — https://3xlindy.com/
+ event/6438646/751810639/triple-lindy-willhoite-s\nSource: Willhoite’s 
+ entertainment calendar — https://www.willhoites.com/entertainment-cale
+ ndar/
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Live music
+URL:https://3xlindy.com/event/6438646/751810639/triple-lindy-willhoite-s
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:bohemian-bull-the-monkey-love-band-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T190000
+DTEND;TZID=America/Chicago:20261212T220000
+SUMMARY:The Monkey Love Band
+DESCRIPTION:The Monkey Love Band at Bohemian Bull Grapevine.\nSource: Boh
+ emian Bull Grapevine’s official calendar — https://www.bohemianbull.
+ com/locations/grapevine-tx.html\nSource: Grapevine Convention & Visitors
+  Bureau — https://www.grapevinetexasusa.com/event/live-music-at-the-bu
+ ll-the-monkey-love-band/42561/
+LOCATION:Bohemian Bull Grapevine\, 1112 West Northwest Highway\, Grapevin
+ e\, TX 76051
+CATEGORIES:Live music
+URL:https://www.bohemianbull.com/locations/grapevine-tx.html
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:grape-vine-springs-devin-leigh-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T190000
+DTEND;TZID=America/Chicago:20261212T210000
+SUMMARY:Devin Leigh
+DESCRIPTION:Devin Leigh at Grape Vine Springs Winery.\nSource: Winery’s
+  official event calendar — https://www.grapevinespringswinery.com/even
+ ts/2026/12/12/devin-leigh
+LOCATION:Grape Vine Springs Winery\, 409 South Main Street\, Grapevine\, 
+ TX 76051
+CATEGORIES:Live music
+URL:https://www.grapevinespringswinery.com/events/2026/12/12/devin-leigh
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-vin-lobby-matt-brooks-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T190000
+DTEND;TZID=America/Chicago:20261212T220000
+SUMMARY:Matt Brooks | Live in the Living Room
+DESCRIPTION:Matt Brooks | Live in the Living Room at Hotel Vin Lobby Loun
+ ge.\nSource: Hotel Vin’s official event page — https://www.hotelvin.
+ com/events/grapevine/matt-brooks--live-in-the-living-room
+LOCATION:Hotel Vin Lobby Lounge\, 215 East Dallas Road\, Grapevine\, TX 7
+ 6051
+CATEGORIES:Live music
+URL:https://www.hotelvin.com/events/grapevine/matt-brooks--live-in-the-li
+ ving-room
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:third-rail-graceland-ninjaz-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T190000
+DTEND;TZID=America/Chicago:20261212T210000
+SUMMARY:Graceland Ninjaz | Live in the Holly Jolly Bar
+DESCRIPTION:Graceland Ninjaz | Live in the Holly Jolly Bar at Third Rail 
+ at Harvest Hall.\nSource: Harvest Hall’s event listing — https://www
+ .eventbrite.com/e/graceland-ninjaz-live-in-the-holly-jolly-bar-tickets-2
+ 005309364290
+LOCATION:Third Rail at Harvest Hall\, 815 South Main Street\, Grapevine\,
+  TX 76051
+CATEGORIES:Live music
+URL:https://www.eventbrite.com/e/graceland-ninjaz-live-in-the-holly-jolly
+ -bar-tickets-2005309364290
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-fabien-george-miadis-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T193000
+DTEND;TZID=America/Chicago:20261212T223000
+SUMMARY:George Miadis
+DESCRIPTION:George Miadis at Chez Fabien Bistro.\nSource: Chez Fabien’s
+  official event page — https://chezfabienbistro.com/events/george-miad
+ is-14/
+LOCATION:Chez Fabien Bistro\, 316 South Main Street\, Grapevine\, TX 7605
+ 1
+CATEGORIES:Live music
+URL:https://chezfabienbistro.com/events/george-miadis-14/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:grapevine-elks-red-solo-cup-tx-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T193000
+SUMMARY:Red Solo Cup Tx.
+DESCRIPTION:Toby Keith tribute at the Country Christmas Concert & Carols\
+ ; 7:30 p.m. is the headliner’s listed time.\nEnd time not listed.\nSou
+ rce: Grapevine Elks calendar — https://www.elks.org/SharedElksOrg/lodg
+ es/files/2483_GrapevineCalendars.pdf#page=2\nSource: Red Solo Cup Tx.’
+ s Bandsintown event — https://www.bandsintown.com/e/109242272-red-solo
+ -cup-tx.-a-tribute-to-toby-keith-at-elks-lodge-grapevine?came_from=257
+LOCATION:Grapevine Elks Lodge #2483\, 909 Bushong Road\, Grapevine\, TX 7
+ 6051
+CATEGORIES:Country tribute
+URL:https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalenda
+ rs.pdf#page=2
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-incognito-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T210000
+DTEND;TZID=America/Chicago:20261212T235900
+SUMMARY:Incognito
+DESCRIPTION:Incognito at Tolbert’s Restaurant & Chili Parlor.\nSource: 
+ Tolbert’s official calendar — https://tolbertsrestaurant.com/calenda
+ r/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Variety
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-one-last-remedy-2026-12-12@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261212T210000
+SUMMARY:One Last Remedy
+DESCRIPTION:One Last Remedy at Willhoite’s Restaurant.\nEnd time not li
+ sted.\nSource: KenRan Productions event (public mirror) — https://happ
+ eningnext.com/event/one-last-remedy-live-at-willhoites-eid3a0edlwj0c
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Live music
+URL:https://happeningnext.com/event/one-last-remedy-live-at-willhoites-ei
+ d3a0edlwj0c
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-honkytwang-clara-mitchell-on-fiddle-2026-12-13@cmcnosky.gith
+ ub.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261213T190000
+DTEND;TZID=America/Chicago:20261213T210000
+SUMMARY:Honkytwang + Clara Mitchell on Fiddle
+DESCRIPTION:Honkytwang + Clara Mitchell on Fiddle at Tolbert’s Restaura
+ nt & Chili Parlor.\nSource: Tolbert’s official calendar — https://to
+ lbertsrestaurant.com/calendar/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Honky tonk and country
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-hudsy-2026-12-13@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261213T190000
+SUMMARY:Hudsy
+DESCRIPTION:Hudsy at Willhoite’s Restaurant.\nEnd time not listed.\nSou
+ rce: Hudsy’s Bandsintown listing — https://www.bandsintown.com/e/109
+ 109711-hudsy-at-willhoite%27s\nSource: KenRan Productions event (public 
+ mirror) — https://happeningnext.com/event/hudsy-live-at-willhoites-eid
+ 3a0edlwlj6
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Live music
+URL:https://www.bandsintown.com/e/109109711-hudsy-at-willhoite%27s
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-chad-stockslager-2026-12-14@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261214T190000
+DTEND;TZID=America/Chicago:20261214T210000
+SUMMARY:Chad Stockslager
+DESCRIPTION:Chad Stockslager at Tolbert’s Restaurant & Chili Parlor.\nS
+ ource: Tolbert’s official calendar — https://tolbertsrestaurant.com/
+ calendar/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Piano
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-jackie-don-loe-2026-12-15@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261215T193000
+DTEND;TZID=America/Chicago:20261215T214500
+SUMMARY:Jackie Don Loe
+DESCRIPTION:Jackie Don Loe at Tolbert’s Restaurant & Chili Parlor.\nSou
+ rce: Tolbert’s official calendar — https://tolbertsrestaurant.com/ca
+ lendar/
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Texas blues and classic rock
+URL:https://tolbertsrestaurant.com/calendar/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-jimmy-cole-duo-steve-gentry-2026-12-16@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261216T200000
+SUMMARY:Jimmy Cole Duo with Steve Gentry
+DESCRIPTION:Jimmy Cole Duo with Steve Gentry at Willhoite’s Restaurant.
+ \nEnd time not listed.\nSource: Jimmy Cole Unplugged event (public mirro
+ r) — https://happeningnext.com/event/jimmy-cole-duo-with-special-guest
+ -steve-gentry-willhoites-grapevine-tx-eid3a0ebwm40l
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Classic rock
+URL:https://happeningnext.com/event/jimmy-cole-duo-with-special-guest-ste
+ ve-gentry-willhoites-grapevine-tx-eid3a0ebwm40l
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-fabien-marisela-2026-12-17@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261217T193000
+DTEND;TZID=America/Chicago:20261217T213000
+SUMMARY:Marisela
+DESCRIPTION:Marisela at Chez Fabien Bistro.\nSource: Chez Fabien’s offi
+ cial event page — https://chezfabienbistro.com/events/marisela-35/
+LOCATION:Chez Fabien Bistro\, 316 South Main Street\, Grapevine\, TX 7605
+ 1
+CATEGORIES:Live music
+URL:https://chezfabienbistro.com/events/marisela-35/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:piaf-sylvester-jones-2026-12-17@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261217T193000
+DTEND;TZID=America/Chicago:20261217T213000
+SUMMARY:Sylvester Jones
+DESCRIPTION:Sylvester Jones at PIAF Kitchen + Wine + Bar.\nSource: PIAF
+ ’s official event page — https://piafkitchen.com/events/sylvester-jo
+ nes-294/
+LOCATION:PIAF Kitchen + Wine + Bar\, 129 South Main Street\, Suite 130\, 
+ Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://piafkitchen.com/events/sylvester-jones-294/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-the-hit-squad-2026-12-17@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261217T200000
+SUMMARY:The Hit Squad
+DESCRIPTION:The Hit Squad at Willhoite’s Restaurant.\nEnd time not list
+ ed.\nSource: KenRan Productions event (public mirror) — https://happen
+ ingnext.com/event/the-hit-squad-live-at-willhoites-eid3a0edlwjc4
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Live music
+URL:https://happeningnext.com/event/the-hit-squad-live-at-willhoites-eid3
+ a0edlwjc4
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hop-and-sting-jacob-furr-2026-12-18@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261218T180000
+DTEND;TZID=America/Chicago:20261218T200000
+SUMMARY:Jacob Furr
+DESCRIPTION:Jacob Furr at Hop & Sting Brewing Co.\nSource: Hop & Sting’
+ s public event calendar — https://calendar.google.com/calendar/ical/40
+ eb12e8067f150ae4284675d2127ea0d6ff26231291996303b201af64c5ea84%40group.c
+ alendar.google.com/public/basic.ics\nSource: Hop & Sting’s official ta
+ proom calendar page — https://hopandsting.myshopify.com/pages/food-tru
+ ck-schedule
+LOCATION:Hop & Sting Brewing Co.\, 906 Jean Street\, Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://calendar.google.com/calendar/ical/40eb12e8067f150ae4284675d21
+ 27ea0d6ff26231291996303b201af64c5ea84%40group.calendar.google.com/public
+ /basic.ics
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-vin-lobby-willie-lain-2026-12-18@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261218T190000
+DTEND;TZID=America/Chicago:20261218T220000
+SUMMARY:Willie Lain
+DESCRIPTION:Willie Lain at Hotel Vin Lobby Lounge.\nSource: Hotel Vin’s
+  official event page — https://www.hotelvin.com/events/grapevine/willi
+ e-lain--live-in-the-living-room-13335222
+LOCATION:Hotel Vin Lobby Lounge\, 215 East Dallas Road\, Grapevine\, TX 7
+ 6051
+CATEGORIES:Live music
+URL:https://www.hotelvin.com/events/grapevine/willie-lain--live-in-the-li
+ ving-room-13335222
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:third-rail-reanimate-1988-2026-12-18@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261218T190000
+DTEND;TZID=America/Chicago:20261218T210000
+SUMMARY:Reanimate 1988 | Live in the Holly Jolly Bar
+DESCRIPTION:Reanimate 1988 | Live in the Holly Jolly Bar at Third Rail at
+  Harvest Hall.\nSource: Harvest Hall’s official event page — https:/
+ /www.harvesthall.com/events/tarrant-county/reanimate-1988--live-in-the-h
+ olly-jolly-bar
+LOCATION:Third Rail at Harvest Hall\, 815 South Main Street\, Grapevine\,
+  TX 76051
+CATEGORIES:Live music
+URL:https://www.harvesthall.com/events/tarrant-county/reanimate-1988--liv
+ e-in-the-holly-jolly-bar
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-fabien-sylvester-jones-2026-12-18@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261218T193000
+DTEND;TZID=America/Chicago:20261218T223000
+SUMMARY:Sylvester Jones
+DESCRIPTION:Sylvester Jones at Chez Fabien Bistro.\nSource: Chez Fabien
+ ’s official event page — https://chezfabienbistro.com/events/sylvest
+ er-jones-144/
+LOCATION:Chez Fabien Bistro\, 316 South Main Street\, Grapevine\, TX 7605
+ 1
+CATEGORIES:Live music
+URL:https://chezfabienbistro.com/events/sylvester-jones-144/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:piaf-marisela-2026-12-18@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261218T193000
+DTEND;TZID=America/Chicago:20261218T223000
+SUMMARY:Marisela
+DESCRIPTION:Marisela at PIAF Kitchen + Wine + Bar.\nSource: PIAF’s offi
+ cial music listings — https://piafkitchen.com/
+LOCATION:PIAF Kitchen + Wine + Bar\, 129 South Main Street\, Suite 130\, 
+ Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://piafkitchen.com/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-silent-rumor-2026-12-18@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261218T210000
+SUMMARY:Silent Rumor
+DESCRIPTION:Silent Rumor at Willhoite’s Restaurant.\nEnd time not liste
+ d.\nSource: Silent Rumor’s official calendar — https://silentrumorba
+ nd.com/epk\nSource: KenRan Productions event (public mirror) — https:/
+ /happeningnext.com/event/silent-rumor-live-at-willhoites-eid3a0edlwjf3
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Rock
+URL:https://silentrumorband.com/epk
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:bohemian-bull-the-gaberdine-saints-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T190000
+DTEND;TZID=America/Chicago:20261219T220000
+SUMMARY:The Gaberdine Saints
+DESCRIPTION:The Gaberdine Saints at Bohemian Bull Grapevine.\nSource: Boh
+ emian Bull Grapevine’s official calendar — https://www.bohemianbull.
+ com/locations/grapevine-tx.html\nSource: Grapevine Convention & Visitors
+  Bureau — https://www.grapevinetexasusa.com/event/live-music-at-the-bu
+ ll-the-gaberdine-saints/42562/
+LOCATION:Bohemian Bull Grapevine\, 1112 West Northwest Highway\, Grapevin
+ e\, TX 76051
+CATEGORIES:Live music
+URL:https://www.bohemianbull.com/locations/grapevine-tx.html
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:grape-vine-springs-rich-lloyd-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T190000
+DTEND;TZID=America/Chicago:20261219T210000
+SUMMARY:Rich Lloyd
+DESCRIPTION:Rich Lloyd at Grape Vine Springs Winery.\nSource: Winery’s 
+ official event calendar — https://www.grapevinespringswinery.com/event
+ s/2026/12/19/rich-lloyd
+LOCATION:Grape Vine Springs Winery\, 409 South Main Street\, Grapevine\, 
+ TX 76051
+CATEGORIES:Live music
+URL:https://www.grapevinespringswinery.com/events/2026/12/19/rich-lloyd
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-vin-lobby-dusty-moats-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T190000
+DTEND;TZID=America/Chicago:20261219T220000
+SUMMARY:Dusty Moats
+DESCRIPTION:Dusty Moats at Hotel Vin Lobby Lounge.\nSource: Hotel Vin’s
+  official event page — https://www.hotelvin.com/events/grapevine/dusty
+ -moats--live-in-the-living-room-13335223\nSource: Hotel Vin’s official
+  calendar — https://www.hotelvin.com/events\nSource: Hotel Vin’s eve
+ nt booking calendar — https://www.meetdaisy.co/calendars/hotel-vin-gra
+ pevine?category_ids%5B%5D=266
+LOCATION:Hotel Vin Lobby Lounge\, 215 East Dallas Road\, Grapevine\, TX 7
+ 6051
+CATEGORIES:Live music
+URL:https://www.hotelvin.com/events/grapevine/dusty-moats--live-in-the-li
+ ving-room-13335223
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:third-rail-justin-ross-and-deadwood-revival-2026-12-19@cmcnosky.githu
+ b.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T190000
+DTEND;TZID=America/Chicago:20261219T210000
+SUMMARY:Justin Ross and Deadwood Revival | Live in the Holly Jolly Bar
+DESCRIPTION:Justin Ross and Deadwood Revival | Live in the Holly Jolly Ba
+ r at Third Rail at Harvest Hall.\nSource: Harvest Hall’s official even
+ t page — https://www.harvesthall.com/events/tarrant-county/justin-ross
+ -and-deadwood-revival--live-in-the-holly-jolly-bar
+LOCATION:Third Rail at Harvest Hall\, 815 South Main Street\, Grapevine\,
+  TX 76051
+CATEGORIES:Live music
+URL:https://www.harvesthall.com/events/tarrant-county/justin-ross-and-dea
+ dwood-revival--live-in-the-holly-jolly-bar
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ajs-on-main-willie-lain-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T193000
+SUMMARY:Willie Lain
+DESCRIPTION:Willie Lain at AJ’s on Main.\nEnd time not listed.\nSource:
+  Willie Lain’s Bandsintown event — https://www.bandsintown.com/e/109
+ 216355-willie-lain-at-aj%27s-on-main?came_from=253
+LOCATION:AJ’s on Main\, 651 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://www.bandsintown.com/e/109216355-willie-lain-at-aj%27s-on-main
+ ?came_from=253
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chez-fabien-sylvester-jones-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T193000
+DTEND;TZID=America/Chicago:20261219T223000
+SUMMARY:Sylvester Jones
+DESCRIPTION:Sylvester Jones at Chez Fabien Bistro.\nSource: Chez Fabien
+ ’s official event page — https://chezfabienbistro.com/events/sylvest
+ er-jones-145/
+LOCATION:Chez Fabien Bistro\, 316 South Main Street\, Grapevine\, TX 7605
+ 1
+CATEGORIES:Live music
+URL:https://chezfabienbistro.com/events/sylvester-jones-145/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:piaf-aautumn-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T193000
+DTEND;TZID=America/Chicago:20261219T223000
+SUMMARY:Aautumn
+DESCRIPTION:Aautumn at PIAF Kitchen + Wine + Bar.\nSource: PIAF’s offic
+ ial music listings — https://piafkitchen.com/
+LOCATION:PIAF Kitchen + Wine + Bar\, 129 South Main Street\, Suite 130\, 
+ Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://piafkitchen.com/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:airport-cities-vfw-tijuana-yacht-club-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T210000
+SUMMARY:Tijuana Yacht Club
+DESCRIPTION:Tijuana Yacht Club at Airport Cities VFW Post 10454.\nEnd tim
+ e not listed.\nSource: Tijuana Yacht Club’s Bandsintown event — http
+ s://www.bandsintown.com/e/109179432-tijuana-yacht-club-at-vfw-post-10454
+ \nSource: Tijuana Yacht Club’s event post (public mirror) — https://
+ happeningnext.com/event/grapevine-live-yacht-rock-vfw-tijuana-yacht-club
+ -eid3a0ebrg7n3
+LOCATION:Airport Cities VFW Post 10454\, 221 North Main Street\, Grapevin
+ e\, TX 76051
+CATEGORIES:Yacht rock
+URL:https://www.bandsintown.com/e/109179432-tijuana-yacht-club-at-vfw-pos
+ t-10454
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:tolberts-ashmore-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T210000
+SUMMARY:Ashmore
+DESCRIPTION:Ashmore at Tolbert’s Restaurant & Chili Parlor.\nEnd time n
+ ot listed.\nSource: Ashmore’s official show calendar — https://ashmo
+ rerocks.com/shows\nSource: Ashmore’s public calendar feed — https://
+ calendar.google.com/calendar/ical/cheesepat%40gmail.com/public/basic.ics
+LOCATION:Tolbert’s Restaurant & Chili Parlor\, 423 South Main Street\, 
+ Grapevine\, TX 76051
+CATEGORIES:Rock
+URL:https://ashmorerocks.com/shows
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:willhoites-sleigher-2026-12-19@cmcnosky.github.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261219T210000
+SUMMARY:SLEIGHER
+DESCRIPTION:SLEIGHER at Willhoite’s Restaurant.\nEnd time not listed.\n
+ Source: KenRan Productions event (public mirror) — https://happeningne
+ xt.com/event/sleigher-live-at-willhoites-eid3a0edlwj68
+LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
+ X 76051
+CATEGORIES:Holiday rock
+URL:https://happeningnext.com/event/sleigher-live-at-willhoites-eid3a0edl
+ wj68
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hop-and-sting-hop-and-strings-bluegrass-jam-2026-12-20@cmcnosky.githu
+ b.io
+DTSTAMP:20261208T221101Z
+SEQUENCE:4
+DTSTART;TZID=America/Chicago:20261220T120000
+DTEND;TZID=America/Chicago:20261220T150000
+SUMMARY:Hop and Strings Bluegrass Jam
+DESCRIPTION:Hop and Strings Bluegrass Jam at Hop & Sting Brewing Co.\nSou
+ rce: Hop & Sting’s public event calendar — https://calendar.google.c
+ om/calendar/ical/40eb12e8067f150ae4284675d2127ea0d6ff26231291996303b201a
+ f64c5ea84%40group.calendar.google.com/public/basic.ics\nSource: Hop & St
+ ing’s official taproom calendar page — https://hopandsting.myshopify
+ .com/pages/food-truck-schedule
+LOCATION:Hop & Sting Brewing Co.\, 906 Jean Street\, Grapevine\, TX 76051
+CATEGORIES:Bluegrass jam
+URL:https://calendar.google.com/calendar/ical/40eb12e8067f150ae4284675d21
+ 27ea0d6ff26231291996303b201af64c5ea84%40group.calendar.google.com/public
+ /basic.ics
 TRANSP:OPAQUE
 END:VEVENT
 END:VCALENDAR

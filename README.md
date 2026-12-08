@@ -19,3 +19,12 @@ Saving a form stages an unpublished change in that browser tab. Record badges di
 - `app.js` contains visitor routes and the contact-message forms. The visitor chooses where to send a prepared message.
 - `listing-photos.js` associates the standard performer and venue photographs with their public source, credit, description and local files under `assets/photos/`.
 - `assets/` also contains artwork, fonts and their license files.
+
+### Weekly workflow
+
+- **Import shows** accepts a typed list, CSV or TSV, starting with date, time, venue and artist. Use Grapevine local time, an exact venue name, and a source link when possible. The review shows new, changed and skipped rows. Re-importing the same list does not duplicate rows, and an import never reinstates a cancellation.
+- **Submission inbox** receives venue and band updates. A band request can include a bio, music and site links, and a credited photo. Check the official link, preview any uploaded photo privately, and stage the profile. Submitted material stays private until the owner explicitly publishes; mark completed requests separately.
+- **Publish changes** applies approved content to the live site. It does not change the site's design. **Published history** restores old content as a new revision and preserves shows already in the archive. Cancellation is separate from deletion; the show remains accessible at the same link and calendar subscriptions receive a cancellation status.
+- **Tonight** shows confirmed listings by Grapevine date. If there is no confirmed listing, the site says so and, when available, shows the next listed date. Past shows remain separately filterable at `#shows-archive`.
+- The photo gallery reuses credited GRL images and links to original coverage. Prefer original, permission-cleared files, accurately credit the photographer, and distinguish previously recorded footage from current events.
+- The published lineup caption is a copy-and-paste social aid; no external accounts are connected for automatic posts. Online checkout is not enabled.

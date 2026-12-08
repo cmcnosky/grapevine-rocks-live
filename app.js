@@ -161,20 +161,9 @@
       new Date(value + "T12:00:00"),
     );
   function editionLabel() {
-    const dates = window.GRLGuide
-      .getShows()
-      .map((show) => show.date)
-      .filter((date) => /^\d{4}-\d{2}-\d{2}$/.test(date))
-      .sort();
-    const today = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "America/Chicago",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).formatToParts(new Date());
-    const datePart = (type) => today.find((item) => item.type === type).value;
-    const todayLocal = [datePart("year"), datePart("month"), datePart("day")].join("-");
-    if (!dates.length || dates.at(-1) < todayLocal) return "Grapevine, Texas";
+    const schedule = window.GRLGuide.homeSchedule();
+    const dates = [...schedule.tonight, ...schedule.next].map(show => show.date).sort();
+    if (!dates.length) return "Grapevine, Texas";
     const first = dates[0],
       last = dates.at(-1),
       firstYear = first.slice(0, 4),
@@ -256,16 +245,18 @@
       )
       .join("");
   function home() {
+    const schedule = window.GRLGuide.homeSchedule();
     return (
+      window.GRLGuide.tonightView(schedule) +
       '<section class="hero pick-hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow edition">' +
       esc(editionLabel()) +
       '</p><h1>Live Music<br><span>in Grapevine</span></h1><p>Shows, venues, and local bands in Grapevine, Texas.</p><div class="hero-actions">' +
-      button("Explore the music guide", "#guide") +
+      button("Browse the music guide", "#guide") +
       '<a class="text-link" href="#tv">Explore GRL TV</a><a class="text-link hero-merch-link" href="shop/">Explore GRL Merch</a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt="Illustrated guitarist under pink and orange stage lights"></figure></div></section>' +
       '<div class="music-strip"><ul class="wrap" aria-label="Music covered"><li>Rock</li><li>Country</li><li>Blues</li><li>Americana</li><li>Pop</li></ul></div>' +
-      '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Shows</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
-      window.GRLGuide.homeRows() +
-      '</div><p class="home-original">Read the original <a href="https://www.instagram.com/p/Df6zjpSFMKI/">GRL weekend guide on Instagram</a> or explore <a href="#events">community events</a>.</p></div></section>' +
+      '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Next shows</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
+      window.GRLGuide.homeRows(schedule) +
+      '</div><p class="home-original"><a href="#venues">Venue schedules</a> · <a href="#shows-archive">Past shows</a> · <a href="#events">Community events</a> · <a href="photos/">GRL in photos</a></p></div></section>' +
       '<section class="home-merch" aria-labelledby="home-merch-title"><div class="wrap home-merch-in"><div class="home-merch-copy"><p class="kicker">Grapevine Rocks Live</p><h2 class="display" id="home-merch-title">Merch</h2><a class="btn ink" href="shop/">Shop GRL merch <span aria-hidden="true">→</span></a></div><figure class="home-merch-art" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px"><img src="assets/stage-product/after-dark-womens--black.webp" width="864" height="700" loading="lazy" decoding="async" alt="Black Grapevine Rocks Live shirt with a guitar-pick graphic"><img src="assets/stage-product/after-dark-mens--new-navy.webp" width="864" height="700" loading="lazy" decoding="async" alt="Navy Grapevine Rocks Live shirt with an electric guitar graphic"></figure></div></section>' +
       '<section class="band tv-band"><div class="wrap"><div class="top-line"><div><p class="kicker">Original programming</p><h2 class="display">GRL TV</h2></div><a class="text-link" href="#tv">Browse all series</a></div><div class="card-grid">' +
       visibleSeries().slice(0, 3).map(card).join("") +
@@ -534,7 +525,20 @@
       '<section class="composer-output" aria-labelledby="inquiry-draft-title" hidden><h2 class="box-title" id="inquiry-draft-title">Your message</h2><p>Copy this note, then open Instagram or Facebook to send it to GRL.</p><textarea id="inquiry-draft" readonly rows="10" aria-label="Prepared partnership inquiry"></textarea><div class="contact-actions"><button class="btn ink copy-message" id="copy-inquiry" type="button">Copy message</button></div><p class="composer-status" id="inquiry-status" role="status" aria-live="polite"></p></section></aside></div></div>'
     );
   }
+  function submissionURL(configured) {
+    try {
+      const target = new URL(configured);
+      const catalog = new URL(window.GRL_CATALOG_URL);
+      return target.protocol === "https:" && target.origin === catalog.origin && !target.username && !target.password
+        ? target.href : "";
+    } catch (_) { return ""; }
+  }
+  const showSubmissionURL = () => submissionURL(window.GRLVenueSubmissionURL);
+  const bandSubmissionURL = () => submissionURL(window.GRLBandSubmissionURL);
+  const maxBandPhotoBytes = 300 * 1024;
+
   function submitShow() {
+    const directIntake = Boolean(showSubmissionURL());
     return (
       header(
         "Music guide",
@@ -542,12 +546,153 @@
         "Send us the artist, venue and set time.",
         "rose",
       ) +
-      '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews submissions and chooses what appears in the guide. Check every detail and include an official event, venue or artist link when one is available.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time<input id="show-time" name="time" type="time" required></label></div><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="900" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">Prepare submission</button></form></div><aside class="contact-panel" aria-labelledby="show-contact-title"><h2 class="box-title" id="show-contact-title">Contact GRL</h2><p>Already have a show poster or complete listing? Send it directly to GRL.</p>' +
+      '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews submissions and chooses what appears in the guide. Check every detail and include an official event, venue or artist link when one is available.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="900" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
+      '</button>' + (directIntake ? '<button type="button" class="grl-text-button" id="show-message-fallback">Prepare a direct message instead</button><p id="show-intake-status" role="status" aria-live="polite"></p>' : '') +
+      '</form></div><aside class="contact-panel" aria-labelledby="show-contact-title"><h2 class="box-title" id="show-contact-title">Contact GRL</h2><p>Already have a show poster or complete listing? Send it directly to GRL.</p>' +
       contactDestinations() +
       '<section class="composer-output" aria-labelledby="show-draft-title" hidden><h2 class="box-title" id="show-draft-title">Your submission message</h2><p>Copy the event outline, then open Instagram or Facebook to send it to GRL.</p><textarea id="show-draft" readonly rows="12" aria-label="Prepared show submission"></textarea><div class="contact-actions"><button class="btn ink copy-message" id="copy-show" type="button">Copy show details</button></div><p class="composer-status" id="show-status" role="status" aria-live="polite"></p></section></aside></div></div>'
     );
   }
-  function bindComposer(formId, draftId, statusId, copyId, makeDraft) {
+  function bandSubmission(id) {
+    const endpoint = bandSubmissionURL();
+    let artist = "";
+    try { artist = decodeURIComponent(id || "").trim().slice(0, 140); } catch (_) {}
+    return (
+      header("Music guide", "Update a band profile", "Send Jaime the photo, links and bio you’d like GRL to use.", "rose") +
+      '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a>' +
+      '<div class="content-form contact-composer grl-band-form"><div>' +
+      (endpoint ? '<p class="notice" id="band-form-note">Jaime reviews every submission. Nothing goes live automatically.</p>' +
+        '<form id="band-submit-form" aria-describedby="band-form-note">' +
+        '<label for="band-artist">Artist or band name</label><input id="band-artist" name="artist" type="text" required maxlength="140" value="' + esc(artist) + '">' +
+        '<label for="band-official">Official band link</label><input id="band-official" name="officialUrl" type="url" required maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-official-help"><p id="band-official-help" class="grl-band-help">Your website, official artist page or public band account.</p>' +
+        '<label for="band-bio">Short bio <span>(optional)</span></label><textarea id="band-bio" name="bio" maxlength="900" rows="4"></textarea>' +
+        '<label for="band-listen">Listen link <span>(optional)</span></label><input id="band-listen" name="listenUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
+        '<label for="band-site">Website link <span>(optional)</span></label><input id="band-site" name="siteUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
+        '<fieldset class="grl-band-photo-fields"><legend>Band photo <span>(optional)</span></legend>' +
+        '<p id="band-photo-rules" class="grl-band-help">Use a photo you’re allowed to share. Choose one image or give a link, not both.</p>' +
+        '<label for="band-photo-url">Direct image link</label><input id="band-photo-url" name="photoUrl" type="url" maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-photo-rules">' +
+        '<label for="band-photo-file">Or upload an image</label><input id="band-photo-file" name="photoUpload" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="band-photo-limit"><p id="band-photo-limit" class="grl-band-help">JPG, PNG or WebP. Maximum 300 KB.</p>' +
+        '<label for="band-photo-alt">Brief image description</label><input id="band-photo-alt" name="photoAlt" type="text" maxlength="180" placeholder="For visitors who can’t see the image">' +
+        '<label for="band-photo-credit">Photo credit</label><input id="band-photo-credit" name="photoCredit" type="text" maxlength="120" placeholder="Photographer or rights holder"><label class="choice grl-band-photo-permission"><input name="photoPermission" type="checkbox"> <span>I own this photo or have permission for GRL to publish it.</span></label></fieldset>' +
+        '<button class="btn" type="submit">Send for review</button><p class="composer-status" id="band-submit-status" role="status" aria-live="polite"></p></form>'
+        : '<p class="notice">Online submissions are unavailable. Send your band name, bio, links and a photo you’re allowed to share to GRL directly.</p>') +
+      '</div><aside class="contact-panel" aria-labelledby="band-contact-title"><h2 id="band-contact-title" class="box-title">Contact GRL</h2><p>Reach GRL directly about your band profile or an existing submission.</p>' +
+      contactDestinations() + '</aside></div></div>'
+    );
+  }
+
+  async function bandPhotoPayload(file) {
+    if (file.size > maxBandPhotoBytes) throw new Error("Choose an image no larger than 300 KB.");
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+    const png = [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a].every((byte, i) => bytes[i] === byte);
+    const webp = [0x52,0x49,0x46,0x46,0x57,0x45,0x42,0x50]
+      .every((byte, i) => bytes[i + (i >= 4 ? 4 : 0)] === byte);
+    const mime = jpeg ? "image/jpeg" : png ? "image/png" : webp ? "image/webp" : "";
+    if (!mime || (file.type && file.type.toLowerCase() !== mime)) throw new Error("Choose a JPG, PNG or WebP image.");
+    let binary = "";
+    for (let cursor = 0; cursor < bytes.length; cursor += 0x8000)
+      binary += String.fromCharCode(...bytes.subarray(cursor, cursor + 0x8000));
+    return { mime, base64: btoa(binary) };
+  }
+
+  function bindBandSubmission() {
+    const endpoint = bandSubmissionURL();
+    const form = document.getElementById("band-submit-form");
+    if (!endpoint || !form) return;
+    const submit = form.querySelector('button[type="submit"]');
+    const status = document.getElementById("band-submit-status");
+    const photoFile = form.elements.photoUpload;
+    const permission = form.elements.photoPermission;
+    const value = (data, key) => String(data.get(key) || "").trim();
+    const fields = ["artist", "officialUrl", "bio", "listenUrl", "siteUrl", "photoUrl", "photoAlt", "photoCredit"];
+    const links = ["officialUrl", "listenUrl", "siteUrl", "photoUrl"];
+    let pending = false;
+    let sent = false;
+    function resetValidation() {
+      [...fields.map(key => form.elements[key]), photoFile, permission].forEach(field => field.setCustomValidity(""));
+      if (sent) {
+        sent = false;
+        submit.disabled = false;
+        status.textContent = "";
+      }
+    }
+    form.addEventListener("input", resetValidation);
+    form.addEventListener("change", resetValidation);
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (pending || sent) return;
+      const data = new FormData(form);
+      const payload = Object.fromEntries(fields.map(key => [key, value(data, key)]));
+      const file = photoFile.files?.[0];
+      if (!payload.artist) form.elements.artist.setCustomValidity("Enter an artist or band name.");
+      for (const key of links) {
+        if (!payload[key]) continue;
+        try {
+          const url = new URL(payload[key]);
+          if (url.username || url.password || !(key === "photoUrl" ? url.protocol === "https:" : /^https?:$/.test(url.protocol))) throw new Error();
+        } catch (_) {
+          form.elements[key].setCustomValidity(key === "photoUrl" ? "Use a direct https:// image link." : "Use a full web link beginning with https://.");
+        }
+      }
+      if (file && payload.photoUrl) photoFile.setCustomValidity("Upload a photo or enter an image link, not both.");
+      if (file && !file.size) photoFile.setCustomValidity("Choose an image file that isn’t empty.");
+      if (file && file.size > maxBandPhotoBytes) photoFile.setCustomValidity("Choose an image no larger than 300 KB.");
+      if (file || payload.photoUrl) {
+        if (!payload.photoAlt) form.elements.photoAlt.setCustomValidity("Add a brief image description.");
+        if (!payload.photoCredit) form.elements.photoCredit.setCustomValidity("Enter the photographer or rights holder.");
+        if (!permission.checked) permission.setCustomValidity("Confirm you have permission to publish this photo.");
+        else payload.photoPermission = true;
+      }
+      if (!form.reportValidity()) return;
+      if (!file && !fields.slice(2).some(key => payload[key])) {
+        status.textContent = "Add at least one profile update, such as a bio, link or photo.";
+        return;
+      }
+      pending = true;
+      submit.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      const lock = fields.map(key => form.elements[key]).concat(photoFile, permission);
+      lock.forEach(input => { input.disabled = true; });
+      status.textContent = "Sending your profile to Jaime…";
+      try {
+        if (file) {
+          try {
+            payload.photoUpload = await bandPhotoPayload(file);
+          } catch (error) {
+            status.textContent = error.message;
+            return;
+          }
+        }
+        const response = await fetch(endpoint, {
+          method: "POST",
+          credentials: "omit",
+          redirect: "error",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+          ...(typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(15000) } : {}),
+        });
+        if (response.status !== 201) {
+          status.textContent = response.status === 429 ? "Too many attempts. Try again later or contact GRL directly."
+            : "Couldn’t confirm receipt. Your details are still here. Try again or contact GRL directly.";
+          return;
+        }
+        const confirmation = await response.json();
+        if (typeof confirmation?.id !== "string" || !confirmation.id.trim()) throw new Error("Missing confirmation");
+        sent = true;
+        status.textContent = "Received for review. Jaime must approve your update before anything appears on GRL.";
+      } catch (_) {
+        status.textContent = "Couldn’t confirm receipt. Your details are still here. Try again or contact GRL directly.";
+      } finally {
+        pending = false;
+        submit.disabled = sent;
+        lock.forEach(input => { input.disabled = false; });
+        form.removeAttribute("aria-busy");
+      }
+    });
+  }
+
+  function bindComposer(formId, draftId, statusId, copyId, makeDraft, options = {}) {
     const form = document.getElementById(formId);
     if (!form) return;
     const draft = document.getElementById(draftId),
@@ -562,6 +707,7 @@
         if (!String(field.value).trim())
           field.setCustomValidity("Please complete this field.");
       }
+      options.validate?.(form);
       return form.reportValidity();
     };
     const invalidate = (event) => {
@@ -575,8 +721,7 @@
     };
     for (const eventName of ["input", "change"])
       form.addEventListener(eventName, invalidate);
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+    function prepare() {
       if (!valid()) return;
       draft.value = makeDraft(new FormData(form));
       preparedState = state();
@@ -585,7 +730,45 @@
       draft.select();
       status.textContent =
         "Your message is ready. Copy it, then choose a GRL message route.";
-    });
+    }
+    if (options.submit) {
+      const intakeStatus = document.getElementById("show-intake-status");
+      const submit = form.querySelector('button[type="submit"]');
+      let submittedState = "";
+      let pending = false;
+      form.addEventListener("input", () => {
+        if (!pending && submittedState && submittedState !== state()) {
+          submit.disabled = false;
+          intakeStatus.textContent = "";
+        }
+      });
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (pending || !valid() || state() === submittedState) return;
+        const snapshot = state();
+        pending = true;
+        submit.disabled = true;
+        form.setAttribute("aria-busy", "true");
+        intakeStatus.textContent = "Sending your show for review…";
+        try {
+          await options.submit(new FormData(form));
+          submittedState = snapshot;
+          intakeStatus.textContent = "Received. GRL will review it before it appears in the guide.";
+        } catch (_) {
+          intakeStatus.textContent = "Couldn’t confirm receipt. Try again or prepare a direct message instead.";
+        } finally {
+          pending = false;
+          submit.disabled = Boolean(submittedState && state() === submittedState);
+          form.removeAttribute("aria-busy");
+        }
+      });
+      document.getElementById("show-message-fallback").addEventListener("click", prepare);
+    } else {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        prepare();
+      });
+    }
     copy.addEventListener("click", async () => {
       if (!valid() || !preparedState || preparedState !== state()) {
         invalidate();
@@ -631,39 +814,74 @@
     );
   }
   function bindShowSubmission() {
+    if (!document.getElementById("show-submit-form")) return;
+    const endpoint = showSubmissionURL();
+    const value = (data, key) => String(data.get(key) || "").trim();
+    const eventTime = (raw) => {
+      const [hours, minutes] = raw.split(":").map(Number);
+      return new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" })
+        .format(new Date(2000, 0, 1, hours, minutes));
+    };
     bindComposer(
       "show-submit-form",
       "show-draft",
       "show-status",
       "copy-show",
       (data) => {
-        const value = (key) => String(data.get(key) || "").trim(),
-          source = value("source"),
-          notes = value("notes"),
-          date = displayDate(value("date"), {
+        const source = value(data, "source"),
+          notes = value(data, "notes"),
+          endTime = value(data, "endTime"),
+          date = displayDate(value(data, "date"), {
             weekday: "long",
             month: "long",
             day: "numeric",
             year: "numeric",
-          }),
-          [hours, minutes] = value("time").split(":").map(Number),
-          time = new Intl.DateTimeFormat("en-US", {
-            hour: "numeric",
-            minute: "2-digit",
-          }).format(new Date(2000, 0, 1, hours, minutes));
+          });
         return [
           "Hi Grapevine Rocks Live,",
           "",
           "I’d like to submit this show for the music guide.",
-          "Artist or event: " + value("artist"),
-          "Venue: " + value("venue"),
+          "Artist or event: " + value(data, "artist"),
+          "Venue: " + value(data, "venue"),
           "Date: " + date,
-          "Start time: " + time,
+          "Start time: " + eventTime(value(data, "time")) + " Central",
+          ...(endTime ? ["End time: " + eventTime(endTime) + " Central"] : []),
           ...(source ? ["Official link: " + source] : []),
           ...(notes ? ["Details: " + notes] : []),
           "",
           "Thanks for reviewing it.",
         ].join("\n");
+      },
+      {
+        validate: form => {
+          const input = form.elements.source;
+          const text = input.value.trim();
+          let valid = !text;
+          if (text) {
+            try { valid = /^https?:$/.test(new URL(text).protocol); } catch (_) {}
+          }
+          input.setCustomValidity(valid ? "" : "Use an https:// or http:// link.");
+        },
+        submit: endpoint ? async data => {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            credentials: "omit",
+            redirect: "error",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              venueName: value(data, "venue"),
+              artist: value(data, "artist"),
+              date: value(data, "date"),
+              time: value(data, "time"),
+              endTime: value(data, "endTime"),
+              sourceURL: value(data, "source"),
+              notes: value(data, "notes"),
+            }),
+            ...(typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(12000) } : {}),
+          });
+          if (response.status !== 201 || !(await response.json())?.id)
+            throw new Error("The submission could not be confirmed.");
+        } : null,
       },
     );
   }
@@ -733,6 +951,7 @@
     partners,
     inquiry,
     submit: submitShow,
+    "submit-band": bandSubmission,
     updates,
     about,
   };
@@ -775,9 +994,14 @@
         location.pathname + location.search + "#" + legacyRoute,
       );
     }
-    if (!/^[\w-]+$/.test(id) && id) id = "";
+    if (route === "artist" || route === "submit-band") {
+      try { if (decodeURIComponent(id).length > 140) id = ""; } catch (_) { id = ""; }
+    } else if (!/^[\w-]+$/.test(id) && id) id = "";
     const families = {
         show: "guide",
+        artist: "guide",
+        "submit-band": "guide",
+        "shows-archive": "guide",
         venue: "venues",
         series: "tv",
         archive: "tv",
@@ -795,6 +1019,7 @@
         : missing();
       bindInquiry();
       bindShowSubmission();
+      bindBandSubmission();
       bindReaders();
       window.GRLArchive.bind();
     } else {
@@ -820,6 +1045,7 @@
     if (e.persisted) render();
   });
   window.addEventListener("grl:catalog-ready", () => {
+    if (location.hash === "#submit-band" || location.hash.startsWith("#submit-band/")) return;
     const active = document.activeElement;
     const control =
       active &&

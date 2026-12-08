@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 4,
   "edition": {
-    "startDate": "2026-11-20",
-    "endDate": "2026-11-26",
-    "label": "November 20–26, 2026",
-    "sourceCheckedDate": "2026-11-20"
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-20",
+    "label": "December 8–20, 2026",
+    "sourceCheckedDate": "2026-12-08"
   },
   "venues": [
     {
@@ -947,6 +947,1077 @@
       "venueId": "chez-fabien",
       "date": "2026-11-26",
       "time": "19:30"
+    },
+    {
+      "id": "tolberts-zoe-cimino-band-2026-12-08",
+      "title": "Zoe Cimino Band",
+      "artist": "Zoe Cimino Band",
+      "venueId": "tolberts",
+      "date": "2026-12-08",
+      "time": "19:30",
+      "endTime": "21:45",
+      "genres": "Classic rock, blues and soul",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "listenUrl": "https://www.youtube.com/watch?v=AGWClePuLWE",
+      "mediaLinks": [
+        {
+          "label": "Watch Zoe’s band at Tolbert’s",
+          "url": "https://www.youtube.com/watch?v=AGWClePuLWE"
+        }
+      ]
+    },
+    {
+      "id": "rock-and-brews-josh-flores-2026-12-09",
+      "title": "Josh Flores",
+      "artist": "Josh Flores",
+      "venueId": "rock-and-brews",
+      "date": "2026-12-09",
+      "time": "18:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Rock & Brews Grapevine’s official music flyer",
+      "sources": [
+        {
+          "label": "Rock & Brews Grapevine’s official music flyer",
+          "url": "https://www.rockandbrews.com/grapevine-promotions"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-shaken-not-stirred-2026-12-09",
+      "title": "Shaken Not Stirred",
+      "artist": "Shaken Not Stirred",
+      "venueId": "tolberts",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "endTime": "22:45",
+      "genres": "James Bond tribute / jazz",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "willhoites-hudsy-2026-12-09",
+      "title": "Hudsy",
+      "artist": "Hudsy",
+      "venueId": "willhoites",
+      "date": "2026-12-09",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hudsy’s Bandsintown listing",
+      "sources": [
+        {
+          "label": "Hudsy’s Bandsintown listing",
+          "url": "https://www.bandsintown.com/e/109109728-hudsy-at-willhoite%27s"
+        },
+        {
+          "label": "KenRan Productions event (public mirror)",
+          "url": "https://happeningnext.com/event/hudsy-live-at-willhoites-eid3a0edlwjkx"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "chez-fabien-michael-mazey-2026-12-10",
+      "title": "Michael Mazey",
+      "artist": "Michael Mazey",
+      "venueId": "chez-fabien",
+      "date": "2026-12-10",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Chez Fabien’s official music listings",
+      "sources": [
+        {
+          "label": "Chez Fabien’s official music listings",
+          "url": "https://chezfabienbistro.com/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "piaf-sylvester-jones-2026-12-10",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "venueId": "piaf",
+      "date": "2026-12-10",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "PIAF’s official music listings",
+      "sources": [
+        {
+          "label": "PIAF’s official music listings",
+          "url": "https://piafkitchen.com/"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "listenUrl": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/",
+      "mediaLinks": [
+        {
+          "label": "Watch Sylvester Jones Jr. at PIAF",
+          "url": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/"
+        }
+      ]
+    },
+    {
+      "id": "tolberts-rumble-kings-2026-12-10",
+      "title": "Rumble Kings",
+      "artist": "Rumble Kings",
+      "venueId": "tolberts",
+      "date": "2026-12-10",
+      "time": "20:00",
+      "endTime": "22:45",
+      "genres": "Rock & roll",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "hop-and-sting-green-lincoln-2026-12-11",
+      "title": "Green Lincoln",
+      "artist": "Green Lincoln",
+      "venueId": "hop-and-sting",
+      "date": "2026-12-11",
+      "time": "18:00",
+      "endTime": "20:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hop & Sting’s public event calendar",
+      "sources": [
+        {
+          "label": "Hop & Sting’s public event calendar",
+          "url": "https://calendar.google.com/calendar/ical/40eb12e8067f150ae4284675d2127ea0d6ff26231291996303b201af64c5ea84%40group.calendar.google.com/public/basic.ics"
+        },
+        {
+          "label": "Hop & Sting’s official taproom calendar page",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "hotel-vin-lobby-corey-breedlove-2026-12-11",
+      "title": "Corey Breedlove | Live in the Living Room",
+      "artist": "Corey Breedlove",
+      "venueId": "hotel-vin-lobby",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hotel Vin’s official event page",
+      "sources": [
+        {
+          "label": "Hotel Vin’s official event page",
+          "url": "https://www.hotelvin.com/events/grapevine/corey-breedlove--live-in-the-living-room-13335219"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "chez-fabien-ford-nelson-2026-12-11",
+      "title": "Ford Nelson",
+      "artist": "Ford Nelson",
+      "venueId": "chez-fabien",
+      "date": "2026-12-11",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Chez Fabien’s official event page",
+      "sources": [
+        {
+          "label": "Chez Fabien’s official event page",
+          "url": "https://chezfabienbistro.com/events/ford-nelson-154/"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "listenUrl": "https://www.instagram.com/grapevinerockslive/reel/Ddc_8OWtflX/",
+      "mediaLinks": [
+        {
+          "label": "Watch Ford Nelson at Chez Fabien",
+          "url": "https://www.instagram.com/grapevinerockslive/reel/Ddc_8OWtflX/"
+        }
+      ]
+    },
+    {
+      "id": "piaf-michael-mazey-2026-12-11",
+      "title": "Michael Mazey",
+      "artist": "Michael Mazey",
+      "venueId": "piaf",
+      "date": "2026-12-11",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "PIAF’s official event page",
+      "sources": [
+        {
+          "label": "PIAF’s official event page",
+          "url": "https://piafkitchen.com/events/michael/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-fossil-rock-2026-12-11",
+      "title": "Fossil Rock",
+      "artist": "Fossil Rock",
+      "venueId": "tolberts",
+      "date": "2026-12-11",
+      "time": "21:00",
+      "endTime": "23:59",
+      "genres": "Classic rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "willhoites-triple-lindy-2026-12-11",
+      "title": "Triple Lindy",
+      "artist": "Triple Lindy",
+      "venueId": "willhoites",
+      "date": "2026-12-11",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "No cover (venue policy)",
+      "summary": "",
+      "sourceStatus": "Triple Lindy’s official tour date",
+      "sources": [
+        {
+          "label": "Triple Lindy’s official tour date",
+          "url": "https://3xlindy.com/event/6438646/751810639/triple-lindy-willhoite-s"
+        },
+        {
+          "label": "Willhoite’s entertainment calendar",
+          "url": "https://www.willhoites.com/entertainment-calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "bohemian-bull-the-monkey-love-band-2026-12-12",
+      "title": "The Monkey Love Band",
+      "artist": "The Monkey Love Band",
+      "venueId": "bohemian-bull",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Bohemian Bull Grapevine’s official calendar",
+      "sources": [
+        {
+          "label": "Bohemian Bull Grapevine’s official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html"
+        },
+        {
+          "label": "Grapevine Convention & Visitors Bureau",
+          "url": "https://www.grapevinetexasusa.com/event/live-music-at-the-bull-the-monkey-love-band/42561/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "grape-vine-springs-devin-leigh-2026-12-12",
+      "title": "Devin Leigh",
+      "artist": "Devin Leigh",
+      "venueId": "grape-vine-springs",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Winery’s official event calendar",
+      "sources": [
+        {
+          "label": "Winery’s official event calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2026/12/12/devin-leigh"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "hotel-vin-lobby-matt-brooks-2026-12-12",
+      "title": "Matt Brooks | Live in the Living Room",
+      "artist": "Matt Brooks",
+      "venueId": "hotel-vin-lobby",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hotel Vin’s official event page",
+      "sources": [
+        {
+          "label": "Hotel Vin’s official event page",
+          "url": "https://www.hotelvin.com/events/grapevine/matt-brooks--live-in-the-living-room"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "third-rail-graceland-ninjaz-2026-12-12",
+      "title": "Graceland Ninjaz | Live in the Holly Jolly Bar",
+      "artist": "Graceland Ninjaz",
+      "venueId": "third-rail",
+      "date": "2026-12-12",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Ticket options on event page",
+      "summary": "",
+      "sourceStatus": "Harvest Hall’s event listing",
+      "sources": [
+        {
+          "label": "Harvest Hall’s event listing",
+          "url": "https://www.eventbrite.com/e/graceland-ninjaz-live-in-the-holly-jolly-bar-tickets-2005309364290"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "mediaLinks": [
+        {
+          "label": "Graceland Ninjaz photos and videos",
+          "url": "https://www.gracelandninjaz.com/media"
+        }
+      ]
+    },
+    {
+      "id": "chez-fabien-george-miadis-2026-12-12",
+      "title": "George Miadis",
+      "artist": "George Miadis",
+      "venueId": "chez-fabien",
+      "date": "2026-12-12",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Chez Fabien’s official event page",
+      "sources": [
+        {
+          "label": "Chez Fabien’s official event page",
+          "url": "https://chezfabienbistro.com/events/george-miadis-14/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "grapevine-elks-red-solo-cup-tx-2026-12-12",
+      "title": "Red Solo Cup Tx.",
+      "artist": "Red Solo Cup Tx.",
+      "venueId": "grapevine-elks",
+      "date": "2026-12-12",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Country tribute",
+      "cover": "Ticketed",
+      "summary": "Toby Keith tribute at the Country Christmas Concert & Carols; 7:30 p.m. is the headliner’s listed time.",
+      "sourceStatus": "Grapevine Elks and the artist’s event listing",
+      "sources": [
+        {
+          "label": "Grapevine Elks calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf#page=2"
+        },
+        {
+          "label": "Red Solo Cup Tx.’s Bandsintown event",
+          "url": "https://www.bandsintown.com/e/109242272-red-solo-cup-tx.-a-tribute-to-toby-keith-at-elks-lodge-grapevine?came_from=257"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-incognito-2026-12-12",
+      "title": "Incognito",
+      "artist": "Incognito",
+      "venueId": "tolberts",
+      "date": "2026-12-12",
+      "time": "21:00",
+      "endTime": "23:59",
+      "genres": "Variety",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "willhoites-one-last-remedy-2026-12-12",
+      "title": "One Last Remedy",
+      "artist": "One Last Remedy",
+      "venueId": "willhoites",
+      "date": "2026-12-12",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "KenRan Productions event (public mirror)",
+      "sources": [
+        {
+          "label": "KenRan Productions event (public mirror)",
+          "url": "https://happeningnext.com/event/one-last-remedy-live-at-willhoites-eid3a0edlwj0c"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-honkytwang-clara-mitchell-on-fiddle-2026-12-13",
+      "title": "Honkytwang + Clara Mitchell on Fiddle",
+      "artist": "Honkytwang + Clara Mitchell on Fiddle",
+      "venueId": "tolberts",
+      "date": "2026-12-13",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Honky tonk and country",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "willhoites-hudsy-2026-12-13",
+      "title": "Hudsy",
+      "artist": "Hudsy",
+      "venueId": "willhoites",
+      "date": "2026-12-13",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hudsy’s Bandsintown listing",
+      "sources": [
+        {
+          "label": "Hudsy’s Bandsintown listing",
+          "url": "https://www.bandsintown.com/e/109109711-hudsy-at-willhoite%27s"
+        },
+        {
+          "label": "KenRan Productions event (public mirror)",
+          "url": "https://happeningnext.com/event/hudsy-live-at-willhoites-eid3a0edlwlj6"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-chad-stockslager-2026-12-14",
+      "title": "Chad Stockslager",
+      "artist": "Chad Stockslager",
+      "venueId": "tolberts",
+      "date": "2026-12-14",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Piano",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-jackie-don-loe-2026-12-15",
+      "title": "Jackie Don Loe",
+      "artist": "Jackie Don Loe",
+      "venueId": "tolberts",
+      "date": "2026-12-15",
+      "time": "19:30",
+      "endTime": "21:45",
+      "genres": "Texas blues and classic rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s official calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "willhoites-jimmy-cole-duo-steve-gentry-2026-12-16",
+      "title": "Jimmy Cole Duo with Steve Gentry",
+      "artist": "Jimmy Cole Duo with Steve Gentry",
+      "venueId": "willhoites",
+      "date": "2026-12-16",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Classic rock",
+      "cover": "No cover",
+      "summary": "",
+      "sourceStatus": "Jimmy Cole Unplugged event (public mirror)",
+      "sources": [
+        {
+          "label": "Jimmy Cole Unplugged event (public mirror)",
+          "url": "https://happeningnext.com/event/jimmy-cole-duo-with-special-guest-steve-gentry-willhoites-grapevine-tx-eid3a0ebwm40l"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "chez-fabien-marisela-2026-12-17",
+      "title": "Marisela",
+      "artist": "Marisela",
+      "venueId": "chez-fabien",
+      "date": "2026-12-17",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Chez Fabien’s official event page",
+      "sources": [
+        {
+          "label": "Chez Fabien’s official event page",
+          "url": "https://chezfabienbistro.com/events/marisela-35/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "piaf-sylvester-jones-2026-12-17",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "venueId": "piaf",
+      "date": "2026-12-17",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "PIAF’s official event page",
+      "sources": [
+        {
+          "label": "PIAF’s official event page",
+          "url": "https://piafkitchen.com/events/sylvester-jones-294/"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "listenUrl": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/",
+      "mediaLinks": [
+        {
+          "label": "Watch Sylvester Jones Jr. at PIAF",
+          "url": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/"
+        }
+      ]
+    },
+    {
+      "id": "willhoites-the-hit-squad-2026-12-17",
+      "title": "The Hit Squad",
+      "artist": "The Hit Squad",
+      "venueId": "willhoites",
+      "date": "2026-12-17",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "KenRan Productions event (public mirror)",
+      "sources": [
+        {
+          "label": "KenRan Productions event (public mirror)",
+          "url": "https://happeningnext.com/event/the-hit-squad-live-at-willhoites-eid3a0edlwjc4"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "hop-and-sting-jacob-furr-2026-12-18",
+      "title": "Jacob Furr",
+      "artist": "Jacob Furr",
+      "venueId": "hop-and-sting",
+      "date": "2026-12-18",
+      "time": "18:00",
+      "endTime": "20:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hop & Sting’s public event calendar",
+      "sources": [
+        {
+          "label": "Hop & Sting’s public event calendar",
+          "url": "https://calendar.google.com/calendar/ical/40eb12e8067f150ae4284675d2127ea0d6ff26231291996303b201af64c5ea84%40group.calendar.google.com/public/basic.ics"
+        },
+        {
+          "label": "Hop & Sting’s official taproom calendar page",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "mediaLinks": [
+        {
+          "label": "Jacob Furr’s music and videos",
+          "url": "https://jacobfurr.com/"
+        }
+      ]
+    },
+    {
+      "id": "hotel-vin-lobby-willie-lain-2026-12-18",
+      "title": "Willie Lain",
+      "artist": "Willie Lain",
+      "venueId": "hotel-vin-lobby",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hotel Vin’s official event page",
+      "sources": [
+        {
+          "label": "Hotel Vin’s official event page",
+          "url": "https://www.hotelvin.com/events/grapevine/willie-lain--live-in-the-living-room-13335222"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "third-rail-reanimate-1988-2026-12-18",
+      "title": "Reanimate 1988 | Live in the Holly Jolly Bar",
+      "artist": "Reanimate 1988",
+      "venueId": "third-rail",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Ticket options on event page",
+      "summary": "",
+      "sourceStatus": "Harvest Hall’s official event page",
+      "sources": [
+        {
+          "label": "Harvest Hall’s official event page",
+          "url": "https://www.harvesthall.com/events/tarrant-county/reanimate-1988--live-in-the-holly-jolly-bar"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "chez-fabien-sylvester-jones-2026-12-18",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "venueId": "chez-fabien",
+      "date": "2026-12-18",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Chez Fabien’s official event page",
+      "sources": [
+        {
+          "label": "Chez Fabien’s official event page",
+          "url": "https://chezfabienbistro.com/events/sylvester-jones-144/"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "listenUrl": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/",
+      "mediaLinks": [
+        {
+          "label": "Watch Sylvester Jones Jr. at PIAF",
+          "url": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/"
+        }
+      ]
+    },
+    {
+      "id": "piaf-marisela-2026-12-18",
+      "title": "Marisela",
+      "artist": "Marisela",
+      "venueId": "piaf",
+      "date": "2026-12-18",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "PIAF’s official music listings",
+      "sources": [
+        {
+          "label": "PIAF’s official music listings",
+          "url": "https://piafkitchen.com/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "willhoites-silent-rumor-2026-12-18",
+      "title": "Silent Rumor",
+      "artist": "Silent Rumor",
+      "venueId": "willhoites",
+      "date": "2026-12-18",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Silent Rumor’s official calendar",
+      "sources": [
+        {
+          "label": "Silent Rumor’s official calendar",
+          "url": "https://silentrumorband.com/epk"
+        },
+        {
+          "label": "KenRan Productions event (public mirror)",
+          "url": "https://happeningnext.com/event/silent-rumor-live-at-willhoites-eid3a0edlwjf3"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "bohemian-bull-the-gaberdine-saints-2026-12-19",
+      "title": "The Gaberdine Saints",
+      "artist": "The Gaberdine Saints",
+      "venueId": "bohemian-bull",
+      "date": "2026-12-19",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Bohemian Bull Grapevine’s official calendar",
+      "sources": [
+        {
+          "label": "Bohemian Bull Grapevine’s official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html"
+        },
+        {
+          "label": "Grapevine Convention & Visitors Bureau",
+          "url": "https://www.grapevinetexasusa.com/event/live-music-at-the-bull-the-gaberdine-saints/42562/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "grape-vine-springs-rich-lloyd-2026-12-19",
+      "title": "Rich Lloyd",
+      "artist": "Rich Lloyd",
+      "venueId": "grape-vine-springs",
+      "date": "2026-12-19",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Winery’s official event calendar",
+      "sources": [
+        {
+          "label": "Winery’s official event calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2026/12/19/rich-lloyd"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "hotel-vin-lobby-dusty-moats-2026-12-19",
+      "title": "Dusty Moats",
+      "artist": "Dusty Moats",
+      "venueId": "hotel-vin-lobby",
+      "date": "2026-12-19",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hotel Vin’s official event page",
+      "sources": [
+        {
+          "label": "Hotel Vin’s official event page",
+          "url": "https://www.hotelvin.com/events/grapevine/dusty-moats--live-in-the-living-room-13335223"
+        },
+        {
+          "label": "Hotel Vin’s official calendar",
+          "url": "https://www.hotelvin.com/events"
+        },
+        {
+          "label": "Hotel Vin’s event booking calendar",
+          "url": "https://www.meetdaisy.co/calendars/hotel-vin-grapevine?category_ids%5B%5D=266"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "third-rail-justin-ross-and-deadwood-revival-2026-12-19",
+      "title": "Justin Ross and Deadwood Revival | Live in the Holly Jolly Bar",
+      "artist": "Justin Ross and Deadwood Revival",
+      "venueId": "third-rail",
+      "date": "2026-12-19",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Ticket options on event page",
+      "summary": "",
+      "sourceStatus": "Harvest Hall’s official event page",
+      "sources": [
+        {
+          "label": "Harvest Hall’s official event page",
+          "url": "https://www.harvesthall.com/events/tarrant-county/justin-ross-and-deadwood-revival--live-in-the-holly-jolly-bar"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "ajs-on-main-willie-lain-2026-12-19",
+      "title": "Willie Lain",
+      "artist": "Willie Lain",
+      "venueId": "ajs-on-main",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Free",
+      "summary": "",
+      "sourceStatus": "Willie Lain’s Bandsintown event",
+      "sources": [
+        {
+          "label": "Willie Lain’s Bandsintown event",
+          "url": "https://www.bandsintown.com/e/109216355-willie-lain-at-aj%27s-on-main?came_from=253"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "chez-fabien-sylvester-jones-2026-12-19",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "venueId": "chez-fabien",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Chez Fabien’s official event page",
+      "sources": [
+        {
+          "label": "Chez Fabien’s official event page",
+          "url": "https://chezfabienbistro.com/events/sylvester-jones-145/"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "listenUrl": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/",
+      "mediaLinks": [
+        {
+          "label": "Watch Sylvester Jones Jr. at PIAF",
+          "url": "https://www.instagram.com/grapevinerockslive/reel/Dd-uM5hNE98/"
+        }
+      ]
+    },
+    {
+      "id": "piaf-aautumn-2026-12-19",
+      "title": "Aautumn",
+      "artist": "Aautumn",
+      "venueId": "piaf",
+      "date": "2026-12-19",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "PIAF’s official music listings",
+      "sources": [
+        {
+          "label": "PIAF’s official music listings",
+          "url": "https://piafkitchen.com/"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "airport-cities-vfw-tijuana-yacht-club-2026-12-19",
+      "title": "Tijuana Yacht Club",
+      "artist": "Tijuana Yacht Club",
+      "venueId": "airport-cities-vfw",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Yacht rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tijuana Yacht Club’s Bandsintown event",
+      "sources": [
+        {
+          "label": "Tijuana Yacht Club’s Bandsintown event",
+          "url": "https://www.bandsintown.com/e/109179432-tijuana-yacht-club-at-vfw-post-10454"
+        },
+        {
+          "label": "Tijuana Yacht Club’s event post (public mirror)",
+          "url": "https://happeningnext.com/event/grapevine-live-yacht-rock-vfw-tijuana-yacht-club-eid3a0ebrg7n3"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-ashmore-2026-12-19",
+      "title": "Ashmore",
+      "artist": "Ashmore",
+      "venueId": "tolberts",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Ashmore’s official show calendar",
+      "sources": [
+        {
+          "label": "Ashmore’s official show calendar",
+          "url": "https://ashmorerocks.com/shows"
+        },
+        {
+          "label": "Ashmore’s public calendar feed",
+          "url": "https://calendar.google.com/calendar/ical/cheesepat%40gmail.com/public/basic.ics"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "listenUrl": "https://www.instagram.com/grapevinerockslive/reel/Df9K4tntCbB/",
+      "mediaLinks": [
+        {
+          "label": "Watch Ashmore at Tolbert’s",
+          "url": "https://www.instagram.com/grapevinerockslive/reel/Df9K4tntCbB/"
+        },
+        {
+          "label": "Photos from Ashmore at Tolbert’s",
+          "url": "https://www.instagram.com/grapevinerockslive/p/DfgdILaN_cl/"
+        },
+        {
+          "label": "After the show at Tolbert’s",
+          "url": "https://www.instagram.com/grapevinerockslive/p/Df9QrXalj_6/"
+        }
+      ]
+    },
+    {
+      "id": "willhoites-sleigher-2026-12-19",
+      "title": "SLEIGHER",
+      "artist": "SLEIGHER",
+      "venueId": "willhoites",
+      "date": "2026-12-19",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Holiday rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "KenRan Productions event (public mirror)",
+      "sources": [
+        {
+          "label": "KenRan Productions event (public mirror)",
+          "url": "https://happeningnext.com/event/sleigher-live-at-willhoites-eid3a0edlwj68"
+        }
+      ],
+      "verifiedAt": "2026-12-08",
+      "mediaLinks": [
+        {
+          "label": "GRL’s Carol of Lights photos and guide",
+          "url": "https://www.instagram.com/grapevinerockslive/p/Df73A3YFM9f/"
+        }
+      ]
+    },
+    {
+      "id": "hop-and-sting-hop-and-strings-bluegrass-jam-2026-12-20",
+      "title": "Hop and Strings Bluegrass Jam",
+      "artist": "Hop and Strings Bluegrass Jam",
+      "venueId": "hop-and-sting",
+      "date": "2026-12-20",
+      "time": "12:00",
+      "endTime": "15:00",
+      "genres": "Bluegrass jam",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Hop & Sting’s public event calendar",
+      "sources": [
+        {
+          "label": "Hop & Sting’s public event calendar",
+          "url": "https://calendar.google.com/calendar/ical/40eb12e8067f150ae4284675d2127ea0d6ff26231291996303b201af64c5ea84%40group.calendar.google.com/public/basic.ics"
+        },
+        {
+          "label": "Hop & Sting’s official taproom calendar page",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "third-rail-gen-x-blossoms-2026-12-11",
+      "title": "Gen X Blossoms",
+      "artist": "Gen X Blossoms",
+      "venueId": "third-rail",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Alternative rock",
+      "cover": "Ticket options available",
+      "summary": "Live in the Holly Jolly Bar.",
+      "sourceStatus": "Harvest Hall’s official Eventbrite listing",
+      "sources": [
+        {
+          "label": "Harvest Hall’s official Eventbrite listing",
+          "url": "https://www.eventbrite.com/e/gen-x-blossoms-live-in-the-holly-jolly-bar-tickets-2003930434875"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
     }
   ]
 }

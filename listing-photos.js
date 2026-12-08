@@ -561,3 +561,5 @@ window.GRLPhotos = {
     }
   }
 };
+
+window.GRLPhotos.artists["Sylvester Jones"] = window.GRLPhotos.artists["Sylvester Jones Jr."];
