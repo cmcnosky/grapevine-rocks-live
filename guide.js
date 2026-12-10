@@ -977,10 +977,17 @@
       : "";
   }
 
-  function mapAddress(venue, className) {
-    return venue && venue.address ? '<a class="' + className + '" href="' +
-      escapeHTML(directionsURL(venue.address)) + '" target="_blank" rel="noreferrer" aria-label="Get directions to ' +
-      escapeHTML(venue.name) + ': ' + escapeHTML(venue.address) + '">' + escapeHTML(venue.address) + '</a>' : "";
+  function mapAddress(venue, className, splitLocality = false) {
+    if (!venue?.address) return "";
+    const address = venue.address;
+    const parts = splitLocality && address.match(/^(.+),\s*([^,]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?)$/);
+    const label = parts
+      ? '<span class="grl-address-street">' + escapeHTML(parts[1]) + '</span><span class="sr">,</span> ' +
+        '<span class="grl-address-city">' + escapeHTML(parts[2]) + '</span>'
+      : escapeHTML(address);
+    return '<a class="' + className + '" href="' + escapeHTML(directionsURL(address)) +
+      '" target="_blank" rel="noreferrer" aria-label="Get directions to ' + escapeHTML(venue.name) +
+      ': ' + escapeHTML(address) + '">' + label + '</a>';
   }
 
   function editionState() {
@@ -1110,7 +1117,7 @@
     return '<header class="' + baseClass + ' with-photo"' + sizing + '>';
   }
 
-  function photoImage(photo, small, surface = "detail") {
+  function photoImage(photo, small, surface = "detail", altOverride) {
     const frame = photo.framing?.[surface] || {};
     const position = frame.position || photo.position;
     const customFocus = small && /^\d{1,3}% \d{1,3}%$/.test(position || "")
@@ -1129,7 +1136,8 @@
         escapeHTML(photo.src) + ' ' + width + 'w" sizes="' + sizes + '"' : "";
     return '<img loading="' + (surface === "detail" ? "eager" : "lazy") +
       '" decoding="async" referrerpolicy="no-referrer" src="' +
-      escapeHTML(hasSmallerFile ? photo.thumb : photo.src) + '" alt="' + escapeHTML(photo.alt) +
+      escapeHTML(hasSmallerFile ? photo.thumb : photo.src) + '" alt="' +
+      escapeHTML(typeof altOverride === "string" ? altOverride : photo.alt) +
       '" data-photo-grade="' + escapeHTML(photo.grade || "daylight") + '"' +
       dimensions + candidates + fitClass + customFocus + '>';
   }
@@ -1260,20 +1268,39 @@
     const date = escapeHTML(formatDate(local.date));
     const listings = tonight.slice(0, 3).map(event => {
       const venue = getVenue(event.venueId);
-      const slot = event.date < local.date ? "Until " + formatTime(event.endTime) : formatTime(event.time);
-      return '<li><a class="grl-tonight-show" href="#show/' + encodeURIComponent(event.id) + '">' +
-        '<span class="grl-tonight-time">' + escapeHTML(slot) + '</span><strong>' +
-        escapeHTML(event.title) + '</strong></a><span class="grl-tonight-place">' +
+      const continuingOvernight = event.date < local.date;
+      const start = continuingOvernight ? event.endTime : event.time;
+      const startDate = continuingOvernight ? nextDate(event.date) : event.date;
+      const startLabel = (continuingOvernight ? "Until " : "") + formatTime(start);
+      const startMarkup = start
+        ? '<time datetime="' + escapeHTML(startDate + "T" + start) + '">' + escapeHTML(startLabel) + '</time>'
+        : escapeHTML(startLabel);
+      const endDate = event.endTime && event.endTime <= event.time ? nextDate(event.date) : event.date;
+      const endMarkup = !continuingOvernight && event.endTime
+        ? ' <span class="grl-tonight-end">to <time datetime="' + escapeHTML(endDate + "T" + event.endTime) + '">' +
+          escapeHTML(formatTime(event.endTime)) + '</time></span>' : "";
+      const photo = listingPhoto("artists", event) || listingPhoto("venues", venue);
+      return '<li><p class="grl-tonight-time">' +
+        (cancelled(event) ? '<span class="grl-cancelled-label">Cancelled</span> ' : '') +
+        startMarkup + endMarkup + '</p>' +
+        '<a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
+        encodeURIComponent(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) + '">' +
+        (photo ? '<span class="grl-tonight-photo" aria-hidden="true">' +
+          photoImage(photo, true, "listing", "") + '</span>' : '') +
+        '<span class="grl-tonight-show-copy"><strong>' + escapeHTML(event.title) +
+        '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span></span></a>' +
+        '<div class="grl-tonight-place">' +
         (venue ? '<a href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) +
-          '</a>' + partnerBadge(venue) + mapAddress(venue, "grl-tonight-address") : 'Venue TBA') + '</span></li>';
+          '</a>' + partnerBadge(venue) + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div></li>';
     }).join("");
     return '<section class="grl-tonight" aria-labelledby="grl-tonight-title"><div class="wrap grl-tonight-inner">' +
-      '<div class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +
-      '</time> · Grapevine, TX</p><h2 id="grl-tonight-title">Tonight’s Live Music</h2></div>' +
+      '<header class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +
+      '</time> · Grapevine, TX</p><h2 id="grl-tonight-title"><span class="grl-tonight-lead">Tonight’s</span> ' +
+      '<span class="grl-tonight-title-main">Live Music</span></h2></div>' +
       '<nav class="grl-tonight-links" aria-label="Show navigation"><a href="' +
-      (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide">' +
-      (tonight.length > 3 ? 'See all ' + tonight.length + ' shows' : 'Music guide') +
-      '</a><a class="grl-tonight-guide" href="#shows-archive">Past shows</a></nav></div>' +
+      (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide primary">' +
+      (tonight.length > 3 ? 'See All ' + tonight.length + ' Shows' : 'Music Guide') +
+      '</a><a class="grl-tonight-past" href="#shows-archive">Past Shows</a></nav></header>' +
       (listings ? '<ul class="grl-tonight-list">' + listings + '</ul>'
         : '<p class="grl-tonight-empty">' + (dateCovered
           ? 'No confirmed shows are listed for tonight.'
@@ -2076,7 +2103,7 @@
   if (typeof document !== "undefined") {
     document.addEventListener("error", function (event) {
       if (event.target.tagName !== "IMG") return;
-      const holder = event.target.closest(".grl-photo, .grl-listing-images figure, .grl-directory-image");
+      const holder = event.target.closest(".grl-photo, .grl-listing-images figure, .grl-directory-image, .grl-tonight-photo");
       if (!holder) return;
       const parent = holder.parentElement;
       holder.remove();
