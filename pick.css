@@ -13,7 +13,7 @@ body {background:var(--grl-page-background);color:var(--ink)}
 .mast {color:var(--cream);background:var(--pick-night);border-bottom:3px solid var(--pick-red)}
 .mast-inner {min-height:78px}
 .mast .brand {color:inherit;gap:.65rem}
-.mast .brand-icon {display:grid;place-items:center;width:2.7rem;height:3rem;padding:0;border:0;font:0/0 var(--display);transform:rotate(-7deg);background:url(assets/favicon.svg?v=purple-pick-1) center / contain no-repeat}
+.mast .brand-icon {display:grid;place-items:center;width:2.7rem;height:3rem;padding:0;border:0;font:0/0 var(--display);transform:rotate(-7deg);background:url(assets/favicon.svg?v=lime-edge-1) center / contain no-repeat}
 .mast .brand-icon span {display:none}
 .mast .wordmark {font-size:1.08rem;line-height:.92;letter-spacing:.045em}
 .mast nav {gap:clamp(.65rem,1.35vw,1.3rem)}
@@ -53,7 +53,7 @@ body {background:var(--grl-page-background);color:var(--ink)}
 .series-card .card-body {border-top:3px solid var(--pick-rust)}
 .newsletter-call {background:var(--pick-gold);border-color:var(--pick-night)}
 .footer {background:var(--pick-night);border-top:3px solid var(--pick-red);color:var(--cream)}
-.footer .foot-name {color:var(--cream);padding-inline-start:3.25rem;background:url(assets/favicon.svg?v=purple-pick-1) left center / 2.55rem auto no-repeat}
+.footer .foot-name {color:var(--cream);padding-inline-start:3.25rem;background:url(assets/favicon.svg?v=lime-edge-1) left center / 2.55rem auto no-repeat}
 .footer .foot-name span,.footer a:hover {color:var(--pick-gold)}
 .home-merch {background:var(--pick-night);color:var(--cream);border-block:3px solid var(--pick-red)}
 .home-merch .kicker,.home-merch-copy .display,.home-merch-copy p {color:var(--cream)}
