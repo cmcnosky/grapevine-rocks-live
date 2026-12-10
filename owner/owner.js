@@ -3358,6 +3358,7 @@
   installPublishedHistory();
   desk("desk-change-list").before(makeElement("p", "field-help", "These are draft changes. They do not appear on the public guide until you publish them."));
   elements.loginForm.addEventListener("submit", signIn);
+  elements.signIn.disabled = false;
   elements.showPassword?.addEventListener("change", () => {
     elements.password.type = elements.showPassword.checked ? "text" : "password";
   });
