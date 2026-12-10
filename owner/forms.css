@@ -87,11 +87,19 @@
 }
 
 .editor-modal form {
-  display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
-  max-height: calc(100dvh - 1rem);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 1rem - 4px);
   overflow: hidden;
   padding: 0;
+}
+
+.editor-content {
+  display: contents;
+}
+
+.editor-modal :is(.modal-header, .error-message, .editor-shortcuts, .modal-actions) {
+  flex: none;
 }
 
 .editor-modal .modal-header {
@@ -133,7 +141,7 @@
   background: var(--brand-pink);
 }
 
-.editor-modal > form > .error-message {
+.editor-modal .error-message {
   margin: 0;
   padding: 0.8rem clamp(1rem, 3vw, 2rem);
   border: 0;
@@ -171,6 +179,7 @@
 
 .editor-fields {
   display: block;
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   padding: clamp(0.9rem, 2.5vw, 1.5rem) clamp(1rem, 3vw, 2rem) 2rem;
@@ -380,7 +389,7 @@ details.editor-section:not([open]) > .editor-section-copy {
   }
 
   .editor-modal form {
-    max-height: 100dvh;
+    max-height: calc(100dvh - 4px);
   }
 
   .editor-modal .modal-header h2 {
@@ -396,6 +405,20 @@ details.editor-section:not([open]) > .editor-section-copy {
 
   .editor-section {
     padding: 0.85rem;
+  }
+}
+
+/* Leave room to type when a phone keyboard or a short window reduces the viewport. */
+@media (max-height: 30em) {
+  .editor-content {
+    display: block;
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-y: auto;
+  }
+
+  .editor-fields {
+    overflow: visible;
   }
 }
 

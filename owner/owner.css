@@ -96,6 +96,9 @@ button:disabled {
 }
 
 .login-view {
+  --brand-pink: #ffc658;
+  --brand-ink: #1b1715;
+  --brand-paper: #f8efdd;
   position: relative;
   min-height: 100vh;
   display: grid;
@@ -166,25 +169,9 @@ button:disabled {
   text-decoration: none;
 }
 
-.brand-icon {
-  position: relative;
-  display: inline-block;
+.login-mark {
+  display: block;
   flex: 0 0 auto;
-  padding: 0 0.11em 0.02em 0;
-  border-bottom: 4px solid var(--brand-pink);
-  font: italic 900 46px/0.86 var(--brand-display);
-  letter-spacing: -0.055em;
-  transform: rotate(-5deg);
-}
-
-.brand-icon span {
-  position: absolute;
-  top: -0.24em;
-  right: -0.66em;
-  color: #b9004f;
-  font:
-    900 13px/1 Arial,
-    sans-serif;
 }
 
 .wordmark {
@@ -242,7 +229,7 @@ input[readonly] {
 
 .login-card .primary-button {
   width: 100%;
-  margin-top: 1.15rem;
+  margin-top: 0.4rem;
   border: 2px solid var(--brand-ink);
   border-radius: 1px;
   color: var(--brand-ink);
@@ -277,6 +264,24 @@ input[readonly] {
 
 .login-card input:hover {
   border-color: var(--brand-ink);
+}
+
+.login-card .password-visibility {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  cursor: pointer;
+}
+
+.password-visibility input {
+  width: 1.2rem;
+  height: 1.2rem;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--brand-ink);
 }
 
 .login-card .error-message {

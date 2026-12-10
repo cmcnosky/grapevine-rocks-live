@@ -10,6 +10,7 @@
     loginError: document.querySelector("#login-error"),
     username: document.querySelector("#username"),
     password: document.querySelector("#password"),
+    showPassword: document.querySelector("#show-password"),
     signIn: document.querySelector("#sign-in"),
     workspace: document.querySelector("#workspace"),
     signOut: document.querySelector("#sign-out"),
@@ -578,6 +579,8 @@
     elements.downloadDraft.hidden = true;
     elements.loginView.hidden = false;
     elements.password.value = "";
+    elements.password.type = "password";
+    if (elements.showPassword) elements.showPassword.checked = false;
     setLoginError(message);
     document.title = "Log in | Grapevine Rocks Live";
     elements.username.focus();
@@ -658,6 +661,8 @@
       const catalogPayload = await request("/catalog", { method: "GET" });
       const outcome = restoreAfterReauthentication(catalogPayload);
       elements.password.value = "";
+      elements.password.type = "password";
+      if (elements.showPassword) elements.showPassword.checked = false;
       setLoginError("");
       showWorkspace();
       if (outcome === "restored")
@@ -841,7 +846,13 @@
     return [show.date || "", show.time || "", show.title || ""];
   }
 
-  function compareShowRecords(a, b, mode) {
+  function compareShowRecords(a, b, mode, today) {
+    if (mode === "upcoming") {
+      const pastA = a.date < today;
+      const pastB = b.date < today;
+      if (pastA !== pastB) return pastA ? 1 : -1;
+      if (pastA && a.date !== b.date) return b.date.localeCompare(a.date);
+    }
     const comparison = showSortValue(a, mode)
       .join("|")
       .localeCompare(showSortValue(b, mode).join("|"));
@@ -916,7 +927,8 @@
     const date = elements.showDateFilter.value;
     const venueId = elements.showVenueFilter.value;
     const mode = elements.showSort.value;
-    const sorted = [...shows()].sort((a, b) => compareShowRecords(a, b, mode));
+    const today = localDate();
+    const sorted = [...shows()].sort((a, b) => compareShowRecords(a, b, mode, today));
     const filtered = sorted.filter(
       (show) =>
         (!date || show.date === date) &&
@@ -938,7 +950,7 @@
       ? "Showing " + filtered.length + " of " + sorted.length + " shows"
       : sorted.length + (sorted.length === 1 ? " show" : " shows") + " in the guide";
     elements.showFiltersClear.hidden = !(
-      filtering || elements.showSort.value !== "soonest"
+      filtering || elements.showSort.value !== "upcoming"
     );
     elements.showsList.replaceChildren();
     if (!filtered.length) {
@@ -1553,7 +1565,7 @@
     elements.editorSave.textContent = existing && !duplicated ? "Save changes" : "Add " + type;
     elements.editorActionNote.textContent = duplicated
       ? "Set the new date and check the source links for this booking."
-      : "Save stages this record. Publish when the guide is ready.";
+      : "Save your draft here. Choose Publish changes to update the guide.";
 
     addHiddenField("id", record.id);
     const sections = [];
@@ -2222,7 +2234,7 @@
     elements.showSearch.value = "";
     elements.showDateFilter.value = "";
     elements.showVenueFilter.value = "";
-    elements.showSort.value = "soonest";
+    elements.showSort.value = "upcoming";
     renderShows();
     if (focus) elements.showSearch.focus();
   }
@@ -2240,7 +2252,7 @@
     elements.showSearch.value = "";
     elements.showDateFilter.value = "";
     elements.showVenueFilter.value = venueId;
-    elements.showSort.value = "soonest";
+    elements.showSort.value = "upcoming";
     selectTab("shows");
     renderShows();
     elements.showVenueFilter.focus();
@@ -3246,6 +3258,9 @@
   installPublishedHistory();
   desk("desk-change-list").before(makeElement("p", "field-help", "These are draft changes. They do not appear on the public guide until you publish them."));
   elements.loginForm.addEventListener("submit", signIn);
+  elements.showPassword?.addEventListener("change", () => {
+    elements.password.type = elements.showPassword.checked ? "text" : "password";
+  });
   elements.signOut.addEventListener("click", signOut);
   elements.publish.addEventListener("click", publishCatalog);
   elements.reloadLatest.addEventListener("click", reloadLatest);

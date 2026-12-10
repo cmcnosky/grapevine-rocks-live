@@ -4,7 +4,7 @@ The Grapevine live music guide is published on [GitHub Pages](https://cmcnosky.g
 
 ## Editing the guide
 
-Select **Log in** in the website footer or open the [login page](https://cmcnosky.github.io/grapevine-rocks-live/login/), then sign in with the account details supplied privately. **Overview** summarizes the current edition, shows the schedule for a selected date and collects the publication controls. **Shows** can be searched, filtered by date or venue and sorted by date, artist or venue. **Venues** can be searched, sorted and opened with their scheduled shows. **Edition** controls the public guide’s date range and label.
+Select **Log in** in the main navigation (under **Menu** on phones) or the footer, or open the [login page](https://cmcnosky.github.io/grapevine-rocks-live/login/), then sign in with the account details supplied privately. **Overview** summarizes the current edition, shows the schedule for a selected date and collects the publication controls. **Shows** starts with today and upcoming dates in Grapevine, followed by recent past dates. Search by artist, show or venue, filter by date and venue, or choose a different sort order. **Venues** can be searched, sorted and opened with their scheduled shows. **Edition** controls the public guide’s date range and label.
 
 Use **Edit** to change a record, **Duplicate** to create a separate repeat booking from an existing show or **Add show** and **Add venue** to create records. A show or venue form can also use an HTTPS photo URL with a description, credit and source link. Complete all four photo fields, or clear all four to restore the standard guide photo when one is available.
 
