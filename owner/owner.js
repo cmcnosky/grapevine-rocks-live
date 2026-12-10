@@ -68,6 +68,7 @@
 
   const state = {
     token: "",
+    account: "",
     revision: null,
     catalog: null,
     publishedCatalog: null,
@@ -81,6 +82,83 @@
     returnFocus: null,
     busy: false,
   };
+
+  let draftSession = null;
+  let restoringDraft = false;
+
+  function refreshDraftTools(message, conflict, retry, copies) {
+    desk("draft-status").textContent = message;
+    desk("draft-retry").hidden = !retry || conflict;
+    desk("draft-choices").hidden = !conflict;
+    desk("draft-backups").hidden = !copies.length;
+    const list = desk("draft-backup-list");
+    list.replaceChildren();
+    for (const copy of copies) {
+      const button = makeElement("button", "desk-link", "Open draft from " + new Date(copy.updatedAt).toLocaleString());
+      button.type = "button";
+      button.addEventListener("click", () => chooseDraft(true, copy));
+      list.append(button);
+    }
+    if (state.catalog) {
+      elements.publish.disabled = state.busy || !hasChanges() || state.conflict || conflict;
+      desk("desk-review-publish").disabled = elements.publish.disabled;
+    }
+  }
+
+  // Restore only after the account and the latest published catalog have loaded.
+  function displayDraft(draft) {
+    if (!state.publishedCatalog) return;
+    restoringDraft = true;
+    try {
+      state.conflict = false;
+      state.conflictDraft = null;
+      elements.conflictPanel.hidden = true;
+      elements.downloadDraft.hidden = true;
+      state.catalog = clone(state.publishedCatalog);
+      if (draft && isCatalog(draft.catalog)) {
+        if (draft.revision === state.revision) {
+          state.catalog = clone(draft.catalog);
+        } else if (samePublishedContent(draft.catalog, state.publishedCatalog)) {
+          draftSession.queue(null, state.publishedCatalog);
+        } else {
+          state.conflict = true;
+          state.conflictDraft = clone(draft.catalog);
+          elements.conflictPanel.hidden = false;
+          elements.downloadDraft.hidden = false;
+          elements.conflictCopy.textContent = "The guide was published after this draft was saved. Download your edits before reloading the latest guide.";
+        }
+      }
+      renderEdition();
+      renderCatalog();
+    } finally { restoringDraft = false; }
+  }
+
+  function samePublishedContent(working, published) {
+    return window.GRLDraftSync.sameCatalog({...working, revision:published.revision}, published);
+  }
+
+  function saveWorkingDraft() {
+    if (!draftSession || restoringDraft || state.conflict || !state.token || elements.workspace.hidden) return;
+    const catalog = clone(state.catalog);
+    if (editionFormChanged()) Object.assign(catalog.edition, editionFormValues());
+    const changed = !samePublishedContent(catalog, state.publishedCatalog);
+    draftSession.queue(changed ? {revision:state.revision, catalog} : null, state.publishedCatalog, editionFormChanged());
+  }
+
+  async function chooseDraft(useLocal, copy) {
+    if (!draftSession || state.busy) return;
+    const session = draftSession;
+    const ok = await confirmAction({
+      title:copy ? "Open this saved draft?" : useLocal ? "Use your edits as the account draft?" : "Use the account copy?",
+      message:copy || useLocal ? "The selected edits will become your working draft. The public guide stays as published." : "This replaces the edits in this tab with the latest private account draft.",
+      label:copy ? "Open draft" : useLocal ? "Keep my edits" : "Use account copy",
+    });
+    if (!ok || session !== draftSession) return;
+    setBusy(true);
+    try { const selected = await session.choose(useLocal, copy); displayDraft(selected); }
+    catch (_) { setWorkspaceAlert("Could not load the saved draft. Try again."); }
+    finally { setBusy(false); }
+  }
 
   class ApiError extends Error {
     constructor(status, payload) {
@@ -129,7 +207,7 @@
     const controller = new AbortController();
     const timeout = window.setTimeout(
       () => controller.abort(),
-      REQUEST_TIMEOUT_MS,
+      path === "/draft" ? 8000 : REQUEST_TIMEOUT_MS,
     );
     const headers = {
       Accept: "application/json",
@@ -215,7 +293,7 @@
     state.busy = busy;
     elements.signIn.disabled = busy;
     elements.signOut.disabled = busy;
-    elements.publish.disabled = busy || !hasChanges() || state.conflict;
+    elements.publish.disabled = busy || !hasChanges() || state.conflict || Boolean(draftSession?.conflicted);
     elements.reloadLatest.disabled = busy;
     elements.workspace.querySelectorAll('.desk-tabs, [role="tabpanel"]').forEach(panel => { panel.inert = busy; });
     if (state.catalog) updatePublishingTools();
@@ -540,12 +618,13 @@
   }
 
   function updateChangeState() {
+    saveWorkingDraft();
     const dirty = hasChanges();
     elements.changeState.textContent = dirty
       ? "Unpublished changes"
       : "Up to date";
     elements.changeState.classList.toggle("unsaved", dirty);
-    elements.publish.disabled = state.busy || !dirty || state.conflict;
+    elements.publish.disabled = state.busy || !dirty || state.conflict || Boolean(draftSession?.conflicted);
     updatePublishingTools();
   }
 
@@ -558,6 +637,7 @@
   function showLogin(message = "", { preserveDraft = false } = {}) {
     if (preserveDraft && state.catalog && state.publishedCatalog) {
       state.pendingReauth = {
+        account: state.account,
         revision: state.revision,
         catalog: clone(state.catalog),
         publishedCatalog: clone(state.publishedCatalog),
@@ -568,6 +648,10 @@
     } else if (!preserveDraft) {
       state.pendingReauth = null;
     }
+    draftSession?.close();
+    draftSession = null;
+    state.account = "";
+    refreshDraftTools("", false, false, []);
     state.token = "";
     state.catalog = null;
     state.publishedCatalog = null;
@@ -575,6 +659,11 @@
     state.conflict = false;
     state.conflictDraft = null;
     elements.workspace.hidden = true;
+    elements.showsList.replaceChildren();
+    elements.venuesList.replaceChildren();
+    desk("desk-agenda-list").replaceChildren();
+    desk("desk-change-list").replaceChildren();
+    renderEdition();
     elements.conflictPanel.hidden = true;
     elements.downloadDraft.hidden = true;
     elements.loginView.hidden = false;
@@ -638,8 +727,10 @@
 
   async function signIn(event) {
     event.preventDefault();
+    if (state.busy) return;
     setLoginError("");
     if (!elements.loginForm.reportValidity()) return;
+    const account = elements.username.value.trim();
     setBusy(true);
     elements.signIn.textContent = "Logging in…";
     try {
@@ -649,7 +740,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            username: elements.username.value.trim(),
+            username: account,
             password: elements.password.value,
           }),
         },
@@ -659,7 +750,12 @@
         throw new ApiError(0, { reason: "invalid-token" });
       state.token = payload.token;
       const catalogPayload = await request("/catalog", { method: "GET" });
+      if (state.pendingReauth?.account !== account) state.pendingReauth = null;
+      state.account = account;
       const outcome = restoreAfterReauthentication(catalogPayload);
+      draftSession = window.GRLDraftSync.open(account, request, refreshDraftTools, displayDraft);
+      const saved = await draftSession.start();
+      if (saved || outcome === "loaded") displayDraft(saved);
       elements.password.value = "";
       elements.password.type = "password";
       if (elements.showPassword) elements.showPassword.checked = false;
@@ -667,12 +763,16 @@
       showWorkspace();
       if (outcome === "restored")
         setStatus("Session restored. Unpublished changes are ready.");
+      else if (saved && !state.conflict)
+        setStatus("Your unpublished draft is ready.");
       else if (outcome === "conflict")
         setWorkspaceAlert(
           "The catalog changed while your session was inactive. Your unpublished copy has not been overwritten.",
         );
     } catch (error) {
       state.token = "";
+      draftSession?.close();
+      draftSession = null;
       setLoginError(errorMessage(error, "login"));
     } finally {
       setBusy(false);
@@ -1161,7 +1261,7 @@
       : "Published revision " + state.revision + ". All changes are live.";
     desk("desk-review-changes").disabled = !changes.length || state.busy;
     desk("desk-discard").disabled = !changes.length || state.busy || state.conflict;
-    desk("desk-review-publish").disabled = !changes.length || state.busy || state.conflict;
+    desk("desk-review-publish").disabled = !changes.length || state.busy || state.conflict || Boolean(draftSession?.conflicted);
     const listing = desk("desk-change-list");
     listing.replaceChildren();
     for (const item of changes) {
@@ -1212,7 +1312,7 @@
 
   async function discardCatalogDraft() {
     if (!hasChanges() || state.busy || state.conflict) return;
-    if (!(await confirmAction({title: "Discard unpublished changes?", message: "All edits made since the last publication in this tab will be lost.", label: "Discard changes"}))) return;
+    if (!(await confirmAction({title: "Discard unpublished changes?", message: "This clears your saved working draft. Published listings stay as they are.", label: "Discard changes"}))) return;
     state.catalog = clone(state.publishedCatalog);
     renderEdition();
     renderCatalog();
@@ -2098,7 +2198,7 @@
   }
 
   async function publishCatalog() {
-    if (!hasChanges() || state.busy || state.conflict) return;
+    if (!hasChanges() || state.busy || state.conflict || draftSession?.conflicted) return;
     if (editionFormChanged()) {
       selectTab("edition");
       if (!applyEdition(null, true)) return;
@@ -2113,6 +2213,10 @@
     }
     setBusy(true, "Publishing changes…");
     try {
+      if (draftSession && !(await draftSession.preparePublish())) {
+        setWorkspaceAlert("Review the account draft before publishing.");
+        return;
+      }
       const payload = await request("/catalog", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
@@ -2167,7 +2271,7 @@
       (hasChanges() || state.conflictDraft) &&
       !(await confirmAction({
         title: "Reload latest catalog?",
-        message: "Your unpublished changes will be discarded.",
+        message: "This discards the working draft and reloads the published guide.",
         label: "Reload latest",
         danger: true,
       }))
@@ -2180,7 +2284,7 @@
       setStatus("Latest catalog loaded.");
     } catch (error) {
       if (error.status === 401 || error.status === 403)
-        showLogin(errorMessage(error));
+        showLogin(errorMessage(error), {preserveDraft:true});
       else setWorkspaceAlert(errorMessage(error));
     } finally {
       setBusy(false);
@@ -2209,17 +2313,13 @@
 
   async function signOut() {
     if (state.busy) return;
-    if (
-      (hasChanges() || state.conflictDraft) &&
-      !(await confirmAction({
-        title: "Sign out?",
-        message: "Your unpublished changes will be discarded.",
-        label: "Sign out",
-        danger: true,
-      }))
-    )
-      return;
     setBusy(true);
+    await draftSession?.flush();
+    if (draftSession && !draftSession.protected) {
+      setBusy(false);
+      setWorkspaceAlert("Your draft has not finished saving. Retry sync before signing out.");
+      return;
+    }
     try {
       await request("/logout", { method: "POST" });
     } catch (_error) {
@@ -3262,6 +3362,10 @@
     elements.password.type = elements.showPassword.checked ? "text" : "password";
   });
   elements.signOut.addEventListener("click", signOut);
+  desk("draft-retry").addEventListener("click", () => draftSession?.flush());
+  desk("draft-use-account").addEventListener("click", () => chooseDraft(false));
+  desk("draft-use-local").addEventListener("click", () => chooseDraft(true));
+  window.addEventListener("online", () => draftSession?.flush());
   elements.publish.addEventListener("click", publishCatalog);
   elements.reloadLatest.addEventListener("click", reloadLatest);
   elements.downloadDraft.addEventListener("click", downloadUnpublishedCopy);
@@ -3313,7 +3417,7 @@
   elements.confirmDialog.addEventListener("close", finishConfirmation);
   window.addEventListener("hashchange", clearLegacyAccessKey);
   window.addEventListener("beforeunload", (event) => {
-    if (!hasChanges() && !editorDirty() && !state.conflictDraft && !state.pendingReauth) return;
+    if (!editorDirty() && (draftSession?.protected ?? !hasChanges())) return;
     event.preventDefault();
     event.returnValue = "";
   });

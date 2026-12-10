@@ -26,8 +26,10 @@
     <link rel="stylesheet" href="../photo-finish.css?v=08b971e7ec">
     <script defer src="../photo-finish.js?v=12304a5b39"></script>
     <script defer src="../listing-photos.js?v=bf3b860b71"></script>
-    <script defer src="../owner/owner-config.js?v=desk-grl-dec08-02"></script>
-    <script defer src="../owner/owner.js?v=access-dec10"></script>
+    <script defer src="../owner/owner-config.js?v=drafts-1"></script>
+    <script defer src="../owner/draft-store.js?v=drafts-1"></script>
+    <script defer src="../owner/draft-sync.js?v=drafts-1"></script>
+    <script defer src="../owner/owner.js?v=drafts-1"></script>
   </head>
   <body>
     <a class="skip-link" href="#owner-main">Skip to content</a>
@@ -117,6 +119,18 @@
               <button id="publish" class="primary-button" type="button" disabled>Publish changes</button>
             </div>
           </div>
+        <div id="draft-tools">
+          <span id="draft-status" role="status"></span>
+          <button id="draft-retry" class="desk-link" type="button" hidden>Retry sync</button>
+          <div id="draft-choices" hidden>
+            <button id="draft-use-account" class="secondary-button" type="button">Use account copy</button>
+            <button id="draft-use-local" class="secondary-button" type="button">Keep my edits</button>
+          </div>
+          <details id="draft-backups" hidden>
+            <summary>Other drafts on this device</summary>
+            <div id="draft-backup-list"></div>
+          </details>
+        </div>
         <div
           id="workspace-status"
           class="status-bar"

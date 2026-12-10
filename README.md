@@ -8,7 +8,7 @@ Select **Log in** in the main navigation (under **Menu** on phones) or the foote
 
 Use **Edit** to change a record, **Duplicate** to create a separate repeat booking from an existing show or **Add show** and **Add venue** to create records. A show or venue form can also use an HTTPS photo URL with a description, credit and source link. Complete all four photo fields, or clear all four to restore the standard guide photo when one is available.
 
-Saving a form stages an unpublished change in that browser tab. Record badges distinguish published, edited and new entries, and **View live** appears only for records that already exist on the public site. Review the pending changes from **Overview**, then select **Publish changes** to update the shared guide. Publication creates a numbered revision in the hosted database. If another editor publishes first, reload the current revision before publishing again.
+Saving a form saves a private account draft. Sign in on another device to continue editing. The editor keeps a pending copy on this device when the connection drops and retries automatically. Record badges distinguish published, edited and new entries, and **View live** appears only for records that already exist on the public site. Review the pending changes from **Overview**, then select **Publish changes** to update the shared guide. Publication creates a numbered revision in the hosted database. If another editor publishes first, reload the current revision before publishing again.
 
 ## Public data and calendars
 
