@@ -2,13 +2,13 @@
 :root {
   --ink:#1b1715; --paper:#f8efdd; --cream:#fff2d5;
   --pink:#edac3f; --orange:#e9aa40; --lilac:#ecdbb9; --purple:#6b3e15; --red:#a41922;
-  --pick-night:#181413; --pick-red:#ed292e; --pick-rust:#941722;
+  --pick-night:#181413; --pick-red:#ed292e; --pick-rust:#781320;
   --pick-gold:#ffc658; --pick-dust:#cdbb9d; --pick-line:#c7ae85;
   --reading-size:clamp(1.05rem,1rem + .32vw,1.25rem);
   --control-size:clamp(1rem,.96rem + .18vw,1.12rem);
   --label-size:clamp(.85rem,.81rem + .18vw,1rem);
 }
-body {background:var(--paper);color:var(--ink)}
+body {background:var(--grl-page-background);color:var(--ink)}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible {outline:3px solid #846018;outline-offset:4px}
 .mast {color:var(--cream);background:var(--pick-night);border-bottom:3px solid var(--pick-red)}
 .mast-inner {min-height:78px}
@@ -45,9 +45,9 @@ body {background:var(--paper);color:var(--ink)}
 .kicker,.grl-eyebrow,.series-card .tag {color:var(--pick-rust)}
 .top-line {border-bottom:1px solid var(--pick-line);padding-bottom:.8rem}
 .top-line .display,.pagehead .big-title,.rack-head h1 {text-shadow:1px 2px 0 #d5ae6d}
-.pagehead {background:linear-gradient(110deg,#f9ead0,#e8d1a6);border-bottom:3px double #a83a28}
+.pagehead {background:var(--grl-page-background);border-bottom:3px double #a83a28}
 .pagehead .kicker {color:var(--pick-rust)}
-.tv-band {background:#e9d7b6;border-color:#ad9067}
+.tv-band {border-color:#8b4a31}
 .series-card,.plan,.notice,.grl-venue-card {border-color:#b19a75;box-shadow:none;border-radius:.23rem}
 .series-card:hover,.grl-venue-card:hover {border-color:var(--pick-rust)}
 .series-card .card-body {border-top:3px solid var(--pick-rust)}
@@ -124,12 +124,10 @@ body {background:var(--paper);color:var(--ink)}
 .pick-stage {border-color:#9666a4;box-shadow:0 0 0 5px #17111b,0 0 0 6px #873583}
 .pick-stage figcaption {background:#19121bf2;border-top-color:#9567a0}
 .pick-hero .text-link {text-decoration-color:var(--pick-neon)}
-.tv-band .top-line .kicker,.tv-band .series-card .tag{color:var(--pick-violet)}
+.tv-band .top-line .kicker{color:#531675}
+.tv-band .series-card .tag{color:var(--pick-violet)}
 .tv-band .series-card .card-body {border-top-color:var(--pick-violet)}
 
-/* Stage-amber backdrop; keep the content and product surfaces neutral. */
-:root { --grl-amber-bg:#e7a16f; --grl-amber-light:#f3bc8a; --grl-amber-deep:#481d16; }
-body { background:var(--grl-amber-bg); }
 .pick-hero {
   background:radial-gradient(ellipse at 74% 28%,#61388b 0%,#442259 40%,#25152f 82%);
   border-bottom-color:#673782;
@@ -137,8 +135,6 @@ body { background:var(--grl-amber-bg); }
 .rack-head {
   background:radial-gradient(ellipse at 81% 32%,#68301c 0%,#4c2019 43%,#291718 89%);
 }
-.pagehead { background:linear-gradient(110deg,#f5c69c,#e8a069); }
-.tv-band { background:var(--grl-amber-light); border-color:#8b4a31; }
 .rack-nav,.rack-section,.top-line,.grl-event-list,.grl-event-row { border-color:#955332; }
 .grl-page,.home-guide { --grl-line:#955332; }
 :where(a,button,input,select,textarea,[tabindex]):focus-visible { outline-color:#5d241b; }

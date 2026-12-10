@@ -11,6 +11,7 @@
   font-weight: 100 1000;
 }
 :root {
+  --grl-page-background: #ff902f;
   --ink: #191719;
   --reading-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
   --control-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
@@ -24,7 +25,7 @@
   --body: "DM Sans", Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color: var(--ink);
-  background: var(--paper);
+  background: var(--grl-page-background);
   font-family: var(--body);
   line-height: 1.5;
   color-scheme: light;
@@ -371,7 +372,7 @@ main:focus {
   border-top: 3px solid var(--ink);
 }
 .tv-band {
-  background: #e5d8ff;
+  background: var(--grl-page-background);
   border-block: 2px solid var(--ink);
 }
 .card-grid {
@@ -1106,6 +1107,7 @@ main h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
   .contact-composer > .notice { grid-column: auto; }
 }
 @media print {
+  :root { --grl-page-background: white; }
   @page { margin: 12mm; }
   body { color: #181518; background: white; }
   .mast, .footer, .menu-toggle, .skip, .hero-actions, .grl-filters, .contact-actions, .calendar-actions, .post-reader, .pages { display: none !important; }

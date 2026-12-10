@@ -1,6 +1,6 @@
 .band:has(.home-guide),
 .grl-guide-page {
-  background: #ff902f;
+  background: var(--grl-page-background);
 }
 
 /* Music guide, tonight and archive share the same date-grouped listings. */
@@ -251,9 +251,9 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 .grl-guide-page :focus-visible { outline-color: #713aaa; }
 .grl-inline-details[hidden] { display: none; }
 .grl-inline-details {
-  background: #f1e9f8;
+  background: var(--grl-page-background);
   border-radius: .65rem;
-  border-top: 1px solid #d9c9e6;
+  border-top: 1px solid #85441e;
   grid-column: 1 / -1;
   min-width: 0;
   padding: clamp(.9rem, 2vw, 1.5rem);
@@ -278,15 +278,15 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
   margin: 0;
 }
 .grl-inline-facts dt {
-  color: #55445f;
+  color: var(--board-ink);
   font: 700 1rem/1.4 var(--body);
   margin-bottom: .16rem;
 }
 .grl-inline-facts dd { font: 500 1.0625rem/1.43 var(--body); margin: 0; overflow-wrap: anywhere; }
-.grl-inline-facts small { color: #55445f; font-size: .95rem; }
+.grl-inline-facts small { color: var(--board-ink); font-size: .95rem; }
 .grl-inline-actions {
   align-items: center;
-  border-top: 1px solid #d3c0df;
+  border-top: 1px solid #85441e;
   display: flex;
   flex-wrap: wrap;
   gap: .1rem 1.3rem;
