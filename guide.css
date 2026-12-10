@@ -1066,7 +1066,7 @@
 }
 .grl-tonight-inner {
   align-items: stretch;
-  background: #fcf8ff;
+  background: #ffc891;
   border: 1px solid #aa8ebd;
   border-radius: 1rem;
   display: grid;
@@ -1159,7 +1159,7 @@
   padding-block: .3rem;
   position: relative;
 }
-.grl-tonight-list li + li { border-top: 1px solid #dacbe5; }
+.grl-tonight-list li + li { border-top: 1px solid #b67c62; }
 .grl-tonight-time {
   color: #503078;
   font: 750 clamp(1.05rem, 1.35vw, 1.25rem)/1.18 var(--body);
