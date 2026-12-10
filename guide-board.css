@@ -64,11 +64,11 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 }
 .grl-filter-toggle:not([hidden]),
 .grl-guide-page .grl-filters {
-  box-shadow: inset 0 0 0 1px #85441e;
+  background: var(--board-lime);
+  box-shadow: inset 0 0 0 1px var(--board-plum);
 }
 .grl-filter-toggle:not([hidden]) {
   align-items: center;
-  background: var(--grl-guide-orange);
   border: 0;
   border-radius: .65rem;
   color: var(--board-ink);
@@ -93,7 +93,6 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 }
 .grl-filter-toggle[aria-expanded="true"] .grl-filter-toggle-icon { transform: rotate(225deg); margin-top: .25rem; }
 .grl-guide-page .grl-filters {
-  background: var(--grl-guide-orange);
   border-radius: .9rem;
   color: var(--board-ink);
   margin-bottom: .6rem;
