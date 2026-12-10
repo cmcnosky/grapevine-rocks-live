@@ -1,17 +1,29 @@
+.band:has(.home-guide),
+.grl-guide-page {
+  background: #ff902f;
+}
+
 /* Music guide, tonight and archive share the same date-grouped listings. */
 .grl-guide-page {
   --board-ink: #261735;
   --board-plum: #503078;
-  --board-lavender: #d9c6ef;
   --board-card: #fdfaff;
   --board-line: #bca8ce;
   --board-lime: #b3ff73;
   --board-serif: Georgia, "Times New Roman", serif;
   color: var(--board-ink);
-  background: radial-gradient(ellipse 66rem 32rem at 85% 0%, #efe0fc, transparent 75%),
-    var(--board-lavender);
   padding-inline: max(clamp(.85rem, 3vw, 2.5rem), calc((100% - 76rem) / 2));
 }
+
+.grl-venue-name {
+  background: #190e1c;
+  border-radius: .16em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: #f42d66;
+  padding-inline: .24em;
+}
+a:is(:hover, :focus-visible) .grl-venue-name { text-decoration: underline; }
 
 .grl-guide-page .grl-page-head {
   align-items: center;
@@ -46,6 +58,10 @@
   text-transform: none;
 }
 .grl-guide-page .grl-page-head .grl-back-link { margin: .75rem 0 0; }
+.grl-filter-toggle:not([hidden]),
+.grl-guide-page .grl-filters {
+  box-shadow: inset 0 0 0 1px #85441e;
+}
 .grl-filter-toggle:not([hidden]) {
   align-items: center;
   background: var(--grl-guide-orange);
@@ -97,7 +113,7 @@
   text-transform: none;
 }
 .grl-guide-page .grl-filters :focus-visible { outline-color: var(--board-ink); }
-.grl-guide-page .grl-filter-help { color: #4c3b5d; font-size: 1rem; }
+.grl-guide-page .grl-filter-help { color: var(--board-ink); font-size: 1rem; }
 .grl-guide-page .grl-results-summary {
   color: var(--board-plum);
   font: 700 1rem/1.4 var(--body);
@@ -127,7 +143,7 @@
 .grl-day .grl-event-row {
   align-items: center;
   background: var(--grl-show-blue);
-  border: 1px solid #577497;
+  border: 1px solid var(--board-plum);
   border-radius: .95rem;
   gap: .95rem clamp(1rem, 2vw, 1.55rem);
   margin-bottom: .65rem;
@@ -330,6 +346,7 @@
   .grl-details-icon::after, .grl-day .grl-event-row { transition: none; }
 }
 @media print {
+  .band:has(.home-guide), .grl-venue-name { background: white; color: black; }
   .grl-guide-page, .grl-day .grl-event-row, .grl-inline-details { background: white; color: black; }
   .grl-day .grl-details-toggle, .grl-guide-page .grl-filter-disclosure, .grl-inline-actions { display: none; }
   .grl-day .grl-listing-date { background: white; border: 1px solid; color: black; }
