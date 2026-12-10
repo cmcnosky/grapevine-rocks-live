@@ -5,7 +5,6 @@
   --board-lavender: #d9c6ef;
   --board-card: #fdfaff;
   --board-line: #bca8ce;
-  --board-orange: #ff9848;
   --board-lime: #b3ff73;
   --board-serif: Georgia, "Times New Roman", serif;
   color: var(--board-ink);
@@ -49,7 +48,7 @@
 .grl-guide-page .grl-page-head .grl-back-link { margin: .75rem 0 0; }
 .grl-filter-toggle:not([hidden]) {
   align-items: center;
-  background: var(--board-orange);
+  background: var(--grl-guide-orange);
   border: 0;
   border-radius: .65rem;
   color: var(--board-ink);
@@ -74,7 +73,7 @@
 }
 .grl-filter-toggle[aria-expanded="true"] .grl-filter-toggle-icon { transform: rotate(225deg); margin-top: .25rem; }
 .grl-guide-page .grl-filters {
-  background: var(--board-orange);
+  background: var(--grl-guide-orange);
   border-radius: .9rem;
   color: var(--board-ink);
   margin-bottom: .6rem;
@@ -127,7 +126,7 @@
 }
 .grl-day .grl-event-row {
   align-items: center;
-  background: #a1d2ff;
+  background: var(--grl-show-blue);
   border: 1px solid #577497;
   border-radius: .95rem;
   gap: .95rem clamp(1rem, 2vw, 1.55rem);
@@ -161,7 +160,7 @@
 .grl-day .grl-listing-schedule p { margin: 0; }
 .grl-day .grl-listing-date {
   align-items: center;
-  background: var(--board-orange);
+  background: var(--grl-guide-orange);
   border-radius: .33rem;
   color: var(--board-ink);
   display: inline-flex;
