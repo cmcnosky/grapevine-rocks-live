@@ -1057,17 +1057,17 @@
 
 /* The opening lineup on the homepage. */
 .grl-tonight {
-  --tonight-ink: #172d23;
-  --tonight-forest: #173f31;
+  --tonight-ink: #291a38;
+  --tonight-plum: #462266;
   --tonight-lime: #b5fb7d;
-  background: #dfecdc;
+  background: #d9c6ef;
   color: var(--tonight-ink);
   padding-block: clamp(.35rem, .75vw, .65rem);
 }
 .grl-tonight-inner {
   align-items: stretch;
-  background: #fafcf6;
-  border: 1px solid #9bb29c;
+  background: #fcf8ff;
+  border: 1px solid #aa8ebd;
   border-radius: 1rem;
   display: grid;
   grid-template-columns: minmax(15rem, .66fr) minmax(0, 2fr);
@@ -1077,8 +1077,8 @@
 }
 .grl-tonight-heading {
   align-content: center;
-  background: var(--tonight-forest);
-  color: #fcfff6;
+  background: var(--tonight-plum);
+  color: #fffbff;
   display: grid;
   gap: .45rem;
   isolation: isolate;
@@ -1087,7 +1087,7 @@
   position: relative;
 }
 .grl-tonight-heading::before {
-  background: repeating-radial-gradient(circle, transparent 0 6px, #d1f2a726 7px 8px);
+  background: repeating-radial-gradient(circle, transparent 0 6px, #e5c3ff30 7px 8px);
   border-radius: 50%;
   content: "";
   height: 17rem;
@@ -1098,7 +1098,7 @@
   z-index: -1;
 }
 .grl-tonight-date {
-  color: #dbf4d2;
+  color: #f0dffb;
   font: 720 clamp(.93rem, 1.2vw, 1.04rem)/1.4 var(--body);
   margin: 0;
 }
@@ -1122,13 +1122,13 @@
 }
 .grl-tonight-links a {
   align-items: center;
-  color: #fbfff8;
+  color: #fffbff;
   display: inline-flex;
   font: 650 1rem/1.3 var(--body);
   min-height: 2.75rem;
 }
 .grl-tonight-links .primary {
-  background: #f1f8e9;
+  background: #f7eefc;
   border-radius: .48rem;
   color: var(--tonight-ink);
   gap: .5rem;
@@ -1159,9 +1159,9 @@
   padding-block: .3rem;
   position: relative;
 }
-.grl-tonight-list li + li { border-top: 1px solid #c6d8c7; }
+.grl-tonight-list li + li { border-top: 1px solid #dacbe5; }
 .grl-tonight-time {
-  color: #245337;
+  color: #503078;
   font: 750 clamp(1.05rem, 1.35vw, 1.25rem)/1.18 var(--body);
   font-variant-numeric: tabular-nums;
 }
@@ -1176,7 +1176,7 @@
 }
 .grl-tonight-photo {
   align-self: center;
-  background: #d8e6d8;
+  background: #e7dcee;
   border-radius: .5rem;
   flex: none;
   height: 3rem;
@@ -1191,36 +1191,36 @@
 }
 .grl-tonight-show-copy { min-width: 0; }
 .grl-tonight-detail-cue {
-  color: #376647;
+  color: #68448a;
   display: inline;
   font: 650 1.05rem/1 var(--body);
   margin-left: .3rem;
 }
 .grl-tonight-time time { white-space: nowrap; }
-.grl-tonight-end { color: #486150; display: block; font: 550 .95rem/1.35 var(--body); }
+.grl-tonight-end { color: #655271; display: block; font: 550 .95rem/1.35 var(--body); }
 .grl-tonight-date + h2 { margin-top: .12rem; }
 .grl-tonight-show:hover strong, .grl-tonight-place > a:hover { text-decoration: underline; }
 .grl-tonight-place { font: 700 1.05rem/1.3 var(--body); min-width: 0; }
-.grl-tonight-place > a { color: #264b36; text-decoration: none; }
+.grl-tonight-place > a { color: #4e2c67; text-decoration: none; }
 .grl-tonight-place .grl-tonight-address {
-  color: #405a49;
+  color: #5a4868;
   display: block;
   font: 500 1rem/1.36 var(--body);
   margin-top: .15rem;
   text-decoration: underline;
-  text-decoration-color: #82998a;
+  text-decoration-color: #9b83ac;
   text-decoration-thickness: 1px;
 }
 .grl-tonight-address:has(.grl-address-street) { text-decoration: none; }
 .grl-tonight-address .grl-address-street {
   text-decoration: underline;
-  text-decoration-color: #82998a;
+  text-decoration-color: #9b83ac;
   text-underline-offset: .15em;
 }
 .grl-tonight-address .grl-address-city { display: block; }
 .grl-tonight-empty { align-self: center; font-size: 1.1rem; margin: 0; padding: 1.2rem 1.6rem; }
-.grl-tonight-empty a { color: var(--tonight-forest); }
-.grl-tonight a:focus-visible { outline: 3px solid #116846; outline-offset: 3px; }
+.grl-tonight-empty a { color: var(--tonight-plum); }
+.grl-tonight a:focus-visible { outline: 3px solid #713aaa; outline-offset: 3px; }
 .grl-tonight-heading a:focus-visible { outline-color: var(--tonight-lime); }
 
 @media (max-width: 57rem) {

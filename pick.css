@@ -131,8 +131,8 @@ body {background:var(--paper);color:var(--ink)}
 :root { --grl-amber-bg:#e7a16f; --grl-amber-light:#f3bc8a; --grl-amber-deep:#481d16; }
 body { background:var(--grl-amber-bg); }
 .pick-hero {
-  background:radial-gradient(ellipse at 74% 28%,#74331c 0%,#542219 40%,#2b1718 82%);
-  border-bottom-color:#823718;
+  background:radial-gradient(ellipse at 74% 28%,#61388b 0%,#442259 40%,#25152f 82%);
+  border-bottom-color:#673782;
 }
 .rack-head {
   background:radial-gradient(ellipse at 81% 32%,#68301c 0%,#4c2019 43%,#291718 89%);
