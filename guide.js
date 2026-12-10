@@ -1326,7 +1326,7 @@
     return '<section class="grl-page grl-guide-page" aria-labelledby="grl-archive-title">' +
       '<header class="grl-page-head"><p class="grl-eyebrow">Grapevine Rocks Live</p>' +
       '<h1 id="grl-archive-title">Past shows</h1>' +
-      '<p class="grl-page-intro">Past listings, including cancellations. Use the filters to find a listing; use the music guide for what’s next.</p>' +
+      '<p class="grl-page-intro">Browse earlier lineups, including canceled shows.</p>' +
       '<a class="grl-back-link" href="#guide">Back to the music guide</a></header>' +
       guideFilters(events, "archive") + '</section>';
   }
@@ -1372,22 +1372,25 @@
         return source.url === GRL_WEEKEND_URL;
       });
     })
-      ? ' · <a class="grl-weekend-source" href="' +
+      ? '<a href="' +
         escapeHTML(GRL_WEEKEND_URL) +
         '" target="_blank" rel="noreferrer">Weekend source</a>'
       : "";
+    let intro = tonight
+      ? "Grapevine, Texas · " + formatDate(chicagoDateKey())
+      : "Live shows, DJ sets & karaoke in Grapevine.";
+    if (!events.length) {
+      intro = tonight ? "No confirmed shows are listed for tonight."
+        : "No upcoming shows are listed. Check venue schedules or browse past shows.";
+    }
     return [
       '<section class="grl-page grl-guide-page" aria-labelledby="guide-title">',
       '<header class="grl-page-head"><p class="grl-eyebrow">',
       escapeHTML(edition.label),
       '</p><h1 id="guide-title">', tonight ? 'Tonight’s shows' : 'Live music guide.', '</h1>',
-      '<p class="grl-page-intro">',
-      events.length ? "Live music, DJ and karaoke listings across Grapevine" + weekendSource + "."
-        : tonight ? "No confirmed shows are listed for tonight."
-        : "No upcoming shows are listed. Find venue schedules or look through the archive.",
-      '</p><div class="grl-card-actions">',
+      '<p class="grl-page-intro">', escapeHTML(intro), '</p><div class="grl-card-actions">',
       tonight ? '<a href="#guide">Full music guide</a>' : '',
-      '<a href="#shows-archive">Past shows</a><a href="#venues">Venue schedules</a><a href="#submit-band">Update a band profile</a></div></header>',
+      '<a href="#shows-archive">Past shows</a><a href="#venues">Venue guide</a><a href="#submit-band">Update band info</a>', weekendSource, '</div></header>',
       guideFilters(events, mode),
       '<section class="grl-calendar-panel" aria-labelledby="calendar-title"><div>',
       '<p class="grl-eyebrow">Take the guide with you</p><h2 id="calendar-title">Add this guide to your calendar.</h2>',
@@ -1618,7 +1621,7 @@
       '<p class="grl-eyebrow">',
       venues.length,
       ' Grapevine venues</p><h1 id="venues-title">Venue guide.</h1>',
-      '<p class="grl-page-intro">Explore Grapevine’s music venues, find the address and see who’s playing.</p>',
+      '<p class="grl-page-intro">Find a stage, get directions and see who’s playing.</p>',
       '</header><div class="grl-venue-search"><label for="venue-search">Search venues</label>',
       '<input id="venue-search" type="search" placeholder="Name, street or feature" autocomplete="off">',
       '<span id="venue-search-count" role="status"></span></div><div class="grl-venue-grid" id="venue-search-results">',

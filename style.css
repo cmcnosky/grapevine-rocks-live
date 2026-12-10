@@ -481,8 +481,12 @@ main:focus {
   padding: clamp(1.5rem, 2.5vw, 2.5rem) 0 1.35rem;
   border-bottom: 2px solid var(--ink);
 }
-.pagehead .sub {
-  margin: 1rem 0 0;
+.pagehead .sub,
+.grl-page-head > p.grl-page-intro {
+  font: italic 400 clamp(1.2rem, 1.75vw, 1.55rem)/1.3 Georgia, "Times New Roman", serif;
+  margin: .45rem 0 0;
+  max-width: 57ch;
+  text-wrap: pretty;
 }
 .lav {
   background: var(--lilac);

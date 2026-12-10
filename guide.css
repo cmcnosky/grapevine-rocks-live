@@ -81,25 +81,6 @@
   max-width: 50rem;
 }
 
-.grl-guide-page .grl-page-head {
-  align-items: end;
-  column-gap: clamp(1.5rem, 4vw, 3.5rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(20rem, 0.75fr);
-}
-
-.grl-guide-page .grl-page-head .grl-eyebrow {
-  grid-column: 1 / -1;
-}
-
-.grl-guide-page .grl-page-head h1 {
-  max-width: none;
-}
-
-.grl-guide-page .grl-page-intro {
-  margin-bottom: 0.3rem;
-}
-
 .grl-eyebrow,
 .grl-event-kicker,
 .grl-venue-card-top {
@@ -114,13 +95,6 @@
 .grl-eyebrow {
   color: var(--grl-red);
   margin-bottom: 0.75rem;
-}
-
-.grl-weekend-source {
-  font-family: var(--mono, "IBM Plex Mono", monospace);
-  font-size: 1rem;
-  font-weight: 800;
-  text-transform: uppercase;
 }
 
 .grl-calendar-panel {
@@ -730,7 +704,7 @@
 }
 
 .grl-show-facts small {
-  color: color-mix(in srgb, var(--grl-ink) 70%, transparent);
+  color: var(--grl-ink);
   font-size: 1rem;
 }
 
@@ -739,14 +713,6 @@
 }
 
 @media (max-width: 860px) {
-  .grl-guide-page .grl-page-head {
-    display: block;
-  }
-
-  .grl-guide-page .grl-page-intro {
-    margin-bottom: 0;
-  }
-
   .grl-calendar-panel,
   .grl-guide-cta,
   .grl-show-grid {
