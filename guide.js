@@ -1224,7 +1224,7 @@
     return '<article class="grl-event-row' + (options.compact ? ' grl-event-row--compact' : '') +
       (media ? ' with-media' : '') + '" data-event-id="' + escapeHTML(event.id) + '">' + media +
       '<div class="grl-event-copy">' + schedule + '<h3><a href="' + href + '">' + escapeHTML(event.title) + '</a></h3>' + sub +
-      (options.atVenue ? '' : '<p class="grl-event-venue"><a href="#venue/' + encodeURIComponent(event.venueId) + '"><span class="grl-venue-name">' + venueName + '</span></a>' + partnerBadge(venue) + '</p>' +
+      (options.atVenue ? '' : '<p class="grl-event-venue"><a class="grl-venue-name" href="#venue/' + encodeURIComponent(event.venueId) + '">' + venueName + '</a>' + partnerBadge(venue) + '</p>' +
         mapAddress(venue, "grl-row-address")) +
       '</div>' + (options.inlineDetails
         ? '<button class="grl-details-toggle" id="grl-details-toggle-' + escapeHTML(event.id) +
@@ -1294,8 +1294,8 @@
         '<span class="grl-tonight-show-copy"><strong>' + escapeHTML(event.title) +
         '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span></span></a>' +
         '<div class="grl-tonight-place">' +
-        (venue ? '<a href="#venue/' + encodeURIComponent(venue.id) + '"><span class="grl-venue-name">' + escapeHTML(venue.name) +
-          '</span></a>' + partnerBadge(venue) + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div></li>';
+        (venue ? '<a class="grl-venue-name" href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) +
+          '</a>' + partnerBadge(venue) + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div></li>';
     }).join("");
     return '<section class="grl-tonight" aria-labelledby="grl-tonight-title"><div class="wrap grl-tonight-inner">' +
       '<header class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +

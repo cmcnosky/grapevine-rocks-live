@@ -15,15 +15,13 @@
   padding-inline: max(clamp(.85rem, 3vw, 2.5rem), calc((100% - 76rem) / 2));
 }
 
-.grl-venue-name {
-  background: #190e1c;
-  border-radius: .16em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  color: #f42d66;
-  padding-inline: .24em;
+a.grl-venue-name:any-link {
+  color: #201b22;
+  text-decoration: underline;
+  text-decoration-thickness: .075em;
+  text-underline-offset: .16em;
 }
-a:is(:hover, :focus-visible) .grl-venue-name { text-decoration: underline; }
+a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; }
 
 .grl-guide-page .grl-page-head {
   align-items: center;
@@ -142,7 +140,7 @@ a:is(:hover, :focus-visible) .grl-venue-name { text-decoration: underline; }
 }
 .grl-day .grl-event-row {
   align-items: center;
-  background: var(--grl-show-blue);
+  background: var(--grl-show-surface);
   border: 1px solid var(--board-plum);
   border-radius: .95rem;
   gap: .95rem clamp(1rem, 2vw, 1.55rem);
@@ -205,7 +203,6 @@ a:is(:hover, :focus-visible) .grl-venue-name { text-decoration: underline; }
   min-height: 24px;
 }
 .grl-day .grl-event-venue a {
-  color: var(--board-plum);
   font: 750 clamp(1.055rem, 1.55vw, 1.2rem)/1.35 var(--body);
   text-transform: none;
 }
@@ -346,7 +343,7 @@ a:is(:hover, :focus-visible) .grl-venue-name { text-decoration: underline; }
   .grl-details-icon::after, .grl-day .grl-event-row { transition: none; }
 }
 @media print {
-  .band:has(.home-guide), .grl-venue-name { background: white; color: black; }
+  .band:has(.home-guide) { background: white; color: black; }
   .grl-guide-page, .grl-day .grl-event-row, .grl-inline-details { background: white; color: black; }
   .grl-day .grl-details-toggle, .grl-guide-page .grl-filter-disclosure, .grl-inline-actions { display: none; }
   .grl-day .grl-listing-date { background: white; border: 1px solid; color: black; }
