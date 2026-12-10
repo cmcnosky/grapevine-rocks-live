@@ -20,7 +20,11 @@ body {background:var(--grl-page-background);color:var(--ink)}
 .mast nav a {font-size:var(--control-size)}
 .mast nav a:hover,.mast nav a[aria-current="page"] {color:var(--pick-gold);text-decoration-color:var(--pick-red)}
 .mast nav .nav-cta,.mast nav .nav-cta:hover {background:transparent;color:var(--pick-gold);border:1px solid var(--pick-gold);box-shadow:none}
-.mast .menu-toggle {color:var(--cream);background:var(--pick-night);border-color:var(--pick-dust)}
+.mast .menu-toggle {
+  color:#100b10;
+  background:#f62565 url(assets/menu-pink-paper.png) center / 44px 148px repeat;
+  border-color:#f62565;
+}
 .pick-hero {color:var(--cream);background:radial-gradient(ellipse at 78% 44%,#33213d 0%,#211824 37%,#141214 76%);border-bottom:1px solid #590f1a}
 .pick-hero::before {opacity:.17;background-blend-mode:multiply}
 .pick-hero .hero-in {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);gap:clamp(1.2rem,3.8vw,4.4rem);padding-block:clamp(2.35rem,5vw,5.4rem)}
