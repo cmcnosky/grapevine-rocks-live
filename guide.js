@@ -981,10 +981,14 @@
     if (!venue?.address) return "";
     const address = venue.address;
     const parts = splitLocality && address.match(/^(.+),\s*([^,]+,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?)$/);
-    const label = parts
-      ? '<span class="grl-address-street">' + escapeHTML(parts[1]) + '</span><span class="sr">,</span> ' +
-        '<span class="grl-address-city">' + escapeHTML(parts[2]) + '</span>'
-      : escapeHTML(address);
+    let label = escapeHTML(address);
+    if (parts) {
+      label = escapeHTML(parts[1]);
+      if (!/^Grapevine,\s*TX\s/i.test(parts[2])) {
+        label = '<span class="grl-address-street">' + label + '</span><span class="sr">,</span> ' +
+          '<span class="grl-address-city">' + escapeHTML(parts[2]) + '</span>';
+      }
+    }
     return '<a class="' + className + '" href="' + escapeHTML(directionsURL(address)) +
       '" target="_blank" rel="noreferrer" aria-label="Get directions to ' + escapeHTML(venue.name) +
       ': ' + escapeHTML(address) + '">' + label + '</a>';
