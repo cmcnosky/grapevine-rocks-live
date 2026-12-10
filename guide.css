@@ -1,5 +1,6 @@
 .grl-guide-page, .grl-tonight {
   --grl-show-surface: #c7eac3;
+  --grl-photo-mat: #503078;
   --grl-guide-orange: #ff9848;
 }
 
@@ -1156,6 +1157,16 @@
 }
 .grl-tonight-photo img { display: block; height: 100%; object-fit: cover; width: 100%; }
 .grl-tonight-photo img.grl-photo-fit-contain { object-fit: contain; }
+.grl-tonight-show:has(.grl-tonight-photo--venue) { align-self: stretch; }
+.grl-tonight-photo.grl-tonight-photo--venue {
+  align-self: stretch;
+  align-content: center;
+  background: var(--grl-photo-mat);
+  display: grid;
+  height: auto;
+  padding-block: .25rem;
+}
+.grl-tonight-photo--venue img { height: auto; aspect-ratio: 1; }
 .grl-tonight-show strong {
   font: 750 clamp(1.25rem, 1.9vw, 1.7rem)/1.07 var(--body);
   letter-spacing: -.035em;

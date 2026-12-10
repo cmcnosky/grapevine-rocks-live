@@ -145,13 +145,14 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
   font: 700 1rem/1.2 var(--body);
 }
 .grl-day .grl-event-row {
+  --listing-inset: clamp(.85rem, 1.6vw, 1.3rem);
   align-items: center;
   background: var(--grl-show-surface);
   border: 1px solid var(--board-plum);
   border-radius: .95rem;
   gap: .95rem clamp(1rem, 2vw, 1.55rem);
   margin-bottom: .65rem;
-  padding: clamp(.85rem, 1.6vw, 1.3rem);
+  padding: var(--listing-inset);
   transition: border-color .16s ease;
 }
 .grl-day .grl-event-row.with-media {
@@ -163,6 +164,18 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 .grl-day .grl-listing-images {
   border: 0;
   border-radius: .55rem;
+}
+/* The mat shares the photo's grid cell so a tall listing can keep its original crop. */
+@media screen {
+  .grl-day .with-media:has(.venue-shot)::before,
+  .grl-day .grl-listing-images:has(.venue-shot) { grid-area: 1 / 1; }
+  .grl-day .with-media:has(.venue-shot)::before {
+    align-self: stretch;
+    background: var(--grl-photo-mat);
+    content: "";
+    margin-block: calc(-1 * var(--listing-inset));
+    pointer-events: none;
+  }
 }
 .grl-day .grl-listing-images .grl-room-label {
   background: #2b183ae8;
@@ -320,6 +333,13 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
   .grl-day .grl-event-row.with-media .grl-listing-images {
     aspect-ratio: 2.1;
     grid-column: 1;
+    max-width: 16rem;
+    width: 100%;
+  }
+  .grl-day .with-media:has(.venue-shot)::before,
+  .grl-day .grl-listing-images:has(.venue-shot) { grid-row: 2; }
+  .grl-day .with-media:has(.venue-shot)::before {
+    margin-top: -.4rem;
     max-width: 16rem;
     width: 100%;
   }

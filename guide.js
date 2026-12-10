@@ -1283,13 +1283,14 @@
       const endMarkup = !continuingOvernight && event.endTime
         ? ' <span class="grl-tonight-end">to <time datetime="' + escapeHTML(endDate + "T" + event.endTime) + '">' +
           escapeHTML(formatTime(event.endTime)) + '</time></span>' : "";
-      const photo = listingPhoto("artists", event) || listingPhoto("venues", venue);
+      const artistPhoto = listingPhoto("artists", event);
+      const photo = artistPhoto || listingPhoto("venues", venue);
       return '<li><p class="grl-tonight-time">' +
         (cancelled(event) ? '<span class="grl-cancelled-label">Cancelled</span> ' : '') +
         startMarkup + endMarkup + '</p>' +
         '<a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
         encodeURIComponent(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) + '">' +
-        (photo ? '<span class="grl-tonight-photo" aria-hidden="true">' +
+        (photo ? '<span class="grl-tonight-photo' + (artistPhoto ? '' : ' grl-tonight-photo--venue') + '" aria-hidden="true">' +
           photoImage(photo, true, "listing", "") + '</span>' : '') +
         '<span class="grl-tonight-show-copy"><strong>' + escapeHTML(event.title) +
         '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span></span></a>' +
