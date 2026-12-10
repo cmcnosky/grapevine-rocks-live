@@ -374,8 +374,8 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 @media (prefers-reduced-motion: no-preference) {
   .grl-inline-details:not([hidden]) { animation: guide-reveal .18s ease-out; }
   @keyframes guide-reveal {
-    from { opacity: .45; transform: translateY(-.25rem); }
-    to { opacity: 1; transform: none; }
+    from { transform: translateY(-.25rem); }
+    to { transform: none; }
   }
 }
 @media (prefers-reduced-motion: reduce) {
