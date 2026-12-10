@@ -127,8 +127,8 @@
 }
 .grl-day .grl-event-row {
   align-items: center;
-  background: var(--board-card);
-  border: 1px solid var(--board-line);
+  background: #a1d2ff;
+  border: 1px solid #7399bd;
   border-radius: .95rem;
   gap: .95rem clamp(1rem, 2vw, 1.55rem);
   margin-bottom: .65rem;
