@@ -1172,32 +1172,33 @@
     const profile = getBandProfile(event.artist);
     const listenUrl = artistWebURL(event.listenUrl || event.artistListenUrl || profile?.listenUrl);
     const panelId = "grl-inline-details-" + event.id;
+    const venueLink = venue ? '<a href="#venue/' + encodeURIComponent(venue.id) + '">Venue profile</a>' : "";
     const sourceLinks = sources.map(function (source) {
       return '<a href="' + escapeHTML(source.url) + '" target="_blank" rel="noreferrer">' +
         escapeHTML(source.label) + '</a>';
-    }).join("<br>");
+    }).join(' <span aria-hidden="true">·</span> ');
     return '<div class="grl-inline-details" id="' + escapeHTML(panelId) + '" role="region" aria-label="Details for ' +
       escapeHTML(event.title) + '" hidden>' +
-      '<div class="grl-inline-details-copy">' +
-      (event.summary ? '<p class="grl-inline-summary">' + escapeHTML(event.summary) + '</p>' : '') +
       (cancelled(event) ? '<p class="grl-inline-note"><strong>Cancelled.</strong>' +
         (event.statusNote ? ' ' + escapeHTML(event.statusNote) : '') + '</p>' : '') +
       (event.sourceNote ? '<p class="grl-inline-note"><strong>Check before you go.</strong> ' +
         escapeHTML(event.sourceNote) + '</p>' : '') +
+      (event.summary ? '<p class="grl-inline-summary">' + escapeHTML(event.summary) + '</p>' : '') +
       '<dl class="grl-inline-facts">' +
-      (event.genres ? '<div><dt>Program</dt><dd>' + escapeHTML(event.genres) + '</dd></div>' : '') +
-      '<div><dt>Admission</dt><dd>' + escapeHTML(event.cover) + '</dd></div>' +
-      (venue?.description ? '<div><dt>About the venue</dt><dd>' + escapeHTML(venue.description) + '</dd></div>' : '') +
-      (sources.length ? '<div><dt>Sources</dt><dd>' + sourceLinks +
-        (event.verifiedAt ? '<br><small>Checked ' + escapeHTML(formatDate(event.verifiedAt, true)) + '</small>' : '') +
+      (event.genres ? '<div><dt class="sr">Program</dt><dd class="grl-inline-program">' + escapeHTML(event.genres) + '</dd></div>' : '') +
+      '<div><dt>Admission</dt> <dd>' + escapeHTML(event.cover) + '</dd></div>' +
+      (venue?.description ? '<div class="grl-inline-wide"><dt>' + venueLink + '</dt> <dd>' + escapeHTML(venue.description) + '</dd></div>' : '') +
+      (sources.length ? '<div class="grl-inline-wide"><dt>' + (sources.length === 1 ? 'Source' : 'Sources') + '</dt> <dd>' + sourceLinks +
+        (event.verifiedAt ? ' <small class="grl-inline-checked"><span aria-hidden="true">·</span> Checked <time datetime="' + escapeHTML(event.verifiedAt) + '">' +
+          escapeHTML(formatDate(event.verifiedAt, true)) + '</time></small>' : '') +
         '</dd></div>' : '') +
-      '</dl></div><div class="grl-inline-actions">' +
-      '<a class="grl-inline-primary" href="' + href + '">Full details and sharing</a>' +
+      '</dl><div class="grl-inline-actions">' +
+      '<a class="grl-inline-primary" aria-label="Full details and sharing" href="' + href + '">Details and sharing</a>' +
       (profile ? '<a href="' + escapeHTML(artistRoute(profile.artist)) + '">Artist profile</a>' : '') +
       (listenUrl ? '<a href="' + escapeHTML(listenUrl) + '" target="_blank" rel="noreferrer">Listen to ' +
         escapeHTML(event.artist) + '</a>' : '') +
-      (venue ? '<a href="#venue/' + encodeURIComponent(venue.id) + '">Venue profile</a>' +
-        '<a href="' + escapeHTML(directionsURL(venue.address)) + '" target="_blank" rel="noreferrer">Directions</a>' : '') +
+      (venue && !venue.description ? venueLink : '') +
+      (venue ? '<a href="' + escapeHTML(directionsURL(venue.address)) + '" target="_blank" rel="noreferrer">Directions</a>' : '') +
       '</div></div>';
   }
 
