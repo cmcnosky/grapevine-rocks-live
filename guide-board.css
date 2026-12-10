@@ -187,6 +187,11 @@
   line-height: 1;
   margin: .4rem 0 .36rem;
 }
+.grl-day .grl-artist-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 .grl-day .grl-event-venue a {
   color: var(--board-plum);
   font: 750 clamp(1.055rem, 1.55vw, 1.2rem)/1.35 var(--body);
