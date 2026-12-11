@@ -3356,6 +3356,12 @@
   installVenueInbox();
   installSocialCaption();
   installPublishedHistory();
+  window.GRLInstallCommerce?.({
+    trigger: desk("desk-commerce"),
+    getCatalog: () => state.publishedCatalog,
+    isSignedIn: () => Boolean(state.token) && !elements.workspace.hidden,
+    request,
+  });
   desk("desk-change-list").before(makeElement("p", "field-help", "These are draft changes. They do not appear on the public guide until you publish them."));
   elements.loginForm.addEventListener("submit", signIn);
   elements.signIn.disabled = false;

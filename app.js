@@ -1087,7 +1087,7 @@
   window.addEventListener("pageshow", (e) => {
     if (e.persisted) render();
   });
-  window.addEventListener("grl:catalog-ready", () => {
+  function refreshPublicGuide() {
     const route = location.hash.slice(1).split("/")[0];
     // Keep navigation focus and form drafts intact when the music catalog refreshes.
     if (["partners", "inquiry", "submit-band"].includes(route)) return;
@@ -1108,7 +1108,9 @@
     };
     if (control) control.addEventListener("blur", refresh, { once: true });
     else refresh();
-  });
+  }
+  window.addEventListener("grl:catalog-ready", refreshPublicGuide);
+  window.addEventListener("grl:monetization-ready", refreshPublicGuide);
   render();
   document.documentElement.classList.add("site-ready");
 })();

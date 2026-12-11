@@ -1,0 +1,39 @@
+.grl-sponsor-wrap { margin-block: .8rem 1.1rem; }
+.grl-sponsor, .grl-paid-feature, .grl-venue-extra {
+  border: 1px solid currentColor; border-inline-start: .35rem solid #f28c5c;
+  padding: .85rem 1rem; background: #fff3dc; color: #211a1d; overflow-wrap: anywhere;
+}
+.grl-sponsor, .grl-venue-extra { display: flex; gap: .8rem 1.25rem; justify-content: space-between; align-items: center; }
+.grl-sponsor p, .grl-venue-extra p { margin: .3rem 0 0; }
+.grl-paid-label { display: block; width: fit-content; margin: 0 0 .3rem; font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.grl-ticket-action, .grl-sponsor a, .grl-venue-extra a {
+  align-items: center; display: inline-flex; justify-content: center; min-height: 2.75rem; min-width: 0;
+  padding: .35rem .75rem; border: 1px solid currentColor; color: inherit; font-weight: 750; text-decoration: none;
+  white-space: normal; line-height: 1.25;
+}
+.grl-ticket-action { margin-block-start: .35rem; background: #fff3dc; color: #211a1d; }
+.grl-ticket-action:hover, .grl-sponsor a:hover, .grl-venue-extra a:hover { text-decoration: underline; }
+.grl-ticket-action:focus-visible, .grl-sponsor a:focus-visible, .grl-venue-extra a:focus-visible { outline: .18rem solid #a71153; outline-offset: .15rem; }
+.grl-paid-feature { margin-block: 1rem; }
+.grl-paid-feature h2 { margin: 0 0 .55rem; font-weight: 800; }
+.grl-paid-feature ul { margin: 0; padding: 0; list-style: none; }
+.grl-paid-feature li { margin-block-start: .5rem; }
+.grl-paid-feature li > a:first-child { font-weight: 800; }
+.grl-paid-feature strong, .grl-paid-feature span, .grl-paid-feature time { display: block; }
+.grl-paid-feature .grl-ticket-action { margin: .25rem 0 0; }
+.grl-venue-extra { margin-block: 1rem; }
+.grl-venue-extra img { inline-size: min(100%, 12rem); max-block-size: 8.5rem; object-fit: cover; }
+.grl-venue-extra-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.grl-venue-widget { margin: 0; color: #221a1d; background: #fff7e7; font: 1rem/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
+.grl-venue-widget main { max-inline-size: 38rem; padding: 1rem; margin: auto; }
+.grl-venue-widget h1 { font-size: clamp(1.4rem, 4cqi, 1.8rem); line-height: 1.14; margin: .25rem 0 .55rem; }
+.grl-venue-widget p { margin: .35rem 0; }
+.grl-venue-widget a { color: #72062e; }
+.grl-venue-widget a:focus-visible { outline: .18rem solid #a71153; outline-offset: .12rem; }
+.grl-venue-widget ol { list-style: none; padding: 0; margin: .55rem 0; }
+.grl-venue-widget li { padding: .55rem 0; border-block-end: 1px solid #a38581; }
+.grl-venue-widget li a { display: inline-block; padding: .3rem .1rem; font-weight: 800; }
+.grl-venue-widget time { display: block; }
+@media (max-width: 34rem) {
+  .grl-sponsor, .grl-venue-extra { flex-direction: column; align-items: start; gap: .6rem; }
+}

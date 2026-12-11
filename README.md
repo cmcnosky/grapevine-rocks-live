@@ -28,3 +28,13 @@ Saving a form saves a private account draft. Sign in on another device to contin
 - **Tonight** shows confirmed listings by Grapevine date. If there is no confirmed listing, the site says so and, when available, shows the next listed date. Past shows remain separately filterable at `#shows-archive`.
 - The photo gallery reuses credited GRL images and links to original coverage. Prefer original, permission-cleared files, accurately credit the photographer, and distinguish previously recorded footage from current events.
 - The published lineup caption is a copy-and-paste social aid; no external accounts are connected for automatic posts. Online checkout is not enabled.
+
+## Commercial placements and official tickets
+
+The public guide reads the publishing service's monetization configuration. Active sponsor placements follow the unmodified Tonight lineup. Paid features are labeled separately from chronological listings. Venue upgrades add reservation links and a compact live lineup without changing ordinary venue pages.
+
+The compact lineup may be shared or embedded only once a venue's upgrade is active. Use an iframe whose source is `https://cmcnosky.github.io/grapevine-rocks-live/venue-lineup.html?venue=VENUE-ID` and title is the venue's name plus “live music lineup.” A height around 36rem fits the list; users can scroll within the frame as needed. It reads the same published catalog and does not ask you to post the lineup twice.
+
+Official ticket buttons link out rather than selling tickets in GRL. They do not measure sales or imply availability. Organizer links bucketed by exact show ID were verified December 11, 2026: Graceland Ninjaz (Dec. 12, Eventbrite 2005309364290), Reanimate 1988 (Dec. 18, 2003930752826), and Justin Ross and Deadwood Revival (Dec. 19, 2003931174086). On the Dec. 11 Gen X Blossoms listing the organizer reported online sales closed, so its existing source remains but no buy button is shown. The Elks concert retains its source listing without an unverified checkout link.
+
+Local browser checks: `node scripts/test-commercial.cjs` with Playwright and Chromium installed. They exercise fixture response data without modifying either live catalog.

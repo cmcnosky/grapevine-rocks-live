@@ -3,9 +3,10 @@
   const origin = "https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site";
   window.GRL_OWNER_API = Object.freeze({
     request(path, options) {
-      if (!["/login", "/logout", "/draft", "/catalog", "/submissions", "/revisions"].includes(path) &&
+      if (!["/login", "/logout", "/draft", "/catalog", "/submissions", "/revisions", "/commerce", "/commerce-requests"].includes(path) &&
           !/^\/submissions\/[a-zA-Z0-9_-]+\/(?:review|photo)$/.test(path) &&
-          !/^\/revisions\/\d+\/restore$/.test(path)) {
+          !/^\/revisions\/\d+\/restore$/.test(path) &&
+          !/^\/commerce-requests\/[a-f0-9]{24}$/.test(path)) {
         throw new Error("Unknown owner operation");
       }
       return fetch(origin + "/owner" + path, {
