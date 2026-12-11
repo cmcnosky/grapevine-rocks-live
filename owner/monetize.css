@@ -23,3 +23,5 @@
 .rev-confirm{margin-top:1rem}
 .rev-text-link{color:#ffd590;overflow-wrap:anywhere}
 @media(max-width:480px){.rev-dialog{width:calc(100vw - 1rem);max-height:94dvh}.rev-head h2{font-size:1.2rem}.rev-entry{padding-inline:.5rem}}
+
+.rev-field[hidden]{display:none!important}

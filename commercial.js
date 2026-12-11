@@ -62,8 +62,9 @@
       return text || imageUrl || reserveUrl ? { text, imageUrl, reserveUrl } : null;
     });
     state.tickets = readRecords(body.tickets, "showId", 300, row => {
+      if (row.mode === "closed" || row.mode === "hidden") return { mode:row.mode };
       const url = safeHttp(row.url);
-      return url ? { url } : null;
+      return (row.mode == null || row.mode === "link") && url ? { mode:"link", url } : null;
     });
     state.intake = Object.freeze(Object.fromEntries(["booking", "fillIn", "bandOptIn"]
       .map(kind => [kind, body.intake?.[kind] === true])));
@@ -96,7 +97,15 @@
     sponsor: day => isActive(state.sponsor, day) ? state.sponsor : null,
     featured: (id, day) => isActive(state.features.get(id), day),
     venue: id => state.venues.get(id) || null,
-    ticket: id => state.tickets.get(id)?.url || (Object.hasOwn(bundledTickets, id) ? bundledTickets[id] : ""),
-    closedSales: id => !state.tickets.has(id) && Object.hasOwn(closedSales, id) ? closedSales[id] : "",
+    ticket: id => {
+      const override = state.tickets.get(id);
+      if (override) return override.mode === "link" ? override.url : "";
+      return Object.hasOwn(bundledTickets, id) ? bundledTickets[id] : "";
+    },
+    closedSales: id => {
+      const override = state.tickets.get(id);
+      if (override) return override.mode === "closed" ? "Online ticket sales closed" : "";
+      return Object.hasOwn(closedSales, id) ? closedSales[id] : "";
+    },
   });
 })();

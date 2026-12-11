@@ -4,7 +4,7 @@
   const states = { new:"New", reviewed:"In progress", confirmed:"Confirmed", closed:"Closed" };
   const fields = {
     features:[["showId","Show","show"],["starts","Starts","date"],["ends","Ends","date"]],
-    tickets:[["showId","Show","show"],["url","Official ticket page","url",500]],
+    tickets:[["showId","Show","show"],["mode","Ticket button","ticketMode"],["url","Official ticket page","url",500]],
     venues:[["venueId","Venue","venue"],["text","Introduction","textarea",420],["imageUrl","Approved photo URL (optional)","url",500,false],["reserveUrl","Reservations URL (optional)","url",500,false]],
     sponsor:[["name","Sponsor name","text",85],["text","Offer or short message","textarea",200],["url","Sponsor link","url",500],["starts","Starts","date"],["ends","Ends","date"]]
   };
@@ -16,7 +16,7 @@
   };
   const field = (name,label,type,max,required=true) => {
     const outer=container("label","rev-field");
-    const input=container(type==="textarea"?"textarea":type==="show"||type==="venue"?"select":"input");
+    const input=container(type==="textarea"?"textarea":["show","venue","ticketMode"].includes(type)?"select":"input");
     if(input.tagName==="INPUT")input.type=type;
     input.name=name;
     input.required=required;
@@ -121,6 +121,7 @@
     function inputGroup(key,record,canRemove=true) {
       const group=container("div","rev-entry");
       const catalog=getCatalog();
+      let ticketMode=null, ticketURL=null, ticketLabel=null;
       for(const spec of fields[key]){
         const [name,label,type,...more]=spec;
         const {outer,input}=field(name,label,type,...more);
@@ -134,17 +135,32 @@
             }else input.add(new Option(item.name,item.id));
           }
         }
-        input.value=record?.[name]||"";
+        if(type==="ticketMode"){
+          for(const [value,label] of [["link","Show an official ticket link"],["closed","Show ‘Online ticket sales closed’"],["hidden","Hide the ticket button"]])input.add(new Option(label,value));
+          ticketMode=input;
+        }
+        if(key==="tickets"&&name==="url"){ticketURL=input;ticketLabel=outer;}
+        input.value=record?.[name]||(type==="ticketMode"?"link":"");
         group.append(outer);
       }
-      if(canRemove){const remove=button("Remove");remove.addEventListener("click",()=>{group.remove();dirty=true;});group.append(remove);}
+      if(ticketMode){
+        const adjust=()=>{
+          const showURL=ticketMode.value==="link";
+          ticketLabel.hidden=!showURL;
+          ticketURL.disabled=!showURL;
+          ticketURL.required=showURL;
+        };
+        ticketMode.addEventListener("change",adjust);
+        adjust();
+      }
+      if(canRemove){const remove=button(key==="tickets"?"Restore default":"Remove");remove.addEventListener("click",()=>{group.remove();dirty=true;});group.append(remove);}
       return group;
     }
     function configGroup(key,title,note,max){
       const section=container("details","rev-group");
       section.append(container("summary","",title),container("p","rev-help",note));
       const list=container("div","rev-entries");list.dataset.rows=key;
-      const add=button("Add "+({features:"show feature",tickets:"ticket link",venues:"venue upgrade",sponsor:"sponsor"}[key]));
+      const add=button("Add "+({features:"show feature",tickets:"ticket setting",venues:"venue upgrade",sponsor:"sponsor"}[key]));
       const entries=key==="sponsor"?(snapshot.sponsor?[snapshot.sponsor]:[]):snapshot[key];
       for(const v of entries)list.append(inputGroup(key,v));
       add.addEventListener("click",()=>{
@@ -167,7 +183,7 @@
       form.replaceChildren(container("h3","","Site settings"),intake,
         configGroup("sponsor","Homepage sponsor","One labeled sponsor under Tonight’s Live Music. Times follow Grapevine’s local date.",1),
         configGroup("features","Paid show features","Select a published show and the days the paid placement should appear.",16),
-        configGroup("tickets","Official ticket links","For public checkout links you’ve verified. A link alone does not earn a fee.",60),
+        configGroup("tickets","Ticket links & status","Change a link, mark online sales closed when confirmed, or hide the button. The show stays on the calendar. Restore default removes your override.",60),
         configGroup("venues","Venue upgrades","Optional venue page copy, licensed imagery, and reservation links.",32),
         agree,note,save);
       form.oninput=()=>{dirty=true;};
