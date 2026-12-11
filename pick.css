@@ -144,3 +144,42 @@ body {background:var(--grl-page-background);color:var(--ink)}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible { outline-color:#5d241b; }
 .rack-head :focus-visible,
 .pick-hero .hero-actions a:focus-visible,.mast a:focus-visible,.mast button:focus-visible,.footer a:focus-visible { outline-color:var(--pick-gold); }
+
+/* The opening art and tonight's lineup share the first phone screen.
+   Use one image, keep the original aspect ratio, and leave desktop unchanged. */
+@media (max-width: 49rem), (orientation: landscape) and (max-height: 32rem) {
+  .home-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: radial-gradient(ellipse at 70% 0%, #61388b, #442259 48%, #25152f);
+  }
+  .home-opening > .pick-hero,
+  .home-opening .hero-in { display: contents; }
+  .home-opening > .pick-hero::before { content: none; }
+  .home-opening .pick-stage {
+    order: -1;
+    justify-self: center;
+    width: min(calc(100% - 1.75rem), 38rem);
+    max-width: clamp(9.5rem, calc((100svh - 16rem) * 1.5), 38rem);
+    min-height: 0;
+    margin: .85rem 0 .5rem;
+    padding: 2px;
+    overflow: visible;
+    background: #17111b;
+    border-radius: .65rem;
+    box-shadow: 0 0 0 3px #17111b, 0 0 0 4px #873583;
+  }
+  .home-opening .pick-stage .pick-stage-photo {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .home-opening .hero-copy {
+    width: min(1380px, 92%);
+    margin-inline: auto;
+    padding-block: 1.35rem 1.65rem;
+    color: var(--cream);
+  }
+}

@@ -259,12 +259,12 @@
   function home() {
     const schedule = window.GRLGuide.homeSchedule();
     return (
-      window.GRLGuide.tonightView(schedule) +
+      '<div class="home-opening">' + window.GRLGuide.tonightView(schedule) +
       '<section class="hero pick-hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow edition">' +
       esc(editionLabel()) +
       '</p><h1>Live Music<br><span>in Grapevine</span></h1><p>Shows, venues, and local bands in Grapevine, Texas.</p><div class="hero-actions">' +
       button("Browse the music guide", "#guide") +
-      '<a class="text-link" href="#tv">Explore GRL TV</a><a class="text-link hero-merch-link" href="shop/">Explore GRL Merch</a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt="Illustrated guitarist under pink and orange stage lights"></figure></div></section>' +
+      '<a class="text-link" href="#tv">Explore GRL TV</a><a class="text-link hero-merch-link" href="shop/">Explore GRL Merch</a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt="Illustrated guitarist under pink and orange stage lights"></figure></div></section></div>' +
       '<div class="music-strip"><ul class="wrap" aria-label="Music covered"><li>Rock</li><li>Country</li><li>Blues</li><li>Americana</li><li>Pop</li></ul></div>' +
       '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Next shows</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
       window.GRLGuide.homeRows(schedule) +
