@@ -56,21 +56,33 @@
     },
   ];
   const plans = [
-    [
-      "community",
-      "Community",
-      "Venue profile and partner recognition in the twice-weekly music guides, alongside regular music coverage.",
-    ],
-    [
-      "featured",
-      "Featured",
-      "Community benefits plus a dedicated promotional social post each month and opportunities for a coordinated feature.",
-    ],
-    [
-      "premier",
-      "Premier",
-      "Featured benefits with priority placement, two dedicated promotional posts per month and planning for special campaigns.",
-    ],
+    {
+      id: "community",
+      name: "Community",
+      benefits: [
+        "Venue profile",
+        "Partner recognition in the twice-weekly music guides",
+        "Regular music coverage",
+      ],
+    },
+    {
+      id: "featured",
+      name: "Featured",
+      benefits: [
+        "All Community benefits",
+        "One dedicated promotional social post per month",
+        "Opportunities for a coordinated feature",
+      ],
+    },
+    {
+      id: "premier",
+      name: "Premier",
+      benefits: [
+        "All Featured benefits",
+        "Two dedicated promotional posts per month",
+        "Priority placement and special campaign planning",
+      ],
+    },
   ];
   const businesses = [
     {
@@ -443,38 +455,69 @@
     );
   }
   function partners() {
-    return (
-      header(
-        "Partnerships & production",
-        "Work with GRL",
-        "Bring a venue, a local business or a program idea to Grapevine Rocks Live.",
-        "rose",
-      ) +
-      '<div class="wrap compact"><section><h2 class="section-title">Monthly venue partnerships</h2><p class="sub">Three ways to shape ongoing visibility for a room that hosts live music. Ask GRL about current terms, availability and a private quote. Any local venue can submit a show for the guide.</p><div class="plan-grid">' +
-      plans
-        .map(
-          ([id, n, d]) =>
-            '<article class="plan"><h3>' +
-            n +
-            "</h3><p>" +
-            d +
-            '</p><a href="#inquiry/' +
-            id +
-            '">Explore ' +
-            n +
-            "</a></article>",
-        )
-        .join("") +
-      "</div></section>" +
-      '<section class="show-sections split-panel"><article class="story"><span class="meta">For businesses & venues</span><h2>Production and spotlights</h2><p>Plan an owner interview, a behind-the-scenes feature or coverage of a special event. Each project can be scoped by filming, editing and promotion. Paid media is a separate expense.</p>' +
-      button("Plan a project", "#inquiry/production") +
-      '</article><article class="story"><span class="meta">For sponsors</span><h2>Advertising and sponsorship</h2><p>Explore a program placement, a social campaign or an event sponsorship. Placement, timing and creative can be discussed for each campaign.</p>' +
-      button("Explore sponsorship", "#inquiry/sponsorship", "light") +
-      '</article></section><section class="coverage"><p class="kicker">From GRL’s coverage</p><h2 class="box-title">See the work</h2><p>Meet a local guitar repairer or step behind the bar with Alister King. These published stories show the kinds of people a business feature can introduce.</p><div class="inline-links"><a href="https://www.instagram.com/p/Dd7zZY7NKOb/">Guitar Joe at the Guitar Loft</a><a href="https://www.instagram.com/reel/Df3BniVt2Sc/">Alister King on Real Bartenders</a></div></section><p class="notice">Partnership details, custom production scopes and payment arrangements are confirmed privately with GRL before work begins.</p></div>'
-    );
+    const tierCards = plans.map(({ id, name, benefits }) => `
+      <article class="partner-ticket partner-ticket--${id}">
+        <h3>${name}</h3>
+        <ul>${benefits.map(benefit => `<li>${benefit}</li>`).join("")}</ul>
+        <a class="partner-ticket-link" href="#inquiry/${id}">Explore ${name}<span aria-hidden="true">→</span></a>
+      </article>`).join("");
+
+    return `<div class="partners-page">
+      <header class="partner-intro">
+        <div class="wrap">
+          <p class="partner-label">Partnerships &amp; production</p>
+          <h1>Work with GRL</h1>
+          <p class="partner-deck">Bring your venue, local business, or next project to Grapevine Rocks Live.</p>
+        </div>
+      </header>
+
+      <section class="partner-memberships" aria-labelledby="partner-venues">
+        <div class="wrap">
+          <h2 id="partner-venues">Monthly venue partnerships</h2>
+          <p class="partner-section-intro">Compare the three options, then ask GRL about availability, terms, and a private quote.</p>
+          <div class="partner-ticket-grid">${tierCards}</div>
+          <p class="partner-listing-note">Any local venue can <a href="#submit">submit a show to the guide</a>.</p>
+        </div>
+      </section>
+
+      <section class="partner-projects" aria-labelledby="partner-projects-title">
+        <div class="wrap">
+          <h2 id="partner-projects-title">Projects &amp; sponsorships</h2>
+          <div class="partner-project-grid">
+            <article class="partner-project partner-project--production">
+              <p class="partner-label">For businesses &amp; venues</p>
+              <h3>Production and spotlights</h3>
+              <p>Plan an owner interview, a behind-the-scenes feature, or coverage of a special event. Choose the filming, editing, and promotion your project needs. Paid media is a separate expense.</p>
+              <a class="partner-action" href="#inquiry/production">Plan a project <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="partner-project partner-project--sponsor">
+              <p class="partner-label">For sponsors</p>
+              <h3>Advertising and sponsorship</h3>
+              <p>Explore a program placement, a social campaign, or an event sponsorship. Discuss placement, timing, and creative with GRL for your campaign.</p>
+              <a class="partner-action" href="#inquiry/sponsorship">Explore sponsorship <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <p class="partner-terms">GRL confirms partnership terms, production scope, and payment arrangements with you privately before work begins.</p>
+        </div>
+      </section>
+
+      <section class="partner-work" aria-labelledby="partner-work-title">
+        <div class="wrap">
+          <div>
+            <p class="partner-label">From GRL’s coverage</p>
+            <h2 id="partner-work-title">See the work</h2>
+            <p>Meet a local guitar repairer and step behind the bar with Alister King in these two GRL stories on Instagram.</p>
+          </div>
+          <div class="partner-story-list">
+            <a class="partner-story partner-story--guitar" href="https://www.instagram.com/p/Dd7zZY7NKOb/" rel="external">Guitar Joe at the Guitar Loft <span aria-hidden="true">↗</span></a>
+            <a class="partner-story partner-story--bartenders" href="https://www.instagram.com/reel/Df3BniVt2Sc/" rel="external">Alister King on Real Bartenders <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </div>`;
   }
   const tracks = [
-    ...plans.map(([id, name]) => [id, name + " venue partnership"]),
+    ...plans.map(({ id, name }) => [id, name + " venue partnership"]),
     ["custom", "Custom venue arrangement"],
     ["production", "One-time production project"],
     ["sponsorship", "Advertising or sponsorship"],
@@ -1045,7 +1088,9 @@
     if (e.persisted) render();
   });
   window.addEventListener("grl:catalog-ready", () => {
-    if (location.hash === "#submit-band" || location.hash.startsWith("#submit-band/")) return;
+    const route = location.hash.slice(1).split("/")[0];
+    // Keep navigation focus and form drafts intact when the music catalog refreshes.
+    if (["partners", "inquiry", "submit-band"].includes(route)) return;
     const active = document.activeElement;
     const control =
       active &&
