@@ -55,35 +55,6 @@
       label: "Music feature",
     },
   ];
-  const plans = [
-    {
-      id: "community",
-      name: "Community",
-      benefits: [
-        "Venue profile",
-        "Partner recognition in the twice-weekly music guides",
-        "Regular music coverage",
-      ],
-    },
-    {
-      id: "featured",
-      name: "Featured",
-      benefits: [
-        "All Community benefits",
-        "One dedicated promotional social post per month",
-        "Opportunities for a coordinated feature",
-      ],
-    },
-    {
-      id: "premier",
-      name: "Premier",
-      benefits: [
-        "All Featured benefits",
-        "Two dedicated promotional posts per month",
-        "Priority placement and special campaign planning",
-      ],
-    },
-  ];
   const businesses = [
     {
       id: "guitar-loft",
@@ -455,73 +426,25 @@
     );
   }
   function partners() {
-    const tierCards = plans.map(({ id, name, benefits }) => `
-      <article class="partner-ticket partner-ticket--${id}">
-        <h3>${name}</h3>
-        <ul>${benefits.map(benefit => `<li>${benefit}</li>`).join("")}</ul>
-        <a class="partner-ticket-link" href="#inquiry/${id}">Explore ${name}<span aria-hidden="true">→</span></a>
-      </article>`).join("");
-
-    return `<div class="partners-page">
-      <header class="partner-intro">
-        <div class="wrap">
-          <p class="partner-label">Partnerships &amp; production</p>
-          <h1>Work with GRL</h1>
-          <p class="partner-deck">Bring your venue, local business, or next project to Grapevine Rocks Live.</p>
-        </div>
-      </header>
-
-      <section class="partner-memberships" aria-labelledby="partner-venues">
-        <div class="wrap">
-          <h2 id="partner-venues">Monthly venue partnerships</h2>
-          <p class="partner-section-intro">Compare the three options, then ask GRL about availability, terms, and a private quote.</p>
-          <div class="partner-ticket-grid">${tierCards}</div>
-          <p class="partner-listing-note">Any local venue can <a href="#submit">submit a show to the guide</a>.</p>
-        </div>
-      </section>
-
-      <section class="partner-projects" aria-labelledby="partner-projects-title">
-        <div class="wrap">
-          <h2 id="partner-projects-title">Projects &amp; sponsorships</h2>
-          <div class="partner-project-grid">
-            <article class="partner-project partner-project--production">
-              <p class="partner-label">For businesses &amp; venues</p>
-              <h3>Production and spotlights</h3>
-              <p>Plan an owner interview, a behind-the-scenes feature, or coverage of a special event. Choose the filming, editing, and promotion your project needs. Paid media is a separate expense.</p>
-              <a class="partner-action" href="#inquiry/production">Plan a project <span aria-hidden="true">→</span></a>
-            </article>
-            <article class="partner-project partner-project--sponsor">
-              <p class="partner-label">For sponsors</p>
-              <h3>Advertising and sponsorship</h3>
-              <p>Explore a program placement, a social campaign, or an event sponsorship. Discuss placement, timing, and creative with GRL for your campaign.</p>
-              <a class="partner-action" href="#inquiry/sponsorship">Explore sponsorship <span aria-hidden="true">→</span></a>
-            </article>
-          </div>
-          <p class="partner-terms">GRL confirms partnership terms, production scope, and payment arrangements with you privately before work begins.</p>
-        </div>
-      </section>
-
-      <section class="partner-work" aria-labelledby="partner-work-title">
-        <div class="wrap">
-          <div>
-            <p class="partner-label">From GRL’s coverage</p>
-            <h2 id="partner-work-title">See the work</h2>
-            <p>Meet a local guitar repairer and step behind the bar with Alister King in these two GRL stories on Instagram.</p>
-          </div>
-          <div class="partner-story-list">
-            <a class="partner-story partner-story--guitar" href="https://www.instagram.com/p/Dd7zZY7NKOb/" rel="external">Guitar Joe at the Guitar Loft <span aria-hidden="true">↗</span></a>
-            <a class="partner-story partner-story--bartenders" href="https://www.instagram.com/reel/Df3BniVt2Sc/" rel="external">Alister King on Real Bartenders <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
-    </div>`;
+    return window.GRLPartners.render();
   }
-  const tracks = [
-    ...plans.map(({ id, name }) => [id, name + " venue partnership"]),
-    ["custom", "Custom venue arrangement"],
-    ["production", "One-time production project"],
-    ["sponsorship", "Advertising or sponsorship"],
-  ];
+  function availableTracks() {
+    const settings = window.GRLStorefront;
+    const choices = [
+      ["community", "Community venue partnership"],
+      ["featured", "Featured venue partnership"],
+      ["premier", "Premier venue partnership"],
+      ["custom", "Custom venue arrangement"],
+      ["production", "One-time production project"],
+      ["sponsorship", "Advertising or sponsorship"],
+    ];
+    const records = [...(settings?.partnerships?.plans || []), ...(settings?.services || [])];
+    return choices.flatMap(([id, label]) => {
+      const match = records.find(item => item.id === id);
+      if (match?.active === false || (id === "custom" && settings?.partnerships?.customQuote === false)) return [];
+      return [[id, match?.name || label]];
+    });
+  }
   const profileUrl = (label) =>
     social.profiles.find((profile) => profile.label === label)?.url || "";
   function contactDestinations() {
@@ -542,31 +465,28 @@
     );
   }
   function inquiry(id) {
-    const track = tracks.find((a) => a[0] === id) || tracks[0];
-    return (
-      header(
-        "Work with GRL",
-        "Start a conversation",
-        "Tell us about your venue or project.",
-        "rose",
-      ) +
-      '<div class="wrap compact"><a href="#partners" class="trail">Partnerships and services</a><div class="content-form contact-composer"><form id="inquiry-form"><label for="service">What would you like to discuss?</label><select id="service" name="service">' +
-      tracks
-        .map(
-          ([k, n]) =>
-            '<option value="' +
-            k +
-            '" ' +
-            (k === track[0] ? "selected" : "") +
-            ">" +
-            n +
-            "</option>",
-        )
-        .join("") +
-      '</select><label for="business-name">Business, venue or organization</label><input id="business-name" name="business" type="text" maxlength="100" autocomplete="organization" placeholder="Your organization name" required><label for="project">What would you like GRL to know?</label><textarea name="project" id="project" maxlength="900" placeholder="Tell GRL about the audience, timing and result you have in mind." required></textarea><button class="btn" type="submit">Prepare message</button></form><aside class="contact-panel" aria-labelledby="inquiry-contact-title"><h2 class="box-title" id="inquiry-contact-title">Contact GRL</h2><p>Already have a project note or media kit? Reach GRL directly.</p>' +
-      contactDestinations() +
-      '<section class="composer-output" aria-labelledby="inquiry-draft-title" hidden><h2 class="box-title" id="inquiry-draft-title">Your message</h2><p>Copy this note, then open Instagram or Facebook to send it to GRL.</p><textarea id="inquiry-draft" readonly rows="10" aria-label="Prepared partnership inquiry"></textarea><div class="contact-actions"><button class="btn ink copy-message" id="copy-inquiry" type="button">Copy message</button></div><p class="composer-status" id="inquiry-status" role="status" aria-live="polite"></p></section></aside></div></div>'
-    );
+    const tracks = availableTracks();
+    return `<div class="grl-connect"><div class="wrap">
+      <a href="#partners" class="trail">← Work with GRL</a>
+      <h1>Start a conversation</h1>
+      <div class="grl-connect-layout">
+        ${tracks.length ? `<form id="inquiry-form">
+          <label>What are you interested in?
+            <select id="service" name="service">${tracks.map(([key,label]) => `<option value="${key}" ${id===key ? "selected" : ""}>${esc(label)}</option>`).join("")}</select>
+          </label>
+          <div class="grl-contact-pair">
+            <label>Your name<input type="text" name="name" autocomplete="name" maxlength="110" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+          </div>
+          <label>Venue, business, or organization<input name="place" autocomplete="organization" maxlength="140" required></label>
+          <label>What do you have in mind?<textarea name="details" id="project" maxlength="900" rows="4" placeholder="Tell us about your audience, timing, or a particular show." required></textarea></label>
+          <input type="text" hidden name="contactWebsite" tabindex="-1" autocomplete="off" aria-label="Leave blank">
+          <label class="grl-consent"><input type="checkbox" name="permission" required> GRL can email me about this request.</label>
+          <button class="btn" type="submit">Send inquiry →</button>
+          <div id="inquiry-status" role="status" tabindex="-1"></div>
+        </form>` : ""}
+        <aside><h2>Prefer a message?</h2><p>Reach GRL directly on social media. You can also send photos or a media kit there.</p>${contactDestinations()}</aside>
+      </div></div></div>`;
   }
   function submissionURL(configured) {
     try {
@@ -586,10 +506,10 @@
       header(
         "Music guide",
         "Submit a show",
-        "Send us the artist, venue and set time.",
+        "Send the artist, venue, and set time.",
         "rose",
       ) +
-      '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews submissions and chooses what appears in the guide. Check every detail and include an official event, venue or artist link when one is available.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="900" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
+      '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews each show before listing it. Include an official link if you have one.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="800" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
       '</button>' + (directIntake ? '<button type="button" class="grl-text-button" id="show-message-fallback">Prepare a direct message instead</button><p id="show-intake-status" role="status" aria-live="polite"></p>' : '') +
       '</form></div><aside class="contact-panel" aria-labelledby="show-contact-title"><h2 class="box-title" id="show-contact-title">Contact GRL</h2><p>Already have a show poster or complete listing? Send it directly to GRL.</p>' +
       contactDestinations() +
@@ -601,13 +521,13 @@
     let artist = "";
     try { artist = decodeURIComponent(id || "").trim().slice(0, 140); } catch (_) {}
     return (
-      header("Music guide", "Update a band profile", "Send Jaime the photo, links and bio you’d like GRL to use.", "rose") +
+      header("Music guide", "Update a band profile", "Send Jaime the photo, links, and bio you’d like GRL to use.", "rose") +
       '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a>' +
       '<div class="content-form contact-composer grl-band-form"><div>' +
       (endpoint ? '<p class="notice" id="band-form-note">Jaime reviews every submission. Nothing goes live automatically.</p>' +
         '<form id="band-submit-form" aria-describedby="band-form-note">' +
         '<label for="band-artist">Artist or band name</label><input id="band-artist" name="artist" type="text" required maxlength="140" value="' + esc(artist) + '">' +
-        '<label for="band-official">Official band link</label><input id="band-official" name="officialUrl" type="url" required maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-official-help"><p id="band-official-help" class="grl-band-help">Your website, official artist page or public band account.</p>' +
+        '<label for="band-official">Official band link</label><input id="band-official" name="officialUrl" type="url" required maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-official-help"><p id="band-official-help" class="grl-band-help">Your website, official artist page, or public band account.</p>' +
         '<label for="band-bio">Short bio <span>(optional)</span></label><textarea id="band-bio" name="bio" maxlength="900" rows="4"></textarea>' +
         '<label for="band-listen">Listen link <span>(optional)</span></label><input id="band-listen" name="listenUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
         '<label for="band-site">Website link <span>(optional)</span></label><input id="band-site" name="siteUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
@@ -673,7 +593,7 @@
         if (!payload[key]) continue;
         try {
           const url = new URL(payload[key]);
-          if (url.username || url.password || !(key === "photoUrl" ? url.protocol === "https:" : /^https?:$/.test(url.protocol))) throw new Error();
+          if (url.username || url.password || url.protocol !== "https:") throw new Error();
         } catch (_) {
           form.elements[key].setCustomValidity(key === "photoUrl" ? "Use a direct https:// image link." : "Use a full web link beginning with https://.");
         }
@@ -832,33 +752,85 @@
     });
   }
   function bindInquiry() {
-    bindComposer(
-      "inquiry-form",
-      "inquiry-draft",
-      "inquiry-status",
-      "copy-inquiry",
-      (data) => {
-        const service =
-            tracks.find((item) => item[0] === data.get("service"))?.[1] ||
-            "Partnership or production inquiry",
-          business = String(data.get("business") || "").trim(),
-          project = String(data.get("project") || "").trim();
-        return [
-          "Hi Grapevine Rocks Live,",
-          "",
-          "I’d like to discuss: " + service,
-          "Organization: " + business,
-          "",
-          project,
-          "",
-          "Thanks — I’d be glad to discuss timing and next steps.",
-        ].join("\n");
-      },
-    );
+    const form = document.getElementById("inquiry-form");
+    if (!form) return;
+    const button = form.querySelector("button");
+    form.addEventListener("input",()=>{form.dataset.touched = "true";});
+    const status = form.querySelector("#inquiry-status");
+    const requestId = crypto.randomUUID();
+    form.addEventListener("input", () => window.GRLTrack?.("inquiryStart", "inquiry"), {once:true});
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const data = Object.fromEntries(new FormData(form));
+      data.permission = Boolean(data.permission);
+      button.disabled = true;
+      status.textContent = "Sending…";
+      try {
+        const result = await fetch(window.GRLCommerceRequestsURL, {
+          method:"POST", credentials:"omit", headers:{"Content-Type":"application/json"},redirect:"error",
+          body:JSON.stringify({...data,kind:"inquiry",requestId}),
+          ...(typeof AbortSignal.timeout === "function" ? {signal:AbortSignal.timeout(15000)} : {})
+        });
+        const receipt = await result.json();
+        if (!result.ok || receipt.status !== "received") {
+          status.textContent = [422,429].includes(result.status) && receipt.error ? receipt.error : "We couldn’t confirm delivery. Please retry or message GRL directly.";
+          button.disabled = false;
+          return;
+        }
+        window.GRLTrack?.("inquirySent", "inquiry");
+        form.reset();
+        form.replaceChildren(status);
+        status.innerHTML = '<h2>Inquiry received</h2><p>GRL has your message and email address.</p><a href="#partners">Back to partnerships</a>';
+        status.focus();
+      } catch {
+        status.textContent = "We couldn’t confirm delivery. Your answers are still here. Please retry or message GRL directly.";
+        button.disabled = false;
+      }
+    });
   }
   function bindShowSubmission() {
     if (!document.getElementById("show-submit-form")) return;
     const endpoint = showSubmissionURL();
+    const form = document.getElementById("show-submit-form");
+    const place = form.elements.venue;
+    const choices = document.createElement("datalist");
+    choices.id = "show-venue-list";
+    form.appendChild(choices);
+    place.setAttribute("list", choices.id);
+    place.placeholder = "Select or type a venue";
+    const dateFormat = new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago",year:"numeric",month:"2-digit",day:"2-digit"});
+    const today = dateFormat.format(new Date());
+    form.elements.date.min = today;
+    form.elements.date.max = dateFormat.format(new Date(Date.parse(today+"T12:00:00Z")+366*86400000));
+    const possibleMatch = document.createElement("div");
+    possibleMatch.className = "grl-submission-match";
+    possibleMatch.setAttribute("role","status");
+    form.querySelector(".composer-fields").after(possibleMatch);
+    const normalize = s => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
+    function checkShow() {
+      const data = Object.fromEntries(new FormData(form));
+      const venue = window.GRLGuide.getVenues().find(v => normalize(v.name)===normalize(data.venue));
+      const match = venue && data.date && window.GRLGuide.getShows().find(show =>
+        show.venueId === venue.id && show.date === data.date &&
+        ((data.time && show.time === data.time) || (data.artist && normalize(show.artist || show.title) === normalize(data.artist))));
+      possibleMatch.replaceChildren();
+      if (!match) return;
+      const link = document.createElement("a");
+      link.href="#show/"+encodeURIComponent(match.id);
+      link.textContent=match.title || match.artist;
+      link.target="_blank";
+      link.rel="noopener";
+      possibleMatch.append("Already listed here on this date — ",link,". If you’re sending a correction, include the change in the details below.");
+    }
+    function populateVenues() {
+      if (!form.isConnected) return;
+      choices.replaceChildren(...window.GRLGuide.getVenues().sort((a,b)=>a.name.localeCompare(b.name)).map(v=>new Option(v.name,v.name)));
+      checkShow();
+    }
+    populateVenues();
+    window.GRLGuide.ready?.then(populateVenues);
+    form.addEventListener("change",checkShow);
     const value = (data, key) => String(data.get(key) || "").trim();
     const eventTime = (raw) => {
       const [hours, minutes] = raw.split(":").map(Number);
@@ -901,9 +873,9 @@
           const text = input.value.trim();
           let valid = !text;
           if (text) {
-            try { valid = /^https?:$/.test(new URL(text).protocol); } catch (_) {}
+            try { const url=new URL(text); valid = url.protocol === "https:" && !url.username && !url.password; } catch (_) {}
           }
-          input.setCustomValidity(valid ? "" : "Use an https:// or http:// link.");
+          input.setCustomValidity(valid ? "" : "Use a full link beginning with https://.");
         },
         submit: endpoint ? async data => {
           const response = await fetch(endpoint, {
@@ -1042,7 +1014,7 @@
     } else if (!/^[\w-]+$/.test(id) && id) id = "";
     const families = {
         show: "guide",
-        artist: "guide",
+        artist: "artists",
         "submit-band": "guide",
         "shows-archive": "guide",
         venue: "venues",
@@ -1090,7 +1062,7 @@
   function refreshPublicGuide() {
     const route = location.hash.slice(1).split("/")[0];
     // Keep navigation focus and form drafts intact when the music catalog refreshes.
-    if (["partners", "inquiry", "submit-band"].includes(route)) return;
+    if (["partners", "inquiry", "submit-band", "submit"].includes(route)) return;
     const active = document.activeElement;
     const control =
       active &&
@@ -1109,6 +1081,19 @@
     if (control) control.addEventListener("blur", refresh, { once: true });
     else refresh();
   }
+  window.GRLManagedPhoto = (kind, record) => {
+    const photos = window.GRLStorefront?.photos;
+    if (!photos || !record) return null;
+    const key = kind === "venues" ? record.id : String(record.artist || record.title || "").toLowerCase().normalize("NFKD").replace(/\p{M}/gu,"").replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+    const photo = photos[key];
+    return photo?.url?.startsWith("https://") ? {src:photo.url, alt:photo.alt, credit:photo.credit} : null;
+  };
+  window.addEventListener("grl:storefront-ready", () => {
+    const route = location.hash.slice(1).split("/")[0];
+    if (route === "partners" || route === "inquiry") {
+      if (!main.contains(document.activeElement) && !main.querySelector("[data-touched]")) render({preserveFocus:true,preserveScroll:true});
+    } else if (Object.keys(window.GRLStorefront?.photos || {}).length) refreshPublicGuide();
+  });
   window.addEventListener("grl:catalog-ready", refreshPublicGuide);
   window.addEventListener("grl:monetization-ready", refreshPublicGuide);
   render();

@@ -9,12 +9,13 @@ const button = (name, handler, classes) => {
   const el=make("button",name,classes);el.type="button";el.addEventListener("click",handler);return el;
 };
 const keyName="grl-cart-v1";
+const storefront=window.GRLStorefrontData;
 const catalog=new Map();
 const byTitle=new Map();
 const cart=new Map();
 const keyFor=(id,color,size)=>JSON.stringify([id,color,size]);
 const variant=(p,color,size)=>p?.options.some(option=>option.color===color&&option.sizes.includes(size));
-const priceOf=(product,color,size)=>product?.options.find(o=>o.color===color)?.prices?.[size];
+const priceOf=(product)=>Number.isSafeInteger(product?.commerce?.priceCents)?product.commerce.priceCents:undefined;
 const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 let persistent=true;
 function refreshCount() {
@@ -38,9 +39,9 @@ function persist() {
 function renderCart(focusKey,focusControl) {
   const list=dom("cart-lines");
   list.replaceChildren();
-  dom("cart-storage-note").textContent=(persistent?"Saved on this device. ":"Saved for this visit only. ")+"Checkout isn’t open yet. No order is sent.";
+  dom("cart-storage-note").textContent=(persistent?"Saved on this device. ":"Saved for this visit only. ")+"Use an item’s purchase button to complete an available online order.";
   const count=[...cart.values()].reduce((a,x)=>a+x.qty,0);
-  const values=[...cart.values()].map(row=>[priceOf(catalog.get(row.id),row.color,row.size),row.qty]);
+  const values=[...cart.values()].map(row=>[priceOf(catalog.get(row.id)),row.qty]);
   const complete=values.length&&values.every(([cents])=>Number.isSafeInteger(cents));
   const subtotal=complete?values.reduce((sum,[cents,qty])=>sum+cents*qty,0):0;
   dom("cart-total").textContent=count ? count+(count===1?" item":" items")+(complete?" · Item subtotal "+usd.format(subtotal/100)+" before tax or shipping":""):"Your cart is empty.";
@@ -48,7 +49,7 @@ function renderCart(focusKey,focusControl) {
   for (const [id,row] of cart) {
     const product=catalog.get(row.id);
     const item=make("li",null,"cart-line");
-    const price=priceOf(product,row.color,row.size);
+    const price=priceOf(product);
     item.append(make("h3",product.title),make("p",row.color+" · "+row.size+(Number.isSafeInteger(price)?" · "+usd.format(price/100)+" each":""),"cart-line-opts"));
     const controls=make("div",null,"cart-line-controls");
     function change(qty) {
@@ -79,6 +80,7 @@ function formFor(panel,p) {
     return;
   }
   const form=make("form",null,"variant-form");
+  const commerce=p.commerce;
   const colorLabel=make("label",p.choiceLabel||"Color");
   const sizeLabel=make("label","Size");
   const color=make("select");color.required=true;color.setAttribute("aria-label",p.choiceLabel||"Color");
@@ -86,25 +88,33 @@ function formFor(panel,p) {
   function option(text,value) { const el=make("option",text);el.value=value;return el; }
   const blankColor=option("Choose a color","");color.append(blankColor);
   for(const entry of p.options)color.append(option(entry.color,entry.color));
-  const add=make("button","Add to cart","merch-button");add.type="submit";add.disabled=true;
+  const add=make("button","Save to cart","merch-button");add.type="submit";add.disabled=true;
+  const availability=()=>commerce?.stockStatus==="sold-out"?"Sold out.":commerce?.stockStatus==="limited"?"Limited availability.":"";
   const update = () => {
     size.replaceChildren(option("Choose a size",""));
     const choices=p.options.find(opt=>opt.color===color.value)?.sizes||[];
     for(const choice of choices)size.append(option(choice,choice));
     size.disabled=!choices.length;
     add.disabled=true;
-    confirmation.textContent="";
+    confirmation.textContent=availability();
   };
   color.addEventListener("change",()=>{update();window.GRLVisuals?.choose(p.title,color.value);});
   size.addEventListener("change",()=>{
-    add.disabled=!variant(p,color.value,size.value);
-    const price=priceOf(p,color.value,size.value);
-    confirmation.textContent=Number.isSafeInteger(price)?usd.format(price/100)+" before tax or shipping":"";
+    add.disabled=!variant(p,color.value,size.value)||commerce?.stockStatus==="sold-out";
+    const price=priceOf(p);
+    confirmation.textContent=[Number.isSafeInteger(price)?usd.format(price/100)+" before tax or shipping":"",availability()].filter(Boolean).join(" · ");
   });
   colorLabel.append(color);sizeLabel.append(size);
   if(p.fixedDesign){colorLabel.hidden=true;color.value=p.options[0].color;}
   const actions=make("div",null,"cart-form-actions");
   actions.append(add,button("View cart",openCart,"merch-button cart-secondary"));
+  const purchaseUrl=storefront?.purchaseUrl(commerce);
+  if(purchaseUrl&&commerce.stockStatus!=="sold-out") {
+    const buy=make("a",commerce.checkoutUrl?"Buy now":"View purchase options","merch-button product-buy");
+    buy.href=purchaseUrl;buy.rel="external";
+    buy.dataset.checkout=commerce.id;
+    actions.prepend(buy);
+  }
   const confirmation=make("p","");confirmation.setAttribute("role","status");
   form.append(colorLabel,sizeLabel,actions,confirmation);
   const remembered=window.GRLVisuals?.get(p.title);
@@ -112,7 +122,7 @@ function formFor(panel,p) {
   update();
   form.addEventListener("submit",event=>{
     event.preventDefault();
-    if(!variant(p,color.value,size.value))return;
+    if(!variant(p,color.value,size.value)||commerce?.stockStatus==="sold-out")return;
     const key=keyFor(p.id,color.value,size.value);
     const row=cart.get(key);
     if(row?.qty>=99){confirmation.textContent="This option is already at the 99-item limit.";return;}
@@ -127,32 +137,36 @@ dom("cart-open").addEventListener("click",openCart);
 async function mount() {
   let data=[];
   try {
-    const res=await fetch("variants.json?v=basic-merch-01",{cache:"no-cache",credentials:"same-origin"});
+    const [res]=await Promise.all([
+      fetch("variants.json?v=basic-merch-01",{cache:"no-cache",credentials:"same-origin"}),
+      storefront?.ready||Promise.resolve(false),
+    ]);
     if(!res.ok)throw Error("missing");
     data=await res.json();
     if(!Array.isArray(data))throw Error("format");
   } catch { return; }
   for(const p of data) {
     if(!p||typeof p.id!=="string"||typeof p.title!=="string"||catalog.has(p.id)||!Array.isArray(p.options))continue;
+    const commerce=storefront?.get(p.id,p.title);
+    if((storefront?.list().length && !commerce)||commerce?.active===false)continue;
     const seen=new Set();
     const choices=p.options.filter(o=>o&&typeof o.color==="string"&&o.color.trim()&&Array.isArray(o.sizes)&&o.sizes.some(s=>typeof s==="string"&&s.trim())&&!seen.has(o.color)&&seen.add(o.color))
       .map(o=>{
         const sizes=[...new Set(o.sizes.filter(s=>typeof s==="string"&&s.trim()))];
-        const prices=Object.fromEntries(sizes.filter(s=>Number.isSafeInteger(o.prices?.[s])&&o.prices[s]>=0&&o.prices[s]<100000).map(s=>[s,o.prices[s]]));
-        return {color:o.color,sizes,prices};
+        return {color:o.color,sizes};
       });
     if(!choices.length)continue;
-    const product={...p,options:choices};catalog.set(p.id,product);
+    const product={...p,title:commerce?.title||p.title,originalTitle:p.title,commerce,options:choices};catalog.set(p.id,product);
     byTitle.set(p.title,product);
   }
   window.GRLVisuals?.catalog(catalog.values());
   restore();
   refreshCount();
-  dom("cart-open").hidden=false;
+  dom("cart-open").hidden=!catalog.size;
   for(const p of catalog.values()) {
     if(!p.fitted)continue;
     const article=make("article",null,"fitted-option");
-    article.append(make("h3",p.displayName||p.title),button("Choose color & size",()=>{
+    article.append(make("h3",p.title),button("Choose color & size",()=>{
       dom("fitted-product-title").textContent=p.title;
       window.GRLVisuals?.fitted(p);
       formFor(dom("fitted-variant-panel"),p);

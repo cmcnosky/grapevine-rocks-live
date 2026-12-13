@@ -592,7 +592,29 @@
   };
   let catalogSource = "embedded";
 
-  const handledRoutes = new Set(["guide", "venues", "venue", "show", "shows-archive", "artist"]);
+  const handledRoutes = new Set([
+    "guide", "venues", "venue", "show", "shows-archive", "artist",
+    "artists", "saved", "map",
+  ]);
+  const FAVORITES_KEY = "grl-saved-music-v1";
+  const VENUE_COORDINATES = Object.freeze({
+    "tolberts": { lat: 32.9369971, lng: -97.0781161 },
+    "willhoites": { lat: 32.9365549, lng: -97.0786849 },
+    "ajs-on-main": { lat: 32.9345050, lng: -97.0781957 },
+    "third-rail": { lat: 32.9331727, lng: -97.0773779 },
+    "glass-cactus": { lat: 32.9546653, lng: -97.0641182 },
+    "napolis": { lat: 32.9386144, lng: -97.0781224 },
+    "hop-and-sting": { lat: 32.9324816, lng: -97.0747736 },
+    "hotel-vin-lobby": { lat: 32.9332605, lng: -97.0769268 },
+    "rock-and-brews": { lat: 32.9245511, lng: -97.0835672 },
+    "chez-fabien": { lat: 32.9385088, lng: -97.0785365 },
+    "piaf": { lat: 32.9402258, lng: -97.0780343 },
+    "grapevine-elks": { lat: 32.9526499, lng: -97.0665300 },
+    "airport-cities-vfw": { lat: 32.9422351, lng: -97.0778619 },
+    "chill": { lat: 32.9333894, lng: -97.0784556 },
+    "bohemian-bull": { lat: 32.9411646, lng: -97.0867679 },
+    "grape-vine-springs": { lat: 32.9373570, lng: -97.0782502 },
+  });
   let bandProfiles;
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
@@ -829,17 +851,24 @@
   async function fetchCatalog(url, source) {
     const requestURL = new URL(url, window.location.href);
     requestURL.searchParams.set("_grl", String(Date.now()));
-    const response = await window.fetch(requestURL.href, {
-      cache: "no-store",
-      headers: { Accept: "application/json" },
-    });
-    if (!response.ok) {
-      throw new Error("Catalog request failed with HTTP " + response.status + ".");
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = controller ? window.setTimeout(() => controller.abort(), 5000) : 0;
+    try {
+      const response = await window.fetch(requestURL.href, {
+        cache: "no-store",
+        headers: { Accept: "application/json" },
+        signal: controller?.signal,
+      });
+      if (!response.ok) {
+        throw new Error("Catalog request failed with HTTP " + response.status + ".");
+      }
+      return {
+        catalog: normalizeCatalog(await response.json()),
+        source: source,
+      };
+    } finally {
+      if (timer) window.clearTimeout(timer);
     }
-    return {
-      catalog: normalizeCatalog(await response.json()),
-      source: source,
-    };
   }
 
   async function loadOwnerCatalog() {
@@ -1023,6 +1052,91 @@
     };
   }
 
+  function isPlayingNow(event, local = chicagoTimeKey()) {
+    if (cancelled(event) || !event.endTime || !isVerified(event, local)) return false;
+    const startKey = event.date + "T" + event.time;
+    const endDate = minutes(event.endTime) <= minutes(event.time) ? nextDate(event.date) : event.date;
+    const endKey = endDate + "T" + event.endTime;
+    const nowKey = local.date + "T" + local.time;
+    return startKey <= nowKey && nowKey < endKey;
+  }
+
+  function playingNowEvents(local = chicagoTimeKey()) {
+    return publicEvents().filter(event => isPlayingNow(event, local));
+  }
+
+  function weekendDates(date) {
+    const day = new Date(date + "T12:00:00Z").getUTCDay();
+    // Sunday is the final day of the weekend that began two days earlier.
+    // Monday through Thursday point to the coming Friday.
+    const fridayOffset = day === 0 ? -2 : 5 - day;
+    let friday = date;
+    if (fridayOffset > 0) {
+      for (let index = 0; index < fridayOffset; index += 1) friday = nextDate(friday);
+    } else if (fridayOffset < 0) {
+      const parts = date.split("-").map(Number);
+      const prior = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + fridayOffset));
+      friday = prior.toISOString().slice(0, 10);
+    }
+    return [friday, nextDate(friday), nextDate(nextDate(friday))];
+  }
+
+  function discoveryEvents(mode) {
+    const local = chicagoTimeKey();
+    const upcoming = publicEvents().filter(event => !cancelled(event) && isVerified(event, local) && !hasEnded(event, local));
+    if (mode === "now") return upcoming.filter(event => isPlayingNow(event, local));
+    if (mode === "tonight") return upcoming.filter(event => event.date <= local.date);
+    if (mode === "tomorrow") {
+      const tomorrow = nextDate(local.date);
+      return upcoming.filter(event => event.date === tomorrow);
+    }
+    if (mode === "weekend") {
+      const dates = new Set(weekendDates(local.date));
+      return upcoming.filter(event => dates.has(event.date));
+    }
+    return upcoming;
+  }
+
+  function discoveryNav(activeMode = "upcoming") {
+    const items = [
+      ["now", "Playing now", discoveryEvents("now").length],
+      ["tonight", "Tonight", discoveryEvents("tonight").length],
+      ["tomorrow", "Tomorrow", discoveryEvents("tomorrow").length],
+      ["weekend", "This weekend", discoveryEvents("weekend").length],
+    ];
+    return '<nav class="grl-discovery-nav" aria-label="Browse shows by time" data-grl-discovery>' +
+      items.map(function (item) {
+        const href = item[0] === "upcoming" ? "#guide" : "#guide/" + item[0];
+        return '<a class="' + (activeMode === item[0] ? 'is-active' : '') + '" href="' + href +
+          '" data-grl-view="' + item[0] + '"' + (activeMode === item[0] ? ' aria-current="page"' : '') +
+          '><span>' + escapeHTML(item[1]) + '</span><strong>' + item[2] + '</strong></a>';
+      }).join("") +
+      '<a class="' + (activeMode === "upcoming" ? 'is-active' : '') + '" href="#guide" data-grl-view="upcoming"' +
+      (activeMode === "upcoming" ? ' aria-current="page"' : '') + '><span>All upcoming</span><strong>' +
+      discoveryEvents("upcoming").length + '</strong></a></nav>';
+  }
+
+  function nowStatusPanel() {
+    const local = chicagoTimeKey();
+    const live = playingNowEvents(local);
+    const next = discoveryEvents("tonight").find(event => event.date === local.date && event.time > local.time);
+    if (!live.length && !next) {
+      return '<aside class="grl-now-panel is-quiet" aria-label="Playing now"><span class="grl-live-dot" aria-hidden="true"></span>' +
+        '<div><strong>No confirmed show is playing right now.</strong><span>Open Tonight or This weekend for the next lineup.</span></div></aside>';
+    }
+    if (!live.length) {
+      const venue = getVenue(next.venueId);
+      return '<aside class="grl-now-panel is-next" aria-label="Next show tonight"><span class="grl-live-dot" aria-hidden="true"></span>' +
+        '<div><span>Next tonight · ' + escapeHTML(formatTime(next.time)) + '</span><strong><a href="#show/' +
+        encodeURIComponent(next.id) + '">' + escapeHTML(next.title) + '</a></strong><span>' +
+        escapeHTML(venue?.name || "Venue TBA") + '</span></div></aside>';
+    }
+    return '<aside class="grl-now-panel" aria-label="Playing now"><span class="grl-live-dot" aria-hidden="true"></span>' +
+      '<div><span>Playing now</span><strong>' + live.map(event => '<a href="#show/' + encodeURIComponent(event.id) + '">' +
+        escapeHTML(event.title) + '</a>').join(' <span aria-hidden="true">·</span> ') + '</strong><span>' +
+      escapeHTML(live.map(event => getVenue(event.venueId)?.name || "Venue TBA").join(" · ")) + '</span></div></aside>';
+  }
+
   function partnerBadge(venue) {
     return venue?.partner === true
       ? ' <span class="grl-partner-badge"><span aria-hidden="true">★</span> GRL partner</span>'
@@ -1088,6 +1202,68 @@
     return optionalString(name).normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase("en-US");
   }
 
+  function artistFavoriteId(name) {
+    return optionalString(name)
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .toLocaleLowerCase("en-US")
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  function emptyFavorites() {
+    return { artists: [], venues: [], shows: [] };
+  }
+
+  let tabFavorites = null;
+  function readFavorites() {
+    if (tabFavorites) return clone(tabFavorites);
+    try {
+      if (typeof window === "undefined" || !window.localStorage) return emptyFavorites();
+      const parsed = JSON.parse(window.localStorage.getItem(FAVORITES_KEY) || "null");
+      if (!parsed || typeof parsed !== "object") return emptyFavorites();
+      return {
+        artists: Array.isArray(parsed.artists) ? [...new Set(parsed.artists.filter(value => typeof value === "string" && value))] : [],
+        venues: Array.isArray(parsed.venues) ? [...new Set(parsed.venues.filter(value => typeof value === "string" && value))] : [],
+        shows: Array.isArray(parsed.shows) ? [...new Set(parsed.shows.filter(value => typeof value === "string" && value))] : [],
+      };
+    } catch (_) {
+      return emptyFavorites();
+    }
+  }
+
+  function writeFavorites(favorites) {
+    try {
+      window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+      tabFavorites = null;
+    } catch (_) {
+      tabFavorites = clone(favorites);
+      const status = document.getElementById("site-announcer");
+      if (status) status.textContent = "Storage is unavailable. Saved music lasts until this tab reloads.";
+    }
+  }
+
+  function favoriteCollection(kind) {
+    return kind === "artist" ? "artists" : kind === "venue" ? "venues" : kind === "show" ? "shows" : "";
+  }
+
+  function isFavorite(kind, id, favorites = readFavorites()) {
+    const collection = favoriteCollection(kind);
+    return Boolean(collection && favorites[collection].includes(id));
+  }
+
+  function favoriteButton(kind, id, label, compact = false) {
+    const saved = isFavorite(kind, id);
+    const noun = kind === "artist" ? "artist" : kind === "venue" ? "venue" : "show";
+    return '<button class="grl-save-button' + (compact ? ' grl-save-button--compact' : '') +
+      (saved ? ' is-saved' : '') + '" type="button" data-grl-action="favorite" data-grl-favorite-kind="' +
+      escapeHTML(kind) + '" data-grl-favorite-id="' + escapeHTML(id) + '" data-grl-favorite-label="' +
+      escapeHTML(label) + '" aria-pressed="' + String(saved) + '" aria-label="' +
+      escapeHTML((saved ? "Remove " : "Save ") + label + " " + noun) + '"><span aria-hidden="true">' +
+      (saved ? '★' : '☆') + '</span><span class="grl-save-label">' + (saved ? 'Saved' : 'Save') + '</span></button>';
+  }
+
   function artistWebURL(value, httpsOnly = false) {
     if (!value) return "";
     try {
@@ -1147,6 +1323,8 @@
 
   function listingPhoto(kind, record) {
     if (!record) return null;
+    const updated = window.GRLManagedPhoto?.(kind, record);
+    if (updated) return updated;
     const custom = record.photo;
     if (custom && typeof custom === "object" && typeof custom.src === "string" &&
         /^https:\/\//i.test(custom.src) && safeURL(custom.src) &&
@@ -1246,7 +1424,7 @@
         '</dd></div>' : '') +
       '</dl><div class="grl-inline-actions">' +
       '<a class="grl-inline-primary" aria-label="Full details and sharing" href="' + href + '">Details and sharing</a>' +
-      (profile ? '<a href="' + escapeHTML(artistRoute(profile.artist)) + '">Artist profile</a>' : '') +
+      '<a href="' + escapeHTML(artistRoute(profile?.artist || event.artist)) + '">Artist profile</a>' +
       (listenUrl ? '<a href="' + escapeHTML(listenUrl) + '" target="_blank" rel="noreferrer">Listen to ' +
         escapeHTML(event.artist) + '</a>' : '') +
       (venue && !venue.description ? venueLink : '') +
@@ -1263,9 +1441,8 @@
     const status = cancelled(event)
       ? '<span class="grl-cancelled-label">Cancelled</span> '
       : hasEnded(event, chicagoTimeKey()) ? '<span class="grl-archive-label">Past</span> ' : "";
-    const profile = !options.omitProfile && getBandProfile(event.artist);
-    const sub = profile ? '<p class="grl-performer">' + artistLink(profile, event.artist === event.title ? "Artist profile" : event.artist) + '</p>'
-      : event.artist && event.artist !== event.title ? '<p class="grl-performer">' + escapeHTML(event.artist) + '</p>' : "";
+    const profile = !options.omitProfile && (getBandProfile(event.artist) || { artist: event.artist });
+    const sub = profile ? '<p class="grl-performer">' + artistLink(profile, event.artist === event.title ? "Artist profile" : event.artist) + '</p>' : "";
     const venueName = escapeHTML(venue ? venue.name : "Venue TBA");
     const schedule = options.inlineDetails
       ? '<div class="grl-listing-schedule"><p class="grl-listing-date"><time datetime="' +
@@ -1275,11 +1452,12 @@
       : '<p class="grl-listing-time">' + status + escapeHTML((options.grouped ? "" : date + " · ") + time) +
         (event.sourceNote ? ' <span class="grl-time-note">' + (/times differ/i.test(event.sourceStatus) ? 'Times differ' : 'Check details') + '</span>' : '') + '</p>';
     return '<article class="grl-event-row' + (options.compact ? ' grl-event-row--compact' : '') +
-      (media ? ' with-media' : '') + '" data-event-id="' + escapeHTML(event.id) + '">' + media +
+      (media ? ' with-media' : '') + '" data-event-id="' + escapeHTML(event.id) + '" data-venue-id="' +
+      escapeHTML(event.venueId) + '">' + media +
       '<div class="grl-event-copy">' + schedule + '<h3><a href="' + href + '">' + escapeHTML(event.title) + '</a></h3>' + sub +
       (options.atVenue ? '' : '<p class="grl-event-venue"><a class="grl-venue-name" href="#venue/' + encodeURIComponent(event.venueId) + '">' + venueName + '</a>' + partnerBadge(venue) + '</p>' +
         mapAddress(venue, "grl-row-address")) +
-      ticketAction(event) + '</div>' + (options.inlineDetails
+      ticketAction(event) + favoriteButton("show", event.id, event.title, true) + '</div>' + (options.inlineDetails
         ? '<button class="grl-details-toggle" id="grl-details-toggle-' + escapeHTML(event.id) +
           '" type="button" aria-expanded="false" aria-controls="grl-inline-details-' +
           escapeHTML(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) +
@@ -1325,6 +1503,7 @@
     const date = escapeHTML(formatDate(local.date));
     const listings = tonight.slice(0, 3).map(event => {
       const venue = getVenue(event.venueId);
+      const playing = isPlayingNow(event, local);
       const continuingOvernight = event.date < local.date;
       const start = continuingOvernight ? event.endTime : event.time;
       const startDate = continuingOvernight ? nextDate(event.date) : event.date;
@@ -1338,7 +1517,8 @@
           escapeHTML(formatTime(event.endTime)) + '</time></span>' : "";
       const artistPhoto = listingPhoto("artists", event);
       const photo = artistPhoto || listingPhoto("venues", venue);
-      return '<li><p class="grl-tonight-time">' +
+      return '<li' + (playing ? ' class="is-playing"' : '') + '><p class="grl-tonight-time">' +
+        (playing ? '<span class="grl-playing-label"><span aria-hidden="true"></span>Playing now</span> ' : '') +
         (cancelled(event) ? '<span class="grl-cancelled-label">Cancelled</span> ' : '') +
         startMarkup + endMarkup + '</p>' +
         '<a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
@@ -1355,7 +1535,8 @@
       '<header class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +
       '</time> · Grapevine, TX</p><h2 id="grl-tonight-title"><span class="grl-tonight-lead">Tonight’s</span> ' +
       '<span class="grl-tonight-title-main">Live Music</span></h2></div>' +
-      '<nav class="grl-tonight-links" aria-label="Show navigation"><a href="' +
+      '<nav class="grl-tonight-links" aria-label="Show navigation">' +
+      (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Playing now</a>' : '') + '<a href="' +
       (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide primary">' +
       (tonight.length > 3 ? 'See All ' + tonight.length + ' Shows' : 'Music Guide') +
       '</a><a class="grl-tonight-past" href="#shows-archive">Past Shows</a></nav></header>' +
@@ -1396,7 +1577,9 @@
       '<span class="grl-filter-toggle-icon" aria-hidden="true"></span></button>',
       '<div class="grl-filter-panel" id="grl-filter-panel">',
       '<form class="grl-filters" id="grl-guide-filters" aria-label="Filter ',
-      mode === "archive" ? 'past shows' : mode === "tonight" ? 'tonight’s shows' : 'live music guide',
+      mode === "archive" ? 'past shows' : mode === "tonight" ? 'tonight’s shows' :
+        mode === "tomorrow" ? 'tomorrow’s shows' : mode === "weekend" ? 'weekend shows' :
+          mode === "now" ? 'shows playing now' : 'live music guide',
       '" aria-describedby="grl-filter-help">',
       '<label><span>Artist or show</span><input id="grl-filter-query" type="search" placeholder="Artist or show" autocomplete="off"></label>',
       '<label><span>Date</span><select id="grl-filter-date"><option value="">All dates</option>',
@@ -1412,13 +1595,13 @@
   }
 
   function listingEvents(mode) {
-    if (mode === "tonight") return getHomeSchedule().tonight;
+    if (["now", "tonight", "tomorrow", "weekend"].includes(mode)) return discoveryEvents(mode);
     const local = chicagoTimeKey();
     return publicEvents().filter(event => hasEnded(event, local) === (mode === "archive"));
   }
 
-  function guideView(tonight = false) {
-    const mode = tonight ? "tonight" : "upcoming";
+  function guideView(requestedMode = "upcoming") {
+    const mode = ["now", "tonight", "tomorrow", "weekend"].includes(requestedMode) ? requestedMode : "upcoming";
     const events = listingEvents(mode);
     const edition = editionState();
     const weekendSource = events.some(function (event) {
@@ -1430,22 +1613,35 @@
         escapeHTML(GRL_WEEKEND_URL) +
         '" target="_blank" rel="noreferrer">Weekend source</a>'
       : "";
-    let intro = tonight
-      ? "Grapevine, Texas · " + formatDate(chicagoDateKey())
-      : "Live shows, DJ sets & karaoke in Grapevine.";
+    const headings = {
+      now: "Playing now.",
+      tonight: "Tonight’s shows.",
+      tomorrow: "Tomorrow’s shows.",
+      weekend: "This weekend.",
+      upcoming: "Live music guide.",
+    };
+    let intro = mode === "now" ? "Confirmed shows with published start and end times that are in progress now." :
+      mode === "tonight" ? "Grapevine, Texas · " + formatDate(chicagoDateKey()) :
+        mode === "tomorrow" ? "Grapevine, Texas · " + formatDate(nextDate(chicagoDateKey())) :
+          mode === "weekend" ? "Friday through Sunday in Grapevine." :
+            "Live shows, DJ sets & karaoke in Grapevine.";
     if (!events.length) {
-      intro = tonight ? "No confirmed shows are listed for tonight."
-        : "No upcoming shows are listed. Check venue schedules or browse past shows.";
+      intro = mode === "now" ? "No confirmed show with a published end time is playing right now." :
+        mode === "tonight" ? "No confirmed shows are listed for tonight." :
+          mode === "tomorrow" ? "No confirmed shows are listed for tomorrow." :
+            mode === "weekend" ? "No confirmed shows are listed for this weekend." :
+              "No upcoming shows are listed. Check venue schedules or browse past shows.";
     }
     return [
       '<section class="grl-page grl-guide-page" aria-labelledby="guide-title">',
       '<header class="grl-page-head"><p class="grl-eyebrow">',
       escapeHTML(edition.label),
-      '</p><h1 id="guide-title">', tonight ? 'Tonight’s shows' : 'Live music guide.', '</h1>',
+      '</p><h1 id="guide-title">', headings[mode], '</h1>',
       '<p class="grl-page-intro">', escapeHTML(intro), '</p><div class="grl-card-actions">',
-      tonight ? '<a href="#guide">Full music guide</a>' : '',
-      '<a href="#shows-archive">Past shows</a><a href="#venues">Venue guide</a><a href="#submit-band">Update band info</a>', weekendSource, '</div></header>',
-      !tonight ? featuredPlacements(events) : '',
+      mode !== "upcoming" ? '<a href="#guide">Full music guide</a>' : '',
+      '<a href="#shows-archive">Past shows</a><a href="#artists">Artist directory</a><a href="#map">Venue map</a><a href="#saved">Saved music</a>', weekendSource, '</div></header>',
+      discoveryNav(mode), nowStatusPanel(),
+      mode === "upcoming" ? featuredPlacements(events) : '',
       guideFilters(events, mode),
       '<section class="grl-calendar-panel" aria-labelledby="calendar-title"><div>',
       '<p class="grl-eyebrow">Take the guide with you</p><h2 id="calendar-title">Add this guide to your calendar.</h2>',
@@ -1461,7 +1657,10 @@
 
   const filtersByMode = {
     upcoming: { query: "", date: "", venue: "" },
+    now: { query: "", date: "", venue: "" },
     tonight: { query: "", date: "", venue: "" },
+    tomorrow: { query: "", date: "", venue: "" },
+    weekend: { query: "", date: "", venue: "" },
     archive: { query: "", date: "", venue: "" },
   };
   const mobileFilterMedia = typeof window.matchMedia === "function"
@@ -1588,7 +1787,10 @@
         ? daySections(matches)
         : emptyState(
             queryInput.value || date || venueId ? "No listings match" : archive ? "No past shows yet" :
-              mode === "tonight" ? "No listings for tonight" : "No upcoming listings",
+              mode === "now" ? "Nothing confirmed as playing now" :
+                mode === "tonight" ? "No listings for tonight" :
+                  mode === "tomorrow" ? "No listings for tomorrow" :
+                    mode === "weekend" ? "No listings for this weekend" : "No upcoming listings",
             queryInput.value || date || venueId ? "Clear a filter or choose another date or venue."
               : archive ? "Browse the music guide for current listings."
               : "Use the venue schedules for current information, or open Past shows.",
@@ -1612,7 +1814,7 @@
     const count = publicEvents().filter(event =>
       event.venueId === venue.id && !hasEnded(event, local) && !cancelled(event)).length;
     return [
-      '<article class="grl-venue-card">',
+      '<article class="grl-venue-card" data-venue-id="', escapeHTML(venue.id), '">',
       listingPhoto("venues", venue) ? '<a class="grl-directory-image" href="#venue/' + encodeURIComponent(venue.id) + '" aria-label="View ' + escapeHTML(venue.name) + '">' + photoImage(listingPhoto("venues", venue), true, "directory") + '</a>' : "",
       '<div class="grl-venue-card-top">',
       venue.partner === true ? partnerBadge(venue).trim() : "<span>Grapevine venue</span>", "<span>",
@@ -1621,7 +1823,7 @@
       encodeURIComponent(venue.id),
       '">',
       escapeHTML(venue.name),
-      '</a></h2><p class="grl-address">',
+      '</a></h2>', favoriteButton("venue", venue.id, venue.name, true), '<p class="grl-address">',
       escapeHTML(venue.address),
       "</p><p>",
       escapeHTML(venue.description),
@@ -1684,6 +1886,315 @@
     ].join("");
   }
 
+  function artistDirectoryRecords() {
+    const local = chicagoTimeKey();
+    const records = new Map();
+    publicEvents().forEach(function (event) {
+      const id = artistFavoriteId(event.artist);
+      if (!id) return;
+      if (!records.has(id)) {
+        const profile = getBandProfile(event.artist);
+        records.set(id, {
+          id: id,
+          artist: profile?.artist || event.artist,
+          profile: profile,
+          photo: profile?.photo || listingPhoto("artists", event),
+          events: [],
+          upcoming: [],
+        });
+      }
+      const record = records.get(id);
+      record.events.push(event);
+      if (!hasEnded(event, local) && !cancelled(event)) record.upcoming.push(event);
+      if (!record.photo) record.photo = listingPhoto("artists", event);
+    });
+    return Array.from(records.values()).sort(function (a, b) {
+      return Number(Boolean(b.upcoming.length)) - Number(Boolean(a.upcoming.length)) || a.artist.localeCompare(b.artist);
+    });
+  }
+
+  function artistDirectoryCard(record) {
+    const next = record.upcoming[0];
+    const venue = next ? getVenue(next.venueId) : null;
+    return '<article class="grl-artist-card" data-artist-id="' + escapeHTML(record.id) + '">' +
+      (record.photo ? '<a class="grl-artist-card-photo" href="' + escapeHTML(artistRoute(record.artist)) +
+        '" aria-label="Open ' + escapeHTML(record.artist) + ' profile">' + photoImage(record.photo, true, "directory") + '</a>' :
+        '<a class="grl-artist-card-photo grl-artist-card-photo--empty" href="' + escapeHTML(artistRoute(record.artist)) +
+        '" aria-label="Open ' + escapeHTML(record.artist) + ' profile"><span aria-hidden="true">GRL</span></a>') +
+      '<div class="grl-artist-card-copy"><div class="grl-artist-card-heading"><h2><a href="' +
+      escapeHTML(artistRoute(record.artist)) + '">' + escapeHTML(record.artist) + '</a></h2>' +
+      favoriteButton("artist", record.id, record.artist, true) + '</div>' +
+      (record.profile?.bio ? '<p>' + escapeHTML(record.profile.bio) + '</p>' : '<p>Artist listings from the Grapevine live-music guide.</p>') +
+      (next ? '<p class="grl-artist-next"><span>Next show</span><a href="#show/' + encodeURIComponent(next.id) + '">' +
+        escapeHTML(formatDate(next.date) + " · " + formatTime(next.time)) + '</a><a href="#venue/' +
+        encodeURIComponent(next.venueId) + '">' + escapeHTML(venue?.name || "Venue TBA") + '</a></p>' :
+        '<p class="grl-artist-next"><span>No upcoming date listed</span></p>') +
+      '<div class="grl-card-actions"><a href="' + escapeHTML(artistRoute(record.artist)) + '">Artist profile</a>' +
+      (record.profile?.listenUrl ? '<a href="' + escapeHTML(record.profile.listenUrl) + '" target="_blank" rel="noreferrer">Listen</a>' : '') +
+      (record.profile?.siteUrl || record.profile?.officialUrl ? '<a href="' +
+        escapeHTML(record.profile.siteUrl || record.profile.officialUrl) + '" target="_blank" rel="noreferrer">Official link</a>' : '') +
+      '</div></div></article>';
+  }
+
+  let artistDirectoryQuery = "";
+
+  function bindArtists() {
+    const input = document.querySelector("#grl-artist-search");
+    const results = document.querySelector("#grl-artist-results");
+    const count = document.querySelector("#grl-artist-count");
+    if (!input || !results || !count) return;
+    input.value = artistDirectoryQuery;
+    const draw = function () {
+      artistDirectoryQuery = input.value;
+      const words = searchableText(input.value).split(/\s+/).filter(Boolean);
+      const records = artistDirectoryRecords().filter(function (record) {
+        const upcomingVenues = record.upcoming.map(event => getVenue(event.venueId)?.name || "").join(" ");
+        const text = searchableText([record.artist, record.profile?.bio || "", upcomingVenues].join(" "));
+        return words.every(word => text.includes(word));
+      });
+      count.textContent = records.length + (records.length === 1 ? " artist" : " artists");
+      results.innerHTML = records.length ? records.map(artistDirectoryCard).join("") :
+        emptyState("No matching artists", "Try another artist or venue name.", 2);
+    };
+    input.addEventListener("input", draw);
+    draw();
+  }
+
+  function artistsView() {
+    const total = artistDirectoryRecords().length;
+    return '<section class="grl-page grl-artists-page" aria-labelledby="grl-artists-title" data-grl-discovery>' +
+      '<header class="grl-page-head"><p class="grl-eyebrow">' + total + ' artists in the guide</p>' +
+      '<h1 id="grl-artists-title">Artist directory.</h1><p class="grl-page-intro">Find who’s playing, open an artist profile, and save artists to build a personal calendar.</p>' +
+      '<div class="grl-card-actions"><a href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
+      '<div class="grl-directory-search"><label for="grl-artist-search">Search artists</label>' +
+      '<input id="grl-artist-search" type="search" placeholder="Artist or upcoming venue" autocomplete="off">' +
+      '<span id="grl-artist-count" role="status"></span></div><div class="grl-artist-grid" id="grl-artist-results"></div></section>';
+  }
+
+  function favoriteEvents(favorites = readFavorites(), subset = "all") {
+    const local = chicagoTimeKey();
+    const artists = new Set(subset === "venues" || subset === "shows" ? [] : favorites.artists);
+    const venues = new Set(subset === "artists" || subset === "shows" ? [] : favorites.venues);
+    const shows = new Set(subset === "artists" || subset === "venues" ? [] : favorites.shows);
+    return publicEvents().filter(function (event) {
+      if (cancelled(event) || hasEnded(event, local)) return false;
+      return artists.has(artistFavoriteId(event.artist)) || venues.has(event.venueId) || shows.has(event.id);
+    });
+  }
+
+  function personalizedFeedURL(favorites = readFavorites(), subset = "all", webcal = false) {
+    const base = safeURL(window.GRL_FEED_URL);
+    if (!base) return "";
+    const url = new URL(base, window.location.href);
+    ["artist", "venue", "show"].forEach(key => url.searchParams.delete(key));
+    if (subset !== "venues" && subset !== "shows") {
+      favorites.artists.slice().sort().forEach(id => url.searchParams.append("artist", id));
+    }
+    if (subset !== "artists" && subset !== "shows") {
+      favorites.venues.slice().sort().forEach(id => url.searchParams.append("venue", id));
+    }
+    if (subset !== "artists" && subset !== "venues") {
+      favorites.shows.slice().sort().forEach(id => url.searchParams.append("show", id));
+    }
+    return webcal ? url.href.replace(/^https?:/i, "webcal:") : url.href;
+  }
+
+  function savedCalendarCard(kind, title, copy, count, favorites) {
+    if (kind !== "all" && (!favorites[kind]?.length || favorites[kind].length === favorites.artists.length + favorites.shows.length + favorites.venues.length)) return "";
+    const subscribe = personalizedFeedURL(favorites, kind, true);
+    if (!count && !subscribe) return "";
+    return '<article class="grl-saved-calendar"><div><h3>' + escapeHTML(title) + '</h3><p>' + escapeHTML(copy) +
+      '</p></div><div class="grl-card-actions">' + (count ? '<button type="button" data-grl-action="calendar-export" data-grl-calendar-saved="' +
+      escapeHTML(kind) + '">Export .ics</button>' : '') + (subscribe ? '<a href="' + escapeHTML(subscribe) +
+      '" data-grl-calendar-subscribe data-grl-calendar-saved="' + escapeHTML(kind) + '">Subscribe</a>' : '') + '</div></article>';
+  }
+
+  function savedChip(kind, id, label) {
+    return '<li><a href="' + (kind === "artist" ? escapeHTML(artistRoute(label)) : kind === "venue" ?
+      '#venue/' + encodeURIComponent(id) : '#show/' + encodeURIComponent(id)) + '">' + escapeHTML(label) + '</a>' +
+      '<button type="button" data-grl-action="favorite" data-grl-favorite-kind="' + escapeHTML(kind) +
+      '" data-grl-favorite-id="' + escapeHTML(id) + '" data-grl-favorite-label="' + escapeHTML(label) +
+      '" aria-pressed="true" aria-label="Remove ' + escapeHTML(label) + '"><span aria-hidden="true">×</span></button></li>';
+  }
+
+  function savedView() {
+    const favorites = readFavorites();
+    const artists = artistDirectoryRecords().filter(record => favorites.artists.includes(record.id));
+    const venues = catalog.venues.filter(venue => favorites.venues.includes(venue.id));
+    const shows = publicEvents().filter(event => favorites.shows.includes(event.id));
+    const events = favoriteEvents(favorites);
+    const total = favorites.artists.length + favorites.venues.length + favorites.shows.length;
+    const feed = personalizedFeedURL(favorites, "all", true);
+    return '<section class="grl-page grl-saved-page" aria-labelledby="grl-saved-title" data-grl-discovery>' +
+      '<header class="grl-page-head"><p class="grl-eyebrow">' + (tabFavorites ? "Saved until this tab reloads" : "Saved on this device") + '</p><h1 id="grl-saved-title">Your music.</h1>' +
+      '<p class="grl-page-intro">Save artists, venues, and individual shows. Upcoming matches collect here automatically.</p>' +
+      '<div class="grl-card-actions"><a href="#artists">Find artists</a><a href="#venues">Find venues</a><a href="#guide">Music guide</a></div></header>' +
+      (!total ? emptyState("Nothing saved yet", "Use the star on any artist, venue, or show to build this page.", 2) :
+        '<section class="grl-saved-overview" aria-labelledby="grl-saved-items"><div class="grl-section-heading"><h2 id="grl-saved-items">Saved items</h2><span>' +
+        total + '</span></div>' + (artists.length ? '<div><h3>Artists</h3><ul class="grl-saved-chips">' + artists.map(record =>
+          savedChip("artist", record.id, record.artist)).join("") + '</ul></div>' : '') +
+        (venues.length ? '<div><h3>Venues</h3><ul class="grl-saved-chips">' + venues.map(venue =>
+          savedChip("venue", venue.id, venue.name)).join("") + '</ul></div>' : '') +
+        (shows.length ? '<div><h3>Shows</h3><ul class="grl-saved-chips">' + shows.map(event =>
+          savedChip("show", event.id, event.title)).join("") + '</ul></div>' : '') + '</section>' +
+        '<section class="grl-saved-calendars" aria-labelledby="grl-saved-calendar-title"><div class="grl-section-heading"><div><p class="grl-eyebrow">Personal calendar</p>' +
+        '<h2 id="grl-saved-calendar-title">Add to your calendar</h2></div></div>' +
+        savedCalendarCard("all", "Everything saved", "Shows you saved or matched through an artist or venue.", events.length, favorites) +
+        savedCalendarCard("artists", "Saved artists", "Upcoming shows by artists you follow.", favoriteEvents(favorites, "artists").length, favorites) +
+        savedCalendarCard("venues", "Saved venues", "Upcoming shows at venues you follow.", favoriteEvents(favorites, "venues").length, favorites) +
+        (feed ? '<p class="grl-calendar-note">Subscriptions update when shows change. If you change your saved list, replace the subscription. Export downloads a one-time copy.</p>' :
+          '<p class="grl-calendar-note">Calendar export is ready. Live subscription becomes available when the public feed is connected.</p>') + '</section>' +
+        '<section class="grl-section" aria-labelledby="grl-saved-shows-title"><div class="grl-section-heading"><h2 id="grl-saved-shows-title">Upcoming matches</h2><span>' +
+        events.length + '</span></div><div class="grl-event-list">' + (events.length ? daySections(events) :
+          emptyState("No upcoming matches", "Your saved artists and venues will appear here when new shows are listed.")) + '</div></section>') +
+      '</section>';
+  }
+
+  function mapVenues() {
+    return catalog.venues.map(function (venue) {
+      const point = VENUE_COORDINATES[venue.id];
+      return point ? { venue: venue, lat: point.lat, lng: point.lng } : null;
+    }).filter(Boolean);
+  }
+
+  function mapMarkerPosition(point, points) {
+    const lats = points.map(item => item.lat);
+    const lngs = points.map(item => item.lng);
+    const minLat = Math.min(...lats);
+    const maxLat = Math.max(...lats);
+    const minLng = Math.min(...lngs);
+    const maxLng = Math.max(...lngs);
+    return {
+      x: 7 + ((point.lng - minLng) / Math.max(0.00001, maxLng - minLng)) * 86,
+      y: 7 + ((maxLat - point.lat) / Math.max(0.00001, maxLat - minLat)) * 86,
+    };
+  }
+
+  function layoutMarkers(plot) {
+    const markers = Array.from(plot.querySelectorAll(".grl-map-marker"));
+    const points = mapVenues();
+    if (!plot.isConnected || !plot.clientWidth || markers.length !== points.length) return;
+    const w = plot.clientWidth, h = plot.clientHeight - plot.querySelector(".grl-map-key").offsetHeight - 18;
+    const anchors = points.map(point => {
+      const pos = mapMarkerPosition(point, points);
+      return { x: 26 + (w - 52) * (pos.x - 7) / 86, y: 26 + (h - 52) * (pos.y - 7) / 86 };
+    });
+    const positions = anchors.map(anchor => ({...anchor}));
+    // Resolve collisions in CSS pixels. A percent gap was too small on narrow screens.
+    for (let pass = 0; pass < 125; pass++) {
+      positions.forEach((a,i) => {
+        for (const b of positions.slice(i + 1)) {
+          const dx=b.x-a.x, dy=b.y-a.y, distance=Math.hypot(dx,dy);
+          if(distance >= 49) continue;
+          const delta = (49 - distance) * .51;
+          const angle = distance < .01 ? i * 2.4 : Math.atan2(dy,dx);
+          const px = Math.cos(angle)*delta, py = Math.sin(angle)*delta;
+          a.x-=px; a.y-=py; b.x+=px; b.y+=py;
+        }
+      });
+      positions.forEach((pos,i) => {
+        const pull = pass < 70 ? .013 : 0;
+        pos.x = Math.max(24,Math.min(w-24,pos.x+(anchors[i].x-pos.x)*pull));
+        pos.y = Math.max(24,Math.min(h-24,pos.y+(anchors[i].y-pos.y)*pull));
+      });
+    }
+    markers.forEach((marker,i) => {
+      const pos = positions[i];
+      marker.style.setProperty("--map-x", pos.x+"px");
+      marker.style.setProperty("--map-y", pos.y+"px");
+      marker.classList.toggle("label-left",pos.x>w/2);
+    });
+  }
+
+  function mapView() {
+    const points = mapVenues();
+    const first = points[0];
+    const displayPositions = points.map(point => mapMarkerPosition(point,points));
+    return '<section class="grl-page grl-map-page" aria-labelledby="grl-map-title" data-grl-discovery>' +
+      '<header class="grl-page-head"><p class="grl-eyebrow">' + points.length + ' plotted venues</p><h1 id="grl-map-title">Venue map.</h1>' +
+      '<p class="grl-page-intro">Choose a venue for directions and upcoming shows.</p>' +
+      '<div class="grl-card-actions"><a href="#venues">Venue guide</a><a href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
+      '<div class="grl-map-search"><label for="grl-map-search">Find a venue</label><input id="grl-map-search" type="search" placeholder="Venue or street" autocomplete="off">' +
+      '<span id="grl-map-count" role="status"></span></div><div class="grl-map-layout"><div class="grl-map-plot" role="group" aria-label="Geographic venue positions">' +
+      '<span class="grl-map-north" aria-hidden="true">N ↑</span><p class="grl-map-key">Marker positions are approximate. Use Directions for the current route.</p>' +
+      points.map(function (point, index) {
+        const position = displayPositions[index];
+        return '<button type="button" class="grl-map-marker' + (index === 0 ? ' is-active' : '') + '" style="--map-x:' +
+          position.x.toFixed(3) + '%;--map-y:' + position.y.toFixed(3) + '%" data-lat="' + point.lat.toFixed(7) + '" data-lng="' +
+          point.lng.toFixed(7) + '" data-grl-action="map-select" data-map-venue="' +
+          escapeHTML(point.venue.id) + '" data-map-search="' + escapeHTML(searchableText(point.venue.name + " " + point.venue.address)) +
+          '" aria-label="Show ' + escapeHTML(point.venue.name) + ' map details"><span>' + (index + 1) + '</span><strong>' +
+          escapeHTML(point.venue.name) + '</strong></button>';
+      }).join("") + '</div><aside class="grl-map-selection" id="grl-map-selection" aria-live="polite"' +
+      (first ? ' data-venue-id="' + escapeHTML(first.venue.id) + '"' : '') + '>' +
+      (first ? '<p class="grl-eyebrow">Selected venue</p><h2>' + escapeHTML(first.venue.name) + '</h2><p>' +
+        escapeHTML(first.venue.address) + '</p><div class="grl-card-actions"><a href="#venue/' + encodeURIComponent(first.venue.id) +
+        '">Venue & lineup</a><a href="' + escapeHTML(directionsURL(first.venue.address)) +
+        '" target="_blank" rel="noreferrer">Directions</a></div>' : '') + '</aside></div>' +
+      '<div class="grl-map-list" id="grl-map-list">' + points.map(function (point, index) {
+        const upcoming = upcomingForVenue(point.venue.id).filter(event => !cancelled(event)).length;
+        return '<button type="button" data-grl-action="map-select" data-map-venue="' + escapeHTML(point.venue.id) +
+          '" data-map-search="' + escapeHTML(searchableText(point.venue.name + " " + point.venue.address)) + '"><span>' +
+          (index + 1) + '</span><strong>' + escapeHTML(point.venue.name) + '</strong><small>' +
+          escapeHTML(point.venue.address) + '</small><em>' + upcoming + (upcoming === 1 ? ' show' : ' shows') + '</em></button>';
+      }).join("") + '</div></section>';
+  }
+
+  let mapQuery = "";
+
+  function bindMap() {
+    const input = document.querySelector("#grl-map-search");
+    const count = document.querySelector("#grl-map-count");
+    const selection = document.querySelector("#grl-map-selection");
+    if (!input || !count || !selection) return;
+    const plot = document.querySelector(".grl-map-plot");
+    layoutMarkers(plot);
+    if (window.ResizeObserver) new ResizeObserver(() => layoutMarkers(plot)).observe(plot);
+    input.value = mapQuery;
+    const selectVenue = function (id) {
+      const venue = getVenue(id);
+      if (!venue) return;
+      document.querySelectorAll("[data-map-venue]").forEach(node => {
+        const selected = node.dataset.mapVenue === id;
+        node.classList.toggle("is-active",selected);
+        node.setAttribute("aria-pressed", String(selected));
+      });
+      const next = upcomingForVenue(id).find(show => !cancelled(show));
+      selection.dataset.venueId = id;
+      selection.innerHTML = '<p class="grl-eyebrow">Selected venue</p><h2>' + escapeHTML(venue.name) + '</h2><p>' +
+        escapeHTML(venue.address) + '</p><div class="grl-card-actions"><a href="#venue/' + encodeURIComponent(id) +
+        '">Venue & lineup</a><a href="' + escapeHTML(directionsURL(venue.address)) +
+        '" target="_blank" rel="noreferrer">Directions</a></div>' +
+        (next ? '<div class="grl-map-next"><strong>Next show</strong><a href="#show/' + encodeURIComponent(next.id) + '">' +
+          escapeHTML(next.title || next.artist) + '</a><span>' + escapeHTML(formatDate(next.date) + " · " + formatTime(next.time)) + '</span></div>' : '');
+    };
+    document.querySelector(".grl-map-page")?.addEventListener("click", function (clickEvent) {
+      const trigger = clickEvent.target.closest("[data-map-venue]");
+      if (!trigger) return;
+      selectVenue(trigger.dataset.mapVenue);
+      if (trigger.closest(".grl-map-list")) selection.scrollIntoView({block:"nearest"});
+    });
+    const draw = function () {
+      mapQuery = input.value;
+      const words = searchableText(input.value).split(/\s+/).filter(Boolean);
+      let visible = 0;
+      document.querySelectorAll("[data-map-search]").forEach(node => {
+        const matches = words.every(word => node.dataset.mapSearch.includes(word));
+        node.hidden = !matches;
+        if (matches && node.closest("#grl-map-list")) visible += 1;
+      });
+      count.textContent = visible + (visible === 1 ? " venue" : " venues");
+      const first = plot.querySelector(".grl-map-marker.is-active:not([hidden])") || plot.querySelector(".grl-map-marker:not([hidden])");
+      if (first) selectVenue(first.dataset.mapVenue);
+      else {
+        delete selection.dataset.venueId;
+        selection.innerHTML = "<p>No matching venue. Try a street or part of a name.</p>";
+      }
+    };
+    input.addEventListener("input", draw);
+    draw();
+  }
+
   function venueView(id) {
     const venue = getVenue(id);
     if (!venue) {
@@ -1699,7 +2210,8 @@
     const edition = editionState();
     const venuePhoto = listingPhoto("venues", venue);
     return [
-      '<section class="grl-page" aria-labelledby="venue-title"><a class="grl-back-link" href="#venues">Back to all venues</a>',
+      '<section class="grl-page" aria-labelledby="venue-title" data-venue-id="', escapeHTML(venue.id),
+      '"><a class="grl-back-link" href="#venues">Back to all venues</a>',
       photoHeader("grl-page-head grl-venue-hero", venuePhoto), '<div><p class="grl-eyebrow">Venue guide',
       partnerBadge(venue), '</p><h1 id="venue-title">',
       escapeHTML(venue.name),
@@ -1713,7 +2225,7 @@
       escapeHTML(directionsURL(venue.address)),
       '" target="_blank" rel="noreferrer" aria-label="Get directions to ',
       escapeHTML(venue.name),
-      '">Directions</a></div></div>',
+      '">Directions</a>', favoriteButton("venue", venue.id, venue.name), '</div></div>',
       creditedPhoto(venuePhoto, "grl-venue-photo"),
       '</header>', venueUpgrade(venue),
       '<section class="grl-section" aria-labelledby="venue-shows-title"><div class="grl-section-heading">',
@@ -1736,20 +2248,29 @@
   }
 
   function bandProfileView(artist) {
-    const profile = getBandProfile(artist);
-    if (!profile) return notFoundView("Artist profile not found", "This artist doesn’t have a published profile in the guide.", "#guide", "Back to the music guide");
     const local = chicagoTimeKey();
+    const matching = publicEvents().filter(event => artistKey(event.artist) === artistKey(artist) || artistFavoriteId(event.artist) === artistFavoriteId(artist));
+    const published = getBandProfile(artist) || (matching[0] ? getBandProfile(matching[0].artist) : null);
+    const profile = published || (matching[0] ? {
+      artist: matching[0].artist, bio: "", listenUrl: "", siteUrl: "", officialUrl: "", photo: null,
+    } : null);
+    if (!profile) return notFoundView("Artist profile not found", "This artist is not in the current music guide.", "#artists", "Back to artists");
     const all = publicEvents().filter(event => artistKey(event.artist) === artistKey(profile.artist));
-    const next = all.filter(event => !hasEnded(event, local));
+    const next = all.filter(event => !hasEnded(event, local) && !cancelled(event));
     const past = all.filter(event => hasEnded(event, local)).reverse();
-    const photo = profile.photo ? creditedPhoto(profile.photo, "grl-band-photo") : "";
+    const artistRecord = all[0] || { artist: profile.artist };
+    const directoryPhoto = profile.photo || listingPhoto("artists", artistRecord);
+    const photo = directoryPhoto ? creditedPhoto(directoryPhoto, "grl-band-photo") : "";
+    const favoriteId = artistFavoriteId(profile.artist);
     return [
       '<section class="grl-page grl-band-page" aria-labelledby="grl-band-title">',
-      '<a class="grl-back-link" href="#guide">Back to the music guide</a>',
+      '<a class="grl-back-link" href="#artists">Back to artists</a>',
       '<header class="grl-band-head', photo ? ' with-photo' : '', '"><div class="grl-band-copy">',
       '<p class="grl-eyebrow">Artist profile</p><h1 id="grl-band-title">', escapeHTML(profile.artist), '</h1>',
-      profile.bio ? '<p class="grl-band-bio">' + escapeHTML(profile.bio) + '</p>' : '',
+      profile.bio ? '<p class="grl-band-bio">' + escapeHTML(profile.bio) + '</p>' :
+        '<p class="grl-band-bio grl-band-bio--pending">Upcoming and past Grapevine listings for this artist.</p>',
       '<div class="grl-band-actions">',
+      favoriteButton("artist", favoriteId, profile.artist),
       profile.listenUrl ? '<a class="grl-button" href="' + escapeHTML(profile.listenUrl) + '" target="_blank" rel="noreferrer">Listen ↗</a>' : '',
       profile.siteUrl || profile.officialUrl ? '<a class="grl-button grl-button--outline" href="' +
         escapeHTML(profile.siteUrl || profile.officialUrl) + '" target="_blank" rel="noreferrer">' +
@@ -1805,14 +2326,15 @@
       })
       .join("<br>");
     return [
-      '<section class="grl-page grl-show-page" aria-labelledby="show-title">',
+      '<section class="grl-page grl-show-page" aria-labelledby="show-title" data-event-id="',
+      escapeHTML(event.id), '" data-venue-id="', escapeHTML(event.venueId), '">',
       hasEnded(event, chicagoTimeKey()) ? '<a class="grl-back-link" href="#shows-archive">Back to past shows</a>'
         : '<a class="grl-back-link" href="#guide">Back to the music guide</a>',
       photoHeader("grl-gig-head", artistPhoto), '<div class="grl-gig-type">',
       '<p class="grl-gig-date">', status, escapeHTML(formatDate(event.date, true)), '</p>',
       '<h1 id="show-title">', escapeHTML(event.title), '</h1>',
-      profile ? '<p class="grl-gig-artist">' + artistLink(profile, event.artist === event.title ? "Artist profile" : event.artist) + '</p>'
-        : event.artist !== event.title ? '<p class="grl-gig-artist">' + escapeHTML(event.artist) + '</p>' : '',
+      '<p class="grl-gig-artist">' + artistLink(profile || { artist: event.artist },
+        event.artist === event.title ? "Artist profile" : event.artist) + '</p>',
       '<p class="grl-gig-time">', escapeHTML(formatTime(event.time)),
       event.endTime ? '–' + escapeHTML(formatTime(event.endTime)) : '', '</p>',
       venue ? '<a class="grl-gig-room" href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) + '</a>' +
@@ -1836,6 +2358,7 @@
         (event.verifiedAt ? '<br><small>Checked ' + escapeHTML(formatDate(event.verifiedAt, true)) + '</small>' : '') +
         '</dd></div>' : '', '</dl>',
       '<div class="grl-show-actions">', ticketAction(event),
+      favoriteButton("show", event.id, event.title),
       !cancelled(event) ? '<button class="grl-button" type="button" id="grl-download-show">Add to calendar (.ics)</button>' : '',
       '<button class="grl-button grl-button--outline" type="button" id="grl-share-show">Share show</button>',
       '</div><p id="grl-share-feedback" role="status"></p><label id="grl-share-manual" hidden>Copy show link',
@@ -2032,6 +2555,21 @@
     );
   }
 
+  function downloadFavoriteCalendar(subset) {
+    const events = favoriteEvents(readFavorites(), subset || "all");
+    if (!events.length) return;
+    const names = {
+      all: "Saved Grapevine Music",
+      artists: "Saved Grapevine Artists",
+      venues: "Saved Grapevine Venues",
+      shows: "Saved Grapevine Shows",
+    };
+    downloadCalendarFile(
+      calendarText(events, names[subset] || names.all, catalog),
+      "grapevine-rocks-live-saved-" + (subset || "all") + ".ics",
+    );
+  }
+
   function downloadShowCalendar(event) {
     const content = calendarText(
       [event],
@@ -2075,6 +2613,7 @@
       if (navigator.share) {
         try {
           await navigator.share({ title: event.title + " | Grapevine Rocks Live", url });
+          window.GRLTrack?.("shares", event.id);
           return;
         } catch (error) {
           if (error.name === "AbortError") return;
@@ -2084,6 +2623,7 @@
         try {
           await navigator.clipboard.writeText(url);
           if (feedback) feedback.textContent = "Show link copied.";
+          window.GRLTrack?.("shares", event.id);
           return;
         } catch (_) { /* The selectable fallback below also works on HTTP. */ }
       }
@@ -2133,17 +2673,28 @@
             activeFilterDisclosure.mobileExpanded === true,
         }
       : null;
-    const viewingTonight = route === "guide" && decodedId === "tonight";
-    if (route === "guide") main.innerHTML = guideView(viewingTonight);
+    const guideMode = route === "guide" && ["now", "tonight", "tomorrow", "weekend"].includes(decodedId)
+      ? decodedId : "upcoming";
+    if (route === "guide") main.innerHTML = guideView(guideMode);
     if (route === "shows-archive") main.innerHTML = showArchiveView();
     if (route === "venues") main.innerHTML = venuesView();
     if (route === "venue") main.innerHTML = venueView(decodedId);
     if (route === "show") main.innerHTML = showView(decodedId);
     if (route === "artist") main.innerHTML = bandProfileView(decodedId);
-    if (route === "guide") bindGuide(viewingTonight ? "tonight" : "upcoming", preservedState);
+    if (route === "artists") main.innerHTML = artistsView();
+    if (route === "saved") main.innerHTML = savedView();
+    if (route === "map") main.innerHTML = mapView();
+    if (route === "guide") bindGuide(guideMode, preservedState);
     if (route === "shows-archive") bindGuide("archive", preservedState);
     if (route === "venues") bindVenues();
     if (route === "show") bindShow(decodedId);
+    if (route === "artists") bindArtists();
+    if (route === "map") bindMap();
+    if (route === "saved") {
+      main.querySelectorAll(".grl-details-toggle").forEach(button => button.addEventListener("click", function () {
+        setInlineDetailsExpanded(button, button.getAttribute("aria-expanded") !== "true");
+      }));
+    }
     document.title =
       (main.querySelector("h1")?.textContent || "Music guide") +
       " | Grapevine Rocks Live";
@@ -2183,10 +2734,44 @@
       }
     }, true);
     document.addEventListener("click", function (event) {
+      const favorite = event.target.closest("[data-grl-favorite-kind][data-grl-favorite-id]");
+      if (favorite) {
+        const kind = favorite.dataset.grlFavoriteKind;
+        const id = favorite.dataset.grlFavoriteId;
+        const collection = favoriteCollection(kind);
+        if (!collection || !id) return;
+        const favorites = readFavorites();
+        const index = favorites[collection].indexOf(id);
+        if (index >= 0) favorites[collection].splice(index, 1);
+        else favorites[collection].push(id);
+        writeFavorites(favorites);
+        const saved = index < 0;
+        document.querySelectorAll("[data-grl-favorite-kind][data-grl-favorite-id]").forEach(button => {
+          if (button.dataset.grlFavoriteKind !== kind || button.dataset.grlFavoriteId !== id) return;
+          button.classList.toggle("is-saved", saved);
+          button.setAttribute("aria-pressed", String(saved));
+          const label = button.dataset.grlFavoriteLabel || "item";
+          button.setAttribute("aria-label", (saved ? "Remove " : "Save ") + label);
+          const star = button.querySelector("[aria-hidden=\"true\"]");
+          const copy = button.querySelector(".grl-save-label");
+          if (star) star.textContent = saved ? "★" : "☆";
+          if (copy) copy.textContent = saved ? "Saved" : "Save";
+        });
+        window.dispatchEvent(new CustomEvent("grl:favorites-change", { detail: { kind, id, saved } }));
+        if (document.querySelector(".grl-saved-page")) render("saved", "", { focus: false });
+        return;
+      }
+      const savedExport = event.target.closest("[data-grl-action=\"calendar-export\"][data-grl-calendar-saved]");
+      if (savedExport) {
+        event.preventDefault();
+        downloadFavoriteCalendar(savedExport.dataset.grlCalendarSaved);
+        return;
+      }
       const trigger = event.target.closest("[data-grl-calendar-download]");
-      if (!trigger) return;
-      event.preventDefault();
-      downloadCalendar();
+      if (trigger) {
+        event.preventDefault();
+        downloadCalendar();
+      }
     });
   }
 
@@ -2211,6 +2796,11 @@
     },
     ready: catalogReady,
     calendarFeed: calendarFeed,
+    favorites: function () { return clone(readFavorites()); },
+    favoriteFeedURL: function (subset, webcal) {
+      return personalizedFeedURL(readFavorites(), subset || "all", Boolean(webcal));
+    },
+    playingNow: function () { return clone(playingNowEvents()); },
     calendarLinks: function () {
       return {
         download: CALENDAR_DOWNLOAD,

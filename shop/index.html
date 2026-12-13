@@ -16,13 +16,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg?v=lime-edge-1" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=shared-tangerine-1">
-  <link rel="stylesheet" href="shop.css?v=stage-items-01">
+  <script defer src="../owner-source.js?v=storefront-1"></script>
+  <script defer src="../insights.js?v=commerce-1"></script>
   <script defer src="../media.js"></script>
   <script defer src="../social-icons.js"></script>
+  <script defer src="storefront.js?v=commerce-1"></script>
   <script defer src="visuals.js?v=stage-items-01"></script>
-  <script defer src="shop.js?v=stage-items-01"></script>
-  <script defer src="cart.js?v=stage-items-01"></script>
+  <script defer src="shop.js?v=commerce-1"></script>
+  <script defer src="cart.js?v=commerce-1"></script>
   <link rel="stylesheet" href="../pick.css?v=pink-menu-1">
+  <link rel="stylesheet" href="../connect.css?v=13a">
+  <link rel="stylesheet" href="shop.css?v=commerce-2">
 </head>
 <body class="grl-shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +39,10 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary">Menu <span aria-hidden="true">☰</span></button>
         <nav id="primary" aria-label="Primary">
           <a href="../#guide">Music Guide</a>
+          <a href="../#artists">Artists</a>
           <a href="../#venues">Venues</a>
+          <a href="../#map">Map</a>
+          <a href="../#saved">Saved</a>
           <a href="../#tv">GRL TV</a>
           <a href="../#local">Local Business</a>
           <a href="../#partners">Work with GRL</a>
@@ -51,7 +58,7 @@
       <p class="rack-kicker">GRL Merch <span aria-hidden="true">★</span> Grapevine, Texas</p>
       <h1 id="stage-title">Shop</h1>
       <button type="button" id="cart-open" class="merch-button rack-cart" hidden>Cart <span id="cart-count">0</span></button>
-      <p id="merch-ordering">Online ordering isn’t open yet. Choose a color and size to see what’s available, or use the size guide to compare measurements.</p>
+      <p id="merch-ordering">Browse the GRL collection. Current availability and purchase options appear with each item.</p>
     </div>
   </header>
   <div class="wrap rack-body">
@@ -107,6 +114,7 @@
     <div class="product-dialog-media"><img id="art-detail" alt=""><div id="photo-color-preview" hidden></div></div>
     <div id="product-dialog-views"></div>
     <div class="product-dialog-copy">
+      <div id="product-commerce"></div>
       <div id="photo-variant-panel"></div>
 
 
@@ -122,7 +130,7 @@
   <dialog id="cart-dialog" class="art-dialog" aria-labelledby="local-cart-title">
     <div class="art-dialog-head"><h2 id="local-cart-title">Your GRL cart</h2><form method="dialog"><button class="merch-button" autofocus>Close</button></form></div>
     <div class="cart-dialog-body">
-      <p id="cart-storage-note">Saved on this device. Checkout isn’t open yet.</p>
+      <p id="cart-storage-note">Saved on this device. Use an item’s purchase button to complete an available online order.</p>
       <p id="cart-total"></p>
       <ul id="cart-lines"></ul>
     </div>
@@ -136,8 +144,9 @@
           <p>Live music in Grapevine, Texas.</p>
         </div>
         <nav aria-label="Footer">
-          <a href="../#guide">Music guide</a><a href="../#venues">Venues</a><a href="../#tv">GRL TV</a>
-          <a href="../#local">Local business</a><a href="../#events">Community events</a><a href="../#archive">Post archive</a>
+          <a href="../#guide">Music guide</a><a href="../#artists">Artists</a><a href="../#venues">Venues</a>
+          <a href="../#map">Venue map</a><a href="../#saved">Saved music</a><a href="../#tv">GRL TV</a>
+          <a href="../#local">Local business</a><a href="../#events">Community events</a><a href="../#shows-archive">Past shows</a><a href="../#archive">Post archive</a>
           <a href="../#submit">Submit a show</a><a href="../#partners">Work with GRL</a><a href="../#updates">Follow the guide</a>
           <a href="./" aria-current="page">Merch</a>
           <a href="../#about">About GRL</a><a href="../login/">Log in</a>
@@ -147,6 +156,7 @@
         <a href="https://www.instagram.com/grapevinerockslive/">Instagram</a>
         <a href="https://www.facebook.com/GrapevineRocksLive/">Facebook</a>
       </nav>
+      <details class="grl-privacy"><summary>Privacy and site statistics</summary><p>Saved music and merchandise selections stay in this browser. GRL measures page views, active browsing time, and actions such as purchase-link clicks in aggregate. These counts use no advertising cookies or visitor IDs. To opt out, enable Global Privacy Control or Do Not Track in your browser.</p><p>Purchase links open an outside checkout when available. The checkout provider handles its own orders and privacy settings.</p></details>
       <div class="foot-social" style="padding-block-end:1rem"><a class="cleargrain-credit" href="https://cleargraindocs.com/built/grapevine-rocks-live" style="color:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:.16em"><img src="../assets/cleargrain-credit.png" width="20" height="20" alt="" style="display:inline-block;width:20px;height:20px;max-width:none;vertical-align:middle;margin-inline-end:.4em;border-radius:4px">Built by Cleargrain</a></div>
     </footer>
 </body>

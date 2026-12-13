@@ -3,7 +3,8 @@ const assert = require("node:assert/strict");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
-const { chromium } = require("playwright");
+let chromium;
+try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("playwright-core")); }
 const root = path.resolve(__dirname, "..");
 const catalog = JSON.parse(fs.readFileSync(path.join(root, "owner-content.json"), "utf8"));
 const fixedTime = new Date("2026-12-11T21:15:00Z");
@@ -47,7 +48,7 @@ async function run() {
   const port = server.address().port;
   const base = "http://127.0.0.1:" + port + "/";
   const browser = await chromium.launch({
-    headless: true, ...(fs.existsSync("/usr/bin/chromium") ? { executablePath: "/usr/bin/chromium" } : {}),
+    headless: true, ...(process.env.GRL_CHROME_CHANNEL ? {channel:process.env.GRL_CHROME_CHANNEL} : {}), ...(fs.existsSync("/usr/bin/chromium") ? { executablePath: "/usr/bin/chromium" } : {}),
     args: ["--no-sandbox"],
   });
   let tests = 0;

@@ -22,9 +22,11 @@
     reloadLatest: document.querySelector("#reload-latest"),
     showsTab: document.querySelector("#shows-tab"),
     venuesTab: document.querySelector("#venues-tab"),
+    operationsTab: document.querySelector("#operations-tab"),
     editionTab: document.querySelector("#edition-tab"),
     showsPanel: document.querySelector("#shows-panel"),
     venuesPanel: document.querySelector("#venues-panel"),
+    operationsPanel: document.querySelector("#operations-panel"),
     editionPanel: document.querySelector("#edition-panel"),
     editionForm: document.querySelector("#edition-form"),
     editionStart: document.querySelector("#edition-start"),
@@ -632,6 +634,7 @@
     elements.loginView.hidden = true;
     elements.workspace.hidden = false;
     document.title = "Content manager | Grapevine Rocks Live";
+    window.dispatchEvent(new CustomEvent("grl-owner-session", { detail: { signedIn: true } }));
   }
 
   function showLogin(message = "", { preserveDraft = false } = {}) {
@@ -672,6 +675,7 @@
     if (elements.showPassword) elements.showPassword.checked = false;
     setLoginError(message);
     document.title = "Log in | Grapevine Rocks Live";
+    window.dispatchEvent(new CustomEvent("grl-owner-session", { detail: { signedIn: false } }));
     elements.username.focus();
   }
 
@@ -1188,6 +1192,9 @@
     renderVenues();
     renderOverview();
     updateChangeState();
+    window.dispatchEvent(new CustomEvent("grl-owner-catalog", {
+      detail: { revision: state.revision, changed: hasChanges() },
+    }));
   }
 
   function lookupPortalPhoto(type, record) {
@@ -1326,6 +1333,7 @@
       ["overview", desk("overview-tab"), desk("overview-panel")],
       ["shows", elements.showsTab, elements.showsPanel],
       ["venues", elements.venuesTab, elements.venuesPanel],
+      ["operations", elements.operationsTab, elements.operationsPanel],
       ["edition", elements.editionTab, elements.editionPanel],
     ];
     for (const [name, button, panel] of items) {
@@ -2386,7 +2394,7 @@
   function handleTabKeys(event) {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const order = ["overview", "shows", "venues", "edition"];
+    const order = ["overview", "shows", "venues", "operations", "edition"];
     if (event.key === "Home") return selectTab(order[0], true);
     if (event.key === "End") return selectTab(order.at(-1), true);
     const current = order.indexOf(state.activeTab),
@@ -2976,6 +2984,7 @@
 
   function installVenueInbox() {
     const trigger = makeElement("button", "secondary-button", "Venue & band inbox");
+    trigger.id = "owner-submission-inbox-trigger";
     trigger.type = "button";
     desk("desk-add-show").parentElement.append(trigger);
     const dialog = makeElement("dialog", "modal owner-import-dialog owner-inbox-dialog");
@@ -3244,6 +3253,7 @@
 
   function installPublishedHistory() {
     const trigger = makeElement("button", "desk-link", "Published history");
+    trigger.id = "owner-history-trigger";
     trigger.type = "button";
     desk("desk-export").after(trigger);
     const dialog = makeElement("dialog", "modal owner-import-dialog");
@@ -3362,6 +3372,61 @@
     isSignedIn: () => Boolean(state.token) && !elements.workspace.hidden,
     request,
   });
+  const ownerBridge = Object.freeze({
+    request,
+    getCatalog: () => (state.catalog ? clone(state.catalog) : null),
+    getPublishedCatalog: () => (state.publishedCatalog ? clone(state.publishedCatalog) : null),
+    getState: () => ({
+      revision: state.revision,
+      changed: hasChanges(),
+      conflict: state.conflict,
+      busy: state.busy,
+      signedIn: Boolean(state.token) && !elements.workspace.hidden,
+    }),
+    isSignedIn: () => Boolean(state.token) && !elements.workspace.hidden,
+    isPublicHttpUrl,
+    normalizeName: scheduleName,
+    formatDate,
+    formatTime,
+    localDate,
+    uniqueId,
+    confirm: confirmAction,
+    setStatus,
+    setAlert: setWorkspaceAlert,
+    selectTab,
+    openShow: (id = "", seed = null) => openEditor("show", id, seed ? { seed } : {}),
+    openVenue: (id = "") => openEditor("venue", id),
+    stageCatalog(nextCatalog, message = "Changes staged. Publish when ready.") {
+      if (!state.catalog || state.busy || state.conflict)
+        throw new Error("The catalog is not ready for edits.");
+      const next = clone(nextCatalog);
+      next.revision = state.revision;
+      validateCatalog(next, state.revision);
+      state.catalog = next;
+      renderCatalog();
+      setStatus(message);
+      return clone(state.catalog);
+    },
+    cancelShow: setShowCancellation,
+    publish: publishCatalog,
+    discard: discardCatalogDraft,
+    reload: reloadLatest,
+    replacePublished(payload) {
+      useCatalog(payload);
+      return clone(state.catalog);
+    },
+  });
+  window.GRLOwnerBridge = ownerBridge;
+  window.GRLInstallOperations?.({
+    root: desk("operations-root"),
+    ...ownerBridge,
+  });
+  window.GRLInstallReports?.({
+    trigger: desk("owner-reports-trigger"),
+    request,
+    getCatalog: ownerBridge.getPublishedCatalog,
+    isSignedIn: ownerBridge.isSignedIn,
+  });
   desk("desk-change-list").before(makeElement("p", "field-help", "These are draft changes. They do not appear on the public guide until you publish them."));
   elements.loginForm.addEventListener("submit", signIn);
   elements.signIn.disabled = false;
@@ -3386,6 +3451,7 @@
   elements.addVenue.addEventListener("click", () => openEditor("venue"));
   elements.showsTab.addEventListener("click", () => selectTab("shows"));
   elements.venuesTab.addEventListener("click", () => selectTab("venues"));
+  elements.operationsTab.addEventListener("click", () => selectTab("operations"));
   elements.editionTab.addEventListener("click", () => selectTab("edition"));
   elements.showsTab.parentElement.addEventListener("keydown", handleTabKeys);
   elements.showSearch.addEventListener("input", renderShows);

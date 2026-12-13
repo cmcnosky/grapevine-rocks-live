@@ -1,0 +1,45 @@
+.grl-report{box-sizing:border-box;width:min(96vw,66rem);max-width:none;max-height:92dvh;margin:auto;padding:0;border-radius:1rem;border:2px solid #281b34;color:#261832;background:#fff7ea;font:500 1rem/1.43 "DM Sans",sans-serif;overflow:auto;overscroll-behavior:contain}
+.grl-report::backdrop{background:#180f25bb}
+.grl-report header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#3a2056;color:#fff7ea;padding:.74rem 1rem;gap:.6rem}
+.grl-report header h2{font:900 clamp(1.8rem,5vw,2.45rem)/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:0;color:inherit;margin:0}
+.grl-report .report-inside{padding:clamp(.75rem,2.2vw,1.45rem)}
+.grl-report h3{font-size:1.25rem;margin:1rem 0 .45rem;letter-spacing:0}
+.grl-report p{font-size:1rem;margin:.55rem 0;line-height:1.45}
+.grl-report :is(button,select){width:auto;min-height:44px;border:1.5px solid #35214d;border-radius:.5rem;background:white;color:#251538;padding:.5rem .75rem;letter-spacing:0;font:700 1rem/1.3 "DM Sans",sans-serif;text-transform:none;cursor:pointer}
+.grl-report button{background:#baf979}
+.grl-report button:hover{background:#ffc079}
+.grl-report .report-controls{display:flex;gap:.72rem;align-items:end;flex-wrap:wrap}
+.grl-report label{display:grid;min-width:0;flex:1 1 12rem;font-size:1rem;font-weight:700;gap:.27rem}
+.grl-report select{width:100%;min-width:0}
+.grl-report dl{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.8rem),1fr));margin:1rem 0}
+.grl-report dl>div{padding:.8rem 1rem;background:#ebe0ff;border-radius:.55rem;break-inside:avoid}
+.grl-report dl>div:nth-child(4n+1){background:#c8edc1}
+.grl-report dl>div:nth-child(4n+2){background:#ffd6ab}
+.grl-report dt{font-weight:750}
+.grl-report dd{font:900 1.85rem/1.2 "DM Sans",sans-serif;margin:.3rem 0}
+.grl-report .report-table{max-width:100%;overflow:auto;border-radius:.45rem}
+.grl-report table{width:100%;border-collapse:collapse;font-size:1rem}
+.grl-report :is(td,th){padding:.6rem;text-align:right;border-bottom:1px solid #c0afc8;min-width:5rem}
+.grl-report th:first-child{text-align:left;min-width:11rem;overflow-wrap:anywhere}
+.grl-report thead{background:#422563;color:#fff}
+.grl-report .report-empty{padding:.7rem;background:#ffdda8;font-weight:700}
+@media(max-width:520px){.grl-report dl{grid-template-columns:1fr 1fr}.grl-report dl>div{padding:.6rem}.grl-report dt{font-size:.95rem}.grl-report dd{font-size:1.5rem}}
+@media print{
+ body:has(.grl-report[open]){overflow:visible!important;background:white!important}
+ body:has(.grl-report[open]) > :not(.grl-report),.grl-report button,.grl-report .report-controls,.grl-report .report-billing{display:none!important}
+ .grl-report[open]{position:static!important;display:block!important;max-height:none!important;width:100%;overflow:visible;background:white;color:black;border:none}
+ .grl-report::backdrop{display:none}
+ .grl-report header,.grl-report thead{position:static;background:white;color:black}
+ .grl-report dl{grid-template-columns:repeat(4,1fr)}
+ .grl-report dl>div{padding:.3rem;border:1px solid #555}
+ .grl-report table{font-size:9pt;table-layout:fixed}
+ .grl-report :is(td,th){overflow-wrap:anywhere;min-width:0;padding:.28rem}
+ .grl-report th:first-child{width:25%}
+ .grl-report tr{break-inside:avoid}
+}
+
+@media(max-width:680px){
+ .grl-report .report-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem}
+ .grl-report .report-controls label{grid-column:1/-1}
+ .grl-report .report-controls button{padding-inline:.3rem}
+}

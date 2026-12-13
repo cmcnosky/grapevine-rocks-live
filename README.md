@@ -27,7 +27,7 @@ Saving a form saves a private account draft. Sign in on another device to contin
 - **Publish changes** applies approved content to the live site. It does not change the site's design. **Published history** restores old content as a new revision and preserves shows already in the archive. Cancellation is separate from deletion; the show remains accessible at the same link and calendar subscriptions receive a cancellation status.
 - **Tonight** shows confirmed listings by Grapevine date. If there is no confirmed listing, the site says so and, when available, shows the next listed date. Past shows remain separately filterable at `#shows-archive`.
 - The photo gallery reuses credited GRL images and links to original coverage. Prefer original, permission-cleared files, accurately credit the photographer, and distinguish previously recorded footage from current events.
-- The published lineup caption is a copy-and-paste social aid; no external accounts are connected for automatic posts. Online checkout is not enabled.
+- The published lineup caption is a copy-and-paste social aid; no external accounts are connected for automatic posts. Each approved product or service can use its own external checkout link. No payment is collected on GitHub Pages.
 
 ## Commercial placements and official tickets
 
@@ -38,3 +38,18 @@ The compact lineup may be shared or embedded only once a venue's upgrade is acti
 Official ticket buttons link out rather than selling tickets in GRL. They do not measure sales or imply availability. Organizer links bucketed by exact show ID were verified December 11, 2026: Graceland Ninjaz (Dec. 12, Eventbrite 2005309364290), Reanimate 1988 (Dec. 18, 2003930752826), and Justin Ross and Deadwood Revival (Dec. 19, 2003931174086). On the Dec. 11 Gen X Blossoms listing the organizer reported online sales closed, so its existing source remains but no buy button is shown. The Elks concert retains its source listing without an unverified checkout link.
 
 Local browser checks: `node scripts/test-commercial.cjs` with Playwright and Chromium installed. They exercise fixture response data without modifying either live catalog.
+
+
+## December guide and operations
+
+**Guide and saved music.** The guide uses Central time for Playing now, Tonight, Tomorrow, and This weekend. The venue map is a schematic with approximate pins. Use the directions link to open the actual street address. Stars save artists, venues, and shows on the current browser. An exported calendar is a snapshot. Calendar subscriptions refresh published shows and cancellations for the selection in the subscription URL. Replace the subscription when changing the saved selection.
+
+**Editing.** After signing in, open Operations to review incoming shows, band updates, and business inquiries, check possible duplicate shows, create recurring dates, manage photos, or view reports. Check each occurrence before publishing. Schedule changes go through review and publishing. Saving storefront settings or photo replacements updates them directly. A conflicting storefront version requires a refresh before retrying.
+
+**Partnerships.** Monthly rates stay blank until approved. A blank rate uses an inquiry. Add a confirmed price and its matching Stripe payment link to enable payment for that plan. Keep contact information, terms, and renewal dates in the private agreement record. For public recognition, edit the venue and check **Highlight as a confirmed venue partner**, then publish. Review that checkbox at each renewal. The public guide puts partners first in the directory and retains chronological show times. Featured shows, sponsor placements, booking forms, and official ticket links remain under Revenue & bookings.
+
+**Shop.** Edit the matching product under Operations to change prices, sale labels, availability, imagery, and external purchase links. Keep product details, available sizes, and price in sync with the destination store. An outbound click cannot confirm an order.
+
+**Reports.** Choose a month and a venue, then use Export CSV or Print / PDF. A visitor can produce multiple views. Browsing time counts focused activity and pauses after a minute without input. Browser opt-outs, network interruptions, ad blockers, inactivity, and the start date of tracking affect totals. The guide stores aggregate counters without a persistent ID for each person. Payment activity requires a separate signed Stripe webhook connection to the publishing service. Do not put Stripe keys, passwords, contact information, or unapproved pricing in this repository.
+
+**Regression checks.** Run `node scripts/test-insights.cjs` and `node scripts/test-ticket-status.cjs`. For browser tests with installed Chrome and Playwright Core, use `GRL_CHROME_CHANNEL=chrome node scripts/test-commercial.cjs`.

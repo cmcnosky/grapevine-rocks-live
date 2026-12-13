@@ -23,15 +23,19 @@
     <link rel="stylesheet" href="../owner/desk.css?v=7a587881f0">
     <link rel="stylesheet" href="../owner/library.css?v=a3c3bb63c3">
     <link rel="stylesheet" href="../owner/forms.css?v=access-dec10">
+    <link rel="stylesheet" href="../owner/operations.css?v=13-ops2">
+    <link rel="stylesheet" href="../owner/reports.css?v=13-stats2">
     <link rel="stylesheet" href="../photo-finish.css?v=08b971e7ec">
     <script defer src="../photo-finish.js?v=12304a5b39"></script>
     <script defer src="../listing-photos.js?v=bf3b860b71"></script>
-    <script defer src="../owner/owner-config.js?v=revenue-1"></script>
+    <script defer src="../owner/owner-config.js?v=13-ops2"></script>
     <script defer src="../owner/draft-store.js?v=drafts-1"></script>
     <script defer src="../owner/draft-sync.js?v=drafts-1"></script>
     <link rel="stylesheet" href="../owner/monetize.css?v=2" />
     <script defer src="../owner/monetize.js?v=2"></script>
-    <script defer src="../owner/owner.js?v=revenue-1"></script>
+    <script defer src="../owner/operations.js?v=13-ops2"></script>
+    <script defer src="../owner/reports.js?v=13-stats2"></script>
+    <script defer src="../owner/owner.js?v=13-ops2"></script>
   </head>
   <body>
     <a class="skip-link" href="#owner-main">Skip to content</a>
@@ -179,6 +183,7 @@
           <button id="overview-tab" role="tab" aria-selected="true" aria-controls="overview-panel" tabindex="0" type="button">Overview</button>
           <button id="shows-tab" role="tab" aria-selected="false" aria-controls="shows-panel" tabindex="-1" type="button">Shows</button>
           <button id="venues-tab" role="tab" aria-selected="false" aria-controls="venues-panel" tabindex="-1" type="button">Venues</button>
+          <button id="operations-tab" role="tab" aria-selected="false" aria-controls="operations-panel" tabindex="-1" type="button">Operations</button>
           <button id="edition-tab" role="tab" aria-selected="false" aria-controls="edition-panel" tabindex="-1" type="button">Edition</button>
         </div>
         <section id="overview-panel" role="tabpanel" aria-labelledby="overview-tab">
@@ -332,6 +337,16 @@
             </button>
           </div>
           <div id="venues-list" class="library-grid" aria-live="polite"></div>
+        </section>
+
+        <section
+          id="operations-panel"
+          class="operations-panel"
+          role="tabpanel"
+          aria-labelledby="operations-tab"
+          hidden
+        >
+          <div id="operations-root" aria-live="polite"></div>
         </section>
 
         <section

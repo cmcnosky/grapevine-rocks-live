@@ -14,7 +14,7 @@ class FixedDate extends Date{constructor(...args){super(...(args.length?args:[fi
 async function render(tickets,catalog=realCatalog){
   const main={innerHTML:"",querySelector:()=>null};
   const document={querySelector:id=>id==="#main"?main:null,addEventListener(){}};
-  const window={location:new URL("https://cmcnosky.github.io/grapevine-rocks-live/"),GRL_CATALOG_URL:"https://publishing.invalid/public/catalog.json",dispatchEvent(){},
+  const window={setTimeout,clearTimeout,location:new URL("https://cmcnosky.github.io/grapevine-rocks-live/"),GRL_CATALOG_URL:"https://publishing.invalid/public/catalog.json",dispatchEvent(){},
     fetch:async url=>({ok:true,json:async()=>String(url).includes("monetization.json")?{version:1,sponsor:null,features:[],venues:[],tickets,intake:{}}:catalog})};
   const ctx=vm.createContext({window,document,URL,URLSearchParams,AbortController,Date:FixedDate,setTimeout,clearTimeout,console,CustomEvent:class {}});
   vm.runInContext(read("commercial.js"),ctx);
