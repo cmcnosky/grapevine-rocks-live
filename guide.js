@@ -1532,7 +1532,8 @@
         (photo ? '<span class="grl-tonight-photo' + (artistPhoto ? '' : ' grl-tonight-photo--venue') + '" aria-hidden="true">' +
           photoImage(photo, true, "listing", "") + '</span>' : '') +
         '<span class="grl-tonight-show-copy"><strong>' + escapeHTML(event.title) +
-        '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span></span></a>' +
+        '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span><span class="grl-tonight-mobile-venue">' +
+        escapeHTML(venue?.name || "Venue TBA") + '</span></span></a>' +
         '<div class="grl-tonight-place">' +
         (venue ? '<a class="grl-venue-name" href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) +
           '</a>' + partnerBadge(venue) + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div>' + ticketAction(event) + '</li>';
@@ -1543,8 +1544,9 @@
       '<span class="grl-tonight-title-main">Live Music</span></h2></div>' +
       '<nav class="grl-tonight-links" aria-label="Show navigation">' +
       (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Playing now</a>' : '') + '<a href="' +
-      (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide primary">' +
-      (tonight.length > 3 ? 'See All ' + tonight.length + ' Shows' : 'Music Guide') +
+      (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide primary' +
+      (tonight.length > 3 ? ' grl-tonight-overflow' : '') + '">' +
+      (tonight.length > 3 ? '<span class="home-action-long">See All ' + tonight.length + ' Shows</span><span class="home-action-short">All ' + tonight.length + ' shows</span>' : 'Music Guide') +
       '</a><a class="grl-tonight-past" href="#shows-archive">Past Shows</a></nav></header>' +
       (listings ? '<ul class="grl-tonight-list">' + listings + '</ul>'
         : '<p class="grl-tonight-empty">' + (dateCovered

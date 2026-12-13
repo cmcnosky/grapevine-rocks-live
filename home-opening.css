@@ -1,0 +1,207 @@
+/* Mobile first screen: full artwork, today’s lineup, and the original hero actions. */
+.home-opening :is(.home-action-short,.grl-tonight-mobile-venue){display:none}
+@media (max-width:49rem), (orientation:landscape) and (max-height:32rem){
+  body:has(.home-opening) .mast .mast-inner{min-height:3.25rem}
+  body:has(.home-opening) .mast .brand-icon{font-size:2.15rem}
+  body:has(.home-opening) .mast .wordmark{font-size:1.05rem}
+  body:has(.home-opening) .mast .menu-toggle{padding-block:.25rem}
+
+  .home-opening{
+    --art-reserve:17rem;
+    --opening-width:min(calc(100% - 1.25rem),38rem);
+    display:grid;
+    justify-items:center;
+    padding-block:.5rem .65rem;
+    background:radial-gradient(ellipse at 72% 0%,#583678 0%,#3b224e 48%,#281835 100%);
+  }
+  .home-opening::after{content:"";position:fixed;inset:0 auto auto 0;inline-size:0;block-size:100svh;visibility:hidden;pointer-events:none}
+  .home-opening:has(.grl-tonight-list li:nth-child(2)){--art-reserve:20rem}
+  .home-opening:has(.grl-tonight-list li:nth-child(3)){--art-reserve:24.75rem}
+  .home-opening .pick-stage{
+    order:-3;
+    width:var(--opening-width);
+    max-width:calc(clamp(3.4rem,var(--art-height,100svh - var(--art-reserve)),20rem) * 1.5);
+    min-height:0;
+    margin:0 0 .45rem;
+    border-radius:.6rem;
+    border-color:#a479b3;
+    box-shadow:0 0 0 2px #21152c;
+  }
+
+  .home-opening > .grl-tonight{
+    order:-2;
+    width:var(--opening-width);
+    background:transparent;
+    padding:0;
+  }
+  .home-opening .grl-tonight-inner{
+    width:100%;
+    border-radius:.55rem;
+    border:1px solid #96af84;
+    overflow:visible;
+  }
+  .home-opening .grl-tonight-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:1.95rem;
+    border-radius:.48rem .48rem 0 0;
+    padding:0 .65rem;
+    gap:.3rem;
+  }
+  .home-opening .grl-tonight-heading h2{margin:0;line-height:1}
+  .home-opening .grl-tonight-heading :is(.grl-tonight-lead,.grl-tonight-title-main){
+    font-size:clamp(1.12rem,4.1vw,1.5rem);
+  }
+  .home-opening .grl-tonight-date,
+  .home-opening .grl-tonight-links:not(:has(.grl-tonight-overflow)),
+  .home-opening .grl-tonight-links a:not(.grl-tonight-overflow){display:none}
+  .home-opening .grl-tonight-links .grl-tonight-overflow{
+    min-height:44px;
+    padding:0 .35rem;
+    color:#fac968;
+    font-size:.8rem;
+    border:0;
+    background:transparent;
+    text-decoration:underline;
+    white-space:nowrap;
+  }
+  .home-opening .grl-tonight-overflow::after{content:none}
+  .home-opening .grl-tonight-list{padding:0 .6rem}
+  .home-opening .grl-tonight-list li{
+    grid-template-columns:minmax(0,1fr) max-content;
+    grid-template-areas:"show time";
+    gap:.5rem;
+    padding:0;
+    border-color:#a5b39d;
+  }
+  .home-opening .grl-tonight-show{
+    grid-area:show;
+    gap:0;
+    align-self:stretch;
+    align-items:center;
+    min-height:44px;
+    padding:.15rem 0;
+  }
+  .home-opening .grl-tonight-show strong{
+    display:block;
+    font-size:.95rem;
+    line-height:1.12;
+    letter-spacing:0;
+    overflow-wrap:anywhere;
+  }
+  .home-opening .grl-tonight-mobile-venue{
+    display:block;
+    color:#4b355e;
+    font:650 .78rem/1.15 var(--body);
+    margin-top:.1rem;
+  }
+  .home-opening .grl-tonight-list :is(.grl-tonight-photo,.grl-tonight-detail-cue,.grl-tonight-place,.grl-ticket-action){display:none}
+  .home-opening .grl-tonight-time{
+    grid-area:time;
+    align-self:center;
+    text-align:right;
+    margin:0;
+    font-size:.84rem;
+    line-height:1.16;
+  }
+  .home-opening .grl-tonight-end{font-size:.74rem;line-height:1.1}
+  .home-opening .grl-tonight-time .grl-playing-label{
+    font-size:.65rem;
+    padding:.13rem .28rem;
+    margin:0 0 .12rem;
+    justify-content:center;
+  }
+  .home-opening .grl-tonight-empty{font-size:.9rem;line-height:1.25;padding:.55rem .65rem}
+
+  .home-opening .hero-copy{
+    order:-1;
+    width:var(--opening-width);
+    margin:0;
+    padding:.45rem .1rem 0;
+  }
+  .home-opening .hero-copy .edition{
+    margin:0 0 .18rem;
+    color:#ffd283;
+    font-size:clamp(.67rem,2.55vw,.82rem);
+    line-height:1.16;
+  }
+  .home-opening .hero-copy h1{
+    margin:0;
+    font-size:clamp(1.48rem,6.2vw,2.75rem);
+    line-height:.97;
+    transform:none;
+    white-space:normal;
+  }
+  .home-opening .hero-copy h1 br{display:none}
+  .home-opening .hero-copy > p.home-opening-intro{
+    margin:.25rem 0 .15rem;
+    max-width:none;
+    font-size:.86rem;
+    line-height:1.2;
+  }
+  .home-opening .hero-actions{
+    margin:.28rem 0 0;
+    display:grid;
+    grid-template-columns:1.24fr 1fr 1fr;
+    gap:.4rem;
+  }
+  .home-opening .hero-actions a{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    padding:.18rem .2rem;
+    text-align:center;
+    font-size:.86rem;
+    line-height:1.15;
+    border-radius:.32rem;
+    color:#fff3d7;
+    border:1px solid #ae84bf;
+    background:#422954;
+    text-decoration:none;
+  }
+  .home-opening .hero-actions .btn{justify-self:stretch;color:#291933;background:#ffcb64;border-color:#ffcb64;box-shadow:none}
+  .home-opening .hero-actions a:hover{box-shadow:none;text-decoration:underline}
+  .home-opening .home-action-long{display:none}
+  .home-opening .home-action-short{display:inline}
+  .home-opening .hero-actions a:focus-visible{outline:2px solid #ffdc8b;outline-offset:2px}
+}
+@media (max-width:49rem) and (max-height:37rem), (orientation:landscape) and (max-height:32rem){
+  .home-opening .hero-copy > p.home-opening-intro{display:none}
+  .home-opening .hero-copy h1{font-size:clamp(1.38rem,5.9vw,1.95rem)}
+}
+@media (orientation:landscape) and (max-height:32rem) and (min-width:32rem){
+  .home-opening{--opening-width:min(calc(100% - 1.25rem),47rem)}
+  .home-opening .pick-stage{max-width:calc(clamp(2.7rem,var(--art-height,100svh - 12.5rem),11rem) * 1.5)}
+  .home-opening .hero-copy{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:0 .6rem}
+  .home-opening .hero-copy .edition{grid-column:1;grid-row:1;font-size:.65rem}
+  .home-opening .hero-copy h1{grid-column:1;grid-row:2;font-size:clamp(1.15rem,2.65vw,1.65rem)}
+  .home-opening .hero-actions{grid-column:2;grid-row:1/3;margin:0}
+  .home-opening .grl-tonight-list:has(li:nth-child(2)){grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+  .home-opening .grl-tonight-list li{padding-inline:.4rem}
+  .home-opening .grl-tonight-list li + li{border-top:0;border-left:1px solid #a5b39d}
+  .home-opening .grl-tonight-show strong{font-size:.85rem}
+}
+@media (orientation:landscape) and (max-height:32rem) and (min-width:32rem){
+  .home-opening .grl-tonight-list li{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"show" "time";
+    grid-template-rows:1fr auto;
+    gap:.1rem;
+    padding-block:.15rem .25rem;
+  }
+  .home-opening .grl-tonight-show strong{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:2;
+    overflow:hidden;
+  }
+  .home-opening .grl-tonight-mobile-venue{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .home-opening .grl-tonight-time{text-align:left;font-size:.8rem}
+  .home-opening .grl-tonight-end{display:inline}
+}

@@ -243,9 +243,9 @@
       '<div class="home-opening">' + window.GRLGuide.tonightView(schedule) +
       '<section class="hero pick-hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow edition">' +
       esc(editionLabel()) +
-      '</p><h1>Live Music<br><span>in Grapevine</span></h1><p>Shows, venues, and local bands in Grapevine, Texas.</p><div class="hero-actions">' +
-      button("Browse the music guide", "#guide") +
-      '<a class="text-link" href="#tv">Explore GRL TV</a><a class="text-link hero-merch-link" href="shop/">Explore GRL Merch</a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt="Illustrated guitarist under pink and orange stage lights"></figure></div></section></div>' +
+      '</p><h1>Live Music<br> <span>in Grapevine</span></h1><p class="home-opening-intro">Shows, venues, and local bands in Grapevine, Texas.</p><div class="hero-actions">' +
+      '<a class="btn" href="#guide"><span class="home-action-long">Browse the music guide</span><span class="home-action-short">Music Guide</span></a>' +
+      '<a class="text-link" href="#tv"><span class="home-action-long">Explore GRL TV</span><span class="home-action-short">GRL TV</span></a><a class="text-link hero-merch-link" href="shop/"><span class="home-action-long">Explore GRL Merch</span><span class="home-action-short">Merch</span></a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero.webp" fetchpriority="high" width="1350" height="900" alt="Illustrated guitarist under pink and orange stage lights"></figure></div></section></div>' +
       '<div class="music-strip"><ul class="wrap" aria-label="Music covered"><li>Rock</li><li>Country</li><li>Blues</li><li>Americana</li><li>Pop</li></ul></div>' +
       '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Next shows</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
       window.GRLGuide.homeRows(schedule) +
@@ -1145,6 +1145,38 @@
   });
   window.addEventListener("grl:catalog-ready", refreshPublicGuide);
   window.addEventListener("grl:monetization-ready", refreshPublicGuide);
+  // Only the framed image flexes to make room for the two content blocks.
+  // Never shrink text or hide a show to fit a particularly short viewport.
+  const compactHome = window.matchMedia("(max-width: 49rem), (orientation: landscape) and (max-height: 32rem)");
+  let openingFrame;
+  function fitPhoneOpening() {
+    if (openingFrame != null) return;
+    openingFrame = window.requestAnimationFrame(() => {
+      openingFrame = undefined;
+      const opening = main.querySelector(".home-opening");
+      if (!opening || !compactHome.matches) return;
+      const art = opening.querySelector(".pick-stage-photo");
+      const actions = opening.querySelector(".hero-actions");
+      if (!art || !actions) return;
+      const viewport = parseFloat(getComputedStyle(opening, "::after").height) || window.innerHeight;
+      const media = art.getBoundingClientRect();
+      const actionEnd = actions.getBoundingClientRect().bottom + window.scrollY;
+      const budget = Math.max(0, Math.floor(viewport - actionEnd + media.height - 6)) + "px";
+      if (opening.style.getPropertyValue("--art-height") !== budget) {
+        opening.style.setProperty("--art-height", budget);
+      }
+    });
+  }
+  if (typeof ResizeObserver === "function") {
+    const layoutObserver = new ResizeObserver(fitPhoneOpening);
+    layoutObserver.observe(main);
+    const mast = document.querySelector(".mast");
+    if (mast) layoutObserver.observe(mast);
+  }
+  window.addEventListener("resize", fitPhoneOpening, { passive: true });
+  window.addEventListener("pageshow", fitPhoneOpening);
+  document.fonts?.ready.then(fitPhoneOpening);
   render();
+  fitPhoneOpening();
   document.documentElement.classList.add("site-ready");
 })();
