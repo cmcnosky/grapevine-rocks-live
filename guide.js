@@ -1436,11 +1436,17 @@
     const venue = getVenue(event.venueId);
     const href = "#show/" + encodeURIComponent(event.id);
     const media = listingImages(listingPhoto("artists", event), options.atVenue ? null : listingPhoto("venues", venue), event, venue);
-    const time = formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");
-    const date = formatDate(event.date);
+    const local = options.homeLocal || chicagoTimeKey();
+    const playing = options.homeLocal && isPlayingNow(event, local);
+    const continuingOvernight = playing && event.date < local.date;
+    const time = continuingOvernight ? "Until " + formatTime(event.endTime)
+      : formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");
+    const date = options.homeLocal && (event.date === local.date || continuingOvernight)
+      ? "Today" : formatDate(event.date);
     const status = cancelled(event)
       ? '<span class="grl-cancelled-label">Cancelled</span> '
-      : hasEnded(event, chicagoTimeKey()) ? '<span class="grl-archive-label">Past</span> ' : "";
+      : hasEnded(event, local) ? '<span class="grl-archive-label">Past</span> '
+        : playing ? '<span class="grl-playing-label"><span aria-hidden="true"></span>Playing now</span> ' : "";
     const profile = !options.omitProfile && (getBandProfile(event.artist) || { artist: event.artist });
     const sub = profile ? '<p class="grl-performer">' + artistLink(profile, event.artist === event.title ? "Artist profile" : event.artist) + '</p>' : "";
     const venueName = escapeHTML(venue ? venue.name : "Venue TBA");
@@ -1549,9 +1555,11 @@
 
   function homeRows(schedule = getHomeSchedule()) {
     const nextDateKey = schedule.next[0]?.date;
-    const representatives = schedule.next.filter(event => event.date === nextDateKey).slice(0, 3);
-    return representatives.length
-      ? representatives.map(event => eventRow(event, { compact: true })).join("")
+    const later = schedule.next.filter(event => event.date === nextDateKey).slice(0, 3);
+    // Show every remaining show today before the existing preview of the next show date.
+    const shows = [...schedule.tonight, ...later];
+    return shows.length
+      ? shows.map(event => eventRow(event, { compact: true, homeLocal: schedule.local })).join("")
       : emptyState("No upcoming dates are confirmed here", "Check venues directly for the latest schedules.");
   }
 
