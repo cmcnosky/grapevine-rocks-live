@@ -227,8 +227,18 @@
           "</article>",
       )
       .join("");
+  // A tab can remain open across a show's start, end, or Grapevine midnight.
+  let homeClockTimer, homeClockKey = "", deferredClockControl;
+  function homeClockSignature(schedule) {
+    return JSON.stringify([
+      schedule.local.date,
+      schedule.tonight.map(show => show.id),
+      window.GRLGuide.playingNow().map(show => show.id),
+    ]);
+  }
   function home() {
     const schedule = window.GRLGuide.homeSchedule();
+    homeClockKey = homeClockSignature(schedule);
     return (
       '<div class="home-opening">' + window.GRLGuide.tonightView(schedule) +
       '<section class="hero pick-hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow edition">' +
@@ -1051,7 +1061,46 @@
     document.getElementById("site-announcer").textContent =
       route === "home" ? "Grapevine Rocks Live home" : title;
     if (!options.preserveScroll) window.scrollTo(0, 0);
+    scheduleHomeClock();
   }
+  function scheduleHomeClock() {
+    window.clearTimeout(homeClockTimer);
+    const route = location.hash.slice(1);
+    if (document.hidden || (route && route !== "home")) return;
+    homeClockTimer = window.setTimeout(refreshHomeClock, 60020 - Date.now() % 60000);
+  }
+  function refreshHomeClock() {
+    scheduleHomeClock();
+    const route = location.hash.slice(1);
+    if (document.hidden || (route && route !== "home")) return;
+    const tonight = main.querySelector(".home-opening .grl-tonight");
+    const next = main.querySelector(".home-guide");
+    if (!tonight || !next) return;
+    const schedule = window.GRLGuide.homeSchedule();
+    const key = homeClockSignature(schedule);
+    if (key === homeClockKey) return;
+    const control = document.activeElement;
+    if (control && (tonight.contains(control) || next.contains(control))) {
+      if (deferredClockControl !== control) {
+        deferredClockControl = control;
+        control.addEventListener("blur", () => {
+          if (deferredClockControl === control) deferredClockControl = undefined;
+          window.setTimeout(refreshHomeClock, 0);
+        }, { once: true });
+      }
+      return;
+    }
+    const template = document.createElement("template");
+    template.innerHTML = window.GRLGuide.tonightView(schedule);
+    const freshTonight = template.content.querySelector(".grl-tonight");
+    if (!freshTonight) return;
+    tonight.replaceWith(freshTonight);
+    next.innerHTML = window.GRLGuide.homeRows(schedule);
+    const edition = main.querySelector(".hero .edition");
+    if (edition) edition.textContent = editionLabel();
+    homeClockKey = key;
+  }
+  document.addEventListener("visibilitychange", refreshHomeClock);
   window.addEventListener("hashchange", () => {
     render();
     main.focus({ preventScroll: true });
