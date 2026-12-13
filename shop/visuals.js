@@ -136,8 +136,8 @@
     if(!entry||!entry.media||!p||entry.select||p.options.length<2||!p.options.every(o=>stageSrc(products.get(title),o.color)||palette.has(o.color)))return;
     const label=tag("label","variant-card-control");
     const select=tag("select");
-    select.setAttribute("aria-label","Preview color for "+title);
-    const initial=tag("option",null,"Preview a color");initial.value="";select.append(initial);
+    select.setAttribute("aria-label","Choose color for "+title);
+    const initial=tag("option",null,"Pick a color");initial.value="";select.append(initial);
     for(const o of p.options){const option=tag("option",null,o.color);option.value=o.color;select.append(option);}
     label.append(select);entry.card.append(label);entry.select=select;
     select.addEventListener("change",()=>choose(title,select.value));

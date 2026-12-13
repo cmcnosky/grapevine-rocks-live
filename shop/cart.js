@@ -15,7 +15,7 @@ const byTitle=new Map();
 const cart=new Map();
 const keyFor=(id,color,size)=>JSON.stringify([id,color,size]);
 const variant=(p,color,size)=>p?.options.some(option=>option.color===color&&option.sizes.includes(size));
-const priceOf=(product)=>Number.isSafeInteger(product?.commerce?.priceCents)?product.commerce.priceCents:undefined;
+const priceOf=(product)=>Number.isSafeInteger(product?.commerce?.priceCents)&&product.commerce.priceCents>0?product.commerce.priceCents:undefined;
 const usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
 let persistent=true;
 function refreshCount() {
@@ -39,7 +39,11 @@ function persist() {
 function renderCart(focusKey,focusControl) {
   const list=dom("cart-lines");
   list.replaceChildren();
-  dom("cart-storage-note").textContent=(persistent?"Saved on this device. ":"Saved for this visit only. ")+"Use an item’s purchase button to complete an available online order.";
+  dom("cart-storage-note").textContent=persistent?"Saved on this device.":"Saved for this visit only.";
+  dom("cart-ask").hidden=!cart.size;
+  dom("cart-copy-status").textContent="";
+  dom("cart-message").hidden=true;
+  dom("cart-message").value="";
   const count=[...cart.values()].reduce((a,x)=>a+x.qty,0);
   const values=[...cart.values()].map(row=>[priceOf(catalog.get(row.id)),row.qty]);
   const complete=values.length&&values.every(([cents])=>Number.isSafeInteger(cents));
@@ -65,10 +69,39 @@ function renderCart(focusKey,focusControl) {
     inc.setAttribute("aria-label","Increase quantity for "+product.title+" "+row.color+" "+row.size);
     remove.setAttribute("aria-label","Remove "+product.title+" "+row.color+" "+row.size);
     controls.append(dec,make("span",String(row.qty)),inc,remove);item.append(controls);list.append(item);
+    const productUrl=storefront?.purchaseUrl(product.commerce);
+    if(product.commerce?.stockStatus==="sold-out"){
+      item.append(make("strong","Sold out"));
+      inc.disabled=true;
+    }else if(productUrl){
+      const buy=make("a",product.commerce.checkoutUrl?"Buy now":"View purchase options","merch-button product-buy");
+      buy.href=productUrl;
+      buy.rel="external";
+      buy.dataset.checkout=product.commerce.id;
+      controls.append(buy);
+    }
     if(id===focusKey)restoreFocus=focusControl==="minus"&&!dec.disabled?dec:!inc.disabled?inc:remove;
   }
   if(focusKey)(restoreFocus||list.querySelector("button:not([disabled])")||dom("cart-dialog").querySelector("button")).focus();
 }
+dom("cart-copy").addEventListener("click",async()=>{
+  if(!cart.size)return;
+  const lines=Array.from(cart.values(),row=>row.qty+" × "+catalog.get(row.id).title+" · "+row.color+" · "+row.size);
+  const message=["Hi GRL! Could you confirm the price and availability of these items?",...lines].join("\n");
+  const manual=dom("cart-message");
+  const status=dom("cart-copy-status");
+  manual.hidden=true;
+  try {
+    await navigator.clipboard.writeText(message);
+    status.textContent="Copied. Paste your request into a message to GRL.";
+  }catch{
+    manual.hidden=false;
+    manual.value=message;
+    manual.focus();
+    manual.select();
+    status.textContent="Copy the selected text and send it to GRL.";
+  }
+});
 function openCart() {
   for(const id of ["art-dialog","fitted-dialog"]) if(dom(id).open)dom(id).close();
   renderCart();dom("cart-dialog").showModal();
@@ -138,7 +171,7 @@ async function mount() {
   let data=[];
   try {
     const [res]=await Promise.all([
-      fetch("variants.json?v=basic-merch-01",{cache:"no-cache",credentials:"same-origin"}),
+      fetch("variants.json?v=options-2",{cache:"no-cache",credentials:"same-origin"}),
       storefront?.ready||Promise.resolve(false),
     ]);
     if(!res.ok)throw Error("missing");
@@ -177,6 +210,8 @@ async function mount() {
   }
   if(dom("fitted-cards").childElementCount) {
     dom("fitted").hidden=false;
+    const shirtsLink=document.querySelector('.rack-nav a[href="#shirts"]');
+    if (shirtsLink) { shirtsLink.href="#fitted"; shirtsLink.hidden=false; }
   }
 }
 mount();

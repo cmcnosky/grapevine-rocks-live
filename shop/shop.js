@@ -75,8 +75,10 @@ function commerceBlock(product, compact = false) {
     block.append(price);
   }
   const stock = commerce.stockStatus === "sold-out" ? "Sold out" : commerce.stockStatus === "limited" ? "Limited availability" : "Available";
-  block.append(el("span", "product-stock product-stock--" + commerce.stockStatus, stock));
   const purchaseUrl = storefront?.purchaseUrl(commerce);
+  if (purchaseUrl || commerce.stockStatus !== "available") {
+    block.append(el("span", "product-stock product-stock--" + commerce.stockStatus, stock));
+  }
   if (purchaseUrl && commerce.stockStatus !== "sold-out") {
     const link = el("a", "merch-button product-buy", commerce.checkoutUrl ? "Buy now" : "View purchase options");
     link.href = purchaseUrl;
@@ -150,7 +152,7 @@ function card(product, priority=false) {
     };
     update(0);
     photoLink.addEventListener("click", (event) => showProduct(event, product, selected));
-    const action = el("span", "product-enlarge", "Details & options");
+    const action = el("span", "product-enlarge", "See options");
     action.setAttribute("aria-hidden", "true");
     photoLink.append(image, action);
     item.append(photoLink);
@@ -233,10 +235,13 @@ function renderGallery() {
     const section = byId(id);
     const group = groups.get(id) || [];
     section.hidden = !group.length;
+    const shortcut = document.querySelector('.rack-nav a[href="#' + id + '"]');
+    if (shortcut) shortcut.hidden = !group.length;
     section.querySelector("[data-count]").textContent = group.length ? String(group.length).padStart(2, "0") : "";
     section.querySelector(".merch-grid").replaceChildren(...group.map((product, i) => card(product, id === "shirts" && i < 2)));
   }
   const purchasable = entries.filter(product => storefront?.purchaseUrl(product.commerce) && product.commerce.stockStatus !== "sold-out").length;
+  if (purchasable) byId("merch-ordering").textContent = "Use the purchase links to order online, or ask GRL about your selections from the cart.";
   status.textContent = entries.length ? entries.length + " products in the collection" + (purchasable ? " · " + purchasable + " available to purchase online" : "") : "No products are currently available.";
   status.classList.remove("sr");
 }
@@ -244,7 +249,7 @@ async function mount() {
   try {
     const [response, variantResponse] = await Promise.all([
       fetch("gallery.json?v=basic-merch-01", { cache: "no-cache", credentials: "same-origin" }),
-      fetch("variants.json?v=basic-merch-01", { cache: "no-cache", credentials: "same-origin" }),
+      fetch("variants.json?v=options-2", { cache: "no-cache", credentials: "same-origin" }),
     ]);
     if (!response.ok) throw new Error("Merch data unavailable");
     rawGallery = await response.json();

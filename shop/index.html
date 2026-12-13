@@ -21,12 +21,12 @@
   <script defer src="../media.js"></script>
   <script defer src="../social-icons.js"></script>
   <script defer src="storefront.js?v=commerce-1"></script>
-  <script defer src="visuals.js?v=stage-items-01"></script>
-  <script defer src="shop.js?v=commerce-1"></script>
-  <script defer src="cart.js?v=commerce-1"></script>
+  <script defer src="visuals.js?v=cart-request-1"></script>
+  <script defer src="shop.js?v=cart-request-1"></script>
+  <script defer src="cart.js?v=cart-request-1"></script>
   <link rel="stylesheet" href="../pick.css?v=pink-menu-1">
   <link rel="stylesheet" href="../connect.css?v=13a">
-  <link rel="stylesheet" href="shop.css?v=commerce-2">
+  <link rel="stylesheet" href="shop.css?v=cart-request-1">
 </head>
 <body class="grl-shop">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,13 +58,13 @@
       <p class="rack-kicker">GRL Merch <span aria-hidden="true">★</span> Grapevine, Texas</p>
       <h1 id="stage-title">Shop</h1>
       <button type="button" id="cart-open" class="merch-button rack-cart" hidden>Cart <span id="cart-count">0</span></button>
-      <p id="merch-ordering">Browse the GRL collection. Current availability and purchase options appear with each item.</p>
+      <p id="merch-ordering">Choose your items, then use the cart to ask GRL about prices and availability.</p>
     </div>
   </header>
   <div class="wrap rack-body">
     <nav class="rack-nav" aria-label="Shop categories">
 
-      <a href="#fitted">Shirts</a><a href="#hats">Hats</a>
+      <a href="#shirts">Shirts</a><a href="#hats">Hats</a>
       <a href="#prints-bags">Bags &amp; prints</a><a href="#small-goods">Accessories</a>
     </nav>
     <p id="merch-status" class="rack-status" role="status">Loading the collection…</p>
@@ -130,9 +130,18 @@
   <dialog id="cart-dialog" class="art-dialog" aria-labelledby="local-cart-title">
     <div class="art-dialog-head"><h2 id="local-cart-title">Your GRL cart</h2><form method="dialog"><button class="merch-button" autofocus>Close</button></form></div>
     <div class="cart-dialog-body">
-      <p id="cart-storage-note">Saved on this device. Use an item’s purchase button to complete an available online order.</p>
+      <p id="cart-storage-note">Saved on this device.</p>
       <p id="cart-total"></p>
       <ul id="cart-lines"></ul>
+      <section id="cart-ask" hidden aria-labelledby="cart-ask-title">
+        <h3 id="cart-ask-title">Ask about your items</h3>
+        <p>Copy your choices, then message GRL for prices and availability. This won’t place an order.</p>
+        <button type="button" id="cart-copy" class="merch-button">Copy request</button>
+        <textarea id="cart-message" aria-label="Request to copy" readonly rows="5" hidden></textarea>
+        <p role="status" id="cart-copy-status"></p>
+        <div><a href="https://www.instagram.com/grapevinerockslive/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://www.facebook.com/GrapevineRocksLive/" target="_blank" rel="noopener noreferrer">Facebook ↗</a></div>
+      </section>
     </div>
   </dialog>
   <p role="status" class="sr" id="cart-announcer"></p>
