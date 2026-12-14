@@ -131,10 +131,10 @@
 .grl-save-button {
   align-items: center;
   appearance: none;
-  background: var(--discovery-cream);
+  background: var(--grl-guide-button-green, #39d829);
   border: 2px solid currentColor;
   border-radius: 999px;
-  color: var(--discovery-purple-dark);
+  color: var(--discovery-ink, #241530);
   cursor: pointer;
   display: inline-flex;
   font: 800 0.95rem/1 var(--body, sans-serif);
@@ -143,11 +143,8 @@
   padding: 0.65rem 0.85rem;
 }
 
-.grl-save-button:hover,
-.grl-save-button.is-saved {
-  background: var(--discovery-green);
-  color: var(--discovery-ink);
-}
+.grl-save-button:hover { background: #64e653; }
+.grl-save-button.is-saved { background: #b5fb7d; }
 
 .grl-save-button > [aria-hidden="true"] {
   font-size: 1.2em;
@@ -768,3 +765,17 @@
 .grl-saved-calendars .grl-calendar-note{margin-top:.9rem}
 .grl-saved-chips button{min-width:42px;min-height:42px}
 .grl-saved-chips li{overflow-wrap:anywhere;max-width:100%}
+
+
+/* Save is green; both versions of the event Details control are sky blue. */
+.grl-event-row :is(.grl-row-link,.grl-details-toggle) {
+  background: #a9ddfa;
+  border-color: #263949;
+  color: #1a2d3b;
+}
+.grl-event-row :is(.grl-row-link,.grl-details-toggle):hover {
+  background: #c6eaff;
+  color: #1a2d3b !important; /* Retain contrast over the shared link hover rule. */
+}
+.grl-event-row .grl-details-toggle[aria-expanded="true"] { background: #8fcaf0; }
+.grl-event-row .grl-details-icon { background: #7abbe6; }

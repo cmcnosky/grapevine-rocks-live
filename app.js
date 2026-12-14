@@ -21,19 +21,25 @@
     {
       id: "garys-rock-run",
       name: "Gary’s Rock Run",
-      art: "rock-run",
+      // Grapevine Rocks Live official reel Dd_32adNwnf, 00:13.50.
+      art: "series/garys-rock-run-v1",
+      still: "Gary on location in Grapevine in the first Gary’s Rock Run episode",
       label: "GRL original",
     },
     {
       id: "melissa-on-main",
       name: "Melissa On Main",
-      art: "main-street",
+      // Official reel Df9K4tntCbB, 00:44.00; Ashmore, not a portrait of Melissa.
+      art: "series/melissa-on-main-v1",
+      still: "Ashmore playing at Tolbert’s in Melissa On Main’s Grapevine Rocks Live coverage",
       label: "GRL original",
     },
     {
       id: "real-bartenders",
       name: "The Real Bartenders of Grapevine",
-      art: "bartenders",
+      // Grapevine Rocks Live official premiere reel De-TDy1N-Iy, 02:17.00.
+      art: "series/real-bartenders-v1",
+      still: "Donaven Richie of Willhoite’s in the premiere of The Real Bartenders of Grapevine",
       label: "GRL original",
     },
     {
@@ -119,12 +125,16 @@
     "</h1>" +
     (sub ? '<p class="sub">' + sub + "</p>" : "") +
     "</div></section>";
+  const seriesImage = (s, lazy = false) =>
+    '<img src="assets/' + esc(s.art) + '.webp" width="' +
+    (s.still ? 720 : 724) + '" height="' + (s.still ? 432 : 724) + '"' +
+    (lazy ? ' loading="lazy"' : '') + ' decoding="async" alt="' +
+    esc(s.still || "") + '"' +
+    (s.still && lazy ? ' style="object-position:center 18%"' : '') + '>';
   const card = (s) =>
     '<a class="series-card" href="#series/' +
     s.id +
-    '"><img src="assets/' +
-    s.art +
-    '.webp" width="724" height="724" loading="lazy" alt=""><div class="card-body"><span class="tag">' +
+    '">' + seriesImage(s, true) + '<div class="card-body"><span class="tag">' +
     s.label +
     "</span><h3>" +
     s.name +
@@ -338,11 +348,7 @@
       '<div class="wrap compact"><a class="trail" href="#tv">All GRL TV series</a><div class="' +
       (s.art ? "series-layout" : "") +
       '">' +
-      (s.art
-        ? '<img src="assets/' +
-          s.art +
-          '.webp" alt="" width="724" height="724">'
-        : "") +
+      (s.art ? seriesImage(s) : "") +
       '<section><h2 class="section-title">' +
       (eps.length ? "From the series" : "Music guide archive") +
       "</h2>" +
