@@ -4,7 +4,6 @@
   --grl-ember-stage:radial-gradient(ellipse at 84% 0%,#683d2f 0%,#542539 39%,#39212c 71%,#291a23 100%);
 }
 @media (forced-colors: active){:root{--grl-page-background:Canvas}}
-.home-opening .grl-tonight-heading{background:#512538}
 .home-opening .pick-stage{background:#301a22}
 .home-opening .hero-copy{border-top-color:#8f5758}
 .home-opening .hero-actions a:not(.btn){text-decoration-color:#eeb9ab}
@@ -31,7 +30,7 @@ main:has(.home-opening) > .music-strip{background:#edc393}
   .home-opening .pick-stage{
     order:-3;
     width:var(--opening-width);
-    max-width:calc(clamp(3.4rem,var(--art-height,100svh - var(--art-reserve)),20rem) * 1.5);
+    max-width:calc(clamp(3.4rem,var(--art-height,100svh - var(--art-reserve)),20rem) * 1.61805556);
     min-height:0;
     margin:0 0 .45rem;
     border-radius:.6rem;
@@ -184,7 +183,7 @@ main:has(.home-opening) > .music-strip{background:#edc393}
 }
 @media (orientation:landscape) and (max-height:32rem) and (min-width:32rem){
   .home-opening{--opening-width:min(calc(100% - 1.25rem),47rem)}
-  .home-opening .pick-stage{max-width:calc(clamp(2.7rem,var(--art-height,100svh - 12.5rem),11rem) * 1.5)}
+  .home-opening .pick-stage{max-width:calc(clamp(2.7rem,var(--art-height,100svh - 12.5rem),11rem) * 1.61805556)}
   .home-opening .hero-copy{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:0 .6rem}
   .home-opening .hero-copy .edition{grid-column:1;grid-row:1;font-size:.65rem}
   .home-opening .hero-copy h1{grid-column:1;grid-row:2;font-size:clamp(1.15rem,2.65vw,1.65rem)}
@@ -220,7 +219,8 @@ main:has(.home-opening) > .music-strip{background:#edc393}
 /* The same artwork → lineup → guide order on wider screens. */
 @media (width > 49rem) and ((height > 32rem) or (orientation: portrait)){
   .home-opening{
-    --wide-opening:min(calc(100% - 3rem),80rem);
+    --grl-art-ratio:1.61805556;
+    --wide-opening:min(calc(100% - 3rem),80rem,calc(max(17rem,100svh - var(--grl-screenprint-reserve,16.5rem)) * var(--grl-art-ratio) + 6px));
     display:grid;
     grid-template-columns:minmax(0,1fr);
     justify-items:center;
@@ -234,8 +234,7 @@ main:has(.home-opening) > .music-strip{background:#edc393}
   .home-opening .pick-stage{
     order:-3;
     width:var(--wide-opening);
-    aspect-ratio:2 / 1;
-    max-height:max(16rem,calc(100svh - 10.25rem));
+    aspect-ratio:1398 / 864;
     min-height:0;
     margin:0;
     padding:2px;
@@ -251,16 +250,17 @@ main:has(.home-opening) > .music-strip{background:#edc393}
     width:100%;
     height:100%;
     min-height:0;
-    object-fit:cover;
-    object-position:50% 34%;
+    object-fit:contain;
+    object-position:center;
   }
   .home-opening > .grl-tonight{order:-2;width:var(--wide-opening);background:transparent;padding:0}
   .home-opening .grl-tonight-inner{width:100%;border-radius:.8rem}
   .home-opening .grl-tonight-heading{gap:.32rem;padding-block:.58rem}
-  .home-opening .grl-tonight-heading h2{line-height:1}
+  .home-opening .grl-tonight-heading h2{line-height:1;white-space:nowrap}
+  .home-opening .grl-tonight-heading .grl-tonight-date{font-size:clamp(.8rem,1.12vw,.95rem)}
   .home-opening .grl-tonight-heading :is(.grl-tonight-lead,.grl-tonight-title-main){
     display:inline;
-    font-size:clamp(1.55rem,2.42vw,2.45rem);
+    font-size:clamp(1.33rem,1.8vw,1.72rem);
   }
   .home-opening .grl-tonight-title-main{margin-inline-start:.08em}
   .home-opening .grl-tonight-list li{padding-block:.3rem}
@@ -301,4 +301,18 @@ main:has(.home-opening) > .music-strip{background:#edc393}
 @media (width > 49rem) and (width <= 74rem) and ((height > 32rem) or (orientation: portrait)){
   .home-opening .hero-actions .home-action-long{display:none}
   .home-opening .hero-actions .home-action-short{display:inline}
+}
+
+/* Keep the full illustrated crop with its lineup on taller desktop windows. */
+@media (min-height:64rem){
+  .home-opening{--grl-screenprint-reserve:26.5rem}
+}
+/* Carry the same show-card green onto both visible Music Guide entry points. */
+.home-opening .grl-tonight-links .grl-tonight-guide.primary:not(.grl-tonight-overflow),
+.home-opening .hero-actions .btn[href="#guide"]{
+  box-shadow:inset 0 0 0 4px #39d829;
+}
+@media (forced-colors:active){
+  .home-opening .grl-tonight-links .grl-tonight-guide.primary:not(.grl-tonight-overflow),
+  .home-opening .hero-actions .btn[href="#guide"]{border:2px solid ButtonText}
 }
