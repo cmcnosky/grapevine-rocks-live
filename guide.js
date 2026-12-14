@@ -1267,8 +1267,10 @@
       (saved ? ' is-saved' : '') + '" type="button" data-grl-action="favorite" data-grl-favorite-kind="' +
       escapeHTML(kind) + '" data-grl-favorite-id="' + escapeHTML(id) + '" data-grl-favorite-label="' +
       escapeHTML(label) + '" aria-pressed="' + String(saved) + '" aria-label="' +
-      escapeHTML((saved ? "Remove " : "Save ") + label + " " + noun) + '"><span aria-hidden="true">' +
-      (saved ? '★' : '☆') + '</span><span class="grl-save-label">' + (saved ? 'Saved' : 'Save') + '</span></button>';
+      escapeHTML((saved ? "Remove " : "Save ") + label + " " + noun) + '">' +
+      '<svg class="grl-save-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 1.7 15 8.3 22.4 9.1 16.9 14.2 18.5 21.6 12 17.8 5.5 21.6 7.1 14.2 1.6 9.1 9 8.3Z"/></svg>' +
+      '<span class="grl-save-label">' + (saved ? 'Saved' : 'Save') + '</span></button>';
   }
 
   function artistWebURL(value, httpsOnly = false) {
@@ -2678,9 +2680,7 @@
           button.setAttribute("aria-pressed", String(saved));
           const label = button.dataset.grlFavoriteLabel || "item";
           button.setAttribute("aria-label", (saved ? "Remove " : "Save ") + label);
-          const star = button.querySelector("[aria-hidden=\"true\"]");
           const copy = button.querySelector(".grl-save-label");
-          if (star) star.textContent = saved ? "★" : "☆";
           if (copy) copy.textContent = saved ? "Saved" : "Save";
         });
         window.dispatchEvent(new CustomEvent("grl:favorites-change", { detail: { kind, id, saved } }));

@@ -132,7 +132,7 @@
   align-items: center;
   appearance: none;
   background: var(--grl-guide-button-green, #39d829);
-  border: 2px solid currentColor;
+  border: 3px solid var(--purple, #56248c);
   border-radius: 999px;
   color: var(--discovery-ink, #241530);
   cursor: pointer;
@@ -143,17 +143,33 @@
   padding: 0.65rem 0.85rem;
 }
 
-.grl-save-button:hover { background: #64e653; }
-.grl-save-button.is-saved { background: #b5fb7d; }
-
-.grl-save-button > [aria-hidden="true"] {
-  font-size: 1.2em;
+@media (hover: hover) { .grl-save-button:hover { background: #64e653; } }
+.grl-save-label { min-width: 3em; text-align: left; }
+.grl-save-button .grl-save-star {
+  width: 1.35em;
+  height: 1.35em;
+  flex: none;
+  fill: #087641;
+  stroke: #201129;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+}
+.grl-save-button[aria-pressed="true"] .grl-save-star {
+  fill: var(--orange, #ff8b38);
+}
+.grl-save-button:focus-visible {
+  outline: 3px solid var(--ink, #151018);
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .grl-save-button .grl-save-star { fill: none; stroke: ButtonText; }
+  .grl-save-button[aria-pressed="true"] .grl-save-star { fill: ButtonText; }
 }
 
 .grl-save-button--compact {
   font-size: 0.8rem;
-  min-height: 2.1rem;
-  padding: 0.45rem 0.65rem;
+  min-height: 2.5rem;
+  padding: 0.36rem 0.65rem;
 }
 
 .grl-event-copy > .grl-save-button {
