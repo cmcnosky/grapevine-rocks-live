@@ -42,14 +42,20 @@ Local browser checks: `node scripts/test-commercial.cjs` with Playwright and Chr
 
 ## December guide and operations
 
-**Guide and saved music.** The guide uses Central time for Playing now, Tonight, Tomorrow, and This weekend. The venue map is a schematic with approximate pins. Use the directions link to open the actual street address. Stars save artists, venues, and shows on the current browser. An exported calendar is a snapshot. Calendar subscriptions refresh published shows and cancellations for the selection in the subscription URL. Replace the subscription when changing the saved selection.
+**Guide and saved music.** The guide uses Central time for Playing now, Tonight, Tomorrow, and This weekend. The venue map uses a street layer and approximate pins. Use the directions link to open the actual street address. Stars save artists, venues, and shows on the current browser. An exported calendar is a snapshot. Calendar subscriptions refresh published shows and cancellations for the selection in the subscription URL. Replace the subscription when changing the saved selection.
 
 **Editing.** After signing in, open Operations to review incoming shows, band updates, and business inquiries, check possible duplicate shows, create recurring dates, manage photos, or view reports. Check each occurrence before publishing. Schedule changes go through review and publishing. Saving storefront settings or photo replacements updates them directly. A conflicting storefront version requires a refresh before retrying.
 
 **Partnerships.** Monthly rates stay blank until approved. A blank rate uses an inquiry. Add a confirmed price and its matching Stripe payment link to enable payment for that plan. Keep contact information, terms, and renewal dates in the private agreement record. For public recognition, edit the venue and check **Highlight as a confirmed venue partner**, then publish. Review that checkbox at each renewal. The public guide puts partners first in the directory and retains chronological show times. Featured shows, sponsor placements, booking forms, and official ticket links remain under Revenue & bookings.
 
-**Shop.** Edit the matching product under Operations to change prices, sale labels, availability, imagery, and external purchase links. Keep product details, available sizes, and price in sync with the destination store. An outbound click cannot confirm an order.
+**Shop.** In Operations, choose Merchandise → Store link to send visitors directly to the public shop. Check the destination, then save it. Clearing the link restores the GRL catalog. Edit the matching product under Operations to change prices, sale labels, availability, imagery, and external purchase links. Keep product details, available sizes, and price in sync with the destination store. An outbound click cannot confirm an order.
 
 **Reports.** Choose a month and a venue, then use Export CSV or Print / PDF. A visitor can produce multiple views. Browsing time counts focused activity and pauses after a minute without input. Browser opt-outs, network interruptions, ad blockers, inactivity, and the start date of tracking affect totals. The guide stores aggregate counters without a persistent ID for each person. Payment activity requires a separate signed Stripe webhook connection to the publishing service. Do not put Stripe keys, passwords, contact information, or unapproved pricing in this repository.
 
 **Regression checks.** Run `node scripts/test-insights.cjs` and `node scripts/test-ticket-status.cjs`. For browser tests with installed Chrome and Playwright Core, use `GRL_CHROME_CHANNEL=chrome node scripts/test-commercial.cjs`.
+
+### Schedule reliability
+
+Open the guide on a phone and choose **Report a change** on an upcoming listing. The original time and venue travel with the note to the private inbox. Review the source and open the matching record in Operations. For a called-off show, mark it canceled and publish so shared links and subscribed calendars can reflect the change. Reserve removal for errors and duplicates.
+
+Open schedule views check the publishing service every minute while visible and when the tab returns. A newer revision replaces the displayed guide. A failed request shows a retry option and keeps the last valid schedule. Run `node scripts/test-guide-refresh.cjs` to check these cases with local data. The Instagram archive is a curated snapshot. Review the post tags and credit before refreshing it.

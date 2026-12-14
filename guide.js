@@ -598,6 +598,8 @@
   ]);
   const FAVORITES_KEY = "grl-saved-music-v1";
   const VENUE_COORDINATES = Object.freeze({
+    "palace-theatre": { lat: 32.938875, lng: -97.078734 },
+    "randjs-bar-and-grill": { lat: 32.9424019, lng: -97.0738677 },
     "tolberts": { lat: 32.9369971, lng: -97.0781161 },
     "willhoites": { lat: 32.9365549, lng: -97.0786849 },
     "ajs-on-main": { lat: 32.9345050, lng: -97.0781957 },
@@ -882,22 +884,27 @@
     const requests = [];
     const liveURL = safeURL(window.GRL_CATALOG_URL);
     if (liveURL) requests.push([liveURL, "live"]);
-    requests.push([
+    if (catalogSource === "embedded" || !liveURL) requests.push([
       new URL("owner-content.json", window.location.href).href,
       "packaged",
     ]);
     for (const request of requests) {
       try {
         const result = await fetchCatalog(request[0], request[1]);
-        activateCatalog(result.catalog, result.source);
-        return { source: result.source, revision: result.catalog.revision };
+        if (result.catalog.revision < catalog.revision) continue;
+        if (catalogSource === "embedded" || result.catalog.revision > catalog.revision) {
+          activateCatalog(result.catalog, result.source);
+        } else if (result.source === "live") {
+          catalogSource = "live";
+        }
+        return { source: catalogSource, revision: catalog.revision, stale: Boolean(liveURL && result.source !== "live") };
       } catch (error) {
         if (typeof console !== "undefined" && console.warn) {
           console.warn("GRL catalog source unavailable; trying fallback.", error);
         }
       }
     }
-    return { source: catalogSource, revision: catalog.revision };
+    return { source: catalogSource, revision: catalog.revision, stale: true };
   }
 
   function directionsURL(address) {
@@ -1428,8 +1435,14 @@
       (listenUrl ? '<a href="' + escapeHTML(listenUrl) + '" target="_blank" rel="noreferrer">Listen to ' +
         escapeHTML(event.artist) + '</a>' : '') +
       (venue && !venue.description ? venueLink : '') +
+      changeLink(event) +
       (venue ? '<a href="' + escapeHTML(directionsURL(venue.address)) + '" target="_blank" rel="noreferrer">Directions</a>' : '') +
       '</div></div>';
+  }
+
+  function changeLink(event) {
+    if (cancelled(event) || event.date < chicagoTimeKey().date) return "";
+    return '<a class="grl-report-change" href="#submit/' + encodeURIComponent(event.id) + '">Report a change</a>';
   }
 
   function eventRow(event, options = {}) {
@@ -2076,7 +2089,7 @@
         ...venue, pin, photo: listingPhoto("venues", venue),
         directions: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(venue.address),
         shows: shows.map(show => ({
-          id: show.id, title: show.artist || show.title,
+          id: show.id, title: show.title || show.artist,
           when: (isPlayingNow(show) ? "Playing now" : show.date === today ? "Tonight" : formatDate(show.date)) + " · " + formatTime(show.time),
         })),
       };
@@ -2255,6 +2268,7 @@
       favoriteButton("show", event.id, event.title),
       !cancelled(event) ? '<button class="grl-button" type="button" id="grl-download-show">Add to calendar (.ics)</button>' : '',
       '<button class="grl-button grl-button--outline" type="button" id="grl-share-show">Share show</button>',
+      changeLink(event),
       '</div><p id="grl-share-feedback" role="status"></p><label id="grl-share-manual" hidden>Copy show link',
       '<input type="url" readonly id="grl-share-url" autocomplete="off"></label>',
       '<a class="grl-band-update" href="', escapeHTML(artistRoute(profile?.artist || event.artist, "submit-band")),
@@ -2608,7 +2622,25 @@
     return output;
   }
 
-  const catalogReady = loadOwnerCatalog();
+  let catalogFlight, lastAttempt = 0, catalogStale = false;
+  function refreshCatalog(force = false) {
+    if (catalogFlight) return catalogFlight;
+    if (!force && Date.now() - lastAttempt < 30000) {
+      return Promise.resolve({source: catalogSource, revision: catalog.revision, stale: catalogStale});
+    }
+    lastAttempt = Date.now();
+    catalogFlight = loadOwnerCatalog().then(result => {
+      if (catalogStale !== Boolean(result.stale)) {
+        catalogStale = Boolean(result.stale);
+        if (typeof window.dispatchEvent === "function" && typeof window.CustomEvent === "function") {
+          window.dispatchEvent(new window.CustomEvent("grl:catalog-status", {detail: result}));
+        }
+      }
+      return result;
+    }).finally(() => { catalogFlight = null; });
+    return catalogFlight;
+  }
+  const catalogReady = refreshCatalog(true);
 
   if (typeof document !== "undefined") {
     document.addEventListener("error", function (event) {
@@ -2689,6 +2721,7 @@
       return { source: catalogSource, revision: catalog.revision };
     },
     ready: catalogReady,
+    refresh: refreshCatalog,
     calendarFeed: calendarFeed,
     favorites: function () { return clone(readFavorites()); },
     favoriteFeedURL: function (subset, webcal) {

@@ -27,8 +27,8 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:napolis-dathan-martin-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T153000
 SUMMARY:Dathan Martin
 DESCRIPTION:Dathan Martin at Napoli’s Italian Restaurant.\nEnd time not
@@ -42,8 +42,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hop-sting-bobby-falk-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T180000
 DTEND;TZID=America/Chicago:20261120T210000
 SUMMARY:Bobby Falk Group
@@ -60,8 +60,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-dusty-moats-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T190000
 DTEND;TZID=America/Chicago:20261120T210000
 SUMMARY:Dusty Moats
@@ -77,8 +77,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-vin-corey-breedlove-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T190000
 DTEND;TZID=America/Chicago:20261120T220000
 SUMMARY:Corey Breedlove
@@ -92,8 +92,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rock-brews-chasing-angels-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T190000
 SUMMARY:Chasing Angels
 DESCRIPTION:Chasing Angels at Rock & Brews Grapevine.\nEnd time not liste
@@ -107,8 +107,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:grapevine-elks-brent-rozell-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T191500
 SUMMARY:Brent Rozell & The Soulmates
 DESCRIPTION:Brent Rozell & The Soulmates at Grapevine Elks Lodge #2483.\n
@@ -122,8 +122,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ajs-josh-ingram-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T193000
 SUMMARY:Josh Ingram
 DESCRIPTION:Josh Ingram at AJ’s on Main.\nEnd time not listed.\nSource:
@@ -135,8 +135,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-ford-nelson-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T193000
 DTEND;TZID=America/Chicago:20261120T223000
 SUMMARY:Ford Nelson
@@ -152,8 +152,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-aautumn-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T193000
 DTEND;TZID=America/Chicago:20261120T223000
 SUMMARY:Aautumn
@@ -169,8 +169,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:vfw-dan-shinedling-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T200000
 SUMMARY:Dan Shinedling
 DESCRIPTION:Dan Shinedling at Airport Cities VFW Post 10454.\nEnd time no
@@ -184,8 +184,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-alternatives-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T210000
 DTEND;TZID=America/Chicago:20261120T235900
 SUMMARY:The Alternatives
@@ -202,8 +202,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-strangle-love-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T210000
 DTEND;TZID=America/Chicago:20261121T010000
 SUMMARY:Strangle Love
@@ -219,8 +219,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-dj-mike-b-2026-11-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261120T220000
 SUMMARY:DJ Mike B
 DESCRIPTION:DJ Mike B at Chill Bar & Grill.\nEnd time not listed.\nSource
@@ -232,8 +232,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-halftones-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T190000
 DTEND;TZID=America/Chicago:20261121T210000
 SUMMARY:The Halftones
@@ -249,8 +249,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bohemian-bull-shannon-morales-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T190000
 DTEND;TZID=America/Chicago:20261121T220000
 SUMMARY:Shannon Morales & The Max
@@ -264,8 +264,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rock-brews-8-tracks-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T190000
 SUMMARY:The 8 Tracks
 DESCRIPTION:The 8 Tracks at Rock & Brews Grapevine.\nEnd time not listed.
@@ -278,8 +278,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:grape-vine-springs-road-trip-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T190000
 DTEND;TZID=America/Chicago:20261121T210000
 SUMMARY:Road Trip
@@ -295,8 +295,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ajs-christian-haworth-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T193000
 SUMMARY:Christian Haworth
 DESCRIPTION:Christian Haworth at AJ’s on Main.\nEnd time not listed.\nS
@@ -308,8 +308,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-sylvester-jones-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T193000
 DTEND;TZID=America/Chicago:20261121T223000
 SUMMARY:Sylvester Jones Jr.
@@ -326,8 +326,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-aautumn-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T193000
 DTEND;TZID=America/Chicago:20261121T223000
 SUMMARY:Aautumn
@@ -343,8 +343,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:vfw-jd-monson-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T200000
 SUMMARY:JD Monson
 DESCRIPTION:JD Monson at Airport Cities VFW Post 10454.\nEnd time not lis
@@ -358,8 +358,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-cherry-bomb-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T210000
 DTEND;TZID=America/Chicago:20261121T235900
 SUMMARY:Cherry Bomb
@@ -376,8 +376,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-strangle-love-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T210000
 DTEND;TZID=America/Chicago:20261122T010000
 SUMMARY:Strangle Love
@@ -393,8 +393,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-dj-junior-2026-11-21@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261121T220000
 SUMMARY:DJ Junior in the Mix
 DESCRIPTION:DJ Junior in the Mix at Chill Bar & Grill.\nEnd time not list
@@ -407,8 +407,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ajs-brendon-preece-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261122T130000
 SUMMARY:Brendon Preece
 DESCRIPTION:Brendon Preece at AJ’s on Main.\nEnd time not listed.\nSour
@@ -420,8 +420,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-country-dead-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261122T143000
 DTEND;TZID=America/Chicago:20261122T173000
 SUMMARY:The Country Dead
@@ -440,8 +440,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bohemian-bull-blues-jam-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261122T170000
 DTEND;TZID=America/Chicago:20261122T200000
 SUMMARY:Blues at the Bull
@@ -455,8 +455,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-jordan-whitmore-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261122T190000
 DTEND;TZID=America/Chicago:20261122T210000
 SUMMARY:Jordan Whitmore
@@ -472,8 +472,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-guy-patrick-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261122T190000
 SUMMARY:Guy Patrick
 DESCRIPTION:Guy Patrick at Willhoite’s Restaurant.\nEnd time not listed
@@ -487,8 +487,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-sunday-karaoke-2026-11-22@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261122T220000
 SUMMARY:Sunday Karaoke
 DESCRIPTION:Sunday Karaoke at Chill Bar & Grill.\nEnd time not listed.\nS
@@ -500,8 +500,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-andrea-venezio-2026-11-23@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261123T190000
 DTEND;TZID=America/Chicago:20261123T213000
 SUMMARY:Andrea Venezio
@@ -515,8 +515,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-chaz-marie-band-2026-11-24@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261124T193000
 DTEND;TZID=America/Chicago:20261124T220000
 SUMMARY:Chaz Marie Band
@@ -531,8 +531,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-miller-jam-2026-11-25@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261125T200000
 DTEND;TZID=America/Chicago:20261125T233000
 SUMMARY:The Miller Jam
@@ -546,8 +546,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-michael-2026-11-26@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261126T193000
 DTEND;TZID=America/Chicago:20261126T213000
 SUMMARY:Michael
@@ -561,8 +561,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-zoe-cimino-band-2026-12-08@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261208T193000
 DTEND;TZID=America/Chicago:20261208T214500
 SUMMARY:Zoe Cimino Band
@@ -577,8 +577,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:rock-and-brews-josh-flores-2026-12-09@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261209T180000
 DTEND;TZID=America/Chicago:20261209T210000
 SUMMARY:Josh Flores
@@ -593,8 +593,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-shaken-not-stirred-2026-12-09@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261209T200000
 DTEND;TZID=America/Chicago:20261209T224500
 SUMMARY:Shaken Not Stirred
@@ -609,8 +609,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-hudsy-2026-12-09@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261209T200000
 SUMMARY:Hudsy
 DESCRIPTION:Hudsy at Willhoite’s Restaurant.\nEnd time not listed.\nSou
@@ -626,8 +626,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-michael-mazey-2026-12-10@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261210T193000
 DTEND;TZID=America/Chicago:20261210T213000
 SUMMARY:Michael Mazey
@@ -641,8 +641,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-sylvester-jones-2026-12-10@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261210T193000
 DTEND;TZID=America/Chicago:20261210T213000
 SUMMARY:Sylvester Jones
@@ -656,8 +656,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-rumble-kings-2026-12-10@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261210T200000
 DTEND;TZID=America/Chicago:20261210T224500
 SUMMARY:Rumble Kings
@@ -672,8 +672,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hop-and-sting-green-lincoln-2026-12-11@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261211T180000
 DTEND;TZID=America/Chicago:20261211T200000
 SUMMARY:Green Lincoln
@@ -692,8 +692,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-vin-lobby-corey-breedlove-2026-12-11@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261211T190000
 DTEND;TZID=America/Chicago:20261211T220000
 SUMMARY:Corey Breedlove | Live in the Living Room
@@ -710,8 +710,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-gen-x-blossoms-2026-12-11@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261211T190000
 DTEND;TZID=America/Chicago:20261211T210000
 SUMMARY:Gen X Blossoms
@@ -727,8 +727,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-ford-nelson-2026-12-11@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261211T193000
 DTEND;TZID=America/Chicago:20261211T223000
 SUMMARY:Ford Nelson
@@ -743,8 +743,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-michael-mazey-2026-12-11@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261211T193000
 DTEND;TZID=America/Chicago:20261211T223000
 SUMMARY:Michael Mazey
@@ -758,8 +758,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-fossil-rock-2026-12-11@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261211T210000
 DTEND;TZID=America/Chicago:20261211T235900
 SUMMARY:Fossil Rock
@@ -774,8 +774,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-triple-lindy-2026-12-11@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261211T210000
 SUMMARY:Triple Lindy
 DESCRIPTION:Triple Lindy at Willhoite’s Restaurant.\nEnd time not liste
@@ -791,8 +791,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bohemian-bull-the-monkey-love-band-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T190000
 DTEND;TZID=America/Chicago:20261212T220000
 SUMMARY:The Monkey Love Band
@@ -809,8 +809,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:grape-vine-springs-devin-leigh-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T190000
 DTEND;TZID=America/Chicago:20261212T210000
 SUMMARY:Devin Leigh
@@ -825,8 +825,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-vin-lobby-matt-brooks-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T190000
 DTEND;TZID=America/Chicago:20261212T220000
 SUMMARY:Matt Brooks | Live in the Living Room
@@ -842,8 +842,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-graceland-ninjaz-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T190000
 DTEND;TZID=America/Chicago:20261212T210000
 SUMMARY:Graceland Ninjaz | Live in the Holly Jolly Bar
@@ -860,8 +860,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-george-miadis-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T193000
 DTEND;TZID=America/Chicago:20261212T223000
 SUMMARY:George Miadis
@@ -876,8 +876,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:grapevine-elks-red-solo-cup-tx-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T193000
 SUMMARY:Red Solo Cup Tx.
 DESCRIPTION:Toby Keith tribute at the Country Christmas Concert & Carols\
@@ -895,8 +895,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-incognito-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T210000
 DTEND;TZID=America/Chicago:20261212T235900
 SUMMARY:Incognito
@@ -911,8 +911,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-one-last-remedy-2026-12-12@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261212T210000
 SUMMARY:One Last Remedy
 DESCRIPTION:One Last Remedy at Willhoite’s Restaurant.\nEnd time not li
@@ -928,8 +928,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-honkytwang-clara-mitchell-on-fiddle-2026-12-13@cmcnosky.gith
  ub.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261213T190000
 DTEND;TZID=America/Chicago:20261213T210000
 SUMMARY:Honkytwang + Clara Mitchell on Fiddle
@@ -944,8 +944,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-hudsy-2026-12-13@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261213T190000
 SUMMARY:Hudsy
 DESCRIPTION:Hudsy at Willhoite’s Restaurant.\nEnd time not listed.\nSou
@@ -961,8 +961,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-chad-stockslager-2026-12-14@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261214T190000
 DTEND;TZID=America/Chicago:20261214T210000
 SUMMARY:Chad Stockslager
@@ -976,24 +976,76 @@ URL:https://tolbertsrestaurant.com/calendar/
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:airport-cities-vfw-monday-night-open-jam-2026-12-14@cmcnosky.github.i
+ o
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261214T203000
+SUMMARY:Monday Night Open Jam hosted by Guy Patrick
+DESCRIPTION:Monday Night Open Jam hosted by Guy Patrick at Airport Cities
+  VFW Post 10454.\nEnd time not listed.\nSource: GRL Dec. 14–17 live mu
+ sic guide — https://www.instagram.com/p/Dg773s_NX4e/\nSource: DFW open
+ -jam directory — https://www.learnwithsonora.com/jams/dallas-tx/open-j
+ ams
+LOCATION:Airport Cities VFW Post 10454\, 221 North Main Street\, Grapevin
+ e\, TX 76051
+CATEGORIES:Open jam
+URL:https://www.instagram.com/p/Dg773s_NX4e/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:chill-karaoke-2026-12-14@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261214T220000
-SUMMARY:Karaoke
+SUMMARY:Sing with Shag Karaoke
 DESCRIPTION:Trivia starts at 8 PM. Karaoke follows at 10 PM.\nEnd time no
  t listed.\nSource: Chill’s December calendar — https://chilldfw.com/
  google-business\nSource: Chill’s event times — https://chilldfw.com/
- events
+ events\nSource: GRL Dec. 14–17 live music guide — https://www.instag
+ ram.com/p/Dg773s_NX4e/
 LOCATION:Chill Bar & Grill\, 814 South Main Street\, Grapevine\, TX 76051
 CATEGORIES:Karaoke
 URL:https://chilldfw.com/google-business
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:third-rail-name-that-tune-music-trivia-2026-12-15@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261215T190000
+DTEND;TZID=America/Chicago:20261215T210000
+SUMMARY:Name That Tune: Music Trivia
+DESCRIPTION:Name That Tune: Music Trivia at Third Rail at Harvest Hall.\n
+ Source: Harvest Hall events — https://www.harvesthall.com/events\nSour
+ ce: GRL Dec. 14–17 live music guide — https://www.instagram.com/p/Dg
+ 773s_NX4e/
+LOCATION:Third Rail at Harvest Hall\, 815 South Main Street\, Grapevine\,
+  TX 76051
+CATEGORIES:Music trivia
+URL:https://www.harvesthall.com/events
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:hop-and-sting-music-bingo-2026-12-15@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261215T190000
+DTEND;TZID=America/Chicago:20261215T210000
+SUMMARY:Music Bingo
+DESCRIPTION:Music Bingo at Hop & Sting Brewing Co.\nSource: Hop & Sting w
+ eekly events — https://hopandsting.myshopify.com/pages/weekly-events\n
+ Source: GRL Dec. 14–17 live music guide — https://www.instagram.com/
+ p/Dg773s_NX4e/
+LOCATION:Hop & Sting Brewing Co.\, 906 Jean Street\, Grapevine\, TX 76051
+CATEGORIES:Music bingo
+URL:https://hopandsting.myshopify.com/pages/weekly-events
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:tolberts-jackie-don-loe-2026-12-15@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261215T193000
 DTEND;TZID=America/Chicago:20261215T214500
 SUMMARY:Jackie Don Loe
@@ -1007,14 +1059,33 @@ URL:https://tolbertsrestaurant.com/calendar/
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:palace-theatre-texas-tenors-2026-12-15@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261215T193000
+SUMMARY:The Texas Tenors: Deep in the Heart of Christmas
+DESCRIPTION:The Texas Tenors: Deep in the Heart of Christmas at Palace Th
+ eatre.\nEnd time not listed.\nSource: Palace Arts Center event — https
+ ://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-o
+ f-christmas/41909/\nSource: GRL Dec. 14–17 live music guide — https:
+ //www.instagram.com/p/Dg773s_NX4e/
+LOCATION:Palace Theatre\, 300 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Holiday concert
+URL:https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the
+ -heart-of-christmas/41909/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:willhoites-tuesday-karaoke-2026-12-15@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261215T200000
-SUMMARY:Tuesday Karaoke
-DESCRIPTION:Tuesday Karaoke at Willhoite’s Restaurant.\nEnd time not li
- sted.\nSource: Willhoite’s entertainment calendar — https://www.will
- hoites.com/entertainment-calendar/
+DTEND;TZID=America/Chicago:20261216T000000
+SUMMARY:Tuesday Night Karaoke with DJ Mike Wilson
+DESCRIPTION:Tuesday Night Karaoke with DJ Mike Wilson at Willhoite’s Re
+ staurant.\nSource: Willhoite’s entertainment calendar — https://www.
+ willhoites.com/entertainment-calendar/\nSource: GRL Dec. 14–17 live mu
+ sic guide — https://www.instagram.com/p/Dg773s_NX4e/
 LOCATION:Willhoite’s Restaurant\, 432 South Main Street\, Grapevine\, T
  X 76051
 CATEGORIES:Karaoke
@@ -1023,23 +1094,135 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-karaoke-2026-12-15@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261215T220000
-SUMMARY:Karaoke
+SUMMARY:Taco Tuesday Karaoke with DJ T Strict
 DESCRIPTION:Bingo starts at 8 PM. Karaoke follows at 10 PM.\nEnd time not
   listed.\nSource: Chill’s December calendar — https://chilldfw.com/g
  oogle-business\nSource: Chill’s event times — https://chilldfw.com/e
- vents
+ vents\nSource: GRL Dec. 14–17 live music guide — https://www.instagr
+ am.com/p/Dg773s_NX4e/
 LOCATION:Chill Bar & Grill\, 814 South Main Street\, Grapevine\, TX 76051
 CATEGORIES:Karaoke
 URL:https://chilldfw.com/google-business
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:palace-theatre-texas-tenors-2026-12-16-1500@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261216T150000
+SUMMARY:The Texas Tenors: Deep in the Heart of Christmas
+DESCRIPTION:The Texas Tenors: Deep in the Heart of Christmas at Palace Th
+ eatre.\nEnd time not listed.\nSource: Palace Arts Center event — https
+ ://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-o
+ f-christmas/41909/\nSource: GRL Dec. 14–17 live music guide — https:
+ //www.instagram.com/p/Dg773s_NX4e/
+LOCATION:Palace Theatre\, 300 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Holiday concert
+URL:https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the
+ -heart-of-christmas/41909/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:ajs-on-main-darron-williams-2026-12-16@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261216T180000
+SUMMARY:Darron Williams
+DESCRIPTION:Darron Williams at AJ’s on Main.\nEnd time not listed.\nSou
+ rce: GRL Dec. 14–17 live music guide — https://www.instagram.com/p/D
+ g773s_NX4e/
+LOCATION:AJ’s on Main\, 651 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://www.instagram.com/p/Dg773s_NX4e/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:rock-and-brews-avery-bell-2026-12-16@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261216T180000
+DTEND;TZID=America/Chicago:20261216T210000
+SUMMARY:Avery Bell
+DESCRIPTION:Avery Bell at Rock & Brews Grapevine.\nSource: Rock & Brews e
+ vent — https://www.rockandbrews.com/events/live-music-avery-bell-c7d8a
+ 32d\nSource: GRL Dec. 14–17 live music guide — https://www.instagram
+ .com/p/Dg773s_NX4e/
+LOCATION:Rock & Brews Grapevine\, 520 West State Highway 114\, Grapevine\
+ , TX 76051
+CATEGORIES:Live music
+URL:https://www.rockandbrews.com/events/live-music-avery-bell-c7d8a32d
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:randjs-bar-and-grill-music-bingo-2026-12-16@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261216T180000
+DTEND;TZID=America/Chicago:20261216T210000
+SUMMARY:Music Bingo
+DESCRIPTION:Music Bingo at R&J’s Bar & Grill.\nSource: R&J’s Bar & Gr
+ ill events — https://randjsbargrill.com/events\nSource: GRL Dec. 14–
+ 17 live music guide — https://www.instagram.com/p/Dg773s_NX4e/
+LOCATION:R&J’s Bar & Grill\, 451 East Northwest Highway\, Grapevine\, T
+ X 76051
+CATEGORIES:Music bingo
+URL:https://randjsbargrill.com/events
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:third-rail-music-bingo-2026-12-16@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261216T190000
+DTEND;TZID=America/Chicago:20261216T210000
+SUMMARY:Music Bingo
+DESCRIPTION:Music Bingo at Third Rail at Harvest Hall.\nSource: Harvest H
+ all events — https://www.harvesthall.com/events\nSource: GRL Dec. 14
+ –17 live music guide — https://www.instagram.com/p/Dg773s_NX4e/
+LOCATION:Third Rail at Harvest Hall\, 815 South Main Street\, Grapevine\,
+  TX 76051
+CATEGORIES:Music bingo
+URL:https://www.harvesthall.com/events
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chill-live-music-on-the-patio-2026-12-16@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261216T190000
+DTEND;TZID=America/Chicago:20261216T220000
+SUMMARY:Live music on the patio
+DESCRIPTION:Live music on the patio at Chill Bar & Grill.\nSource: GRL De
+ c. 14–17 live music guide — https://www.instagram.com/p/Dg773s_NX4e/
+LOCATION:Chill Bar & Grill\, 814 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://www.instagram.com/p/Dg773s_NX4e/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:palace-theatre-texas-tenors-2026-12-16-1930@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261216T193000
+SUMMARY:The Texas Tenors: Deep in the Heart of Christmas
+DESCRIPTION:The Texas Tenors: Deep in the Heart of Christmas at Palace Th
+ eatre.\nEnd time not listed.\nSource: Palace Arts Center event — https
+ ://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-o
+ f-christmas/41909/\nSource: GRL Dec. 14–17 live music guide — https:
+ //www.instagram.com/p/Dg773s_NX4e/
+LOCATION:Palace Theatre\, 300 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Holiday concert
+URL:https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the
+ -heart-of-christmas/41909/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:willhoites-jimmy-cole-duo-steve-gentry-2026-12-16@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261216T200000
 SUMMARY:Jimmy Cole Duo with Steve Gentry
 DESCRIPTION:Jimmy Cole Duo with Steve Gentry at Willhoite’s Restaurant.
@@ -1055,8 +1238,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-big-city-outlaws-2026-12-16@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261216T200000
 DTEND;TZID=America/Chicago:20261216T224500
 SUMMARY:Big City Outlaws
@@ -1071,23 +1254,57 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-karaoke-2026-12-16@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261216T220000
-SUMMARY:Karaoke
-DESCRIPTION:Karaoke at Chill Bar & Grill.\nEnd time not listed.\nSource: 
- Chill’s December calendar — https://chilldfw.com/google-business\nSo
- urce: Chill’s event times — https://chilldfw.com/events
+SUMMARY:Karaoke with Dan Castiel
+DESCRIPTION:Karaoke with Dan Castiel at Chill Bar & Grill.\nEnd time not 
+ listed.\nSource: Chill’s December calendar — https://chilldfw.com/go
+ ogle-business\nSource: Chill’s event times — https://chilldfw.com/ev
+ ents\nSource: GRL Dec. 14–17 live music guide — https://www.instagra
+ m.com/p/Dg773s_NX4e/
 LOCATION:Chill Bar & Grill\, 814 South Main Street\, Grapevine\, TX 76051
 CATEGORIES:Karaoke
 URL:https://chilldfw.com/google-business
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:palace-theatre-texas-tenors-2026-12-17@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261217T150000
+SUMMARY:The Texas Tenors: Deep in the Heart of Christmas
+DESCRIPTION:The Texas Tenors: Deep in the Heart of Christmas at Palace Th
+ eatre.\nEnd time not listed.\nSource: Palace Arts Center event — https
+ ://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-o
+ f-christmas/41909/\nSource: GRL Dec. 14–17 live music guide — https:
+ //www.instagram.com/p/Dg773s_NX4e/
+LOCATION:Palace Theatre\, 300 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Holiday concert
+URL:https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the
+ -heart-of-christmas/41909/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:randjs-bar-and-grill-darron-williams-2026-12-17@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261217T180000
+SUMMARY:Darron Williams
+DESCRIPTION:Darron Williams at R&J’s Bar & Grill.\nEnd time not listed.
+ \nSource: GRL Dec. 14–17 live music guide — https://www.instagram.co
+ m/p/Dg773s_NX4e/
+LOCATION:R&J’s Bar & Grill\, 451 East Northwest Highway\, Grapevine\, T
+ X 76051
+CATEGORIES:Live music
+URL:https://www.instagram.com/p/Dg773s_NX4e/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:third-rail-live-band-karaoke-sing-for-the-win-2026-12-17@cmcnosky.git
  hub.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261217T190000
 DTEND;TZID=America/Chicago:20261217T220000
 SUMMARY:Live Band Karaoke: Sing for the Win!
@@ -1102,9 +1319,56 @@ URL:https://www.harvesthall.com/events
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:ajs-on-main-thursday-karaoke-dj-mike-wilson-2026-12-17@cmcnosky.githu
+ b.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261217T190000
+SUMMARY:Thursday Night Karaoke with DJ Mike Wilson
+DESCRIPTION:Thursday Night Karaoke with DJ Mike Wilson at AJ’s on Main.
+ \nEnd time not listed.\nSource: GRL Dec. 14–17 live music guide — ht
+ tps://www.instagram.com/p/Dg773s_NX4e/
+LOCATION:AJ’s on Main\, 651 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Karaoke
+URL:https://www.instagram.com/p/Dg773s_NX4e/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:grapevine-elks-karaoke-scott-moore-2026-12-17@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261217T190000
+SUMMARY:Karaoke with Scott Moore
+DESCRIPTION:Karaoke with Scott Moore at Grapevine Elks Lodge #2483.\nEnd 
+ time not listed.\nSource: Grapevine Elks weekly karaoke notice — https
+ ://www.elks.org/lodges/NewsStory.cfm?LodgeNumber=2483&StoryID=146678\nSo
+ urce: GRL Dec. 14–17 live music guide — https://www.instagram.com/p/
+ Dg773s_NX4e/
+LOCATION:Grapevine Elks Lodge #2483\, 909 Bushong Road\, Grapevine\, TX 7
+ 6051
+CATEGORIES:Karaoke
+URL:https://www.elks.org/lodges/NewsStory.cfm?LodgeNumber=2483&StoryID=14
+ 6678
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:chill-live-music-on-the-patio-2026-12-17@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261217T190000
+DTEND;TZID=America/Chicago:20261217T220000
+SUMMARY:Live music on the patio
+DESCRIPTION:Live music on the patio at Chill Bar & Grill.\nSource: GRL De
+ c. 14–17 live music guide — https://www.instagram.com/p/Dg773s_NX4e/
+LOCATION:Chill Bar & Grill\, 814 South Main Street\, Grapevine\, TX 76051
+CATEGORIES:Live music
+URL:https://www.instagram.com/p/Dg773s_NX4e/
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:chez-fabien-marisela-2026-12-17@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261217T193000
 DTEND;TZID=America/Chicago:20261217T213000
 SUMMARY:Marisela
@@ -1118,8 +1382,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-sylvester-jones-2026-12-17@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261217T193000
 DTEND;TZID=America/Chicago:20261217T213000
 SUMMARY:Sylvester Jones
@@ -1134,8 +1398,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-the-hit-squad-2026-12-17@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261217T200000
 SUMMARY:The Hit Squad
 DESCRIPTION:The Hit Squad at Willhoite’s Restaurant.\nEnd time not list
@@ -1150,8 +1414,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-empiires-2026-12-17@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261217T200000
 DTEND;TZID=America/Chicago:20261217T224500
 SUMMARY:Empiires
@@ -1166,13 +1430,15 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-dj-night-2026-12-17@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261217T220000
-SUMMARY:DJ Night
-DESCRIPTION:DJ Night at Chill Bar & Grill.\nEnd time not listed.\nSource:
-  Chill’s December calendar — https://chilldfw.com/google-business\nS
- ource: Chill’s event times — https://chilldfw.com/events
+SUMMARY:DJ Junior in the Mix
+DESCRIPTION:DJ Junior in the Mix at Chill Bar & Grill.\nEnd time not list
+ ed.\nSource: Chill’s December calendar — https://chilldfw.com/google
+ -business\nSource: Chill’s event times — https://chilldfw.com/events
+ \nSource: GRL Dec. 14–17 live music guide — https://www.instagram.co
+ m/p/Dg773s_NX4e/
 LOCATION:Chill Bar & Grill\, 814 South Main Street\, Grapevine\, TX 76051
 CATEGORIES:DJ
 URL:https://chilldfw.com/google-business
@@ -1180,8 +1446,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hop-and-sting-jacob-furr-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T180000
 DTEND;TZID=America/Chicago:20261218T200000
 SUMMARY:Jacob Furr
@@ -1200,8 +1466,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-vin-lobby-willie-lain-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T190000
 DTEND;TZID=America/Chicago:20261218T220000
 SUMMARY:Willie Lain
@@ -1217,8 +1483,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-reanimate-1988-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T190000
 DTEND;TZID=America/Chicago:20261218T210000
 SUMMARY:Reanimate 1988 | Live in the Holly Jolly Bar
@@ -1234,9 +1500,27 @@ URL:https://www.harvesthall.com/events/tarrant-county/reanimate-1988--liv
 TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
+UID:rock-and-brews-chasing-angels-2026-12-18@cmcnosky.github.io
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
+DTSTART;TZID=America/Chicago:20261218T190000
+DTEND;TZID=America/Chicago:20261218T220000
+SUMMARY:Chasing Angels
+DESCRIPTION:Chasing Angels at Rock & Brews Grapevine.\nSource: Rock & Bre
+ ws event — https://www.rockandbrews.com/events/live-music-chasing-ange
+ ls-2f3c5b3e\nSource: DFW Live & Local current calendar — https://dfwli
+ vemusic.com/live-music-grapevine-tx
+LOCATION:Rock & Brews Grapevine\, 520 West State Highway 114\, Grapevine\
+ , TX 76051
+CATEGORIES:Live music
+URL:https://www.rockandbrews.com/events/live-music-chasing-angels-2f3c5b3
+ e
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
 UID:chez-fabien-sylvester-jones-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T193000
 DTEND;TZID=America/Chicago:20261218T223000
 SUMMARY:Sylvester Jones
@@ -1251,8 +1535,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-marisela-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T193000
 DTEND;TZID=America/Chicago:20261218T223000
 SUMMARY:Marisela
@@ -1266,8 +1550,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-silent-rumor-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T210000
 SUMMARY:Silent Rumor
 DESCRIPTION:Silent Rumor at Willhoite’s Restaurant.\nEnd time not liste
@@ -1282,8 +1566,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-the-songs-remain-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T210000
 DTEND;TZID=America/Chicago:20261218T235900
 SUMMARY:The Songs Remain
@@ -1298,8 +1582,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-dj-night-2026-12-18@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261218T220000
 SUMMARY:DJ Night
 DESCRIPTION:DJ Night at Chill Bar & Grill.\nEnd time not listed.\nSource:
@@ -1312,8 +1596,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bohemian-bull-the-gaberdine-saints-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T190000
 DTEND;TZID=America/Chicago:20261219T220000
 SUMMARY:The Gaberdine Saints
@@ -1330,8 +1614,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:grape-vine-springs-rich-lloyd-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T190000
 DTEND;TZID=America/Chicago:20261219T210000
 SUMMARY:Rich Lloyd
@@ -1346,8 +1630,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:hotel-vin-lobby-dusty-moats-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T190000
 DTEND;TZID=America/Chicago:20261219T220000
 SUMMARY:Dusty Moats
@@ -1367,8 +1651,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:third-rail-justin-ross-and-deadwood-revival-2026-12-19@cmcnosky.githu
  b.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T190000
 DTEND;TZID=America/Chicago:20261219T210000
 SUMMARY:Justin Ross and Deadwood Revival | Live in the Holly Jolly Bar
@@ -1385,8 +1669,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:ajs-on-main-willie-lain-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T193000
 SUMMARY:Willie Lain
 DESCRIPTION:Willie Lain at AJ’s on Main.\nEnd time not listed.\nSource:
@@ -1400,8 +1684,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chez-fabien-sylvester-jones-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T193000
 DTEND;TZID=America/Chicago:20261219T223000
 SUMMARY:Sylvester Jones
@@ -1416,8 +1700,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:piaf-aautumn-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T193000
 DTEND;TZID=America/Chicago:20261219T223000
 SUMMARY:Aautumn
@@ -1431,8 +1715,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:airport-cities-vfw-tijuana-yacht-club-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T210000
 SUMMARY:Tijuana Yacht Club
 DESCRIPTION:Tijuana Yacht Club at Airport Cities VFW Post 10454.\nEnd tim
@@ -1450,8 +1734,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-ashmore-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T210000
 DTEND;TZID=America/Chicago:20261219T235900
 SUMMARY:Ashmore
@@ -1468,8 +1752,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-sleigher-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T210000
 SUMMARY:SLEIGHER
 DESCRIPTION:SLEIGHER at Willhoite’s Restaurant.\nEnd time not listed.\n
@@ -1484,8 +1768,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-dj-night-2026-12-19@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261219T220000
 SUMMARY:DJ Night
 DESCRIPTION:DJ Night at Chill Bar & Grill.\nEnd time not listed.\nSource:
@@ -1499,8 +1783,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:hop-and-sting-hop-and-strings-bluegrass-jam-2026-12-20@cmcnosky.githu
  b.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261220T120000
 DTEND;TZID=America/Chicago:20261220T150000
 SUMMARY:Hop and Strings Bluegrass Jam
@@ -1519,8 +1803,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:bohemian-bull-blues-at-the-bull-2026-12-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261220T170000
 DTEND;TZID=America/Chicago:20261220T200000
 SUMMARY:Blues at the Bull
@@ -1535,8 +1819,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:willhoites-guy-patrick-2026-12-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261220T190000
 DTEND;TZID=America/Chicago:20261220T220000
 SUMMARY:Guy Patrick
@@ -1555,8 +1839,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:tolberts-sleigher-2026-12-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261220T193000
 DTEND;TZID=America/Chicago:20261220T223000
 SUMMARY:Sleigher
@@ -1571,8 +1855,8 @@ TRANSP:OPAQUE
 END:VEVENT
 BEGIN:VEVENT
 UID:chill-karaoke-2026-12-20@cmcnosky.github.io
-DTSTAMP:20261214T202257Z
-SEQUENCE:6
+DTSTAMP:20261214T223535Z
+SEQUENCE:7
 DTSTART;TZID=America/Chicago:20261220T220000
 SUMMARY:Karaoke
 DESCRIPTION:Karaoke at Chill Bar & Grill.\nEnd time not listed.\nSource: 

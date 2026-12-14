@@ -16,6 +16,8 @@
       .trim();
   const short = {
     tolberts: "Tolbert’s",
+    "palace-theatre": "Palace Theatre",
+    "randjs-bar-and-grill": "R&J’s",
     willhoites: "Willhoite’s",
     "ajs-on-main": "AJ’s on Main",
     "grape-vine-springs": "Grape Vine Springs",
@@ -33,6 +35,7 @@
     "grapevine-elks": "Elks Lodge",
   };
   const westSide = new Set([
+    "palace-theatre",
     "chill",
     "willhoites",
     "chez-fabien",
@@ -42,7 +45,7 @@
     "grapevine-elks",
   ]);
   const downtown = (v) =>
-    v.pin && Math.abs(v.pin.lng + 97.0784) < 0.0055 && v.pin.lat > 32.93 && v.pin.lat < 32.944;
+    v.pin && Math.abs(v.pin.lng + 97.0784) < 0.0041 && v.pin.lat > 32.93 && v.pin.lat < 32.944;
   const label = (v) => short[v.id] || v.name;
   const icon = (name) => {
     const paths = {

@@ -15,7 +15,7 @@
   const BASE_WIDTH = 1080;
   const BASE_HEIGHT = 1350;
   const EXPORT_SCALE = 2;
-  const MAX_ROWS = 10;
+  const MAX_ROWS = 7;
 
   const element = (tag, className = "", text = "") => {
     const node = document.createElement(tag);
@@ -79,7 +79,7 @@
     return `${hour % 12 || 12}:${minute} ${hour >= 12 ? "PM" : "AM"}`;
   };
 
-  const showName = show => String(show?.artist || show?.title || "Live music").trim();
+  const showName = show => String(show?.title || show?.artist || "Live music").trim();
   const sourceItems = show => Array.isArray(show?.sources)
     ? show.sources.filter(source => source && source.url)
     : [];
@@ -116,7 +116,7 @@
     const wanted = new Set(dates);
     const venues = venueMap(catalog);
     return records(catalog)
-      .filter(show => show && show.status !== "cancelled" && wanted.has(show.date) && venues.has(show.venueId))
+      .filter(show => show && !/^(?:cancelled|canceled|draft|unconfirmed|tentative)$/i.test(show.status || "") && wanted.has(show.date) && venues.has(show.venueId))
       .sort((a, b) => chronological(a, b, venues));
   };
 
@@ -132,7 +132,7 @@
       let offset = 0;
       for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
         const size = baseSize + (pageIndex < largerPages ? 1 : 0);
-        pages.push({ date, shows: dayShows.slice(offset, offset + size), part: pageIndex + 1 });
+        pages.push({ date, shows: dayShows.slice(offset, offset + size), part: pageIndex + 1, parts: pageCount });
         offset += size;
       }
     }
@@ -259,6 +259,13 @@
     context.fillStyle = COLORS.paper;
     context.font = '900 52px "GRL Guide Condensed", Impact, sans-serif';
     context.fillText(longDate(page.date).toUpperCase(), 58, 304);
+    if (page.parts > 1) {
+      context.fillStyle = COLORS.orange;
+      context.font = '900 31px "DM Sans", Arial, sans-serif';
+      context.textAlign = "right";
+      context.fillText("PART " + page.part + " OF " + page.parts, 1020, 300);
+      context.textAlign = "left";
+    }
 
     const venues = venueMap(catalog);
     const rowTop = 340;
@@ -277,18 +284,26 @@
       const sans = '"DM Sans", Arial, sans-serif';
       context.fillStyle = COLORS.ink;
       if (partner) {
-        star(context, 86, mid - 18*size, 13, 6);
+        star(context, 86, mid - (show.endTime ? 29 : 18)*size, 13, 6);
         context.fill();
         context.font = '900 17px "DM Sans", Arial, sans-serif';
-        context.fillText("PARTNER", 104, mid - 18*size + 6);
+        context.fillText("PARTNER", 104, mid - (show.endTime ? 29 : 18)*size + 6);
       }
-      drawFittedText(context, displayTime(show.time), 75, mid + (partner ? 21 : 11)*size, {
+      drawFittedText(context, displayTime(show.time), 75, mid + (partner ? (show.endTime ? 9 : 21) : (show.endTime ? 0 : 11))*size, {
         maxWidth:212, maxSize:Math.floor(34*size), minSize:24, weight:900, family:sans,
       });
-      drawFittedText(context, showName(show).toUpperCase(), 310, mid + size*2, {
+      if (show.endTime) drawFittedText(context, "to " + displayTime(show.endTime), 75, mid + (partner ? 33 : 28)*size, {
+        maxWidth:212, maxSize:Math.floor(22*size), minSize:20, weight:800, family:sans,
+      });
+      const billing = showName(show).split(" | ")[0]
+        .replace(/^The Texas Tenors: Deep in the Heart of Christmas$/i, "The Texas Tenors")
+        .replace(/^Monday Night Open Jam hosted by /i, "Open Jam with ")
+        .replace(/^(?:Tuesday|Thursday) Night Karaoke with /i, "Karaoke with ");
+      drawFittedText(context, billing.toUpperCase(), 310, mid + size*2, {
         maxWidth:690, maxSize:Math.floor(44*size), minSize:24, weight:900, family,
       });
-      drawFittedText(context, venue?.name || "Venue TBA", 310, mid + size*32, {
+      const price = /^(?:free|no cover|\$\d+(?:\.\d{2})?)$/i.test(show.cover) ? " · " + show.cover : "";
+      drawFittedText(context, (venue?.name || "Venue TBA") + price, 310, mid + size*32, {
         maxWidth:690, maxSize:Math.floor(25*size), minSize:19, weight:800, family:sans,
       });
     });
@@ -303,7 +318,7 @@
       context.fillRect(54,y+height-58,972,58);
       context.fillStyle = COLORS.white;
       const venueName = venues.get(room.venueId)?.name;
-      const label = room.credit && (room.credit === venueName || room.credit.endsWith(": " + venueName)) ? room.credit : [venueName,room.credit].filter(Boolean).join("  •  ");
+      const label = room.credit && (room.credit === venueName || room.credit.endsWith(": " + venueName) || room.credit.replaceAll("'", "’").endsWith(venueName?.replaceAll("'", "’"))) ? room.credit : [venueName,room.credit].filter(Boolean).join("  •  ");
       drawFittedText(context,label,78,y+height-20,{maxWidth:920,maxSize:24,minSize:18,weight:850,family:'"DM Sans", Arial, sans-serif'});
       context.restore();
     }
@@ -359,7 +374,23 @@
     lines.push("https://cmcnosky.github.io/grapevine-rocks-live/#guide");
     lines.push("");
     lines.push("#GrapevineRocksLive #GrapevineTX #LiveMusic #DFWMusic");
-    return lines.join("\n");
+    const full = lines.join("\n");
+    if (full.length <= 2180) return full;
+    // Hold space for the sign-off and link, even on a very busy weekend.
+    const compact = lines.map(line => line
+      .replace("Tolbert’s Restaurant & Chili Parlor", "Tolbert’s")
+      .replace("Willhoite’s Restaurant", "Willhoite’s")
+      .replace("PIAF Kitchen + Wine + Bar", "PIAF")
+      .replace("Rock & Brews Grapevine", "Rock & Brews")
+      .replace("Third Rail at Harvest Hall", "Third Rail")
+      .replace("The Texas Tenors: Deep in the Heart of Christmas", "The Texas Tenors")
+      .replace("Airport Cities VFW Post 10454", "VFW 10454")
+    ).join("\n");
+    if (compact.length <= 2180) return compact;
+    return [...lines.slice(0,3), ...dates.flatMap(date => {
+      const count = shows.filter(show => show.date === date).length;
+      return count ? [longDate(date) + " · " + count + (count === 1 ? " listing" : " listings")] : [];
+    }), "", "Swipe through for the full lineup.", "", ...lines.slice(-7)].join("\n");
   };
 
   const checkedAge = (verifiedAt, today) => {
@@ -490,7 +521,7 @@
     const help = element("div", "grl-guide-help");
     const helpItems = [
       ["Add or edit a show", "Open Shows, then add a listing or select an existing one. Include the official source and verification date before saving the draft.", "Open Shows", "shows"],
-      ["Cancel or restore a show", "Open the show and use its cancellation control. Canceling keeps the record and its links intact; restoring brings it back into the guide.", "Open Shows", "shows"],
+      ["Cancel or restore a show", "Find the listing in Shows and choose Mark cancelled or Restore show. Canceling keeps the record and its links intact; restoring brings it back into the guide.", "Open Shows", "shows"],
       ["Review band and venue submissions", "Open Operations and review the submission inbox. Approve only after confirming the date, time, venue, and source.", "Open Operations", "operations"],
       ["Publish before exporting", "Review changes, then publish. This studio deliberately uses only the public published catalog so the graphic always matches what visitors can see.", "Go to overview", "overview"],
     ];
@@ -622,6 +653,7 @@
       summary.append(element("span", "", `${new Set(selected.map(show => show.venueId)).size} venues`));
       summary.append(element("strong", "", "Published records only · canceled and draft shows excluded"));
       caption.value = captionText(activeCatalog, activeDates, batch.value);
+      if (caption.value.includes("Swipe through for the full lineup.")) summary.append(element("span", "", "The full lineup is on the slides. The caption uses daily totals to fit."));
       copyCaption.disabled = !caption.value;
       renderCoverage(activeCatalog, activeDates);
 

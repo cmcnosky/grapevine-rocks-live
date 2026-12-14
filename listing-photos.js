@@ -499,6 +499,18 @@ window.GRLPhotos = {
       "thumbWidth": 600,
       "width": 986
     },
+    "palace-theatre": {
+      "alt": "The illuminated Art Deco Palace Theatre and its marquee at night on South Main Street.",
+      "credit": "Grapevine Convention & Visitors Bureau",
+      "grade": "bright",
+      "height": 1080,
+      "position": "55% 50%",
+      "source": "https://www.grapevinetexasusa.com/palace-arts-center/venue-information/picture-gallery/",
+      "src": "assets/photos/venues/palace-theatre.jpg",
+      "thumb": "assets/photos/thumbs/venues/palace-theatre.jpg",
+      "thumbWidth": 550,
+      "width": 1920
+    },
     "piaf": {
       "alt": "Tables and red chairs on PIAF’s covered rooftop patio, with the blue PIAF sign beside the open windows.",
       "credit": "PIAF Kitchen + Wine + Bar",
@@ -510,6 +522,18 @@ window.GRLPhotos = {
       "thumb": "assets/photos/thumbs/venues/piaf.webp?v=3d5ab3f6a1",
       "thumbWidth": 720,
       "width": 1200
+    },
+    "randjs-bar-and-grill": {
+      "alt": "R&J’s Bar & Grill exterior and open patio, with the restaurant sign above the entrance.",
+      "credit": "R&J’s Bar & Grill",
+      "grade": "soft",
+      "height": 1080,
+      "position": "58% 50%",
+      "source": "https://randjsbargrill.com/",
+      "src": "assets/photos/venues/randjs-bar-and-grill.jpg",
+      "thumb": "assets/photos/thumbs/venues/randjs-bar-and-grill.jpg",
+      "thumbWidth": 720,
+      "width": 1920
     },
     "rock-and-brews": {
       "alt": "Rock & Brews Grapevine exterior with its illuminated guitar and restaurant signs.",

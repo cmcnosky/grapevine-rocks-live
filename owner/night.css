@@ -5,7 +5,7 @@
 #login-view .login-brand{box-shadow:none;padding:0;border:none;align-self:center;background:transparent;color:white;gap:.7rem}
 #login-view .login-mark{width:5.5rem;height:auto;border-radius:.35rem}
 #login-view .wordmark{display:block;font-size:1.46rem}
-#login-view .login-card{background:white;box-shadow:6px 6px #ff873a}
+#login-view .login-card{background:#ede0ff;box-shadow:6px 6px #ff873a}
 #login-view .primary-button:hover{background:#ff8c49;color:#120b14}
 #login-view .primary-button:focus-visible{outline:3px solid #501884}
 #login-view .login-brand:focus-visible{outline:3px solid #ff9e6d}

@@ -51,7 +51,7 @@
         customQuote: raw.partnerships?.customQuote === true || raw.partnerships?.customQuoteEnabled === true,
       },
       services: Array.isArray(raw.services) ? raw.services : [],
-      merch: { products: Array.isArray(raw.merch?.products) ? raw.merch.products : [] },
+      merch: { storeUrl: cleanText(raw.merch?.storeUrl), products: Array.isArray(raw.merch?.products) ? raw.merch.products : [] },
       agreements: Array.isArray(raw.agreements) ? raw.agreements : [],
       photos: raw.photos && typeof raw.photos === "object" && !Array.isArray(raw.photos) ? raw.photos : {},
     };
@@ -193,8 +193,59 @@
 
     const merchCard = make("section", "operations-card operations-card--wide operations-card--orange");
     const merchHead = make("div", "operations-card-head"), merchTitle = make("div"), productButton = button("Add product", "primary-button");
-    merchTitle.append(make("h3", "", "Merchandise"), make("p", "operations-card-copy", "Manage product copy, images, sale pricing, availability and purchase links."));
-    merchHead.append(merchTitle, productButton);
+    const storeButton = button("Store link", "primary-button");
+    const storeStatus = make("p", "operations-card-copy");
+    const merchActions = make("div", "operations-actions");
+    merchTitle.append(make("h3", "", "Merchandise"), storeStatus);
+    merchActions.append(storeButton, productButton);
+    merchHead.append(merchTitle, merchActions);
+    storeButton.addEventListener("click", () => {
+      const ui = createDialog("Merch store link");
+      const form = make("form", "operations-form");
+      const url = field("storeUrl", "Public store address", "url", state.storefront.merch.storeUrl, {
+        full: true, maxLength: 500, placeholder: "https://",
+        help: "Use your public shop link. Visitors who choose Merch will go there directly. Clear the address and save to return to the GRL catalog."
+      });
+      const note = make("p", "operations-status operations-full");
+      note.setAttribute("role", "status");
+      const test = make("div", "operations-full");
+      function check() {
+        test.replaceChildren();
+        const value = url.input.value.trim();
+        let dest;
+        try { dest = new URL(value); } catch {}
+        const valid = !value || (dest && dest.protocol === "https:" && !dest.username && !dest.password &&
+          dest.hostname.includes(".") && !/(?:^|\.)(?:localhost|local|internal|cmcnosky\.github\.io|grapevine-rocks-live-publishing\.cmcnosky\.chatgpt\.site)$|^[\d.]+$/.test(dest.hostname.replace(/\.$/,"")));
+        url.input.setCustomValidity(valid ? "" : "Use the public HTTPS address of your external store.");
+        if (valid && value) appendLink(test, "Open " + dest.hostname + " to check the link ↗", dest.href);
+        note.textContent = "";
+      }
+      check();
+      url.input.addEventListener("input", check);
+      const actions = make("div", "operations-form-actions");
+      const cancel = button("Cancel"), save = button("Save link", "primary-button");
+      save.type = "submit";
+      cancel.addEventListener("click", () => ui.dialog.close());
+      actions.append(cancel, save);
+      form.append(url.wrap, test, note, actions);
+      ui.body.append(form);
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (save.disabled || !form.reportValidity()) return;
+        const next = clone(state.storefront);
+        next.merch.storeUrl = url.input.value.trim();
+        save.disabled = cancel.disabled = true;
+        ui.dialog.dataset.busy = "true";
+        const saved = await persistStorefront(next, next.merch.storeUrl ? "Store link is live." : "Merch now opens the GRL catalog.");
+        save.disabled = cancel.disabled = false;
+        ui.dialog.dataset.busy = "false";
+        if (saved) ui.dialog.close();
+        else { note.dataset.error = "true"; note.textContent = "Link not saved. Check the store address and refresh settings before retrying."; }
+      });
+      ui.dialog.addEventListener("close", () => ui.dialog.remove(), {once: true});
+      ui.dialog.showModal();
+      url.input.focus();
+    });
     const productList = make("ul", "operations-list");
     merchCard.append(merchHead, productList);
 
@@ -424,7 +475,8 @@
         let chipText = type === "band" ? "Band profile" : type === "inquiry" ? "Business inquiry" : "Show submission";
         let chipClass = "operations-chip";
         const match = type === "show" ? showMatch(item) : null;
-        if (match?.exact) { chipText = "Exact match in guide"; chipClass += " operations-chip--green"; row.classList.add("operations-row--ready"); }
+        if (type === "show" && item.notes?.startsWith("Show change requested. ")) { chipText = "Change requested"; chipClass += " operations-chip--orange"; row.classList.add("operations-row--attention"); }
+        else if (match?.exact) { chipText = "Exact match in guide"; chipClass += " operations-chip--green"; row.classList.add("operations-row--ready"); }
         else if (match?.possible?.length) { chipText = "Possible duplicate"; chipClass += " operations-chip--orange"; row.classList.add("operations-row--attention"); }
         else if (type === "band" && publishedBandMatches(item)) { chipText = "Published profile matches"; chipClass += " operations-chip--green"; }
         head.append(title, make("span", chipClass, chipText)); row.append(head);
@@ -923,6 +975,8 @@
       return row;
     }
     function renderStorefront() {
+      const destination = state.storefront.merch.storeUrl;
+      storeStatus.textContent = destination ? "Merch opens " + new URL(destination).hostname + ". Your GRL catalog is saved below." : "Merch opens the GRL catalog. Use Store link to connect an external shop.";
       planList.replaceChildren(); agreementList.replaceChildren(); productList.replaceChildren();
       const planHeading = make("li", "operations-subhead"); planHeading.append(make("h3", "", "Venue plans")); planList.append(planHeading);
       for (const plan of state.storefront.partnerships.plans) {

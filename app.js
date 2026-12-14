@@ -216,6 +216,7 @@
   function homeClockSignature(schedule) {
     return JSON.stringify([
       schedule.local.date,
+      window.GRLGuide.catalogStatus().revision,
       schedule.tonight.map(show => show.id),
       window.GRLGuide.playingNow().map(show => show.id),
     ]);
@@ -295,7 +296,7 @@
         ${channel("real-bartenders")}
         <a class="channel" href="https://www.instagram.com/reel/DfxKCfYNUvn/"><div class="screen">${shot("DfxKCfYNUvn","Mission 5 playing at Willhoite’s")}</div><div class="channel-info"><h3>From the floor</h3><p>Melissa caught Mission 5 bringing the crowd back for an encore at Willhoite’s. See what a night in the room looks like through GRL’s lens.</p><b>Watch the reel ↗</b></div></a>
       </div>
-      <p class="work-archive"><a href="#archive">Explore the GRL archive →</a> ${window.GRLPostIndex.length} Instagram posts from June through November 2026</p>
+      <p class="work-archive"><a href="#archive">Explore the GRL archive →</a> ${window.GRLPostIndex.length} posts from GRL on Instagram</p>
       <div class="business-outro"><h2>What’s coming up at your place?</h2><p>Tell us the date, who you want to reach, and what you’re planning. We can talk through an interview, a live feature, or a guide sponsorship and put together a quote.</p>
       <div class="show-tools"><a href="#inquiry/production">Plan a feature</a><a href="#inquiry/sponsorship">Ask about sponsorship</a><a href="#local">Around town</a></div></div></section>`;
   }
@@ -391,29 +392,10 @@
     );
   }
   function events() {
-    return (
-      header(
-        "Community calendar",
-        "Around town",
-        "Two dates from Grapevine’s published community calendar. Follow the organizer for updates.",
-        "org",
-      ) +
-      '<div class="wrap compact"><article class="story"><span class="meta">Monday · November 23, 2026 · 4–8 PM</span><h2>38th Annual Carol of Lights</h2><p>Historic Main Street hosts the city’s holiday kickoff. GRL’s guide lists the Zack King Band at 5:45 PM and Sleigher at 7 PM on the South Pole Stage near AJ’s on Main.</p><div class="inline-links">' +
-      external(
-        "Organizer schedule and locations",
-        "https://gograpevine.com/event/carol-of-lights-presented-by-grapevine-dodge-chrysler-jeep-ram/",
-      ) +
-      external(
-        "Read GRL’s event guide on Instagram",
-        "https://www.instagram.com/p/Df73A3YFM9f/",
-      ) +
-      '</div></article><article class="story"><span class="meta">Friday · December 4, 2026 · Palace Theatre</span><h2>Big Band Holiday Swing Thing</h2><p>A holiday concert at 300 S. Main Street. The Grapevine Convention &amp; Visitors Bureau lists the performance and ticket information.</p>' +
-      external(
-        "Official concert listing",
-        "https://www.grapevinetexasusa.com/event/big-band-holiday-swing-thing/41907/",
-      ) +
-      "</article></div>"
-    );
+    return header("Community calendar", "Around town", "Plan a Grapevine night out, from the first stop to the last set.", "org") +
+      '<div class="wrap compact"><article class="story"><h2>What’s happening in Grapevine?</h2><p>Find festivals, family events, and seasonal celebrations on the city’s calendar. Check with the organizer for hours and tickets.</p>' +
+      external("Grapevine events calendar ↗", "https://www.grapevinetexasusa.com/events/") +
+      '</article><article class="story"><h2>Make a night of it</h2><p>Find a set near your plans, then see which venues are within walking distance.</p><div class="actions"><a href="#guide/tonight">Tonight’s shows</a> · <a href="#guide/weekend">This weekend</a> · <a href="#map">Venue map</a></div></article></div>';
   }
   function partners() {
     return partnerPage();
@@ -488,13 +470,13 @@
   const maxBandPhotoBytes = 300 * 1024;
   const maxBandPhotoInput = 15 * 1024 * 1024;
 
-  function submitShow() {
+  function submitShow(id) {
     const directIntake = Boolean(showSubmissionURL());
     return (
       header(
         "Music guide",
-        "Submit a show",
-        "Bands and venues can send a show, a time change, or a cancellation for GRL to review.",
+        id ? "Report a change" : "Submit a show",
+        id ? "Send a correction or cancellation for GRL to verify." : "Bands and venues can send a show, a time change, or a cancellation for GRL to review.",
         "rose",
       ) +
       '<div class="wrap compact"><a href="#guide" class="trail grl-music-guide-button">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews each show before listing it. Include an official link if you have one.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="800" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
@@ -729,7 +711,7 @@
         try {
           await options.submit(new FormData(form));
           submittedState = snapshot;
-          intakeStatus.textContent = "Received. GRL will review it before it appears in the guide.";
+          intakeStatus.textContent = "Received. GRL will review the details before making any changes.";
         } catch (_) {
           intakeStatus.textContent = "Couldn’t confirm receipt. Try again or prepare a direct message instead.";
         } finally {
@@ -802,11 +784,49 @@
       }
     });
   }
-  function bindShowSubmission() {
+  function bindShowSubmission(showId) {
     if (!document.getElementById("show-submit-form")) return;
     const endpoint = showSubmissionURL();
     const form = document.getElementById("show-submit-form");
     const place = form.elements.venue;
+    const prefix = "Show change requested. ";
+    let correcting = false;
+    const notice = form.previousElementSibling;
+    if (showId) {
+      form.hidden = true;
+      notice.textContent = "Finding this show…";
+      window.GRLGuide.ready.then(() => {
+        if (!form.isConnected) return;
+        const show = window.GRLGuide.getShows().find(entry => entry.id === showId);
+        const venue = show && window.GRLGuide.getVenues().find(entry => entry.id === show.venueId);
+        const link = document.createElement("a");
+        if (!venue || show.date < today || /cancel+ed/i.test(show.status || "")) {
+          notice.textContent = "This listing is no longer open for changes. ";
+          link.href = "#guide";
+          link.textContent = "Return to the guide";
+          notice.append(link);
+          return;
+        }
+        correcting = true;
+        for (const [key, value] of Object.entries({artist:show.artist || show.title, venue:venue.name, date:show.date, time:show.time, endTime:show.endTime})) {
+          form.elements[key].value = value || "";
+          form.elements[key].readOnly = true;
+        }
+        const notes = form.elements.notes;
+        notes.required = true;
+        notes.maxLength = 800 - prefix.length;
+        notes.labels[0].textContent = "What changed?";
+        notes.placeholder = "Tell us about a cancellation, new time, or other correction.";
+        form.classList.add("report-change");
+        form.prepend(form.querySelector('[for="show-notes"]'), notes);
+        const when = displayDate(show.date, {weekday:"short", month:"short", day:"numeric"}) + " · " + eventTime(show.time) + " Central";
+        link.href = "#show/" + encodeURIComponent(showId);
+        link.textContent = show.title || show.artist;
+        notice.replaceChildren(link, document.createElement("br"), venue.name, document.createElement("br"), when);
+        possibleMatch.replaceChildren();
+        form.hidden = false;
+      });
+    }
     const choices = document.createElement("datalist");
     choices.id = "show-venue-list";
     form.appendChild(choices);
@@ -822,6 +842,7 @@
     form.querySelector(".composer-fields").after(possibleMatch);
     const normalize = s => String(s || "").trim().toLowerCase().replace(/[^a-z0-9]/g,"");
     function checkShow() {
+      if (correcting) return;
       const data = Object.fromEntries(new FormData(form));
       const venue = window.GRLGuide.getVenues().find(v => normalize(v.name)===normalize(data.venue));
       const match = venue && data.date && window.GRLGuide.getShows().find(show =>
@@ -868,7 +889,7 @@
         return [
           "Hi Grapevine Rocks Live,",
           "",
-          "I’d like to submit this show for the music guide.",
+          correcting ? "I’d like to report a change to this show." : "I’d like to submit this show for the music guide.",
           "Artist or event: " + value(data, "artist"),
           "Venue: " + value(data, "venue"),
           "Date: " + date,
@@ -903,7 +924,7 @@
               time: value(data, "time"),
               endTime: value(data, "endTime"),
               sourceURL: value(data, "source"),
-              notes: value(data, "notes"),
+              notes: (correcting ? prefix : "") + value(data, "notes"),
             }),
             ...(typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(12000) } : {}),
           });
@@ -1048,7 +1069,7 @@
         ? routes[route](id)
         : missing();
       bindInquiry();
-      bindShowSubmission();
+      bindShowSubmission(id);
       bindBandSubmission();
       bindReaders();
       window.GRLArchive.bind();
@@ -1068,6 +1089,8 @@
       route === "home" ? "Grapevine Rocks Live home" : title;
     if (!options.preserveScroll) window.scrollTo(0, 0);
     scheduleHomeClock();
+    catalogNote.hidden = !stale || !scheduleRoute();
+    guideClockKey = homeClockSignature(window.GRLGuide.homeSchedule());
   }
   function scheduleHomeClock() {
     window.clearTimeout(homeClockTimer);
@@ -1104,19 +1127,61 @@
     next.innerHTML = window.GRLGuide.homeRows(schedule);
     homeClockKey = key;
   }
-  document.addEventListener("visibilitychange", refreshHomeClock);
+  // A tab left open through a cancellation, a set ending, or midnight must catch up.
+  const catalogNote = document.createElement("div");
+  catalogNote.className = "grl-catalog-note";
+  catalogNote.hidden = true;
+  catalogNote.setAttribute("role", "status");
+  const noteCopy = document.createElement("span");
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Retry";
+  catalogNote.append(noteCopy, retry);
+  main.before(catalogNote);
+  let stale = false, guideClockKey = "";
+  const scheduleRoute = () => /^(?:home|guide|venues?|artists?|saved|show|shows-archive|map)$/.test(location.hash.slice(1).split("/")[0] || "home");
+  function showCatalogStatus(result) {
+    stale = Boolean(result.stale);
+    noteCopy.textContent = result.source === "embedded" ? "The latest guide is unavailable. Check with the venue before heading out." : "Showing the last available schedule. Recent changes may be missing.";
+    catalogNote.hidden = !stale || !scheduleRoute();
+  }
+  async function updateOpenGuide(force = false) {
+    if (document.hidden || !scheduleRoute()) return;
+    refreshHomeClock();
+    const route = location.hash.slice(1).split("/")[0];
+    if (["guide","saved","show","venue","artist","shows-archive"].includes(route)) {
+      const key = homeClockSignature(window.GRLGuide.homeSchedule());
+      if (guideClockKey && guideClockKey !== key) refreshPublicGuide();
+      guideClockKey = key;
+    }
+    await window.GRLGuide.refresh(force);
+  }
+  retry.addEventListener("click", async () => {
+    retry.disabled = true;
+    try { await updateOpenGuide(true); } finally { retry.disabled = false; }
+  });
+  window.addEventListener("grl:catalog-status", event => showCatalogStatus(event.detail));
+  window.GRLGuide.ready.then(showCatalogStatus);
+  window.setInterval(updateOpenGuide, 60000);
+  document.addEventListener("visibilitychange", () => { scheduleHomeClock(); if (!document.hidden) updateOpenGuide(true); });
+  window.addEventListener("online", () => updateOpenGuide(true));
   window.addEventListener("hashchange", () => {
     render();
     main.focus({ preventScroll: true });
+    updateOpenGuide();
   });
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) render();
+    if (e.persisted) updateOpenGuide(true);
   });
-  function refreshPublicGuide() {
-    const route = location.hash.slice(1).split("/")[0];
+  function refreshPublicGuide(event) {
+    const hash = location.hash;
+    const route = hash.slice(1).split("/")[0];
+    if (event?.type === "grl:catalog-ready" && !scheduleRoute()) return;
     // Keep navigation focus and form drafts intact when the music catalog refreshes.
     if (["inquiry", "submit-band", "submit"].includes(route)) return;
-    if (Array.from(main.querySelectorAll(".grl-email input")).some(el=>el.value && (el.type==="email" || el.checked))) return;
+    const email = main.querySelector(".grl-email");
+    const keepEmail = email && (email.contains(document.activeElement) || email.querySelector(".grl-email-success,.grl-email-removed,input:checked") ||
+      Array.from(email.querySelectorAll("input[type=email]")).some(el => el.value));
     const active = document.activeElement;
     const control =
       active &&
@@ -1125,14 +1190,18 @@
         'a, button, input, select, textarea, [contenteditable="true"]',
       );
     const refresh = () => {
+      if (hash !== location.hash) return;
       const restoreId =
         active && main.contains(active) && active.id ? active.id : "";
       render({ preserveFocus: true, preserveScroll: true });
+      if (keepEmail && email) main.querySelector(".grl-email")?.replaceWith(email);
       if (restoreId) document.getElementById(restoreId)?.focus({ preventScroll: true });
       document.getElementById("site-announcer").textContent =
         "Music guide updated";
     };
-    if (control) control.addEventListener("blur", refresh, { once: true });
+    if (control && !control.matches(".grl-details-toggle")) control.addEventListener("blur", () => {
+      window.setTimeout(() => { if (control.isConnected && hash === location.hash) refreshPublicGuide(event); }, 0);
+    }, { once: true });
     else refresh();
   }
   window.GRLManagedPhoto = (kind, record) => {

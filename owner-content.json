@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 6,
+  "revision": 7,
   "edition": {
     "startDate": "2026-12-08",
     "endDate": "2026-12-20",
@@ -202,6 +202,32 @@
         "Live music",
         "Main Street"
       ]
+    },
+    {
+      "id": "palace-theatre",
+      "name": "Palace Theatre",
+      "address": "300 South Main Street, Grapevine, TX 76051",
+      "url": "https://www.grapevinetexasusa.com/palace-arts-center/",
+      "description": "The restored historic theater at the Palace Arts Center, presenting concerts, films, and special performances on Main Street.",
+      "features": [
+        "Live entertainment",
+        "Historic theater",
+        "Main Street"
+      ],
+      "partner": false
+    },
+    {
+      "id": "randjs-bar-and-grill",
+      "name": "R&J’s Bar & Grill",
+      "address": "451 East Northwest Highway, Grapevine, TX 76051",
+      "url": "https://randjsbargrill.com/",
+      "description": "A Grapevine bar and grill with recurring music bingo and local entertainment.",
+      "features": [
+        "Music bingo",
+        "Food + bar",
+        "Local entertainment"
+      ],
+      "partner": false
     }
   ],
   "shows": [
@@ -1503,10 +1529,34 @@
       "verifiedAt": "2026-12-14"
     },
     {
+      "id": "airport-cities-vfw-monday-night-open-jam-2026-12-14",
+      "title": "Monday Night Open Jam hosted by Guy Patrick",
+      "artist": "Guy Patrick",
+      "venueId": "airport-cities-vfw",
+      "date": "2026-12-14",
+      "time": "20:30",
+      "endTime": "",
+      "genres": "Open jam",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "GRL current guide and recurring jam listing",
+      "sources": [
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        },
+        {
+          "label": "DFW open-jam directory",
+          "url": "https://www.learnwithsonora.com/jams/dallas-tx/open-jams"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
       "id": "chill-karaoke-2026-12-14",
       "venueId": "chill",
       "date": "2026-12-14",
-      "title": "Karaoke",
+      "title": "Sing with Shag Karaoke",
       "artist": "Karaoke",
       "time": "22:00",
       "endTime": "",
@@ -1521,9 +1571,61 @@
         {
           "label": "Chill’s event times",
           "url": "https://chilldfw.com/events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
         }
       ],
       "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "third-rail-name-that-tune-music-trivia-2026-12-15",
+      "title": "Name That Tune: Music Trivia",
+      "artist": "Name That Tune",
+      "venueId": "third-rail",
+      "date": "2026-12-15",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music trivia",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Harvest Hall’s official events calendar",
+      "sources": [
+        {
+          "label": "Harvest Hall events",
+          "url": "https://www.harvesthall.com/events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "hop-and-sting-music-bingo-2026-12-15",
+      "title": "Music Bingo",
+      "artist": "Music Bingo",
+      "venueId": "hop-and-sting",
+      "date": "2026-12-15",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Free",
+      "summary": "",
+      "sourceStatus": "Hop & Sting’s official weekly events",
+      "sources": [
+        {
+          "label": "Hop & Sting weekly events",
+          "url": "https://hopandsting.myshopify.com/pages/weekly-events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
       "verifiedAt": "2026-12-14"
     },
     {
@@ -1547,13 +1649,37 @@
       "verifiedAt": "2026-12-14"
     },
     {
+      "id": "palace-theatre-texas-tenors-2026-12-15",
+      "title": "The Texas Tenors: Deep in the Heart of Christmas",
+      "artist": "The Texas Tenors",
+      "venueId": "palace-theatre",
+      "date": "2026-12-15",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Holiday concert",
+      "cover": "$48",
+      "summary": "",
+      "sourceStatus": "Palace Arts Center’s official event page",
+      "sources": [
+        {
+          "label": "Palace Arts Center event",
+          "url": "https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-of-christmas/41909/"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
       "id": "willhoites-tuesday-karaoke-2026-12-15",
       "venueId": "willhoites",
       "date": "2026-12-15",
-      "title": "Tuesday Karaoke",
+      "title": "Tuesday Night Karaoke with DJ Mike Wilson",
       "artist": "Karaoke",
       "time": "20:00",
-      "endTime": "",
+      "endTime": "00:00",
       "genres": "Karaoke",
       "cover": "Not listed",
       "summary": "",
@@ -1561,6 +1687,10 @@
         {
           "label": "Willhoite’s entertainment calendar",
           "url": "https://www.willhoites.com/entertainment-calendar/"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
         }
       ],
       "sourceStatus": "Willhoite’s entertainment calendar",
@@ -1570,7 +1700,7 @@
       "id": "chill-karaoke-2026-12-15",
       "venueId": "chill",
       "date": "2026-12-15",
-      "title": "Karaoke",
+      "title": "Taco Tuesday Karaoke with DJ T Strict",
       "artist": "Karaoke",
       "time": "22:00",
       "endTime": "",
@@ -1585,9 +1715,173 @@
         {
           "label": "Chill’s event times",
           "url": "https://chilldfw.com/events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
         }
       ],
       "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "palace-theatre-texas-tenors-2026-12-16-1500",
+      "title": "The Texas Tenors: Deep in the Heart of Christmas",
+      "artist": "The Texas Tenors",
+      "venueId": "palace-theatre",
+      "date": "2026-12-16",
+      "time": "15:00",
+      "endTime": "",
+      "genres": "Holiday concert",
+      "cover": "$48",
+      "summary": "",
+      "sourceStatus": "Palace Arts Center’s official event page",
+      "sources": [
+        {
+          "label": "Palace Arts Center event",
+          "url": "https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-of-christmas/41909/"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "ajs-on-main-darron-williams-2026-12-16",
+      "title": "Darron Williams",
+      "artist": "Darron Williams",
+      "venueId": "ajs-on-main",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "GRL current guide",
+      "sources": [
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "rock-and-brews-avery-bell-2026-12-16",
+      "title": "Avery Bell",
+      "artist": "Avery Bell",
+      "venueId": "rock-and-brews",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Rock & Brews’ official event page",
+      "sources": [
+        {
+          "label": "Rock & Brews event",
+          "url": "https://www.rockandbrews.com/events/live-music-avery-bell-c7d8a32d"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "randjs-bar-and-grill-music-bingo-2026-12-16",
+      "title": "Music Bingo",
+      "artist": "Music Bingo",
+      "venueId": "randjs-bar-and-grill",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "R&J’s official events calendar",
+      "sources": [
+        {
+          "label": "R&J’s Bar & Grill events",
+          "url": "https://randjsbargrill.com/events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "third-rail-music-bingo-2026-12-16",
+      "title": "Music Bingo",
+      "artist": "Music Bingo",
+      "venueId": "third-rail",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Harvest Hall’s official events calendar",
+      "sources": [
+        {
+          "label": "Harvest Hall events",
+          "url": "https://www.harvesthall.com/events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "chill-live-music-on-the-patio-2026-12-16",
+      "title": "Live music on the patio",
+      "artist": "Live music",
+      "venueId": "chill",
+      "date": "2026-12-16",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "GRL current guide",
+      "sources": [
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "palace-theatre-texas-tenors-2026-12-16-1930",
+      "title": "The Texas Tenors: Deep in the Heart of Christmas",
+      "artist": "The Texas Tenors",
+      "venueId": "palace-theatre",
+      "date": "2026-12-16",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Holiday concert",
+      "cover": "$48",
+      "summary": "",
+      "sourceStatus": "Palace Arts Center’s official event page",
+      "sources": [
+        {
+          "label": "Palace Arts Center event",
+          "url": "https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-of-christmas/41909/"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
       "verifiedAt": "2026-12-14"
     },
     {
@@ -1634,7 +1928,7 @@
       "id": "chill-karaoke-2026-12-16",
       "venueId": "chill",
       "date": "2026-12-16",
-      "title": "Karaoke",
+      "title": "Karaoke with Dan Castiel",
       "artist": "Karaoke",
       "time": "22:00",
       "endTime": "",
@@ -1649,9 +1943,57 @@
         {
           "label": "Chill’s event times",
           "url": "https://chilldfw.com/events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
         }
       ],
       "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "palace-theatre-texas-tenors-2026-12-17",
+      "title": "The Texas Tenors: Deep in the Heart of Christmas",
+      "artist": "The Texas Tenors",
+      "venueId": "palace-theatre",
+      "date": "2026-12-17",
+      "time": "15:00",
+      "endTime": "",
+      "genres": "Holiday concert",
+      "cover": "$48",
+      "summary": "",
+      "sourceStatus": "Palace Arts Center’s official event page",
+      "sources": [
+        {
+          "label": "Palace Arts Center event",
+          "url": "https://www.grapevinetexasusa.com/event/the-texas-tenors:-deep-in-the-heart-of-christmas/41909/"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "randjs-bar-and-grill-darron-williams-2026-12-17",
+      "title": "Darron Williams",
+      "artist": "Darron Williams",
+      "venueId": "randjs-bar-and-grill",
+      "date": "2026-12-17",
+      "time": "18:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "GRL current guide",
+      "sources": [
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
       "verifiedAt": "2026-12-14"
     },
     {
@@ -1676,6 +2018,70 @@
         }
       ],
       "sourceStatus": "Harvest Hall events",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "ajs-on-main-thursday-karaoke-dj-mike-wilson-2026-12-17",
+      "title": "Thursday Night Karaoke with DJ Mike Wilson",
+      "artist": "DJ Mike Wilson",
+      "venueId": "ajs-on-main",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "GRL current guide",
+      "sources": [
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "grapevine-elks-karaoke-scott-moore-2026-12-17",
+      "title": "Karaoke with Scott Moore",
+      "artist": "Scott Moore",
+      "venueId": "grapevine-elks",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "GRL current guide and Elks weekly listing",
+      "sources": [
+        {
+          "label": "Grapevine Elks weekly karaoke notice",
+          "url": "https://www.elks.org/lodges/NewsStory.cfm?LodgeNumber=2483&StoryID=146678"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "chill-live-music-on-the-patio-2026-12-17",
+      "title": "Live music on the patio",
+      "artist": "Live music",
+      "venueId": "chill",
+      "date": "2026-12-17",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "GRL current guide",
+      "sources": [
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
+        }
+      ],
       "verifiedAt": "2026-12-14"
     },
     {
@@ -1769,7 +2175,7 @@
       "id": "chill-dj-night-2026-12-17",
       "venueId": "chill",
       "date": "2026-12-17",
-      "title": "DJ Night",
+      "title": "DJ Junior in the Mix",
       "artist": "DJ Night",
       "time": "22:00",
       "endTime": "",
@@ -1784,6 +2190,10 @@
         {
           "label": "Chill’s event times",
           "url": "https://chilldfw.com/events"
+        },
+        {
+          "label": "GRL Dec. 14–17 live music guide",
+          "url": "https://www.instagram.com/p/Dg773s_NX4e/"
         }
       ],
       "sourceStatus": "Chill’s December calendar",
@@ -1858,6 +2268,30 @@
         }
       ],
       "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "rock-and-brews-chasing-angels-2026-12-18",
+      "title": "Chasing Angels",
+      "artist": "Chasing Angels",
+      "venueId": "rock-and-brews",
+      "date": "2026-12-18",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Rock & Brews’ official event page",
+      "sources": [
+        {
+          "label": "Rock & Brews event",
+          "url": "https://www.rockandbrews.com/events/live-music-chasing-angels-2f3c5b3e"
+        },
+        {
+          "label": "DFW Live & Local current calendar",
+          "url": "https://dfwlivemusic.com/live-music-grapevine-tx"
+        }
+      ],
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "chez-fabien-sylvester-jones-2026-12-18",

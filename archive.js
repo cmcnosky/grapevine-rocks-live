@@ -27,27 +27,62 @@
         : { month: "short", day: "numeric", year: "numeric" },
     ).format(new Date(iso + "T12:00:00"));
   const months = [...new Set(posts.map((p) => p[1].slice(0, 7)))];
+  const firstPostDate = posts.at(-1)?.[1],
+    latestPostDate = posts[0]?.[1];
   const curated = new Map(
     window.GRLSocial.episodes.map((e) => [
       e.url.split("/").filter(Boolean).at(-1),
       e,
     ]),
   );
-  const seriesTags = new Set([
+  const programTags = [
+    "Live music guide",
     "Gary’s Rock Run",
     "Melissa On Main",
     "The Real Bartenders of Grapevine",
-    "Live music guide",
     "Late Night Lauren",
+    "Carol of Lights",
+    "Parade of Lights",
+    "GrapeFest",
+    "Concert on the Lake",
+    "Open jam",
+    "Karaoke",
+  ];
+  const seriesTags = new Set(programTags);
+  const contributorTags = new Set([
+    "Gary",
+    "Melissa",
+    "Kelly Wheeler",
+    "Lauren",
   ]);
+  const archiveRange = (() => {
+    if (!firstPostDate || !latestPostDate) return "";
+    const first = new Date(firstPostDate + "T12:00:00"),
+      latest = new Date(latestPostDate + "T12:00:00"),
+      sameYear = first.getFullYear() === latest.getFullYear();
+    return (
+      new Intl.DateTimeFormat("en-US", {
+        month: "long",
+        ...(sameYear ? {} : { year: "numeric" }),
+      }).format(first) +
+      " through " +
+      new Intl.DateTimeFormat("en-US", {
+        month: "long",
+        year: "numeric",
+      }).format(latest)
+    );
+  })();
   const displayPlace = (place) =>
     place === "Christmas Capital Of Texas"
       ? "Christmas Capital of Texas"
       : place;
   function postTitle(feature, kind, place, tags) {
     if (feature) return feature.title;
-    const subjects = tags.filter((tag) => !seriesTags.has(tag)),
-      program = tags.find((tag) => seriesTags.has(tag)),
+    const subjects = tags.filter(
+        (tag) => !seriesTags.has(tag) && !contributorTags.has(tag),
+      ),
+      program = programTags.find((tag) => tags.includes(tag)),
+      contributor = tags.find((tag) => contributorTags.has(tag)),
       location = displayPlace(place),
       addLocation =
         location &&
@@ -65,6 +100,12 @@
       return lead + (addLocation ? " at " + location : "");
     }
     if (program) return program + (addLocation ? " at " + location : "");
+    if (contributor)
+      return (
+        "From " +
+        contributor +
+        (addLocation ? " at " + location : "")
+      );
     if (location)
       return kind === "Video"
         ? "Live at " + location
@@ -77,7 +118,9 @@
   const render = () =>
     '<section class="pagehead lav"><div class="wrap"><p class="kicker">From GRL on Instagram</p><h1 class="big-title">Instagram archive</h1><p class="sub">Browse ' +
     posts.length +
-    ' posts from Grapevine Rocks Live, from June through November 2026.</p></div></section><div class="wrap compact"><a class="trail" href="#tv">Back to GRL TV</a><form id="archive-filter" class="archive-controls"><label>Search archive<input type="search" name="q" placeholder="Try Tolbert’s, Ashmore or Gary"></label><label>Month<select name="month"><option value="">All months</option>' +
+    " posts from Grapevine Rocks Live, from " +
+    archiveRange +
+    '.</p></div></section><div class="wrap compact"><a class="trail" href="#tv">Back to GRL TV</a><form id="archive-filter" class="archive-controls"><label>Search archive<input type="search" name="q" placeholder="Try Tolbert’s, Ashmore or Melissa"></label><label>Month<select name="month"><option value="">All months</option>' +
     months
       .map(
         (m) =>

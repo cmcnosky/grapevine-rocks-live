@@ -1,10 +1,10 @@
 /* Main Street after dark */
 :root {
-  --paper:#fffaf7; --cream:#fff9f3; --ink:#151018;
+  --paper:#e5d2fa; --cream:#f1e3ff; --ink:#151018;
   --pink:#ff347e; --orange:#ff8b38; --lilac:#eadcfb; --purple:#56248c; --red:#af0646;
   --pick-night:#09080b; --pick-red:var(--pink); --pick-gold:#ff9853;
   --pick-line:#b79bb8; --pick-dust:#f7e5fd;
-  --grl-page-background:#fffaf7; --grl-guide-button-green:#ff873a;
+  --grl-page-background:var(--paper); --grl-guide-button-green:#ff873a;
   --grl-guide-button-orange:#ff873a; --grl-guide-button-ink:#151018;
 }
 body .mast {background:#000;color:white;border-bottom:2px solid var(--pink)}
@@ -65,7 +65,7 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border-
 .scene-line,.venue-break{justify-content:space-between;gap:.5rem 1rem;margin:0 0 1.2rem}
 .scene-line h2,.work-examples h2,.venue-break h2{font-size:clamp(2.25rem,4vw,4.2rem)}
 .transmission,.crew-page,.scene-partners,.work-examples,body .band.setlist{padding-block:clamp(1.8rem,4.1vw,4rem)}
-body .band.setlist{background:#fffaf7}
+body .band.setlist{background:var(--paper)}
 .transmission{color:white;background:#100c16;isolation:isolate;position:relative;--ink-on-dark:#fff}
 .transmission .scene-line>a,.transmission .show-tools a{color:#ffad70}
 .transmission section>h2{color:#ff5894;font-size:clamp(2.05rem,3.65vw,3.6rem);margin:1.6rem 0 .9rem}
@@ -73,7 +73,7 @@ body .band.setlist{background:#fffaf7}
 .channels,.scene-trio,.crew-grid,.dispatch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.65vw,1.7rem)}
 .channels.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .channels.duo{grid-template-columns:repeat(2,minmax(0,1fr))}
-.channel,.crew-grid article{background:white;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;border-bottom:5px solid var(--pink)}
+.channel,.crew-grid article{background:var(--cream);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;border-bottom:5px solid var(--pink)}
 .channel:nth-child(2n){border-color:var(--orange)}
 .channel:nth-child(3){border-color:#a76aff}
 .channel .screen,.portrait{position:relative;aspect-ratio:1.68;overflow:hidden;background:#170c21}
@@ -151,11 +151,17 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 .dispatch-grid img{width:4.2rem;height:5.3rem;object-fit:cover}
 .email-slot{margin-bottom:2.5rem}
 .email-slot:has(+.updates-grid){margin-top:2rem}
-#main .grl-page,#main .home-guide{--board-lime:#ff9652;--discovery-green:#ff8a44;--discovery-pale-green:#ffefe9;--discovery-cream:#fffcfb;--discovery-purple-dark:#251435;--discovery-ink:#160d1c;--board-ink:#1a1024;--board-serif:var(--display)}
+#main .grl-page,#main .home-guide{--board-lime:#ff9652;--discovery-green:#ff8a44;--discovery-pale-green:#ffd9c3;--discovery-cream:#f1e3ff;--discovery-purple-dark:#251435;--discovery-ink:#160d1c;--board-ink:#1a1024;--board-serif:var(--display)}
 #main .grl-day-heading{background:#221331;color:white;border-bottom:4px solid var(--pink)}
 #main .grl-day-heading h2{font-family:var(--display);line-height:1.06;letter-spacing:0;font-weight:900;color:white}
 #main .grl-day-heading .grl-day-count{color:#ffab6b}
-#main .grl-event-row,#main .grl-event-row:hover{background:#fff;color:#1b121e}
+#main .grl-event-row,#main .grl-event-row:hover{background:var(--cream);color:#1b121e}
+#main .grl-event-row:is(:hover,:focus-within){background:#ffdfed}
+.grl-catalog-note:not([hidden]){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;background:#ffceab;color:#261235;font-weight:650;padding:.55rem 4%}
+.grl-catalog-note button{background:#321748;color:white;font:inherit;border:0;border-radius:.4rem;padding:.5rem .9rem;cursor:pointer}
+.grl-shop main:has(.external-store)>[hidden]{display:none}
+.grl-shop main:has(.external-store)>.wrap{padding-block:2rem}
+.external-store{display:inline-block;margin-top:.75rem}
 #main .grl-event-row .grl-details-toggle{background:#35194e;color:#fff}
 #main .grl-event-row .grl-details-icon{background:#ff924e;color:#151018}
 #main .grl-event-row .grl-details-toggle:is(:hover,[aria-expanded=true]){background:#671a68}
@@ -218,3 +224,7 @@ body .footer .foot-name{padding:0;box-shadow:none;background:none;border:0}
 .local-spotlight span{font-weight:760;color:#ffcce0}
 .local-spotlight b{color:#ffb077;text-decoration:underline}
 @media(max-width:38rem){.local-spotlight{grid-template-columns:1fr}.local-spotlight img{max-height:16rem;object-position:50% 29%}}
+
+#show-submit-form.report-change :is(input[readonly],.composer-fields,label[for="show-venue"],label[for="show-artist"],label[for="show-end-time"]){display:none}
+.grl-report-change{font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.contact-composer .notice a{font-weight:800}

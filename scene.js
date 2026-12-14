@@ -7,7 +7,10 @@
     tolberts:"Tolbert’s", "ajs-on-main":"AJ’s on Main", willhoites:"Willhoite’s",
     "third-rail":"Third Rail", "hop-and-sting":"Hop and Sting Brewing Co.", "airport-cities-vfw":"Airport Cities VFW",
     "rock-and-brews":"Rock & Brews Grapevine", napolis:"Napoli’s Italian Kitchen & Market", "bohemian-bull":"Bohemian Bull",
-    "grapevine-elks":"Grapevine Elks Lodge", "hotel-vin-lobby":"Hotel Vin", "chez-fabien":"Chez Fabien"
+    "grapevine-elks":"Grapevine Elks Lodge", "hotel-vin-lobby":"Hotel Vin", "chez-fabien":"Chez Fabien",
+    "glass-cactus":"Glass Cactus", piaf:"PIAF Kitchen + Wine + Bar", chill:"Chill",
+    "grape-vine-springs":"Grape Vine Springs Winery", "palace-theatre":"Palace Theatre",
+    "randjs-bar-and-grill":"R&J’s Bar & Grill"
   };
   function compareVenues(a,b) {
     const rank = v => !v.partner ? 100 : order.includes(v.id) ? order.indexOf(v.id) : 50;
@@ -23,20 +26,18 @@
         return `<a href="#venue/${encodeURIComponent(v.id)}">${image ? `<img loading="lazy" alt="" src="${esc(image.src)}">` : ""}<strong>${esc(locations[v.id] || v.name)} <span aria-hidden="true">↗</span></strong></a>`;
       }).join("")}</div>${invite?'<a class="venue-invite" href="#inquiry/custom">Become a GRL Partner Venue →</a>':""}</section>`;
   }
-  const ig = code => "https://www.instagram.com/p/"+code+"/";
-  const tags = {
-    "Df9K4tntCbB":["Ashmore", "Gary & Melissa"],
-    "DfxKCfYNUvn":["Mission 5", "Melissa"],
-    "Dfe3TRmRSaD":["Darron Williams"],
-    "DfL5ELdtF7W":["Incognito"],
-    "Ddx96fltdrc":["Fable"],
-    "DfrCmZYtM9J":["Trinity River Ramblers","Gary"],
-    "Dffyvx8toDE":["Darron Williams","Melissa"],
-    "De7diGvtT4Q":["Brendon Preece","Melissa"],
-    "De6BpFxxIuU":["Willie Lain","Melissa"],
-    "DbNA6WHtFmB":["The Alternatives","Gary"],
-  };
-  const art = new Set([...Object.keys(tags).filter(code=>code!=="DbNA6WHtFmB"),"Df9QrXalj_6"]);
+  const ig = (code,type) => "https://www.instagram.com/"+(type==="Video"?"reel":"p")+"/"+code+"/";
+  const art = new Set([
+    "Df9K4tntCbB","DfxKCfYNUvn","Dfe3TRmRSaD","DfL5ELdtF7W",
+    "Ddx96fltdrc","DfrCmZYtM9J","Dffyvx8toDE","De7diGvtT4Q",
+    "De6BpFxxIuU","Df9QrXalj_6"
+  ]);
+  const nonPerformers = new Set([
+    "Gary","Melissa","Kelly Wheeler","Lauren","Gary’s Rock Run",
+    "Melissa On Main","Late Night Lauren","The Real Bartenders of Grapevine",
+    "Live music guide","Karaoke","Open jam","Carol of Lights",
+    "Parade of Lights","GrapeFest"
+  ]);
   const photoMap = new Map();
   for(const [name,photo] of Object.entries(window.GRLPhotos.artists)){
     const code = photo.source?.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([\w-]+)/)?.[1];
@@ -54,7 +55,22 @@
       items.set(idx,{url,label,detail,image:known?.image||image});
     }
     const matchArtist = n=> Boolean(artist && key(n)===key(artist));
-    const matchCrew = n=> Boolean(crew && String(n||"").split(/\s+|\/|&/).some(part=>key(part)===key(crew)));
+    const crewAliases = {
+      gary:["gary","garysrockrun"],
+      melissa:["melissa","melissaonmain"],
+      kelly:["kellywheeler"],
+      lauren:["lauren","latenightlauren"],
+      jaime:["jaime"],
+      chris:["chris"],
+    };
+    const wordKey = n=>String(n||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+    const matchCrew = n=> {
+      if(!crew)return false;
+      const crewKey=key(crew), valueKey=key(n), aliases=crewAliases[crewKey]||[crewKey];
+      if(aliases.includes(valueKey))return true;
+      const words=" "+wordKey(n)+" ", needle=crewKey==="kelly"?"kelly":wordKey(crew);
+      return Boolean(needle && words.includes(" "+needle+" "));
+    };
     for(const show of shows) {
       if(!show.coverageUrl || !(show.venueId===venue || matchArtist(show.artist) || matchCrew(show.coverageCredit)))continue;
       add(show.coverageUrl,show.coverageTitle||show.title,[show.date,show.coverageCredit].filter(Boolean).join(" · "));
@@ -63,12 +79,13 @@
     const directIds = new Set(items.keys());
     items.clear();
     for(const [code,date,type,place,people] of window.GRLPostIndex){
-      const [performer,by] = tags[code]||[];
       const photo = photoMap.get(code);
-      if(!((venue&&locations[venue]===place)||people.some(matchArtist)||matchArtist(performer)||matchArtist(photo?.name)||matchCrew(by)||matchCrew(photo?.credit)))continue;
-      const label = performer || photo?.name || people.join(" & ") || place;
-      const credit=by || photo?.credit?.split(" / ")[1];
-      if(!directIds.has(code) && !items.has(code))add(ig(code),label,[type,place!==label?place:"",credit,date].filter(Boolean).join(" · "),photo?.thumb || (art.has(code)?"assets/dispatch/"+code+".jpg":null));
+      if(!((venue&&key(locations[venue])===key(place))||people.some(matchArtist)||matchArtist(photo?.name)||people.some(matchCrew)||matchCrew(photo?.credit)))continue;
+      const exactArtist = people.find(matchArtist);
+      const performer = exactArtist || people.find(name=>!nonPerformers.has(name));
+      const contributor = people.find(matchCrew);
+      const label = performer || photo?.name || contributor || place;
+      if(!directIds.has(code) && !items.has(code))add(ig(code,type),label,[type,place!==label?place:"",contributor,date].filter(Boolean).join(" · "),photo?.thumb || (art.has(code)?"assets/dispatch/"+code+".jpg":null));
     }
     if(!items.size && !direct.length)return "";
     const priority = new Set(direct.map(item=>item.url));

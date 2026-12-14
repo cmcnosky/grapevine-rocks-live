@@ -1019,6 +1019,9 @@
           ? libraryAction("Restore show", "restore-show", show.id, label)
           : libraryAction("Mark cancelled", "cancel-show", show.id, label, true),
       );
+      actions.append(
+        libraryAction("Remove from guide", "remove-show", show.id, label, true),
+      );
     } else {
       actions.append(libraryAction("Remove draft", "remove-show", show.id, label, true));
     }
@@ -1291,11 +1294,28 @@
       content.append(makeElement("strong", "", record.title), makeElement("span", "", venueName(record.venueId)));
       if (record.status === "cancelled")
         content.append(makeElement("span", "owner-listing-label owner-listing-label--cancelled", "Cancelled"));
+      const actions = makeElement("div", "desk-agenda-actions");
       const edit = makeElement("button", "desk-link", "Edit");
       edit.type = "button";
       edit.dataset.deskEdit = record.id;
       edit.setAttribute("aria-label", "Edit " + record.title);
-      row.append(time, content, edit);
+      actions.append(edit);
+      if (publishedRecord("show", record.id)) {
+        const cancellation = makeElement(
+          "button",
+          "desk-link desk-cancellation-link",
+          record.status === "cancelled" ? "Restore" : "Cancel",
+        );
+        cancellation.type = "button";
+        if (record.status === "cancelled") cancellation.dataset.deskRestore = record.id;
+        else cancellation.dataset.deskCancel = record.id;
+        cancellation.setAttribute(
+          "aria-label",
+          (record.status === "cancelled" ? "Restore " : "Mark cancelled ") + record.title,
+        );
+        actions.append(cancellation);
+      }
+      row.append(time, content, actions);
       list.append(row);
     }
     if (!records.length) list.append(makeElement("li", "desk-no-shows", "No shows scheduled."));
@@ -1552,7 +1572,7 @@
       makeElement(
         "p",
         "field-help",
-        "Add the event page, venue post or other link that confirms this listing.",
+        "Every show needs at least one public link visitors can check. If the booking arrived by email, text or DM, use the venue’s public calendar or official profile link.",
       ),
     );
     const rows = makeElement("div", "source-rows");
@@ -2154,24 +2174,28 @@
 
   async function removeShow(id) {
     const show = shows().find((item) => item.id === id);
-    if (!show || publishedRecord("show", id)) return;
+    if (!show) return;
+    const published = Boolean(publishedRecord("show", id));
     const approved = await confirmAction({
-      title: "Remove show?",
-      message:
-        (show.title || "This show") +
-        " will be removed from the working copy. Publish to make the removal public.",
-      label: "Remove show",
+      title: published ? "Remove this show from the guide?" : "Remove draft?",
+      message: published
+        ? (show.title || "This show") +
+          " will be removed from the guide and archive after publishing. If the event was called off, use Mark cancelled instead so visitors can see the change."
+        : (show.title || "This show") +
+          " will be removed from the working copy. It has not been published.",
+      label: published ? "Remove from guide" : "Remove draft",
     });
     if (!approved) return;
     state.catalog[state.showKey] = shows().filter((item) => item.id !== id);
     renderCatalog();
-    setStatus("Show removed. Publish changes when ready.");
+    setStatus(published ? "Removal staged. Publish when ready." : "Draft removed.");
     elements.addShow.focus();
   }
 
   async function setShowCancellation(id, cancelled) {
     const show = shows().find((item) => item.id === id);
     if (!show || cancelled === (show.status === "cancelled")) return;
+    const returnToAgenda = Boolean(document.activeElement?.closest("#overview-panel"));
     const approved = await confirmAction({
       title: cancelled ? "Mark show cancelled?" : "Restore this show?",
       message: cancelled
@@ -2185,7 +2209,16 @@
     else delete show.status;
     renderCatalog();
     setStatus(cancelled ? "Cancellation staged. Publish when ready." : "Restoration staged. Publish when ready.");
-    [...elements.showsList.querySelectorAll("button[data-id]")].find(button => button.dataset.id === id)?.focus();
+    const agendaControl = returnToAgenda
+      ? [...desk("desk-agenda-list").querySelectorAll("button")].find(
+          button => button.dataset.deskCancel === id || button.dataset.deskRestore === id,
+        )
+      : null;
+    const libraryControl = [...elements.showsList.querySelectorAll("button[data-id]")].find(
+      button => button.dataset.id === id &&
+        ["cancel-show", "restore-show"].includes(button.dataset.action),
+    );
+    (agendaControl || libraryControl)?.focus();
   }
 
   async function removeVenue(id) {
@@ -3515,6 +3548,10 @@
     if (tab) selectTab(tab.dataset.deskTab, true);
     const edit = event.target.closest("[data-desk-edit]");
     if (edit) openEditor("show", edit.dataset.deskEdit);
+    const cancel = event.target.closest("[data-desk-cancel]");
+    if (cancel) setShowCancellation(cancel.dataset.deskCancel, true);
+    const restore = event.target.closest("[data-desk-restore]");
+    if (restore) setShowCancellation(restore.dataset.deskRestore, false);
   });
   desk("desk-agenda-date").addEventListener("change", renderDeskAgenda);
   desk("desk-add-show").addEventListener("click", () => elements.addShow.click());

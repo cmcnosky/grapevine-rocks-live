@@ -2,7 +2,7 @@
 .atlas {
   --map-pink: #ff4389;
   --map-orange: #ff954c;
-  --map-cream: #fffbf7;
+  --map-cream: #f1e3ff;
   --map-ink: #17101e;
   width: min(94%, 1450px);
   margin: 0 auto;
@@ -121,7 +121,7 @@
   border: 2px solid var(--map-ink);
   border-radius: 7px;
   overflow: hidden;
-  background: #fffcfa;
+  background: #f1e3ff;
 }
 .am-areas button,
 .atlas .am-jump {
@@ -219,7 +219,7 @@
   touch-action: manipulation;
 }
 .am-tag span {
-  background: #fffaf4;
+  background: #ffdcc6;
   font: 850 clamp(14px, 1.08vw, 17px)/1.15 var(--body);
   color: #160c26;
   display: flex;

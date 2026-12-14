@@ -5,9 +5,22 @@
   const storageKey = "grl-guide-email-subscription-v1";
   const sources = new Set(["home", "guide", "updates", "other"]);
   let sequence = 0;
+  let sessionRecord;
+  async function post(url, options) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(url, { ...options, signal: controller.signal });
+      const payload = await response.json();
+      return {response, payload};
+    } catch {
+      throw new Error("We couldn’t confirm the change. Check your connection and try again.");
+    } finally { clearTimeout(timer); }
+  }
 
   const escape = (value) => String(value).replace(/[&<>"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[character]);
   const saved = () => {
+    if (sessionRecord !== undefined) return sessionRecord;
     try {
       const record = JSON.parse(localStorage.getItem(storageKey) || "null");
       return record && /^[a-f0-9]{64}$/.test(record.token || "") && typeof record.email === "string" ? record : null;
@@ -42,7 +55,7 @@
           <h2 id="${id}-title">Get the Live Music Guide</h2>
           <p>Join the email list for the weekday and weekend editions.</p>
         </div>
-        <form class="grl-email-form" data-grl-email-signup data-source="${escape(source)}" novalidate>
+        ${record ? management : `<form class="grl-email-form" data-grl-email-signup data-source="${escape(source)}" novalidate>
           <div class="grl-email-fields">
             <label>Email address
               <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
@@ -55,8 +68,7 @@
           </div>
           <label class="grl-email-consent"><input type="checkbox" name="permission" required> Email me the GRL Live Music Guide and related GRL updates. I can withdraw at any time.</label>
           <p class="grl-email-status" role="status" aria-live="polite"></p>
-        </form>
-        ${management}
+        </form>`}
       </section>`;
   }
 
@@ -73,6 +85,7 @@
     remove.dataset.grlEmailWithdraw = "";
     remove.textContent = "Remove my email";
     panel.append(title, copy, remove);
+    panel.setAttribute("role", "status");
     formNode.replaceWith(panel);
   }
 
@@ -91,13 +104,15 @@
       status.dataset.error = "true";
       return;
     }
-    const id = formNode.dataset.requestId || requestId();
+    if (button.disabled) return;
+    const id = formNode.dataset.lastEmail === email ? formNode.dataset.requestId : requestId();
+    formNode.dataset.lastEmail = email;
     formNode.dataset.requestId = id;
     button.disabled = true;
     status.dataset.error = "false";
     status.textContent = "Saving your request…";
     try {
-      const response = await fetch(endpoint, {
+      const {response, payload} = await post(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         credentials: "omit",
@@ -112,8 +127,8 @@
           website: String(data.get("website") || ""),
         }),
       });
-      const payload = await response.json().catch(() => ({}));
       if (!response.ok || payload.status !== "requested" || !/^[a-f0-9]{64}$/.test(payload.token || "")) throw new Error(payload.error || "Reload the page to start a new subscription request.");
+      sessionRecord = {email, token: payload.token};
       try { localStorage.setItem(storageKey, JSON.stringify({ email, token: payload.token })); } catch (_error) { /* The request is still stored privately on the server. */ }
       successPanel(formNode, email);
     } catch (error) {
@@ -125,7 +140,7 @@
 
   async function withdraw(button) {
     const record = saved();
-    const host = button.closest(".grl-email, .grl-email-success");
+    const host = button.closest(".grl-email");
     if (!record) {
       button.disabled = true;
       button.textContent = "No saved subscription on this browser";
@@ -134,7 +149,7 @@
     button.disabled = true;
     button.textContent = "Removing…";
     try {
-      const response = await fetch(endpoint + "/withdraw", {
+      const {response, payload} = await post(endpoint + "/withdraw", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         credentials: "omit",
@@ -142,8 +157,8 @@
         referrerPolicy: "no-referrer",
         body: JSON.stringify(record),
       });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.error || "The address could not be removed.");
+      if (!response.ok || payload.status !== "withdrawn") throw new Error(payload.error || "The address could not be removed.");
+      sessionRecord = null;
       try { localStorage.removeItem(storageKey); } catch (_error) { /* No action needed. */ }
       const message = document.createElement("p");
       message.className = "grl-email-removed";
