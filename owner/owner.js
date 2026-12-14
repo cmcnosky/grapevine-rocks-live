@@ -1789,6 +1789,13 @@
         type: "url", full: true, maxLength: 2000, parent: artist.grid,
       });
 
+      const coverage = editorSection("show-coverage", "Photos and video",
+        "Add one public link to this performance. It also appears on the artist and venue pages. Enter a crew member’s first name to credit them on the crew page.", true);
+      sections.push({section:coverage.section, label:"Coverage"});
+      for (const [name,label] of [["coverageUrl","Instagram post, photo, or video URL"],["coverageTitle","Caption"],["coverageCredit","GRL contributor"]]) {
+        addField({name,label,value:record[name] || "",type:name==="coverageUrl"?"url":"text",maxLength:name==="coverageUrl"?2000:120,full:true,parent:coverage.grid});
+      }
+
       const verification = editorSection(
         "show-sources",
         "Sources and review",
@@ -2020,10 +2027,13 @@
         ])
           updated[field] = String(data.get(field) || "").trim();
         updated.sources = sourcesFromEditor();
-        for (const field of ["artistBio", "listenUrl"]) {
+        for (const field of ["artistBio", "listenUrl","coverageUrl","coverageTitle","coverageCredit"]) {
           const value = String(data.get(field) || "").trim();
           if (value) updated[field] = value;
           else delete updated[field];
+        }
+        if (updated.coverageUrl && (!/^https:\/\//i.test(updated.coverageUrl) || !isHttpUrl(updated.coverageUrl))) {
+          throw editorFailure("Use a public https:// link for coverage.", elements.editorFields.querySelector("#edit-coverageUrl"));
         }
         if (updated.listenUrl && !isHttpUrl(updated.listenUrl))
           throw editorFailure(
@@ -3417,6 +3427,10 @@
     },
   });
   window.GRLOwnerBridge = ownerBridge;
+  window.GRLInstallGuideExport?.({
+    anchor: desk("desk-add-venue"),
+    ...ownerBridge,
+  });
   window.GRLInstallOperations?.({
     root: desk("operations-root"),
     ...ownerBridge,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 4,
+  "revision": 6,
   "edition": {
     "startDate": "2026-12-08",
     "endDate": "2026-12-20",
@@ -18,7 +18,8 @@
         "Live music",
         "Food + bar",
         "Main Street"
-      ]
+      ],
+      "partner": true
     },
     {
       "id": "willhoites",
@@ -30,7 +31,8 @@
         "Live music",
         "Food + bar",
         "Late night"
-      ]
+      ],
+      "partner": true
     },
     {
       "id": "ajs-on-main",
@@ -42,7 +44,8 @@
         "Barbecue",
         "Main Street",
         "Local venue"
-      ]
+      ],
+      "partner": true
     },
     {
       "id": "third-rail",
@@ -180,7 +183,7 @@
       "id": "bohemian-bull",
       "name": "Bohemian Bull Grapevine",
       "address": "1112 West Northwest Highway, Grapevine, TX 76051",
-      "url": "https://www.bohemianbull.com/index.html?draft=grapevine",
+      "url": "https://www.bohemianbull.com/locations/grapevine-tx.html",
       "description": "A neighborhood restaurant and beer garden with live-music programming.",
       "features": [
         "Live music",
@@ -1151,6 +1154,26 @@
       "verifiedAt": "2026-12-08"
     },
     {
+      "id": "third-rail-gen-x-blossoms-2026-12-11",
+      "title": "Gen X Blossoms",
+      "artist": "Gen X Blossoms",
+      "venueId": "third-rail",
+      "date": "2026-12-11",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Alternative rock",
+      "cover": "Ticket options available",
+      "summary": "Live in the Holly Jolly Bar.",
+      "sourceStatus": "Harvest Hall’s official Eventbrite listing",
+      "sources": [
+        {
+          "label": "Harvest Hall’s official Eventbrite listing",
+          "url": "https://www.eventbrite.com/e/gen-x-blossoms-live-in-the-holly-jolly-bar-tickets-2003930434875"
+        }
+      ],
+      "verifiedAt": "2026-12-08"
+    },
+    {
       "id": "chez-fabien-ford-nelson-2026-12-11",
       "title": "Ford Nelson",
       "artist": "Ford Nelson",
@@ -1477,7 +1500,31 @@
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "verifiedAt": "2026-12-08"
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "chill-karaoke-2026-12-14",
+      "venueId": "chill",
+      "date": "2026-12-14",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Trivia starts at 8 PM. Karaoke follows at 10 PM.",
+      "sources": [
+        {
+          "label": "Chill’s December calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Chill’s event times",
+          "url": "https://chilldfw.com/events"
+        }
+      ],
+      "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "tolberts-jackie-don-loe-2026-12-15",
@@ -1497,7 +1544,51 @@
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "verifiedAt": "2026-12-08"
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "willhoites-tuesday-karaoke-2026-12-15",
+      "venueId": "willhoites",
+      "date": "2026-12-15",
+      "title": "Tuesday Karaoke",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Willhoite’s entertainment calendar",
+          "url": "https://www.willhoites.com/entertainment-calendar/"
+        }
+      ],
+      "sourceStatus": "Willhoite’s entertainment calendar",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "chill-karaoke-2026-12-15",
+      "venueId": "chill",
+      "date": "2026-12-15",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Bingo starts at 8 PM. Karaoke follows at 10 PM.",
+      "sources": [
+        {
+          "label": "Chill’s December calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Chill’s event times",
+          "url": "https://chilldfw.com/events"
+        }
+      ],
+      "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "willhoites-jimmy-cole-duo-steve-gentry-2026-12-16",
@@ -1518,6 +1609,74 @@
         }
       ],
       "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-big-city-outlaws-2026-12-16",
+      "title": "Big City Outlaws",
+      "artist": "Big City Outlaws",
+      "venueId": "tolberts",
+      "date": "2026-12-16",
+      "time": "20:00",
+      "genres": "Country and Top 40",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s live music calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s live music calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-14",
+      "endTime": "22:45"
+    },
+    {
+      "id": "chill-karaoke-2026-12-16",
+      "venueId": "chill",
+      "date": "2026-12-16",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s December calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Chill’s event times",
+          "url": "https://chilldfw.com/events"
+        }
+      ],
+      "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "third-rail-live-band-karaoke-sing-for-the-win-2026-12-17",
+      "venueId": "third-rail",
+      "date": "2026-12-17",
+      "title": "Live Band Karaoke: Sing for the Win!",
+      "artist": "Live Band Karaoke",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall events",
+          "url": "https://www.harvesthall.com/events"
+        },
+        {
+          "label": "Grapevine Convention & Visitors Bureau",
+          "url": "https://www.grapevinetexasusa.com/event/live-band-karaoke/42405/"
+        }
+      ],
+      "sourceStatus": "Harvest Hall events",
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "chez-fabien-marisela-2026-12-17",
@@ -1585,6 +1744,50 @@
         }
       ],
       "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-empiires-2026-12-17",
+      "title": "Empiires",
+      "artist": "Empiires",
+      "venueId": "tolberts",
+      "date": "2026-12-17",
+      "time": "20:00",
+      "genres": "Classic rock and hard rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s live music calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s live music calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-14",
+      "endTime": "22:45"
+    },
+    {
+      "id": "chill-dj-night-2026-12-17",
+      "venueId": "chill",
+      "date": "2026-12-17",
+      "title": "DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s December calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Chill’s event times",
+          "url": "https://chilldfw.com/events"
+        }
+      ],
+      "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "hop-and-sting-jacob-furr-2026-12-18",
@@ -1726,6 +1929,50 @@
         }
       ],
       "verifiedAt": "2026-12-08"
+    },
+    {
+      "id": "tolberts-the-songs-remain-2026-12-18",
+      "title": "The Songs Remain",
+      "artist": "The Songs Remain",
+      "venueId": "tolberts",
+      "date": "2026-12-18",
+      "time": "21:00",
+      "genres": "Led Zeppelin tribute",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s live music calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s live music calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-14",
+      "endTime": "23:59"
+    },
+    {
+      "id": "chill-dj-night-2026-12-18",
+      "venueId": "chill",
+      "date": "2026-12-18",
+      "title": "DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s December calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Chill’s event times",
+          "url": "https://chilldfw.com/events"
+        }
+      ],
+      "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
     },
     {
       "id": "bohemian-bull-the-gaberdine-saints-2026-12-19",
@@ -1917,7 +2164,7 @@
       "venueId": "tolberts",
       "date": "2026-12-19",
       "time": "21:00",
-      "endTime": "",
+      "endTime": "23:59",
       "genres": "Rock",
       "cover": "Not listed",
       "summary": "",
@@ -1930,9 +2177,13 @@
         {
           "label": "Ashmore’s public calendar feed",
           "url": "https://calendar.google.com/calendar/ical/cheesepat%40gmail.com/public/basic.ics"
+        },
+        {
+          "label": "Tolbert’s live music calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "verifiedAt": "2026-12-08",
+      "verifiedAt": "2026-12-14",
       "listenUrl": "https://www.instagram.com/grapevinerockslive/reel/Df9K4tntCbB/",
       "mediaLinks": [
         {
@@ -1976,6 +2227,30 @@
       ]
     },
     {
+      "id": "chill-dj-night-2026-12-19",
+      "venueId": "chill",
+      "date": "2026-12-19",
+      "title": "DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s December calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Chill’s event times",
+          "url": "https://chilldfw.com/events"
+        }
+      ],
+      "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
+    },
+    {
       "id": "hop-and-sting-hop-and-strings-bluegrass-jam-2026-12-20",
       "title": "Hop and Strings Bluegrass Jam",
       "artist": "Hop and Strings Bluegrass Jam",
@@ -2000,24 +2275,96 @@
       "verifiedAt": "2026-12-08"
     },
     {
-      "id": "third-rail-gen-x-blossoms-2026-12-11",
-      "title": "Gen X Blossoms",
-      "artist": "Gen X Blossoms",
-      "venueId": "third-rail",
-      "date": "2026-12-11",
-      "time": "19:00",
-      "endTime": "21:00",
-      "genres": "Alternative rock",
-      "cover": "Ticket options available",
-      "summary": "Live in the Holly Jolly Bar.",
-      "sourceStatus": "Harvest Hall’s official Eventbrite listing",
+      "id": "bohemian-bull-blues-at-the-bull-2026-12-20",
+      "venueId": "bohemian-bull",
+      "date": "2026-12-20",
+      "title": "Blues at the Bull",
+      "artist": "Blues at the Bull",
+      "time": "17:00",
+      "endTime": "20:00",
+      "genres": "Blues",
+      "cover": "Not listed",
+      "summary": "",
       "sources": [
         {
-          "label": "Harvest Hall’s official Eventbrite listing",
-          "url": "https://www.eventbrite.com/e/gen-x-blossoms-live-in-the-holly-jolly-bar-tickets-2003930434875"
+          "label": "Bohemian Bull Grapevine weekly events",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html"
         }
       ],
-      "verifiedAt": "2026-12-08"
+      "sourceStatus": "Bohemian Bull Grapevine weekly events",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "willhoites-guy-patrick-2026-12-20",
+      "venueId": "willhoites",
+      "date": "2026-12-20",
+      "title": "Guy Patrick",
+      "artist": "Guy Patrick",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Willhoite’s December lineup",
+          "url": "https://www.willhoites.com/wp-content/uploads/2026/12/Willhoites-Dec-2026-posts.jpg"
+        },
+        {
+          "label": "Willhoite’s event listing",
+          "url": "https://www.facebook.com/events/1737201827980067/"
+        },
+        {
+          "label": "Show time via BaseLocal",
+          "url": "https://baselocal.com/tx/grapevine-lake/events/guy-patrick-live-at-willhoites-2944701/"
+        }
+      ],
+      "sourceStatus": "Willhoite’s December lineup",
+      "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "tolberts-sleigher-2026-12-20",
+      "title": "Sleigher",
+      "artist": "Sleigher",
+      "venueId": "tolberts",
+      "date": "2026-12-20",
+      "time": "19:30",
+      "genres": "Christmas rock",
+      "cover": "Not listed",
+      "summary": "",
+      "sourceStatus": "Tolbert’s live music calendar",
+      "sources": [
+        {
+          "label": "Tolbert’s live music calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "verifiedAt": "2026-12-14",
+      "endTime": "22:30"
+    },
+    {
+      "id": "chill-karaoke-2026-12-20",
+      "venueId": "chill",
+      "date": "2026-12-20",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s December calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Chill’s event times",
+          "url": "https://chilldfw.com/events"
+        }
+      ],
+      "sourceStatus": "Chill’s December calendar",
+      "verifiedAt": "2026-12-14"
     }
   ]
 }

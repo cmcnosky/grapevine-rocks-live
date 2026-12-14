@@ -7,11 +7,11 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self' https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: blob:; connect-src 'self' https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="theme-color" content="#191719" />
     <title>Log in | Grapevine Rocks Live</title>
-    <link rel="icon" href="../assets/favicon.svg?v=lime-edge-1" type="image/svg+xml" />
+    <link rel="icon" href="../assets/grl-official.jpg" type="image/jpeg" />
     <link
       rel="preload"
       href="../assets/barlow-condensed-black.woff2"
@@ -34,9 +34,13 @@
     <link rel="stylesheet" href="../owner/monetize.css?v=2" />
     <script defer src="../owner/monetize.js?v=2"></script>
     <script defer src="../owner/operations.js?v=13-ops2"></script>
+    <script defer src="../owner/guide-email.js?v=14b"></script>
     <script defer src="../owner/reports.js?v=13-stats2"></script>
-    <script defer src="../owner/owner.js?v=13-ops2"></script>
+    <link rel="stylesheet" href="../owner/guide-export.css?v=14a">
+    <script defer src="../owner/guide-export.js?v=14a"></script>
+    <script defer src="../owner/owner.js?v=14a"></script>
     <link rel="stylesheet" href="../music-guide-cta.css?v=1">
+  <link rel="stylesheet" href="../owner/night.css?v=14a">
   </head>
   <body>
     <a class="skip-link" href="#owner-main">Skip to content</a>
@@ -49,7 +53,7 @@
             href="../#home"
             aria-label="GRL Grapevine Rocks Live home"
           >
-            <img class="login-mark" src="../assets/favicon.svg?v=lime-edge-1" width="44" height="48" alt="" />
+            <img class="login-mark" src="../assets/grl-official.jpg" width="44" height="48" alt="" />
             <span class="wordmark" aria-hidden="true"
               >GRAPEVINE<br />ROCKS LIVE</span
             >
@@ -111,7 +115,7 @@
       >
         <header class="desk-mast">
           <div class="desk-mast-inner">
-            <a class="desk-brand" href="../" target="_blank" rel="noopener"><b>GRL</b> <span>Grapevine<br>Rocks Live</span></a>
+            <a class="desk-brand" href="../" target="_blank" rel="noopener"><img src="../assets/grl-official.jpg" width="56" height="56" alt="GRL home"> <span>Grapevine<br>Rocks Live</span></a>
             <div class="desk-mast-links">
               <a class="grl-music-guide-button" href="../#guide" target="_blank" rel="noopener">View live guide</a>
               <button id="sign-out" type="button">Sign out</button>
@@ -198,7 +202,7 @@
               </div>
               <button class="desk-edition-action" type="button" data-desk-tab="edition">Edit guide edition</button>
             </div>
-            <div class="desk-art" aria-hidden="true"><img src="../assets/hero.webp" alt="" width="1350" height="900" decoding="async"></div>
+            <div class="desk-art" aria-hidden="true"><img src="../assets/photos/artists/the-alternatives.webp" alt="" width="1350" height="900" decoding="async"></div>
           </div>
           <div class="desk-columns">
             <aside class="desk-side" aria-label="Editing and publication">

@@ -30,6 +30,14 @@ window.GRLSocial = {
   ],
   episodes: [
     {
+      title: "Kelly’s Halloween dispatch",
+      series: "party-like-kelly",
+      platform: "Instagram",
+      url: "https://www.instagram.com/reel/DfFKxopN1Co/",
+      date: "Oct 29, 2026",
+      description: "Kelly Wheeler checks in with a Halloween message for Grapevine.",
+    },
+    {
       title: "Saturday Night with Melissa On Main",
       series: "melissa-on-main",
       platform: "TikTok",

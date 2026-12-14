@@ -1,0 +1,81 @@
+(() => {
+  "use strict";
+  const esc = s => String(s || "").replace(/[<>&"']/g, ch => ({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"})[ch]);
+  const key = name => String(name || "").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
+  const order = ["tolberts","ajs-on-main","willhoites"];
+  const locations = {
+    tolberts:"Tolbert’s", "ajs-on-main":"AJ’s on Main", willhoites:"Willhoite’s",
+    "third-rail":"Third Rail", "hop-and-sting":"Hop and Sting Brewing Co.", "airport-cities-vfw":"Airport Cities VFW",
+    "rock-and-brews":"Rock & Brews Grapevine", napolis:"Napoli’s Italian Kitchen & Market", "bohemian-bull":"Bohemian Bull",
+    "grapevine-elks":"Grapevine Elks Lodge", "hotel-vin-lobby":"Hotel Vin", "chez-fabien":"Chez Fabien"
+  };
+  function compareVenues(a,b) {
+    const rank = v => !v.partner ? 100 : order.includes(v.id) ? order.indexOf(v.id) : 50;
+    return rank(a)-rank(b) || a.name.localeCompare(b.name);
+  }
+  const partners = () => window.GRLGuide.getCatalog().venues.filter(v=>v.partner===true).sort(compareVenues);
+  function partnerStrip(invite=true) {
+    const list=partners();
+    if(!list.length) return "";
+    return `<section class="scene-partners wrap"><div class="scene-line"><h2>GRL Partner Venues</h2><a href="#venues">All venues →</a></div>
+      <div class="scene-trio">${list.map(v=>{
+        const image = window.GRLManagedPhoto?.("venues",v) || window.GRLPhotos.venues[v.id];
+        return `<a href="#venue/${encodeURIComponent(v.id)}">${image ? `<img loading="lazy" alt="" src="${esc(image.src)}">` : ""}<strong>${esc(locations[v.id] || v.name)} <span aria-hidden="true">↗</span></strong></a>`;
+      }).join("")}</div>${invite?'<a class="venue-invite" href="#inquiry/custom">Become a GRL Partner Venue →</a>':""}</section>`;
+  }
+  const ig = code => "https://www.instagram.com/p/"+code+"/";
+  const tags = {
+    "Df9K4tntCbB":["Ashmore", "Gary & Melissa"],
+    "DfxKCfYNUvn":["Mission 5", "Melissa"],
+    "Dfe3TRmRSaD":["Darron Williams"],
+    "DfL5ELdtF7W":["Incognito"],
+    "Ddx96fltdrc":["Fable"],
+    "DfrCmZYtM9J":["Trinity River Ramblers","Gary"],
+    "Dffyvx8toDE":["Darron Williams","Melissa"],
+    "De7diGvtT4Q":["Brendon Preece","Melissa"],
+    "De6BpFxxIuU":["Willie Lain","Melissa"],
+    "DbNA6WHtFmB":["The Alternatives","Gary"],
+  };
+  const art = new Set([...Object.keys(tags).filter(code=>code!=="DbNA6WHtFmB"),"Df9QrXalj_6"]);
+  const photoMap = new Map();
+  for(const [name,photo] of Object.entries(window.GRLPhotos.artists)){
+    const code = photo.source?.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([\w-]+)/)?.[1];
+    if(code) photoMap.set(code,{...photo,name});
+  }
+  function rail({venue,artist,crew,shows=[],title="From the GRL archive"}) {
+    const items=new Map();
+    function add(url,label,detail,image) {
+      let parsed;
+      try {parsed=new URL(url)} catch {return}
+      if(parsed.protocol!=="https:" || parsed.username || parsed.password || !label)return;
+      const id = parsed.hostname.endsWith("instagram.com") ? parsed.pathname.match(/\/(?:p|reel)\/([\w-]+)/)?.[1] : null;
+      const idx=id||url;
+      const known=items.get(idx);
+      items.set(idx,{url,label,detail,image:known?.image||image});
+    }
+    const matchArtist = n=> Boolean(artist && key(n)===key(artist));
+    const matchCrew = n=> Boolean(crew && String(n||"").split(/\s+|\/|&/).some(part=>key(part)===key(crew)));
+    for(const show of shows) {
+      if(!show.coverageUrl || !(show.venueId===venue || matchArtist(show.artist) || matchCrew(show.coverageCredit)))continue;
+      add(show.coverageUrl,show.coverageTitle||show.title,[show.date,show.coverageCredit].filter(Boolean).join(" · "));
+    }
+    const direct = [...items.values()];
+    const directIds = new Set(items.keys());
+    items.clear();
+    for(const [code,date,type,place,people] of window.GRLPostIndex){
+      const [performer,by] = tags[code]||[];
+      const photo = photoMap.get(code);
+      if(!((venue&&locations[venue]===place)||people.some(matchArtist)||matchArtist(performer)||matchArtist(photo?.name)||matchCrew(by)||matchCrew(photo?.credit)))continue;
+      const label = performer || photo?.name || people.join(" & ") || place;
+      const credit=by || photo?.credit?.split(" / ")[1];
+      if(!directIds.has(code) && !items.has(code))add(ig(code),label,[type,place!==label?place:"",credit,date].filter(Boolean).join(" · "),photo?.thumb || (art.has(code)?"assets/dispatch/"+code+".jpg":null));
+    }
+    if(!items.size && !direct.length)return "";
+    const priority = new Set(direct.map(item=>item.url));
+    const archive=[...items.values()].filter(item=>!priority.has(item.url)).sort((a,b)=>Number(!!b.image)-Number(!!a.image));
+    const chosen=[...direct,...archive].slice(0,6);
+    return `<section class="dispatch"><div class="scene-line"><h2>${esc(title)}</h2><a href="#archive">Post archive →</a></div>
+      <div class="dispatch-grid">${chosen.map(({url,label,detail,image})=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${image?`<img loading="lazy" src="${esc(image)}" alt="">`:""}<span><b>${esc(label)} ↗</b><small>${esc(detail)}</small></span></a>`).join("")}</div></section>`;
+  }
+  window.GRLScene={rail,partnerStrip,compareVenues};
+})();

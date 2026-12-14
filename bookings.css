@@ -31,3 +31,5 @@ button:disabled{opacity:.65;cursor:wait}
 #booking-result.booking-error{color:#ffc3b1}
 :focus-visible{outline:.16rem solid var(--amber);outline-offset:.15rem}
 @media(max-width:560px){.booking-fields{grid-template-columns:1fr}.booking-panel{padding:1rem}.booking-header > a{min-height:44px;align-content:center}}
+
+:root:root{--grl-guide-button-green:#ff8b38}.booking-header .booking-brand{border:0;box-shadow:none;padding:0}

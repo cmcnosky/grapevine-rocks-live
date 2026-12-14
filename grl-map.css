@@ -1,0 +1,281 @@
+/* GRL venue map treatment.
+   Future art hook: set --grl-map-art to url("assets/grl-map-art.webp") on
+   .grl-map-plot. The image is stretched to the square plot coordinate space so
+   its removable placement-guide anchors continue to line up with the HTML pins. */
+.grl-map-page {
+  --grl-map-ink: #171216;
+  --grl-map-paper: #fff8eb;
+  --grl-map-paper-warm: #f6eadc;
+  --grl-map-purple: #542c75;
+  --grl-map-purple-dark: #321c42;
+  --grl-map-pink: #ff3f91;
+  --grl-map-orange: #ff8a34;
+  --grl-map-active: #ffba75;
+}
+
+.grl-map-page .grl-map-search {
+  background:
+    radial-gradient(circle at 8px 8px, rgb(255 255 255 / 16%) 0 1.5px, transparent 1.7px) 0 0 / 11px 11px,
+    var(--grl-map-purple-dark);
+  border: 3px solid var(--grl-map-ink);
+  border-radius: 0;
+  box-shadow: 7px 7px 0 var(--grl-map-pink);
+  color: #fff;
+  margin-bottom: 1.35rem;
+}
+
+.grl-map-page .grl-map-search input {
+  background: var(--grl-map-paper);
+  border: 2px solid var(--grl-map-ink);
+  border-radius: 0;
+  color: var(--grl-map-ink);
+}
+
+.grl-map-layout {
+  gap: clamp(1rem, 2.2vw, 1.8rem);
+}
+
+.grl-map-plot {
+  --grl-map-art: none;
+  aspect-ratio: 1;
+  background-color: var(--grl-map-paper-warm);
+  background-image:
+    var(--grl-map-art),
+    radial-gradient(circle at 1px 1px, rgb(255 63 145 / 22%) 0 1.6px, transparent 1.8px),
+    linear-gradient(rgb(23 18 22 / 9%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23 18 22 / 9%) 1px, transparent 1px),
+    linear-gradient(145deg, #fff8eb 0 47%, #f4e6d9 47% 100%);
+  background-position: center, 0 0, 0 0, 0 0, center;
+  background-repeat: no-repeat, repeat, repeat, repeat, no-repeat;
+  background-size: 100% 100%, 15px 15px, 9.5% 9.5%, 9.5% 9.5%, cover;
+  border: 5px solid var(--grl-map-ink);
+  border-radius: 0;
+  box-shadow:
+    9px 9px 0 var(--grl-map-purple),
+    14px 14px 0 var(--grl-map-orange);
+  isolation: isolate;
+  min-height: 0;
+}
+
+.grl-map-plot::before,
+.grl-map-plot::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.grl-map-plot::before {
+  background:
+    linear-gradient(130deg, transparent 0 45%, rgb(255 138 52 / 88%) 45% 52%, transparent 52% 100%),
+    radial-gradient(circle, rgb(84 44 117 / 17%) 0 2px, transparent 2.3px) 0 0 / 13px 13px;
+  clip-path: polygon(0 0, 58% 0, 33% 100%, 0 100%);
+  inset: 0;
+  opacity: 0.7;
+}
+
+.grl-map-plot::after {
+  background: var(--grl-map-pink);
+  clip-path: polygon(0 0, 100% 20%, 76% 100%, 12% 77%);
+  height: 16%;
+  opacity: 0.22;
+  right: -3%;
+  top: 8%;
+  transform: rotate(8deg);
+  width: 31%;
+}
+
+.grl-map-north {
+  background: var(--grl-map-ink);
+  border: 3px solid var(--grl-map-paper);
+  box-shadow: 3px 3px 0 var(--grl-map-pink);
+  color: #fff;
+  letter-spacing: 0.08em;
+  padding: 0.55rem 0.62rem;
+  z-index: 4;
+}
+
+.grl-map-key {
+  background: rgb(255 248 235 / 95%);
+  border: 3px solid var(--grl-map-ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--grl-map-orange);
+  color: var(--grl-map-ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+  padding: 0.6rem 0.7rem;
+  z-index: 4;
+}
+
+.grl-map-marker {
+  filter: drop-shadow(3px 4px 0 rgb(23 18 22 / 22%));
+  z-index: 5;
+}
+
+.grl-map-marker > span {
+  background: var(--grl-map-orange);
+  border: 4px solid var(--grl-map-ink);
+  box-shadow: inset 0 0 0 2px var(--grl-map-paper);
+  color: var(--grl-map-ink);
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+
+.grl-map-marker:nth-of-type(3n + 1) > span {
+  background: var(--grl-map-pink);
+}
+
+.grl-map-marker:nth-of-type(3n + 2) > span {
+  background: var(--grl-map-orange);
+}
+
+.grl-map-marker:nth-of-type(3n) > span {
+  background: var(--grl-map-purple);
+  color: #fff;
+}
+
+.grl-map-marker:hover > span,
+.grl-map-marker:focus-visible > span,
+.grl-map-marker.is-active > span {
+  background: var(--grl-map-active);
+  color: var(--grl-map-ink);
+  transform: scale(1.1) rotate(-3deg);
+}
+
+.grl-map-marker strong {
+  background: var(--grl-map-ink);
+  border: 3px solid var(--grl-map-paper);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--grl-map-pink);
+  color: #fff;
+  font-weight: 850;
+}
+
+.grl-map-selection {
+  background:
+    radial-gradient(circle at 3px 3px, rgb(255 255 255 / 10%) 0 1px, transparent 1.3px) 0 0 / 9px 9px,
+    var(--grl-map-ink);
+  border: 5px solid var(--grl-map-ink);
+  border-radius: 0;
+  box-shadow:
+    8px 8px 0 var(--grl-map-pink),
+    13px 13px 0 var(--grl-map-purple);
+  color: #fff;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.grl-map-selection .grl-eyebrow {
+  color: var(--grl-map-orange);
+}
+
+.grl-map-selection h2 {
+  color: #fff;
+  text-wrap: balance;
+}
+
+.grl-map-selection .grl-card-actions a {
+  background: var(--grl-map-paper);
+  border: 3px solid var(--grl-map-active);
+  border-radius: 0;
+  color: var(--grl-map-ink) !important;
+  min-height: 44px;
+}
+
+.grl-map-selection .grl-card-actions a:hover,
+.grl-map-selection .grl-card-actions a:focus-visible {
+  background: var(--grl-map-orange);
+}
+
+.grl-map-next {
+  border-color: rgb(255 255 255 / 35%);
+}
+
+.grl-map-next strong {
+  color: var(--grl-map-active);
+}
+
+.grl-map-list {
+  gap: 0.75rem;
+}
+
+.grl-map-list button {
+  background: var(--grl-map-paper);
+  border: 3px solid var(--grl-map-ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--grl-map-purple);
+  min-height: 5rem;
+  transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+}
+
+.grl-map-list button:nth-child(3n + 1) {
+  border-top-color: var(--grl-map-pink);
+}
+
+.grl-map-list button:nth-child(3n + 2) {
+  border-top-color: var(--grl-map-orange);
+}
+
+.grl-map-list button:nth-child(3n) {
+  border-top-color: var(--grl-map-purple);
+}
+
+.grl-map-list button:hover,
+.grl-map-list button:focus-visible,
+.grl-map-list button.is-active {
+  background: var(--grl-map-paper);
+  box-shadow: 7px 7px 0 var(--grl-map-active);
+  transform: translate(-2px, -2px);
+}
+
+.grl-map-list button > span {
+  background: var(--grl-map-orange);
+  border: 2px solid var(--grl-map-ink);
+  color: var(--grl-map-ink);
+}
+
+.grl-map-list button.is-active > span {
+  background: var(--grl-map-active);
+}
+
+.grl-map-list strong {
+  color: var(--grl-map-ink);
+  font-weight: 900;
+}
+
+.grl-map-list small,
+.grl-map-list em {
+  color: #4f4149;
+}
+
+@media (max-width: 62rem) {
+  .grl-map-selection {
+    box-shadow: 7px 7px 0 var(--grl-map-pink);
+  }
+}
+
+@media (max-width: 42rem) {
+  .grl-map-page .grl-map-search {
+    box-shadow: 5px 5px 0 var(--grl-map-pink);
+  }
+
+  .grl-map-plot {
+    box-shadow: 6px 6px 0 var(--grl-map-purple), 10px 10px 0 var(--grl-map-orange);
+    min-height: 0;
+  }
+
+  .grl-map-key {
+    font-size: 0.75rem;
+    left: 0.55rem;
+    right: 0.55rem;
+  }
+
+  .grl-map-list button {
+    min-height: 4.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grl-map-marker > span,
+  .grl-map-list button {
+    transition: none;
+  }
+}

@@ -1651,8 +1651,10 @@
       mode !== "upcoming" ? '<a class="grl-music-guide-button" href="#guide">Full music guide</a>' : '',
       '<a href="#shows-archive">Past shows</a><a href="#artists">Artist directory</a><a href="#map">Venue map</a><a href="#saved">Saved music</a>', weekendSource, '</div></header>',
       discoveryNav(mode), nowStatusPanel(),
+      '<details class="guide-sources"><summary>Where do listings come from?</summary><p>GRL checks venue calendars, artist announcements, and tips from bands and venues. Open a listing’s details for its sources and last check. Times are local to Grapevine.</p><a href="#submit">Send a show or correction →</a></details>',
       mode === "upcoming" ? featuredPlacements(events) : '',
       guideFilters(events, mode),
+      window.GRLEmail.form("guide"),
       '<section class="grl-calendar-panel" aria-labelledby="calendar-title"><div>',
       '<p class="grl-eyebrow">Take the guide with you</p><h2 id="calendar-title">Add this guide to your calendar.</h2>',
       '<p>Download this edition, or subscribe to the calendar URL in a compatible calendar app.</p></div>',
@@ -1862,7 +1864,7 @@
     return catalog.venues.filter(venue => {
       const searchable = searchableText([venue.name, venue.address, ...venue.features, venue.description].join(" "));
       return words.every(word => searchable.includes(word));
-    }).sort((a, b) => Number(b.partner === true) - Number(a.partner === true) || a.name.localeCompare(b.name));
+    }).sort(window.GRLScene.compareVenues);
   }
 
   function bindVenues() {
@@ -1874,7 +1876,12 @@
       document.querySelector("#venue-search-count").textContent =
         venues.length + (venues.length === 1 ? " venue" : " venues");
       document.querySelector("#venue-search-results").innerHTML = venues.length
-        ? venues.map(venueCard).join("")
+        ? venues.map((venue,i) => {
+          const boundary = !venueQuery.trim() && i && !venue.partner && venues[i-1].partner;
+          const heading = boundary ? '<div class="venue-break"><h2>More venues</h2><a href="#inquiry/custom">Become a GRL Partner Venue →</a></div>' :
+            (!i && venue.partner && !venueQuery.trim() ? '<div class="venue-break"><h2>GRL Partner Venues</h2></div>' : '');
+          return heading + venueCard(venue);
+        }).join("")
         : emptyState("No matching venues", "Try another venue name, street or feature.", 2);
     };
     input.addEventListener("input", draw);
@@ -2253,7 +2260,9 @@
             "No upcoming shows are listed here",
             "Use the official-site link for the venue’s latest schedule.",
           ),
-      "</div></section></section>",
+      "</div></section>",
+      window.GRLScene.rail({venue:venue.id,shows:publicEvents()}),
+      "</section>",
     ].join("");
   }
 
@@ -2295,6 +2304,7 @@
       '</section>',
       past.length ? '<section class="grl-section grl-band-listings" aria-labelledby="grl-band-past"><header class="grl-section-heading"><h2 id="grl-band-past">Past shows</h2></header>' +
         '<div class="grl-event-list">' + past.map(event => eventRow(event, { omitProfile: true })).join("") + '</div></section>' : '',
+      window.GRLScene.rail({artist:profile.artist,shows:all}),
       '<a class="grl-band-update" href="', escapeHTML(artistRoute(profile.artist, "submit-band")), '">Update this band profile</a>',
       '</section>',
     ].join("");
@@ -2320,7 +2330,7 @@
     const status = cancelled(event)
       ? '<span class="grl-cancelled-label">Cancelled</span>'
       : hasEnded(event, chicagoTimeKey()) ? '<span class="grl-archive-label">Past</span>' : "";
-    const mediaLinks = (Array.isArray(event.mediaLinks) ? event.mediaLinks : [])
+    const mediaLinks = (Array.isArray(event.mediaLinks) ? event.mediaLinks : []).concat(event.coverageUrl ? [{url:event.coverageUrl,label:event.coverageTitle||"See GRL coverage"}] : [])
       .map(link => ({ label: optionalString(link?.label), url: artistWebURL(link?.url) }))
       .filter(link => link.label && link.url);
     const listenUrl = artistWebURL(event.listenUrl || event.artistListenUrl || profile?.listenUrl);

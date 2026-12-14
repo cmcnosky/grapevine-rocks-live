@@ -18,6 +18,7 @@
       "https://business.grapevinechamber.org/list/member/grapevine-rocks-live-15383",
   });
   const series = [
+    { id: "party-like-kelly", name: "Party Like Kelly", art: null, label: "GRL Originals" },
     {
       id: "garys-rock-run",
       name: "Gary’s Rock Run",
@@ -29,7 +30,7 @@
     },
     {
       id: "melissa-on-main",
-      name: "Melissa On Main",
+      name: "Melissa on Main",
       // GRL's own Dec. 12 Melissa On Main announcement, TikTok 7718538617685052685, 00:04.00.
       art: "series/melissa-on-main-v2",
       grade: "grl-melissa",
@@ -61,7 +62,7 @@
     },
     {
       id: "band-of-the-month",
-      name: "Band of the Month",
+      name: "Grapevine Rocks Live: Band of the Month",
       art: null,
       label: "Music feature",
     },
@@ -143,60 +144,14 @@
         '.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>'
       : img;
   };
-  const card = (s) =>
-    '<a class="series-card" href="#series/' +
-    s.id +
-    '">' + (s.grade ? '<span class="series-portrait">' + seriesImage(s, true) + '</span>' : seriesImage(s, true)) +
-    '<div class="card-body"><span class="tag">' +
-    s.label +
-    "</span><h3>" +
-    s.name +
-    "</h3></div></a>";
   const profileLinks = () =>
     window.GRLProfileIcons
       ? '<span class="grl-social-icons">' + window.GRLProfileIcons(social.profiles) + "</span>"
       : social.profiles.map((p) => external(p.label, p.url)).join(" · ");
-  const visibleSeries = () =>
-    series.filter(
-      (item) =>
-        item.id === "live-music-guide" ||
-        social.episodes.some((episode) => episode.series === item.id),
-    );
   const displayDate = (value, options) =>
     new Intl.DateTimeFormat("en-US", options).format(
       new Date(value + "T12:00:00"),
     );
-  function editionLabel() {
-    const schedule = window.GRLGuide.homeSchedule();
-    const dates = [...schedule.tonight, ...schedule.next].map(show => show.date).sort();
-    if (!dates.length) return "Grapevine, Texas";
-    const first = dates[0],
-      last = dates.at(-1),
-      firstYear = first.slice(0, 4),
-      lastYear = last.slice(0, 4),
-      firstMonth = first.slice(0, 7),
-      lastMonth = last.slice(0, 7);
-    if (first === last)
-      return (
-        "Show dates · " +
-        displayDate(first, { month: "short", day: "numeric", year: "numeric" })
-      );
-    if (firstYear === lastYear && firstMonth === lastMonth)
-      return (
-        "Show dates · " +
-        displayDate(first, { month: "short", day: "numeric" }) +
-        "–" +
-        displayDate(last, { day: "numeric" }) +
-        ", " +
-        lastYear
-      );
-    return (
-      "Show dates · " +
-      displayDate(first, { month: "short", day: "numeric", year: "numeric" }) +
-      "–" +
-      displayDate(last, { month: "short", day: "numeric", year: "numeric" })
-    );
-  }
   function reader(e) {
     if (
       e.platform !== "Instagram" ||
@@ -259,93 +214,92 @@
       window.GRLGuide.playingNow().map(show => show.id),
     ]);
   }
+  const lineup = {
+    "party-like-kelly":"Kelly takes the mic to Main Street for street interviews, special events, and the occasional public service announcement.",
+    "real-bartenders":"Meet the people behind the bar, one shift at a time.",
+    "band-of-the-month":"Who should we put in the spotlight next? Send us a band profile and a song to start with.",
+    "late-night-lauren":"Lauren Jackson checks in from the dance floor and the last stops of the night.",
+    "garys-rock-run":"Follow Gary from stage to stage with his camera.",
+    "melissa-on-main":"Catch the bands, the crowd, and the Main Street moments Melissa brings home."
+  };
+  const shot=(code,alt="",eager=false)=>`<img src="assets/dispatch/${code}.jpg" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
+  const channel=(id)=>{
+    const s=series.find(show=>show.id===id);
+    let art=s.art?seriesImage(s,true):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
+    return `<a class="channel ${id}" href="#series/${id}"><div class="screen">${art}</div><div class="channel-info"><h3>${s.name}</h3><p>${lineup[id]}</p><b>${id==="band-of-the-month"?"Suggest a band":"See coverage"} <span aria-hidden="true">→</span></b></div></a>`;
+  };
   function home() {
-    const schedule = window.GRLGuide.homeSchedule();
-    homeClockKey = homeClockSignature(schedule);
-    return (
-      '<div class="home-opening">' + window.GRLGuide.tonightView(schedule) +
-      '<section class="hero pick-hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow edition">' +
-      esc(editionLabel()) +
-      '</p><h1>Live Music<br> <span>in Grapevine</span></h1><p class="home-opening-intro">Shows, venues, and local bands in Grapevine, Texas.</p><div class="hero-actions">' +
-      '<a class="btn grl-music-guide-button" href="#guide">Music Guide</a>' +
-      '<a class="text-link" href="#tv"><span class="home-action-long">Explore GRL TV</span><span class="home-action-short">GRL TV</span></a><a class="text-link hero-merch-link" href="shop/"><span class="home-action-long">Explore GRL Merch</span><span class="home-action-short">Merch</span></a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero-grapevine-green-rays-v22.webp" fetchpriority="high" width="1398" height="864" alt="Singer gripping a stand microphone and guitarist performing before green sun rays and Grapevine’s B&amp;D Mills silos"></figure></div></section></div>' +
-      '<div class="music-strip"><ul class="wrap" aria-label="Music covered"><li>Rock</li><li>Country</li><li>Blues</li><li>Americana</li><li>Pop</li></ul></div>' +
-      '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Next shows</h2></div><a class="grl-music-guide-button" href="#guide">Music Guide</a></div><div class="home-guide">' +
-      window.GRLGuide.homeRows(schedule) +
-      '</div><p class="home-original"><a href="#venues">Venue schedules</a> · <a href="#shows-archive">Past shows</a> · <a href="#events">Community events</a> · <a href="photos/">GRL in photos</a></p></div></section>' +
-      '<section class="home-merch" aria-labelledby="home-merch-title"><div class="wrap home-merch-in"><div class="home-merch-copy"><p class="kicker">Grapevine Rocks Live</p><h2 class="display" id="home-merch-title">Merch</h2><a class="btn ink" href="shop/">Shop GRL merch <span aria-hidden="true">→</span></a></div><figure class="home-merch-art" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px"><img src="assets/stage-product/after-dark-womens--black.webp" width="864" height="700" loading="lazy" decoding="async" alt="Black Grapevine Rocks Live shirt with a guitar-pick graphic"><img src="assets/stage-product/after-dark-mens--new-navy.webp" width="864" height="700" loading="lazy" decoding="async" alt="Navy Grapevine Rocks Live shirt with an electric guitar graphic"></figure></div></section>' +
-      '<section class="band tv-band"><div class="wrap"><div class="top-line"><div><p class="kicker">Original programming</p><h2 class="display">GRL TV</h2></div><a class="text-link" href="#tv">Browse all series</a></div><div class="card-grid">' +
-      visibleSeries().slice(0, 3).map(card).join("") +
-      "</div></div></section>" +
-      '<section class="band newsletter-call updates-call"><div class="wrap"><div><p class="eyebrow">Calendar</p><h2 class="display">Follow GRL</h2><p>Subscribe to the public calendar or follow GRL for new guides, performances and local stories.</p></div>' +
-      button("Follow the guide", "#updates", "ink") +
-      "</div></section>"
-    );
+    const schedule=window.GRLGuide.homeSchedule();
+    homeClockKey=homeClockSignature(schedule);
+    return `<div class="home-opening night-opening">
+      ${window.GRLGuide.tonightView(schedule)}
+      <section class="handbill" aria-labelledby="cover-title">
+        <div class="wrap handbill-inner">
+          <div class="handbill-copy">
+            <h1 id="cover-title"><span>Grapevine</span><span>Rocks Live<span class="cover-star" aria-hidden="true">★</span></span></h1>
+            <p>Your ultimate guide for live music in Grapevine, Texas</p>
+            <div class="handbill-links"><a href="#guide">Live Music Guide →</a><a href="#tv">Watch GRL TV</a></div>
+          </div>
+          <div class="spread">
+            <a href="https://www.instagram.com/reel/DbNA6WHtFmB/" target="_blank" rel="noreferrer"><img src="assets/photos/artists/the-alternatives.webp" fetchpriority="high" alt="The Alternatives onstage at Tolbert’s, photographed by Gary for GRL"><span>The Alternatives • Tolbert’s ↗</span></a>
+            <a href="https://www.instagram.com/reel/Ddx96fltdrc/" target="_blank" rel="noreferrer">${shot("Ddx96fltdrc","The crowd dancing during Fable’s set at Willhoite’s",true)}<span>Willhoite’s ↗</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="band setlist"><div class="wrap"><div class="scene-line"><h2>Next shows</h2><a href="#guide">Full guide →</a></div><div class="home-guide">${window.GRLGuide.homeRows(schedule)}</div>
+      <nav class="show-tools" aria-label="Explore the schedule"><a href="#venues">Venue schedules</a><a href="#map">Venue map</a><a href="#shows-archive">Past shows</a><a href="#submit">Submit a show</a></nav></div>
+    </section>
+    <div class="wrap email-slot">${window.GRLEmail.form("home")}</div>
+    <section class="transmission"><div class="wrap"><div class="scene-line"><h2>GRL TV</h2><a href="#tv">All shows →</a></div>
+      <div class="channels">${["real-bartenders","garys-rock-run","melissa-on-main"].map(channel).join("")}</div>
+      <div class="show-tools"><a href="#crew">Meet the GRL Crew</a><a href="photos/">GRL in photos</a><a href="#archive">Post archive</a></div></div></section>
+    ${window.GRLScene.partnerStrip()}
+    <section class="night-out"><div class="wrap"><a href="#local">Around town ↗</a><a href="shop/">GRL merch ↗</a><a href="#partners">Work with GRL ↗</a></div></section>`;
   }
-  function television() {
-    const feature =
-      social.episodes.find((e) => e.series === "real-bartenders") ||
-      social.episodes[0];
-    const programs = visibleSeries();
-    let featured = "";
-    if (feature) {
-      const program = series.find((s) => s.id === feature.series);
-      featured =
-        '<section class="tv-feature"><img src="assets/' +
-        (program?.art || "rock-run") +
-        '.webp" alt=""><div><p class="eyebrow">From the GRL archive · ' +
-        esc(feature.date) +
-        "</p><h2>" +
-        esc(feature.title) +
-        "</h2><p>" +
-        esc(feature.description) +
-        "</p>" +
-        external("Open original on " + feature.platform, feature.url) +
-        "</div></section>";
-    }
-    return (
-      header(
-        "Original programming",
-        "GRL TV",
-        "Find the music guides, familiar faces and recurring series in the Grapevine Rocks Live lineup.",
-        "lav",
-      ) +
-      '<div class="wrap compact">' +
-      featured +
-      '<p class="archive-invite"><a class="btn ink" href="#archive">Search the Instagram archive</a> <span>' +
-      window.GRLPostIndex.length +
-      ' posts · June–November 2026</span></p><section><h2 class="section-title">The series</h2><div class="card-grid">' +
-      programs.slice(0, 3).map(card).join("") +
-      '</div><div class="tv-more">' +
-      programs
-        .slice(3)
-        .map(
-          (s) =>
-            '<article class="story"><span class="meta">' +
-            s.label +
-            '</span><h3 class="box-title"><a href="#series/' +
-            s.id +
-            '">' +
-            s.name +
-            "</a></h3></article>",
-        )
-        .join("") +
-      "</div></section>" +
-      (social.episodes.length
-        ? '<section class="archive-list"><h2 class="section-title">Selected posts and episodes</h2>' +
-          episodeList(social.episodes) +
-          "</section>"
-        : "") +
-      (social.profiles.length
-        ? '<p class="notice">Find GRL on social<br>' + profileLinks() + "</p>"
-        : "") +
-      "</div>"
-    );
+  function television(){
+    return `<div class="transmission tv-page"><div class="wrap">
+      <div class="scene-line"><h1>GRL TV</h1><a href="#crew">Meet the GRL Crew →</a></div>
+      <section><h2>GRL Originals</h2><div class="channels four">${["party-like-kelly","real-bartenders","band-of-the-month","late-night-lauren"].map(channel).join("")}</div></section>
+      <section><h2>Live From Grapevine</h2><div class="channels duo">${["garys-rock-run","melissa-on-main"].map(channel).join("")}</div></section>
+      <nav class="show-tools" aria-label="More from GRL"><a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
+    </div></div>`;
   }
+  function crew(){
+    const people=[
+      ["Jaime Paxton","Founder","Jaime started GRL to give Grapevine’s musicians a little more noise. She pulls the week’s shows together and puts the guide in your hands.",shot("DcsJi0btzxQ","Jaime Paxton"),"https://www.instagram.com/reel/DcsJi0btzxQ/","Meet Jaime"],
+      ["Kelly Wheeler","Party Like Kelly","From a lakeside concert to a Halloween dispatch, Kelly takes the mic wherever Grapevine is celebrating.",shot("DeXfdHstnIH","Kelly Wheeler reporting from the lake"),"#series/party-like-kelly","Party Like Kelly"],
+      ["Lauren Jackson","Late Night Lauren","Lauren’s first stops with GRL included Willhoite’s and Chill. Her beat starts when the lights go down.",shot("DeV2YqUtEEp","Lauren Jackson’s introduction on GRL"),"#series/late-night-lauren","Late Night Lauren"],
+      ["Gary","Gary’s Rock Run","You may know Gary from the door at Tolbert’s. You’ve probably seen a show through his lens, too.",seriesImage(series.find(s=>s.id==="garys-rock-run"),true),"#series/garys-rock-run","Gary’s Rock Run"],
+      ["Melissa","Melissa on Main","Melissa takes us into the crowd, from Mission 5 at Willhoite’s to Ashmore at Tolbert’s.",seriesImage(series.find(s=>s.id==="melissa-on-main"),true),"#series/melissa-on-main","Melissa on Main"],
+      ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<img class="crew-mark" loading="lazy" src="assets/grl-official.jpg" alt="Grapevine Rocks Live">',"#guide","Explore the guide"]
+    ];
+    const shows=window.GRLGuide.getCatalog().shows;
+    return `<div class="wrap crew-page"><h1>Meet the GRL Crew</h1><div class="crew-grid">${people.map(([name,role,bio,image,href,link],i)=>`<article><div class="portrait portrait-${i}">${image}</div><div><span class="scene-label">${role}</span><h2>${name}</h2><p>${bio}</p><a href="${href}">${link} →</a></div></article>`).join("")}</div>
+      ${["Gary","Melissa","Kelly","Lauren","Jaime","Chris"].map(crew=>window.GRLScene.rail({crew,shows,title:"From "+crew})).join("")}</div>`;
+  }
+  function partnerPage(){
+    return `<div class="transmission work-intro"><div class="wrap"><h1>Work with GRL</h1>
+      <p>Someone picking a band for Friday night is also picking a place to eat, a patio to meet on, and a spot for one more song. Help them find yours.</p>
+      <a href="#inquiry/custom">Become a GRL Partner Venue →</a></div></div>
+      ${window.GRLScene.partnerStrip(false)}
+      <section class="wrap work-examples"><h2>What we make in Grapevine</h2>
+      <div class="channels">
+        <a class="channel" href="#guide"><div class="screen"><img src="assets/photos/venues/ajs-on-main.webp" loading="lazy" alt="AJ’s on Main"></div><div class="channel-info"><h3>Two guides a week</h3><p>Fans plan Monday through Thursday and Friday through Sunday with show times, venue photos, and directions. Send us a schedule for review.</p><b>See the guide →</b></div></a>
+        ${channel("real-bartenders")}
+        <a class="channel" href="https://www.instagram.com/reel/DfxKCfYNUvn/"><div class="screen">${shot("DfxKCfYNUvn","Mission 5 playing at Willhoite’s")}</div><div class="channel-info"><h3>From the floor</h3><p>Melissa caught Mission 5 bringing the crowd back for an encore at Willhoite’s. See what a night in the room looks like through GRL’s lens.</p><b>Watch the reel ↗</b></div></a>
+      </div>
+      <p class="work-archive"><a href="#archive">Explore the GRL archive →</a> ${window.GRLPostIndex.length} Instagram posts from June through November 2026</p>
+      <div class="business-outro"><h2>What’s coming up at your place?</h2><p>Tell us the date, who you want to reach, and what you’re planning. We can talk through an interview, a live feature, or a guide sponsorship and put together a quote.</p>
+      <div class="show-tools"><a href="#inquiry/production">Plan a feature</a><a href="#inquiry/sponsorship">Ask about sponsorship</a><a href="#local">Around town</a></div></div></section>`;
+  }
+
   function seriesView(id) {
     const s = series.find((item) => item.id === id);
     if (!s) return missing();
     const eps = social.episodes.filter((e) => e.series === id);
+    if (id === "band-of-the-month") return header("GRL Originals",s.name,lineup[id],"lav")+
+      '<div class="wrap compact"><div class="show-tools"><a href="#submit-band">Send a band profile →</a><a href="#artists">Explore local artists</a><a href="#tv">All GRL TV</a></div></div>';
     if (!eps.length && id !== "live-music-guide") return missing();
     const description = {
       "garys-rock-run": "Follow Gary and his camera between Grapevine shows.",
@@ -357,7 +311,7 @@
         "Lauren takes the microphone out into Grapevine’s music scene.",
     };
     return (
-      header("GRL TV · Series", s.name, description[id], "lav") +
+      header(["garys-rock-run","melissa-on-main"].includes(id)?"Live From Grapevine":id==="live-music-guide"?"GRL TV":"GRL Originals", s.name, lineup[id]||description[id], "lav") +
       '<div class="wrap compact"><a class="trail" href="#tv">All GRL TV series</a><div class="' +
       (s.art ? "series-layout" : "") +
       '">' +
@@ -381,12 +335,13 @@
     return (
       header(
         "Around Grapevine",
-        "Local business",
-        "Dig for a record, try out a guitar or meet the artists working on South Main.",
+        "Around town",
+        "Before the first set, head upstairs for a guitar, dig for records downstairs, or make a stop on South Main.",
         "org",
       ) +
-      '<div class="wrap compact"><p class="directory-note">A small directory of Grapevine makers, music shops and independent destinations. Each profile links to the business’s own information.</p>' +
-      businesses
+      '<div class="wrap compact"><p class="directory-note">Start at 1641 W. Northwest Highway. You can visit two local shops without moving the car.</p>' +
+      '<a class="local-spotlight" href="https://www.instagram.com/p/Dd7zZY7NKOb/"><img src="assets/dispatch/Dd7zZY7NKOb.jpg" alt="Guitar Joe holding a gold electric guitar at Grapevine Guitar Loft"><div><span>GRL on location</span><h2>Meet Guitar Joe</h2><p>Upstairs at Grapevine Guitar Loft, Joe fixes guitars and plays them, too. The GRL crew has trusted him with their own instruments for years.</p><b>Watch on Instagram ↗</b></div></a>' +
+      [businesses[0], businesses[2], businesses[1]]
         .map(
           (b) =>
             '<article class="story"><span class="meta">' +
@@ -402,7 +357,7 @@
             "</p></article>",
         )
         .join("") +
-      '<a class="text-link" href="#partners">Explore business spotlights and production</a></div>'
+      '<a class="text-link" href="#partners">Tell us about your business →</a></div>'
     );
   }
   function business(id) {
@@ -455,14 +410,11 @@
     );
   }
   function partners() {
-    return window.GRLPartners.render();
+    return partnerPage();
   }
   function availableTracks() {
     const settings = window.GRLStorefront;
     const choices = [
-      ["community", "Community venue partnership"],
-      ["featured", "Featured venue partnership"],
-      ["premier", "Premier venue partnership"],
       ["custom", "Custom venue arrangement"],
       ["production", "One-time production project"],
       ["sponsorship", "Advertising or sponsorship"],
@@ -535,7 +487,7 @@
       header(
         "Music guide",
         "Submit a show",
-        "Send the artist, venue, and set time.",
+        "Bands and venues can send a show, a time change, or a cancellation for GRL to review.",
         "rose",
       ) +
       '<div class="wrap compact"><a href="#guide" class="trail grl-music-guide-button">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews each show before listing it. Include an official link if you have one.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="800" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
@@ -938,6 +890,7 @@
         "Add the public music calendar, download a copy or follow GRL for new guides and local stories.",
         "org",
       ) +
+      '<div class="wrap email-slot">' + window.GRLEmail.form("updates") + '</div>'+
       '<div class="wrap compact updates-grid"><section class="story calendar-card"><span class="meta">Public music calendar</span><h2>Keep the listings in your calendar app</h2><p>Subscribe once to receive calendar updates from the published guide, or download the current calendar file.</p><div class="calendar-actions">' +
       externalButton(
         "Subscribe in your calendar app",
@@ -956,9 +909,9 @@
       header(
         "Grapevine, Texas",
         "About Grapevine Rocks Live",
-        "Music guides, venue coverage and original stories from around Grapevine.",
+        "Your ultimate guide for live music in Grapevine, Texas",
       ) +
-      '<div class="wrap compact about-copy"><section><h2 class="box-title">Meet Jaime</h2><p>Jaime Paxton launched Grapevine Rocks Live in 2026 to help people find live music and discover the venues, musicians and local businesses behind it. <a href="https://www.instagram.com/reel/DcsJi0btzxQ/" rel="external noopener">Watch Jaime introduce GRL</a>.</p></section><section><h2 class="box-title">Find a show</h2><p>Browse the <a href="#guide">music guide</a> by date, artist or venue, then open a listing for its published source. Times and lineups can change, so check with the venue before heading out.</p></section><section><h2 class="box-title">Corrections and submissions</h2><p>If a listing needs a correction, message GRL on <a href="https://ig.me/m/grapevinerockslive" rel="external noopener">Instagram</a> or <a href="https://m.me/GrapevineRocksLive" rel="external noopener">Facebook</a>. Musicians and venues can also <a href="#submit">submit a show</a> for the guide.</p></section><section><h2 class="box-title">About GRL</h2><p>Grapevine Rocks Live covers local music and entertainment. The Grapevine Chamber lists the organization under Event and Entertainment Productions.</p><p>' +
+      '<div class="wrap compact about-copy"><section><h2 class="box-title">Meet Jaime</h2><p><a href="#crew">Meet the GRL Crew →</a></p><p>Jaime Paxton launched Grapevine Rocks Live in 2026 to help people find live music and discover the venues, musicians and local businesses behind it. <a href="https://www.instagram.com/reel/DcsJi0btzxQ/" rel="external noopener">Watch Jaime introduce GRL</a>.</p></section><section><h2 class="box-title">Find a show</h2><p>Browse the <a href="#guide">music guide</a> by date, artist or venue, then open a listing for its published source. Times and lineups can change, so check with the venue before heading out.</p></section><section><h2 class="box-title">Corrections and submissions</h2><p>If a listing needs a correction, message GRL on <a href="https://ig.me/m/grapevinerockslive" rel="external noopener">Instagram</a> or <a href="https://m.me/GrapevineRocksLive" rel="external noopener">Facebook</a>. Musicians and venues can also <a href="#submit">submit a show</a> for the guide.</p></section><section><h2 class="box-title">About GRL</h2><p>Grapevine Rocks Live covers local music and entertainment. The Grapevine Chamber lists the organization under Event and Entertainment Productions.</p><p>' +
       external(
         "Grapevine Chamber listing",
         "https://business.grapevinechamber.org/list/member/grapevine-rocks-live-15383",
@@ -986,6 +939,7 @@
   }
   const routes = {
     home,
+    crew,
     events,
     archive: window.GRLArchive.render,
     tv: television,
@@ -1069,6 +1023,7 @@
     } else {
       window.GRLGuide.render(route, id, { focus: !options.preserveFocus });
     }
+    window.GRLShop?.connect();
     const heading = main.querySelector("h1"),
       title = (heading?.innerText || heading?.textContent || "Music guide")
         .replace(/\s+/g, " ")
@@ -1115,8 +1070,6 @@
     if (!freshTonight) return;
     tonight.replaceWith(freshTonight);
     next.innerHTML = window.GRLGuide.homeRows(schedule);
-    const edition = main.querySelector(".hero .edition");
-    if (edition) edition.textContent = editionLabel();
     homeClockKey = key;
   }
   document.addEventListener("visibilitychange", refreshHomeClock);
@@ -1130,7 +1083,8 @@
   function refreshPublicGuide() {
     const route = location.hash.slice(1).split("/")[0];
     // Keep navigation focus and form drafts intact when the music catalog refreshes.
-    if (["partners", "inquiry", "submit-band", "submit"].includes(route)) return;
+    if (["inquiry", "submit-band", "submit"].includes(route)) return;
+    if (Array.from(main.querySelectorAll(".grl-email input")).some(el=>el.value && (el.type==="email" || el.checked))) return;
     const active = document.activeElement;
     const control =
       active &&
@@ -1164,38 +1118,6 @@
   });
   window.addEventListener("grl:catalog-ready", refreshPublicGuide);
   window.addEventListener("grl:monetization-ready", refreshPublicGuide);
-  // Only the framed image flexes to make room for the two content blocks.
-  // Never shrink text or hide a show to fit a particularly short viewport.
-  const compactHome = window.matchMedia("(max-width: 49rem), (orientation: landscape) and (max-height: 32rem)");
-  let openingFrame;
-  function fitPhoneOpening() {
-    if (openingFrame != null) return;
-    openingFrame = window.requestAnimationFrame(() => {
-      openingFrame = undefined;
-      const opening = main.querySelector(".home-opening");
-      if (!opening || !compactHome.matches) return;
-      const art = opening.querySelector(".pick-stage-photo");
-      const actions = opening.querySelector(".hero-actions");
-      if (!art || !actions) return;
-      const viewport = parseFloat(getComputedStyle(opening, "::after").height) || window.innerHeight;
-      const media = art.getBoundingClientRect();
-      const actionEnd = actions.getBoundingClientRect().bottom + window.scrollY;
-      const budget = Math.max(0, Math.floor(viewport - actionEnd + media.height - 6)) + "px";
-      if (opening.style.getPropertyValue("--art-height") !== budget) {
-        opening.style.setProperty("--art-height", budget);
-      }
-    });
-  }
-  if (typeof ResizeObserver === "function") {
-    const layoutObserver = new ResizeObserver(fitPhoneOpening);
-    layoutObserver.observe(main);
-    const mast = document.querySelector(".mast");
-    if (mast) layoutObserver.observe(mast);
-  }
-  window.addEventListener("resize", fitPhoneOpening, { passive: true });
-  window.addEventListener("pageshow", fitPhoneOpening);
-  document.fonts?.ready.then(fitPhoneOpening);
   render();
-  fitPhoneOpening();
   document.documentElement.classList.add("site-ready");
 })();

@@ -767,15 +767,15 @@
 .grl-saved-chips li{overflow-wrap:anywhere;max-width:100%}
 
 
-/* Save is green; both versions of the event Details control are sky blue. */
+/* Keep the event controls legible in their resting and expanded states. */
 .grl-event-row :is(.grl-row-link,.grl-details-toggle) {
-  background: #a9ddfa;
-  border-color: #263949;
-  color: #1a2d3b;
+  background: #35194e;
+  border-color: #24112d;
+  color: white;
 }
 .grl-event-row :is(.grl-row-link,.grl-details-toggle):hover {
-  background: #c6eaff;
-  color: #1a2d3b !important; /* Retain contrast over the shared link hover rule. */
+  background: #671a68;
+  color: white !important;
 }
-.grl-event-row .grl-details-toggle[aria-expanded="true"] { background: #8fcaf0; }
-.grl-event-row .grl-details-icon { background: #7abbe6; }
+.grl-event-row .grl-details-toggle[aria-expanded="true"] { background: #671a68; }
+.grl-event-row .grl-details-icon { background: #ff924e; color: #151018; }
