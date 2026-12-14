@@ -100,7 +100,7 @@
   const external = (label, url) =>
     '<a href="' + esc(url) + '" rel="external noopener">' + esc(label) + "</a>";
   const button = (label, to, style = "") =>
-    '<a class="btn ' + style + '" href="' + to + '">' + label + "</a>";
+    '<a class="btn ' + (to === "#guide" ? "grl-music-guide-button " : "") + style + '" href="' + to + '">' + label + "</a>";
   const externalButton = (label, url, style = "") =>
     '<a class="btn ' +
     style +
@@ -244,10 +244,10 @@
       '<section class="hero pick-hero"><div class="wrap hero-in"><div class="hero-copy"><p class="eyebrow edition">' +
       esc(editionLabel()) +
       '</p><h1>Live Music<br> <span>in Grapevine</span></h1><p class="home-opening-intro">Shows, venues, and local bands in Grapevine, Texas.</p><div class="hero-actions">' +
-      '<a class="btn" href="#guide"><span class="home-action-long">Browse the music guide</span><span class="home-action-short">Music Guide</span></a>' +
+      '<a class="btn grl-music-guide-button" href="#guide">Music Guide</a>' +
       '<a class="text-link" href="#tv"><span class="home-action-long">Explore GRL TV</span><span class="home-action-short">GRL TV</span></a><a class="text-link hero-merch-link" href="shop/"><span class="home-action-long">Explore GRL Merch</span><span class="home-action-short">Merch</span></a></div></div><figure class="pick-stage"><img class="pick-stage-photo" src="assets/hero-grapevine-green-rays-v22.webp" fetchpriority="high" width="1398" height="864" alt="Singer gripping a stand microphone and guitarist performing before green sun rays and Grapevine’s B&amp;D Mills silos"></figure></div></section></div>' +
       '<div class="music-strip"><ul class="wrap" aria-label="Music covered"><li>Rock</li><li>Country</li><li>Blues</li><li>Americana</li><li>Pop</li></ul></div>' +
-      '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Next shows</h2></div><a class="text-link" href="#guide">See the full guide</a></div><div class="home-guide">' +
+      '<section class="band"><div class="wrap"><div class="top-line"><div><h2 class="display">Next shows</h2></div><a class="grl-music-guide-button" href="#guide">Music Guide</a></div><div class="home-guide">' +
       window.GRLGuide.homeRows(schedule) +
       '</div><p class="home-original"><a href="#venues">Venue schedules</a> · <a href="#shows-archive">Past shows</a> · <a href="#events">Community events</a> · <a href="photos/">GRL in photos</a></p></div></section>' +
       '<section class="home-merch" aria-labelledby="home-merch-title"><div class="wrap home-merch-in"><div class="home-merch-copy"><p class="kicker">Grapevine Rocks Live</p><h2 class="display" id="home-merch-title">Merch</h2><a class="btn ink" href="shop/">Shop GRL merch <span aria-hidden="true">→</span></a></div><figure class="home-merch-art" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px"><img src="assets/stage-product/after-dark-womens--black.webp" width="864" height="700" loading="lazy" decoding="async" alt="Black Grapevine Rocks Live shirt with a guitar-pick graphic"><img src="assets/stage-product/after-dark-mens--new-navy.webp" width="864" height="700" loading="lazy" decoding="async" alt="Navy Grapevine Rocks Live shirt with an electric guitar graphic"></figure></div></section>' +
@@ -519,7 +519,7 @@
         "Send the artist, venue, and set time.",
         "rose",
       ) +
-      '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews each show before listing it. Include an official link if you have one.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="800" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
+      '<div class="wrap compact"><a href="#guide" class="trail grl-music-guide-button">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews each show before listing it. Include an official link if you have one.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="800" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
       '</button>' + (directIntake ? '<button type="button" class="grl-text-button" id="show-message-fallback">Prepare a direct message instead</button><p id="show-intake-status" role="status" aria-live="polite"></p>' : '') +
       '</form></div><aside class="contact-panel" aria-labelledby="show-contact-title"><h2 class="box-title" id="show-contact-title">Contact GRL</h2><p>Already have a show poster or complete listing? Send it directly to GRL.</p>' +
       contactDestinations() +
@@ -532,7 +532,7 @@
     try { artist = decodeURIComponent(id || "").trim().slice(0, 140); } catch (_) {}
     return (
       header("Music guide", "Update a band profile", "Send Jaime the photo, links, and bio you’d like GRL to use.", "rose") +
-      '<div class="wrap compact"><a href="#guide" class="trail">Back to the music guide</a>' +
+      '<div class="wrap compact"><a href="#guide" class="trail grl-music-guide-button">Back to the music guide</a>' +
       '<div class="content-form contact-composer grl-band-form"><div>' +
       (endpoint ? '<p class="notice" id="band-form-note">Jaime reviews every submission. Nothing goes live automatically.</p>' +
         '<form id="band-submit-form" aria-describedby="band-form-note">' +
@@ -929,7 +929,7 @@
       esc(calendarLinks.download) +
       '" download data-grl-calendar-download>Download calendar file</a></div><p class="meta">Show details can change. Open each listing’s source and check with the venue before heading out.</p></section><section class="story follow-card"><span class="meta">On social</span><h2>Follow Grapevine Rocks Live</h2><p>Instagram and Facebook carry the music guides, venue coverage and new GRL stories. Find GRL on every channel below.</p><p class="inline-links">' +
       profileLinks() +
-      '</p><p><a class="text-link" href="#guide">Browse the published music guide</a></p></section></div>'
+      '</p><p><a class="grl-music-guide-button" href="#guide">Browse the published music guide</a></p></section></div>'
     );
   }
   function about() {

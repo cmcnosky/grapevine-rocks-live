@@ -307,12 +307,43 @@ main:has(.home-opening) > .music-strip{background:#edc393}
 @media (min-height:64rem){
   .home-opening{--grl-screenprint-reserve:26.5rem}
 }
-/* Carry the same show-card green onto both visible Music Guide entry points. */
-.home-opening .grl-tonight-links .grl-tonight-guide.primary:not(.grl-tonight-overflow),
-.home-opening .hero-actions .btn[href="#guide"]{
-  box-shadow:inset 0 0 0 4px #39d829;
-}
-@media (forced-colors:active){
-  .home-opening .grl-tonight-links .grl-tonight-guide.primary:not(.grl-tonight-overflow),
-  .home-opening .hero-actions .btn[href="#guide"]{border:2px solid ButtonText}
+
+/* Keep the show details close together instead of stretching a single row. */
+@media (width > 49rem) and ((height > 32rem) or (orientation: portrait)){
+  .home-opening .grl-tonight-inner{
+    grid-template-columns:clamp(15rem, 31%, 19rem) minmax(0,1fr);
+  }
+  .home-opening .grl-tonight-heading{
+    grid-template-columns:minmax(0,1fr);
+    gap:.24rem;
+    padding:.45rem .7rem;
+  }
+  .home-opening .grl-tonight-heading .grl-tonight-date{
+    font-size:.83rem;
+    line-height:1.2;
+  }
+  .home-opening .grl-tonight-links{flex-direction:row;align-items:center;gap:.1rem .56rem}
+  .home-opening .grl-tonight-links .grl-tonight-past{min-height:36px;font-size:.86rem;line-height:1.15}
+  .home-opening .grl-tonight-list{padding-inline:.72rem}
+  .home-opening .grl-tonight-list li{
+    grid-template-columns:max-content minmax(0,1.08fr) minmax(0,1fr);
+    gap:.22rem .72rem;
+    padding-block:.34rem;
+  }
+  .home-opening .grl-tonight-time{margin:0;font-size:.98rem}
+  .home-opening .grl-tonight-end{font-size:.85rem}
+  .home-opening .grl-tonight-show{align-self:center;gap:.55rem}
+  .home-opening .grl-tonight-show strong{font-size:clamp(1.03rem,1.48vw,1.42rem);overflow-wrap:anywhere}
+  .home-opening .grl-tonight-photo.grl-tonight-photo--venue{
+    align-self:center;
+    height:3rem;
+    padding:0;
+  }
+  .home-opening .grl-tonight-place{font-size:.95rem;line-height:1.21;overflow-wrap:anywhere}
+  .home-opening .grl-tonight-place .grl-tonight-address{
+    margin-top:.12rem;
+    font-size:.88rem;
+    line-height:1.21;
+  }
+  .home-opening .grl-tonight-list .grl-ticket-action{grid-column:2/-1;justify-self:start}
 }

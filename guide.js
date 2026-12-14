@@ -1545,7 +1545,7 @@
       '<nav class="grl-tonight-links" aria-label="Show navigation">' +
       (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Playing now</a>' : '') + '<a href="' +
       (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide primary' +
-      (tonight.length > 3 ? ' grl-tonight-overflow' : '') + '">' +
+      (tonight.length > 3 ? ' grl-tonight-overflow' : ' grl-music-guide-button') + '">' +
       (tonight.length > 3 ? '<span class="home-action-long">See All ' + tonight.length + ' Shows</span><span class="home-action-short">All ' + tonight.length + ' shows</span>' : 'Music Guide') +
       '</a><a class="grl-tonight-past" href="#shows-archive">Past Shows</a></nav></header>' +
       (listings ? '<ul class="grl-tonight-list">' + listings + '</ul>'
@@ -1572,7 +1572,7 @@
       '<header class="grl-page-head"><p class="grl-eyebrow">Grapevine Rocks Live</p>' +
       '<h1 id="grl-archive-title">Past shows</h1>' +
       '<p class="grl-page-intro">Browse earlier lineups, including canceled shows.</p>' +
-      '<a class="grl-back-link" href="#guide">Back to the music guide</a></header>' +
+      '<a class="grl-back-link grl-music-guide-button" href="#guide">Back to the music guide</a></header>' +
       guideFilters(events, "archive") + '</section>';
   }
 
@@ -1648,7 +1648,7 @@
       escapeHTML(edition.label),
       '</p><h1 id="guide-title">', headings[mode], '</h1>',
       '<p class="grl-page-intro">', escapeHTML(intro), '</p><div class="grl-card-actions">',
-      mode !== "upcoming" ? '<a href="#guide">Full music guide</a>' : '',
+      mode !== "upcoming" ? '<a class="grl-music-guide-button" href="#guide">Full music guide</a>' : '',
       '<a href="#shows-archive">Past shows</a><a href="#artists">Artist directory</a><a href="#map">Venue map</a><a href="#saved">Saved music</a>', weekendSource, '</div></header>',
       discoveryNav(mode), nowStatusPanel(),
       mode === "upcoming" ? featuredPlacements(events) : '',
@@ -1975,7 +1975,7 @@
     return '<section class="grl-page grl-artists-page" aria-labelledby="grl-artists-title" data-grl-discovery>' +
       '<header class="grl-page-head"><p class="grl-eyebrow">' + total + ' artists in the guide</p>' +
       '<h1 id="grl-artists-title">Artist directory.</h1><p class="grl-page-intro">Find who’s playing, open an artist profile, and save artists to build a personal calendar.</p>' +
-      '<div class="grl-card-actions"><a href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
+      '<div class="grl-card-actions"><a class="grl-music-guide-button" href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
       '<div class="grl-directory-search"><label for="grl-artist-search">Search artists</label>' +
       '<input id="grl-artist-search" type="search" placeholder="Artist or upcoming venue" autocomplete="off">' +
       '<span id="grl-artist-count" role="status"></span></div><div class="grl-artist-grid" id="grl-artist-results"></div></section>';
@@ -2038,7 +2038,7 @@
     return '<section class="grl-page grl-saved-page" aria-labelledby="grl-saved-title" data-grl-discovery>' +
       '<header class="grl-page-head"><p class="grl-eyebrow">' + (tabFavorites ? "Saved until this tab reloads" : "Saved on this device") + '</p><h1 id="grl-saved-title">Your music.</h1>' +
       '<p class="grl-page-intro">Save artists, venues, and individual shows. Upcoming matches collect here automatically.</p>' +
-      '<div class="grl-card-actions"><a href="#artists">Find artists</a><a href="#venues">Find venues</a><a href="#guide">Music guide</a></div></header>' +
+      '<div class="grl-card-actions"><a href="#artists">Find artists</a><a href="#venues">Find venues</a><a class="grl-music-guide-button" href="#guide">Music guide</a></div></header>' +
       (!total ? emptyState("Nothing saved yet", "Use the star on any artist, venue, or show to build this page.", 2) :
         '<section class="grl-saved-overview" aria-labelledby="grl-saved-items"><div class="grl-section-heading"><h2 id="grl-saved-items">Saved items</h2><span>' +
         total + '</span></div>' + (artists.length ? '<div><h3>Artists</h3><ul class="grl-saved-chips">' + artists.map(record =>
@@ -2123,7 +2123,7 @@
     return '<section class="grl-page grl-map-page" aria-labelledby="grl-map-title" data-grl-discovery>' +
       '<header class="grl-page-head"><p class="grl-eyebrow">' + points.length + ' plotted venues</p><h1 id="grl-map-title">Venue map.</h1>' +
       '<p class="grl-page-intro">Choose a venue for directions and upcoming shows.</p>' +
-      '<div class="grl-card-actions"><a href="#venues">Venue guide</a><a href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
+      '<div class="grl-card-actions"><a href="#venues">Venue guide</a><a class="grl-music-guide-button" href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
       '<div class="grl-map-search"><label for="grl-map-search">Find a venue</label><input id="grl-map-search" type="search" placeholder="Venue or street" autocomplete="off">' +
       '<span id="grl-map-count" role="status"></span></div><div class="grl-map-layout"><div class="grl-map-plot" role="group" aria-label="Geographic venue positions">' +
       '<span class="grl-map-north" aria-hidden="true">N ↑</span><p class="grl-map-key">Marker positions are approximate. Use Directions for the current route.</p>' +
@@ -2339,7 +2339,7 @@
       '<section class="grl-page grl-show-page" aria-labelledby="show-title" data-event-id="',
       escapeHTML(event.id), '" data-venue-id="', escapeHTML(event.venueId), '">',
       hasEnded(event, chicagoTimeKey()) ? '<a class="grl-back-link" href="#shows-archive">Back to past shows</a>'
-        : '<a class="grl-back-link" href="#guide">Back to the music guide</a>',
+        : '<a class="grl-back-link grl-music-guide-button" href="#guide">Back to the music guide</a>',
       photoHeader("grl-gig-head", artistPhoto), '<div class="grl-gig-type">',
       '<p class="grl-gig-date">', status, escapeHTML(formatDate(event.date, true)), '</p>',
       '<h1 id="show-title">', escapeHTML(event.title), '</h1>',
@@ -2653,7 +2653,7 @@
       escapeHTML(title) +
       "</h1><p>" +
       escapeHTML(copy) +
-      '</p><a class="grl-button" href="' +
+      '</p><a class="' + (href === "#guide" ? 'grl-music-guide-button' : 'grl-button') + '" href="' +
       escapeHTML(href) +
       '">' +
       escapeHTML(label) +

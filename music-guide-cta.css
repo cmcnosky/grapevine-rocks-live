@@ -1,0 +1,86 @@
+/* One Music Guide call to action, including the chevron, on every GRL surface. */
+:root {
+  --grl-guide-button-orange: #ff9848;
+  --grl-guide-button-green: #39d829;
+  --grl-guide-button-ink: #291a38;
+}
+:is(a.grl-music-guide-button, .grl-page .grl-card-actions a.grl-music-guide-button,
+    .mast #primary a.grl-music-guide-button, .home-opening .hero-actions a.grl-music-guide-button,
+    .home-opening .grl-tonight-links a.grl-music-guide-button) {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  gap: .52em;
+  padding: .3rem .56rem;
+  border: 4px solid var(--grl-guide-button-green);
+  border-radius: .48rem;
+  background: var(--grl-guide-button-orange);
+  color: var(--grl-guide-button-ink);
+  font: 750 1rem/1.12 var(--body, "DM Sans", system-ui, sans-serif);
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: none;
+}
+:is(a.grl-music-guide-button, .mast #primary a.grl-music-guide-button):is(:hover, [aria-current="page"]) {
+  background: #ffad68;
+  color: var(--grl-guide-button-ink);
+  text-decoration: none;
+}
+a.grl-music-guide-button::after,
+.grl-tonight-links .primary.grl-music-guide-button::after {
+  content: "";
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  inline-size: .46em;
+  block-size: .46em;
+  margin-inline-end: .08em;
+  flex: 0 0 auto;
+  transform: rotate(45deg);
+}
+a.grl-music-guide-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.mast #primary a.grl-music-guide-button { justify-self: start; }
+.mast .menu-toggle {
+  /* Keep the existing pink treatment and size; the green ring is inset. */
+  border-radius: .48rem;
+  border-color: var(--grl-guide-button-green);
+  box-shadow: inset 0 0 0 3px var(--grl-guide-button-green);
+}
+@media (max-width:49rem), (orientation:landscape) and (max-height:32rem) {
+  .home-opening .hero-actions a.grl-music-guide-button {
+    font-size: clamp(.75rem,3.45vw,.9rem);
+    gap:.26em;
+    padding-inline:.28rem;
+  }
+}
+@media (forced-colors: active) {
+  a.grl-music-guide-button { border-color: ButtonText; }
+  .mast .menu-toggle { outline: 2px solid ButtonText; outline-offset: -2px; }
+}
+
+/* Frame the whole GRL mark, not the pick or lettering individually. */
+:is(.mast .brand, .login-brand, .booking-brand, .footer .foot-name) {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  border: 2px solid var(--grl-guide-button-orange);
+  border-radius: .45rem;
+  padding: .15rem .4rem;
+  box-shadow: 0 0 0 2px var(--grl-guide-button-green);
+}
+.footer .foot-name {
+  display: inline-block;
+  padding-inline-start: 3.15rem;
+  background-position: .34rem center;
+}
+@media (forced-colors: active) {
+  :is(.mast .brand, .login-brand, .booking-brand, .footer .foot-name) { border-color: LinkText; }
+}
