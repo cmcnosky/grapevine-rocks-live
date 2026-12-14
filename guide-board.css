@@ -180,7 +180,6 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 .grl-day .grl-listing-images .grl-room-label {
   background: #2b183ae8;
   border-top-left-radius: .4rem;
-  color: #fff;
   font: 700 .85rem/1.2 var(--body);
   padding: .26rem .48rem;
 }

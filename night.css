@@ -51,9 +51,14 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .handbill-copy p{font-size:clamp(1.15rem,1.75vw,1.7rem);line-height:1.25;font-weight:670;max-width:30ch;margin:1.65rem 0 1.4rem}
 .handbill-links,.show-tools,.scene-line,.night-out .wrap,.venue-break{display:flex;align-items:center;gap:.85rem 1.45rem;flex-wrap:wrap}
 .handbill-links a,.show-tools a,.scene-line>a,.venue-invite,.venue-break a,.work-intro .wrap>a,.crew-page article a{font-weight:800;display:inline-flex;align-items:center;min-height:44px;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.2;text-underline-offset:.2em}
-.handbill-links a:first-child,.work-intro .wrap>a{color:#100818;background:var(--orange);padding:.8rem 1rem;text-decoration:none;box-shadow:4px 4px var(--purple)}
+.handbill-links a,.work-intro .wrap>a{color:#100818;background:var(--orange);padding:.8rem 1rem;text-decoration:none;box-shadow:4px 4px var(--purple)}
 .handbill-links a:first-child:hover,.work-intro .wrap>a:hover{background:var(--pink)}
-.handbill-links a:first-child{box-shadow:inset 0 0 0 4px var(--grl-guide-button-green),4px 4px var(--purple);border-radius:.48rem}
+.handbill-links a{
+  justify-content:center;border:4px solid var(--grl-guide-button-green);border-radius:.48rem;
+  padding:calc(.8rem - 4px) calc(1rem - 4px)
+}
+.handbill-links a[href="#tv"]{background:var(--pink)}
+.handbill-links a[href="#tv"]:hover{background:#ff71a6}
 .spread{position:relative;width:100%;aspect-ratio:1.64;isolation:isolate}
 .spread a{position:absolute;left:0;top:-4%;width:57%;height:106%;transform:rotate(-5deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
 .spread a+a{left:52%;top:6%;width:46%;height:92%;transform:rotate(6deg);z-index:0;box-shadow:7px 7px var(--orange)}
@@ -203,15 +208,18 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   .spread a{border-width:3px;box-shadow:4px 4px var(--pink)}
   .spread a+a{box-shadow:4px 4px var(--orange)}
   .spread a span{font-size:clamp(.72rem,2.96vw,.83rem);line-height:1.2;white-space:nowrap}
-  .handbill-links a:first-child{padding:.55rem .75rem}
+  .handbill-links a{padding:calc(.55rem - 4px) calc(.75rem - 4px)}
   body .night-opening .grl-tonight-inner{padding:.45rem 0}
   .channels,.scene-trio,.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .scene-line{margin-bottom:.8rem}
 }
 @media(max-width:38rem){
   .channels,.channels.four,.channels.duo,.scene-trio,.crew-grid,.dispatch-grid{grid-template-columns:1fr}
-  .handbill-links{gap:.5rem .9rem}
-  .handbill-links a{font-size:.98rem}
+  .handbill-links{gap:.5rem clamp(.375rem,calc(20vw - 3.625rem),.9rem)}
+  .handbill-links a{
+    font-size:clamp(.93rem,4.5vw,.98rem);
+    padding-inline:clamp(.25rem,calc(10vw - 1.75rem),.5rem)
+  }
   .electric-type{font-size:2.4rem}
   .transmission .scene-line h1{width:100%}
 }

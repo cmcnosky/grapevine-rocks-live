@@ -921,7 +921,7 @@
 .grl-listing-images .grl-room-label {
   position: absolute; bottom: 0; right: 0;
   padding: .38rem .55rem;
-  background: var(--ink); color: var(--paper);
+  background: var(--ink); color: var(--grl-guide-button-green);
   font: 700 1rem/1.25 var(--body); letter-spacing: .03em;
 }
 .home-guide {
