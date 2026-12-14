@@ -33,6 +33,7 @@
       // GRL's own Dec. 12 Melissa On Main announcement, TikTok 7718538617685052685, 00:04.00.
       art: "series/melissa-on-main-v2",
       grade: "grl-melissa",
+      colorLayer: "series/melissa-on-main-color-v3",
       stillHeight: 720,
       still: "Melissa smiling in Grapevine Rocks Live’s Melissa On Main announcement",
       label: "GRL original",
@@ -129,12 +130,19 @@
     "</h1>" +
     (sub ? '<p class="sub">' + sub + "</p>" : "") +
     "</div></section>";
-  const seriesImage = (s, lazy = false) =>
-    '<img src="assets/' + esc(s.art) + '.webp" width="' +
-    (s.still ? 720 : 724) + '" height="' + (s.stillHeight || (s.still ? 432 : 724)) + '"' +
-    (lazy ? ' loading="lazy"' : '') + ' decoding="async" alt="' +
-    esc(s.still || "") + '"' +
-    (s.grade ? ' data-photo-grade="' + esc(s.grade) + '"' : '') + '>';
+  const seriesImage = (s, lazy = false) => {
+    const img = '<img src="assets/' + esc(s.art) + '.webp" width="' +
+      (s.still ? 720 : 724) + '" height="' + (s.stillHeight || (s.still ? 432 : 724)) + '"' +
+      (lazy ? ' loading="lazy"' : '') + ' decoding="async" alt="' +
+      esc(s.still || "") + '"' +
+      (s.grade ? ' data-photo-grade="' + esc(s.grade) + '"' : '') + '>';
+    // Colorization is chroma only: the original still supplies all luminance and detail.
+    return s.colorLayer
+      ? '<span class="series-colorized-photo">' + img +
+        '<img class="series-color-layer" src="assets/' + esc(s.colorLayer) +
+        '.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>'
+      : img;
+  };
   const card = (s) =>
     '<a class="series-card" href="#series/' +
     s.id +

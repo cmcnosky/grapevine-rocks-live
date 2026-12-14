@@ -3,14 +3,7 @@
 
   // Curves use evenly spaced sRGB input values. The channel offsets taper to zero
   // at black and white to keep the ends of the tonal range neutral.
-  // One neutral-warm monochrome print for the series. The original
-  // recordings remain untouched; source-specific exposure is mapped below.
-  const portraitMono = (r, g, b) => [
-    r, g, b, 0, 0,
-    r * .985, g * .985, b * .985, 0, 0,
-    r * .963, g * .963, b * .963, 0, 0,
-    0, 0, 0, 1, 0
-  ];
+  // Restore the natural color without changing the matched portrait crops.
   const treatments = {
     daylight: { curve: [0, .115, .249, .388, .524, .653, .776, .885, 1], clarity: .13, detail: .46 },
     soft: { curve: [0, .113, .252, .400, .547, .678, .796, .895, 1], clarity: .17, detail: .64 },
@@ -20,16 +13,31 @@
     interior: { curve: [0, .144, .282, .420, .550, .674, .786, .893, 1], clarity: .15, detail: .38 },
     dusk: { curve: [0, .126, .276, .426, .566, .694, .806, .909, 1], warmth: [.023, .002, -.027], clarity: .16, detail: .65 },
     "grl-run": {
-      curve: [0, .179, .347, .501, .638, .760, .856, .928, .983],
-      matrix: portraitMono(.40, .51, .09), clarity: .035, detail: .26
+      curve: [0, .161, .302, .438, .575, .698, .805, .905, .985],
+      matrix: [
+        .655, .242, .097, 0, 0,
+        .211, .753, .038, 0, 0,
+        .164, .107, .730, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .035, detail: .27
     },
     "grl-melissa": {
-      curve: [0, .105, .215, .323, .439, .551, .666, .792, .955],
-      matrix: portraitMono(.255, .665, .08), clarity: .025, detail: .24
+      curve: [0, .116, .232, .350, .469, .593, .725, .856, .981],
+      matrix: [
+        .917, .067, .011, 0, 0,
+        .036, .941, .023, 0, 0,
+        .037, .072, .880, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .023, detail: .2
     },
     "grl-bar": {
-      curve: [0, .118, .242, .366, .493, .620, .753, .875, .983],
-      matrix: portraitMono(.25, .646, .104), clarity: .045, detail: .26
+      curve: [0, .134, .255, .375, .497, .628, .750, .874, .982],
+      matrix: [
+        .91, .067, .018, 0, 0,
+        .031, .959, .014, 0, 0,
+        .040, .057, .913, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .032, detail: .24
     },
     artwork: { clarity: 0, detail: .23 }
   };

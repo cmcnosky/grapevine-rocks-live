@@ -43,6 +43,31 @@
   transform-origin: 38% 53%;
 }
 
+.series-colorized-photo {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #272422;
+}
+.series-portrait .series-colorized-photo { height: 100%; }
+.series-layout > .series-colorized-photo { border: 2px solid var(--ink); }
+.series-layout .series-colorized-photo > img:not(.series-color-layer) { display: block; width: 100%; height: auto; }
+.series-colorized-photo > img.series-color-layer {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 46%;
+  mix-blend-mode: color;
+  opacity: .92;
+  filter: blur(2px) saturate(.86);
+  pointer-events: none;
+}
+
 .full-photograph {
   box-sizing: border-box;
   width: fit-content;
