@@ -1,3 +1,14 @@
+/* Bright saffron and raspberry live in the print. Reading surfaces stay quiet. */
+:root{
+  --grl-page-background:#f2e3d8;
+  --grl-ember-stage:radial-gradient(ellipse at 84% 0%,#683d2f 0%,#542539 39%,#39212c 71%,#291a23 100%);
+}
+@media (forced-colors: active){:root{--grl-page-background:Canvas}}
+.home-opening .grl-tonight-heading{background:#512538}
+.home-opening .pick-stage{background:#301a22}
+.home-opening .hero-copy{border-top-color:#8f5758}
+.home-opening .hero-actions a:not(.btn){text-decoration-color:#eeb9ab}
+main:has(.home-opening) > .music-strip{background:#edc393}
 /* Mobile first screen: full artwork, today’s lineup, and the original hero actions. */
 .home-opening :is(.home-action-short,.grl-tonight-mobile-venue){display:none}
 @media (max-width:49rem), (orientation:landscape) and (max-height:32rem){
@@ -12,7 +23,7 @@
     display:grid;
     justify-items:center;
     padding-block:.5rem .65rem;
-    background:radial-gradient(ellipse at 72% 0%,#583678 0%,#3b224e 48%,#281835 100%);
+    background:var(--grl-ember-stage);
   }
   .home-opening::after{content:"";position:fixed;inset:0 auto auto 0;inline-size:0;block-size:100svh;visibility:hidden;pointer-events:none}
   .home-opening:has(.grl-tonight-list li:nth-child(2)){--art-reserve:20rem}
@@ -215,7 +226,7 @@
     justify-items:center;
     gap:clamp(.75rem,1.6vh,1rem);
     padding-block:clamp(1rem,2.3vh,1.6rem) clamp(1rem,2.35vh,1.65rem);
-    background:radial-gradient(ellipse at 50% 12%,#583a6a 0%,#402551 45%,#281832 86%);
+    background:var(--grl-ember-stage);
   }
   .home-opening > .pick-hero,
   .home-opening .hero-in{display:contents}
