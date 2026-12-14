@@ -480,6 +480,7 @@
   const showSubmissionURL = () => submissionURL(window.GRLVenueSubmissionURL);
   const bandSubmissionURL = () => submissionURL(window.GRLBandSubmissionURL);
   const maxBandPhotoBytes = 300 * 1024;
+  const maxBandPhotoInput = 15 * 1024 * 1024;
 
   function submitShow() {
     const directIntake = Boolean(showSubmissionURL());
@@ -513,9 +514,9 @@
         '<label for="band-listen">Listen link <span>(optional)</span></label><input id="band-listen" name="listenUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
         '<label for="band-site">Website link <span>(optional)</span></label><input id="band-site" name="siteUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
         '<fieldset class="grl-band-photo-fields"><legend>Band photo <span>(optional)</span></legend>' +
-        '<p id="band-photo-rules" class="grl-band-help">Use a photo you’re allowed to share. Choose one image or give a link, not both.</p>' +
+        '<p id="band-photo-rules" class="grl-band-help">Use a photo you’re allowed to share. Upload one image or give a link.</p>' +
         '<label for="band-photo-url">Direct image link</label><input id="band-photo-url" name="photoUrl" type="url" maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-photo-rules">' +
-        '<label for="band-photo-file">Or upload an image</label><input id="band-photo-file" name="photoUpload" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="band-photo-limit"><p id="band-photo-limit" class="grl-band-help">JPG, PNG or WebP. Maximum 300 KB.</p>' +
+        '<label for="band-photo-file">Or upload an image</label><input id="band-photo-file" name="photoUpload" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="band-photo-limit"><p id="band-photo-limit" class="grl-band-help">JPG, PNG, or WebP up to 15 MB. Your browser resizes large photos before sending a copy.</p>' +
         '<label for="band-photo-alt">Brief image description</label><input id="band-photo-alt" name="photoAlt" type="text" maxlength="180" placeholder="For visitors who can’t see the image">' +
         '<label for="band-photo-credit">Photo credit</label><input id="band-photo-credit" name="photoCredit" type="text" maxlength="120" placeholder="Photographer or rights holder"><label class="choice grl-band-photo-permission"><input name="photoPermission" type="checkbox"> <span>I own this photo or have permission for GRL to publish it.</span></label></fieldset>' +
         '<button class="btn" type="submit">Send for review</button><p class="composer-status" id="band-submit-status" role="status" aria-live="polite"></p></form>'
@@ -526,18 +527,42 @@
   }
 
   async function bandPhotoPayload(file) {
-    if (file.size > maxBandPhotoBytes) throw new Error("Choose an image no larger than 300 KB.");
-    const bytes = new Uint8Array(await file.arrayBuffer());
+    const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
     const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
     const png = [0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a].every((byte, i) => bytes[i] === byte);
     const webp = [0x52,0x49,0x46,0x46,0x57,0x45,0x42,0x50]
       .every((byte, i) => bytes[i + (i >= 4 ? 4 : 0)] === byte);
     const mime = jpeg ? "image/jpeg" : png ? "image/png" : webp ? "image/webp" : "";
     if (!mime || (file.type && file.type.toLowerCase() !== mime)) throw new Error("Choose a JPG, PNG or WebP image.");
+    let prepared = file;
+    let image;
+    try {
+      image = await createImageBitmap(file);
+      if (file.size > maxBandPhotoBytes || Math.max(image.width, image.height) > 2400) {
+        // Preserve the full frame. Bound the canvas and the service payload independently.
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+        for (const edge of [1800, 1400, 1080, 800]) {
+          const scale = Math.min(1, edge / Math.max(image.width, image.height));
+          canvas.width = Math.max(1, Math.round(image.width * scale));
+          canvas.height = Math.max(1, Math.round(image.height * scale));
+          context.drawImage(image, 0, 0, canvas.width, canvas.height);
+          const type = mime === "image/jpeg" ? "image/jpeg" : "image/webp";
+          prepared = await new Promise(resolve => canvas.toBlob(resolve, type, edge > 1400 ? .87 : .81));
+          if (prepared && prepared.size <= maxBandPhotoBytes) break;
+        }
+      }
+    } catch (_) {
+      throw new Error("We couldn’t read that photo. Try another JPG, PNG, or WebP, or use a direct link.");
+    } finally {
+      image?.close();
+    }
+    if (!prepared || prepared.size > maxBandPhotoBytes) throw new Error("Try a smaller photo or paste a direct image link.");
+    const data = new Uint8Array(await prepared.arrayBuffer());
     let binary = "";
-    for (let cursor = 0; cursor < bytes.length; cursor += 0x8000)
-      binary += String.fromCharCode(...bytes.subarray(cursor, cursor + 0x8000));
-    return { mime, base64: btoa(binary) };
+    for (let cursor = 0; cursor < data.length; cursor += 0x8000)
+      binary += String.fromCharCode(...data.subarray(cursor, cursor + 0x8000));
+    return { mime: prepared.type || mime, base64: btoa(binary) };
   }
 
   function bindBandSubmission() {
@@ -581,7 +606,7 @@
       }
       if (file && payload.photoUrl) photoFile.setCustomValidity("Upload a photo or enter an image link, not both.");
       if (file && !file.size) photoFile.setCustomValidity("Choose an image file that isn’t empty.");
-      if (file && file.size > maxBandPhotoBytes) photoFile.setCustomValidity("Choose an image no larger than 300 KB.");
+      if (file && file.size > maxBandPhotoInput) photoFile.setCustomValidity("Choose a photo up to 15 MB or use a direct link.");
       if (file || payload.photoUrl) {
         if (!payload.photoAlt) form.elements.photoAlt.setCustomValidity("Add a brief image description.");
         if (!payload.photoCredit) form.elements.photoCredit.setCustomValidity("Enter the photographer or rights holder.");
@@ -598,11 +623,12 @@
       form.setAttribute("aria-busy", "true");
       const lock = fields.map(key => form.elements[key]).concat(photoFile, permission);
       lock.forEach(input => { input.disabled = true; });
-      status.textContent = "Sending your profile to Jaime…";
+      status.textContent = file ? "Preparing your photo…" : "Sending your profile to Jaime…";
       try {
         if (file) {
           try {
             payload.photoUpload = await bandPhotoPayload(file);
+            status.textContent = "Sending your profile to Jaime…";
           } catch (error) {
             status.textContent = error.message;
             return;
