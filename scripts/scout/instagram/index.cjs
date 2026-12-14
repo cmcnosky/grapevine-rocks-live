@@ -1,0 +1,626 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const os = require("node:os");
+const { execFile } = require("node:child_process");
+const { promisify } = require("node:util");
+
+const execFileAsync = promisify(execFile);
+const PROFILE_URL = "https://www.instagram.com/grapevinerockslive/";
+const SOURCE_LABEL = "GRL Instagram";
+const SCOUT_UA = "GRLCalendarScout/1.0 (+https://cmcnosky.github.io/grapevine-rocks-live/)";
+const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+function normalize(value) {
+  return String(value || "")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’‘]/g, "'")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+function decodeEntities(value) {
+  return String(value || "")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#0*39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+function shortcodeFromPk(value) {
+  let number = BigInt(String(value).replace(/^POLARIS_/, ""));
+  if (number === 0n) return "A";
+  let result = "";
+  while (number > 0n) {
+    result = B64[Number(number % 64n)] + result;
+    number /= 64n;
+  }
+  return result;
+}
+
+function postURL(node) {
+  if (node.sourceURL) return node.sourceURL;
+  const kind = node.product_type === "clips" || node.media_type === 2 ? "reel" : "p";
+  return `https://www.instagram.com/${kind}/${shortcodeFromPk(node.pk)}/`;
+}
+
+function shortcodeFor(node) {
+  if (node.code) return node.code;
+  const match = String(node.sourceURL || "").match(/\/(?:p|reel)\/([\w-]+)/);
+  return match?.[1] || shortcodeFromPk(node.pk);
+}
+
+async function get(url, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), options.timeout || 20000);
+  try {
+    const response = await fetch(url, {
+      redirect: "follow",
+      signal: controller.signal,
+      headers: {
+        "user-agent": options.userAgent || SCOUT_UA,
+        accept: options.accept || "text/html,application/xhtml+xml,image/avif,image/webp,image/*,*/*;q=0.8",
+      },
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return options.binary ? Buffer.from(await response.arrayBuffer()) : await response.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function findTimeline(value) {
+  const stack = [value];
+  let best = null;
+  while (stack.length) {
+    const item = stack.pop();
+    if (Array.isArray(item)) {
+      stack.push(...item);
+      continue;
+    }
+    if (!item || typeof item !== "object") continue;
+    if (item.polaris_timeline_connection?.edges) {
+      const candidate = item.polaris_timeline_connection;
+      if (!best || candidate.edges.length > best.edges.length) best = candidate;
+    }
+    stack.push(...Object.values(item));
+  }
+  return best;
+}
+
+function extractProfileNodes(html) {
+  const scriptPattern = /<script[^>]*type=["']application\/json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let match;
+  let best = null;
+  while ((match = scriptPattern.exec(html))) {
+    try {
+      const timeline = findTimeline(JSON.parse(match[1]));
+      if (timeline && (!best || timeline.edges.length > best.edges.length)) best = timeline;
+    } catch {
+      // Instagram includes unrelated JSON blocks. Only valid timeline blocks matter.
+    }
+  }
+  if (!best?.edges?.length) return [];
+  const seen = new Set();
+  return best.edges
+    .map((edge) => edge?.node)
+    .filter((node) => node?.pk && node?.caption?.text)
+    .filter((node) => {
+      if (seen.has(node.pk)) return false;
+      seen.add(node.pk);
+      return true;
+    });
+}
+
+function candidateImage(node) {
+  if (node.imageURL) return node.imageURL;
+  const candidates = node?.image_versions2?.candidates || [];
+  return [...candidates].sort((a, b) => (b.width * b.height) - (a.width * a.height))[0]?.url || node.display_uri || "";
+}
+
+function safeMediaURL(value) {
+  const url = new URL(decodeEntities(value));
+  const allowed = ["instagram.com", "cdninstagram.com", "fbcdn.net"];
+  if (url.protocol !== "https:" || !allowed.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`)))
+    throw new Error(`rejected non-Instagram media host: ${url.hostname}`);
+  return url.href;
+}
+
+function stripMarkup(value) {
+  return decodeEntities(String(value || "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " "))
+    .replace(/^\s*grapevinerockslive\s*/i, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s+/g, "\n")
+    .trim();
+}
+
+function extractEmbed(html, fallback) {
+  const captionMatch = html.match(/<div class=["']Caption["'][^>]*>([\s\S]*?)<\/div>/i);
+  const imageMatch = html.match(/<img[^>]+class=["'][^"']*EmbeddedMediaImage[^"']*["'][^>]+src=["']([^"']+)/i)
+    || html.match(/<img[^>]+src=["']([^"']+)["'][^>]+class=["'][^"']*EmbeddedMediaImage/i);
+  return {
+    ...fallback,
+    caption: { text: captionMatch ? stripMarkup(captionMatch[1]) : "" },
+    imageURL: imageMatch ? decodeEntities(imageMatch[1]) : fallback.imageURL,
+  };
+}
+
+function loadPlaywright() { return require("playwright-core"); }
+
+async function discoverPublicPosts() {
+  const { chromium } = loadPlaywright();
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", headless: true });
+  try {
+    const page = await browser.newPage();
+    await page.goto(PROFILE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.locator('a[href*="/p/"],a[href*="/reel/"]').first().waitFor({ state: "attached", timeout: 20000 });
+    const discovered = await page.locator('a[href*="/p/"],a[href*="/reel/"]').evaluateAll((links) => links.map((link) => {
+      const image = link.querySelector("img");
+      return {
+        sourceURL: link.href,
+        imageURL: image?.currentSrc || image?.src || "",
+        accessibilityCaption: image?.alt || "",
+      };
+    }));
+    const unique = new Map();
+    for (const post of discovered) {
+      const match = post.sourceURL.match(/^https:\/\/www\.instagram\.com\/grapevinerockslive\/(p|reel)\/([\w-]+)\/?/);
+      if (!match) continue;
+      unique.set(match[2], {
+        ...post,
+        sourceURL: `https://www.instagram.com/${match[1]}/${match[2]}/`,
+        code: match[2],
+        product_type: match[1] === "reel" ? "clips" : "feed",
+        media_type: match[1] === "reel" ? 2 : 1,
+      });
+    }
+    const posts = [...unique.values()];
+    const enriched = await Promise.all(posts.map(async (post) => {
+      try {
+        const embed = `${post.sourceURL}embed/captioned/`;
+        return extractEmbed(await get(embed), post);
+      } catch (error) {
+        return { ...post, caption: { text: "" }, embedError: error.message };
+      }
+    }));
+    return enriched;
+  } finally {
+    await browser.close();
+  }
+}
+
+function parseTsv(tsv) {
+  const lines = String(tsv).split(/\r?\n/);
+  const words = [];
+  let width = 0;
+  let height = 0;
+  for (let index = 1; index < lines.length; index += 1) {
+    const cells = lines[index].split("\t");
+    if (cells.length < 12) continue;
+    const [level, page, block, paragraph, line, word, left, top, wordWidth, wordHeight, confidence, ...textParts] = cells;
+    const text = textParts.join("\t").trim();
+    if (level === "1") {
+      width = Number(wordWidth);
+      height = Number(wordHeight);
+    }
+    if (level !== "5" || !text) continue;
+    words.push({
+      text,
+      x: Number(left),
+      y: Number(top),
+      w: Number(wordWidth),
+      h: Number(wordHeight),
+      confidence: Number(confidence),
+      lineKey: `${block}:${paragraph}:${line}`,
+    });
+  }
+  return { words, width, height };
+}
+
+function monthNumber(value) {
+  const key = normalize(value).slice(0, 3);
+  return ({ jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 })[key] || 0;
+}
+
+function isoDate(year, month, day) {
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+function guideDates(caption, today) {
+  const text = String(caption || "").replace(/[–—]/g, "-");
+  const match = text.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s*(\d{1,2})\s*-\s*(?:(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s*)?(\d{1,2})\b/i);
+  if (!match) return [];
+  const startMonth = monthNumber(match[1]);
+  const endMonth = monthNumber(match[3] || match[1]);
+  const todayYear = Number(String(today).slice(0, 4));
+  const todayMonth = Number(String(today).slice(5, 7));
+  let year = todayYear;
+  if (startMonth < todayMonth - 6) year += 1;
+  if (startMonth > todayMonth + 6) year -= 1;
+  const start = new Date(Date.UTC(year, startMonth - 1, Number(match[2])));
+  let endYear = year;
+  if (endMonth < startMonth) endYear += 1;
+  const end = new Date(Date.UTC(endYear, endMonth - 1, Number(match[4])));
+  const dates = [];
+  for (let cursor = start; cursor <= end && dates.length < 7; cursor = new Date(cursor.getTime() + 86400000))
+    dates.push(cursor.toISOString().slice(0, 10));
+  return dates;
+}
+
+function parseClock(raw, meridiem) {
+  let value = String(raw || "").replace(/[^0-9:]/g, "");
+  if (!value) return "";
+  if (!value.includes(":")) {
+    if (value.length === 3) value = `${value[0]}:${value.slice(1)}`;
+    else if (value.length === 4) value = `${value.slice(0, 2)}:${value.slice(2)}`;
+    else value += ":00";
+  }
+  let [hours, minutes] = value.split(":").map(Number);
+  if (!Number.isFinite(hours) || !Number.isFinite(minutes) || minutes > 59) return "";
+  if (/p/i.test(meridiem) && hours < 12) hours += 12;
+  if (/a/i.test(meridiem) && hours === 12) hours = 0;
+  if (hours > 23) return "";
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+}
+
+function parseTimes(raw) {
+  let text = String(raw || "")
+    .toUpperCase()
+    .replace(/[–—]/g, "-")
+    .replace(/\bNOON\b/g, "12 PM")
+    .replace(/\bMIDNIGHT\b/g, "12 AM")
+    .replace(/\bP\s*M\b/g, "PM")
+    .replace(/\bA\s*M\b/g, "AM")
+    .replace(/[|]/g, " ")
+    .replace(/\s+/g, " ");
+  const range = text.match(/(\d{1,2}(?::\d{1,2})?)\s*(AM|PM)?\s*-\s*(\d{1,2}(?::\d{1,2})?)\s*(AM|PM)/);
+  if (range) {
+    const endMeridiem = range[4];
+    return [{ time: parseClock(range[1], range[2] || endMeridiem), endTime: parseClock(range[3], endMeridiem) }];
+  }
+  const all = [...text.matchAll(/(\d{1,2}(?::\d{1,2})?)\s*(AM|PM)/g)]
+    .map((match) => parseClock(match[1], match[2]))
+    .filter(Boolean);
+  return [...new Set(all)].map((time) => ({ time, endTime: "" }));
+}
+
+function levenshtein(a, b) {
+  const prior = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    let diagonal = prior[0];
+    prior[0] = i;
+    for (let j = 1; j <= b.length; j += 1) {
+      const old = prior[j];
+      prior[j] = Math.min(prior[j] + 1, prior[j - 1] + 1, diagonal + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diagonal = old;
+    }
+  }
+  return prior[b.length];
+}
+
+function venueIndex(catalog) {
+  const venues = (catalog?.catalog || catalog || {}).venues || [];
+  const fixed = {
+    tolberts: ["tolberts", "tolbert s"],
+    willhoites: ["willhoites", "willhoite s"],
+    "ajs-on-main": ["ajs on main", "a j s on main"],
+    "third-rail": ["third rail"],
+    "hop-and-sting": ["hop sting", "hop and sting"],
+    "palace-theatre": ["palace theatre"],
+    "rock-and-brews": ["rock brews", "rock and brews"],
+    "airport-cities-vfw": ["vfw", "airport cities vfw"],
+    "grapevine-elks": ["elks lodge", "grapevine elks"],
+    "randjs-bar-and-grill": ["r j s", "randjs", "r and j s"],
+    "chez-fabien": ["chez fabien"],
+    piaf: ["piaf"],
+    chill: ["chill"],
+  };
+  return venues.flatMap((venue) => {
+    const aliases = new Set([venue.name, ...(venue.aliases || []), ...(fixed[venue.id] || [])].map(normalize).filter(Boolean));
+    return [...aliases].map((alias) => ({ alias, venueId: venue.id, venueName: venue.name }));
+  });
+}
+
+function matchVenue(raw, index) {
+  const value = normalize(raw).replace(/\bthe\b/g, " ").replace(/\s+/g, " ").trim();
+  if (!value) return null;
+  let best = null;
+  for (const venue of index) {
+    const alias = venue.alias.replace(/\bthe\b/g, " ").replace(/\s+/g, " ").trim();
+    let score = value === alias ? 1 : 0;
+    if (!score && (value.includes(alias) || alias.includes(value)) && Math.min(value.length, alias.length) >= 3) score = 0.9;
+    if (!score) score = 1 - levenshtein(value, alias) / Math.max(value.length, alias.length, 1);
+    if (!best || score > best.score) best = { ...venue, score };
+  }
+  return best?.score >= 0.48 ? best : null;
+}
+
+function joinWords(words) {
+  const groups = new Map();
+  for (const word of words) {
+    if (!groups.has(word.lineKey)) groups.set(word.lineKey, []);
+    groups.get(word.lineKey).push(word);
+  }
+  return [...groups.values()]
+    .sort((a, b) => Math.min(...a.map((word) => word.y)) - Math.min(...b.map((word) => word.y)))
+    .map((line) => line.sort((a, b) => a.x - b.x).map((word) => word.text).join(" "))
+    .join(" ")
+    .replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseGuideTsv(tsv, dates, catalog, sourceURL) {
+  const parsed = parseTsv(tsv);
+  if (!parsed.width || !parsed.height || !dates.length) return [];
+  const index = venueIndex(catalog);
+  const quadrants = [
+    { x: 0, y: 0.215, w: 0.5, h: 0.28 },
+    { x: 0.5, y: 0.215, w: 0.5, h: 0.28 },
+    { x: 0, y: 0.49, w: 0.5, h: 0.38 },
+    { x: 0.5, y: 0.49, w: 0.5, h: 0.38 },
+  ];
+  const items = [];
+  for (let quadrantIndex = 0; quadrantIndex < quadrants.length && quadrantIndex < dates.length; quadrantIndex += 1) {
+    const q = quadrants[quadrantIndex];
+    const box = { x: q.x * parsed.width, y: q.y * parsed.height, w: q.w * parsed.width, h: q.h * parsed.height };
+    const words = parsed.words.filter((word) => {
+      const centerX = word.x + word.w / 2;
+      const centerY = word.y + word.h / 2;
+      return word.confidence >= 0 && centerX >= box.x && centerX < box.x + box.w && centerY >= box.y && centerY < box.y + box.h;
+    });
+    const timeLines = new Map();
+    for (const word of words) {
+      const relativeX = (word.x + word.w / 2 - box.x) / box.w;
+      const relativeY = (word.y + word.h / 2 - box.y) / box.h;
+      if (relativeX < 0.76 || relativeY < 0.1) continue;
+      if (!timeLines.has(word.lineKey)) timeLines.set(word.lineKey, []);
+      timeLines.get(word.lineKey).push(word);
+    }
+    let rows = [...timeLines.values()]
+      .map((lineWords) => ({
+        y: lineWords.reduce((sum, word) => sum + word.y + word.h / 2, 0) / lineWords.length,
+        raw: lineWords.sort((a, b) => a.x - b.x).map((word) => word.text).join(" "),
+      }))
+      .map((row) => ({ ...row, times: parseTimes(row.raw) }))
+      .filter((row) => row.times.length);
+    rows.sort((a, b) => a.y - b.y);
+    const merged = [];
+    for (const row of rows) {
+      const prior = merged.at(-1);
+      if (prior && Math.abs(prior.y - row.y) < box.h * 0.035) {
+        prior.raw += ` ${row.raw}`;
+        prior.times = parseTimes(prior.raw);
+        prior.y = (prior.y + row.y) / 2;
+      } else merged.push({ ...row });
+    }
+    rows = merged;
+    let carryVenue = null;
+    for (let rowIndex = 0; rowIndex < rows.length; rowIndex += 1) {
+      const row = rows[rowIndex];
+      const top = rowIndex === 0 ? box.y + box.h * 0.08 : (rows[rowIndex - 1].y + row.y) / 2;
+      const bottom = rowIndex === rows.length - 1 ? box.y + box.h : (row.y + rows[rowIndex + 1].y) / 2;
+      const rowWords = words.filter((word) => {
+        const centerY = word.y + word.h / 2;
+        return centerY >= top && centerY < bottom;
+      });
+      const venueRaw = joinWords(rowWords.filter((word) => (word.x + word.w / 2 - box.x) / box.w < 0.42));
+      const titleRaw = joinWords(rowWords.filter((word) => {
+        const x = (word.x + word.w / 2 - box.x) / box.w;
+        return x >= 0.42 && x < 0.76;
+      }));
+      const venue = matchVenue(venueRaw, index) || carryVenue;
+      if (venue) carryVenue = venue;
+      const title = titleRaw.replace(/^[-|*\s]+|[-|*\s]+$/g, "").trim() || "Instagram listing";
+      for (const time of row.times) {
+        const uncertainty = [];
+        if (!venue) uncertainty.push(`venue OCR was not confidently matched (${venueRaw || "blank"})`);
+        if (title === "Instagram listing") uncertainty.push("artist or program OCR was blank");
+        items.push({
+          artist: title,
+          title,
+          venueId: venue?.venueId || "",
+          venueName: venue?.venueName || venueRaw,
+          date: dates[quadrantIndex],
+          time: time.time,
+          endTime: time.endTime,
+          sourceURL,
+          sourceLabel: SOURCE_LABEL,
+          notes: uncertainty.length
+            ? `Review required: ${uncertainty.join("; ")}. OCR text: ${venueRaw} | ${titleRaw} | ${row.raw}`
+            : `Detected from the GRL guide image by OCR. OCR text: ${venueRaw} | ${titleRaw} | ${row.raw}`,
+        });
+      }
+    }
+  }
+  return items;
+}
+
+function explicitCaptionDate(caption, today) {
+  const match = String(caption || "").match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b/i);
+  if (!match) return "";
+  const month = monthNumber(match[1]);
+  let year = Number(today.slice(0, 4));
+  const thisMonth = Number(today.slice(5, 7));
+  if (month < thisMonth - 6) year += 1;
+  if (month > thisMonth + 6) year -= 1;
+  return isoDate(year, month, Number(match[2]));
+}
+
+function captionFallback(node, catalog, today) {
+  const caption = node.caption?.text || "";
+  const date = explicitCaptionDate(caption, today);
+  if (!date) return [];
+  const index = venueIndex(catalog);
+  const normalized = normalize(caption);
+  const venues = index.filter((venue) => normalized.includes(venue.alias)).sort((a, b) => b.alias.length - a.alias.length);
+  const venue = venues[0];
+  const times = parseTimes(caption);
+  if (!venue || !times.length) return [];
+  const pattern = new RegExp(`([^.!?\\n]{2,80})\\s+(?:at|@)\\s+${venue.alias.replace(/\s+/g, "\\s+")}`, "i");
+  const match = normalize(caption).match(pattern);
+  const title = match?.[1]?.split(/\b(?:on|this|join|catch)\b/).at(-1)?.trim() || "Instagram event post";
+  return times.map((time) => ({
+    artist: title,
+    title,
+    venueId: venue.venueId,
+    venueName: venue.venueName,
+    date,
+    time: time.time,
+    endTime: time.endTime,
+    sourceURL: postURL(node),
+    sourceLabel: SOURCE_LABEL,
+    notes: "Review required: parsed from caption text rather than a structured venue calendar.",
+  }));
+}
+
+function reviewItem(node, reason, dates = []) {
+  return {
+    artist: "",
+    title: "Instagram post needs review",
+    venueId: "",
+    venueName: "",
+    date: dates[0] || "",
+    time: "",
+    endTime: "",
+    sourceURL: postURL(node),
+    sourceLabel: SOURCE_LABEL,
+    notes: `Review required: ${reason} Caption: ${String(node.caption?.text || "").replace(/\s+/g, " ").slice(0, 500)}`,
+  };
+}
+
+async function tesseract(imagePath) {
+  const candidates = [process.env.TESSERACT_PATH, "/opt/homebrew/bin/tesseract", "/usr/local/bin/tesseract", "tesseract"].filter(Boolean);
+  let lastError;
+  for (const command of candidates) {
+    try {
+      const result = await execFileAsync(command, [imagePath, "stdout", "--psm", "11", "tsv"], {
+        encoding: "utf8",
+        timeout: 45000,
+        maxBuffer: 16 * 1024 * 1024,
+      });
+      return result.stdout;
+    } catch (error) {
+      lastError = error;
+      if (error.code !== "ENOENT") break;
+    }
+  }
+  throw lastError || new Error("tesseract is not installed");
+}
+
+function uniqueItems(items) {
+  const seen = new Set();
+  return items.filter((item) => {
+    const key = [normalize(item.title), item.venueId || normalize(item.venueName), item.date, item.time, item.sourceURL].join("|");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+async function collect({ catalog, today, cacheDir }) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(today || ""))) throw new Error("today must be YYYY-MM-DD in America/Chicago");
+  const directory = cacheDir || path.join(os.tmpdir(), "grl-instagram-scout");
+  fs.mkdirSync(directory, { recursive: true });
+  const checks = [];
+  const items = [];
+  let nodes;
+  try {
+    nodes = await discoverPublicPosts();
+    if (!nodes.length) throw new Error("the public profile returned no timeline posts");
+    checks.push({
+      name: "instagram-public-profile",
+      url: PROFILE_URL,
+      status: "ok",
+      message: `Discovered ${nodes.length} current first-party public posts in a fresh standard Chrome context without login or stored cookies.`,
+    });
+  } catch (error) {
+    checks.push({ name: "instagram-public-profile", url: PROFILE_URL, status: "error", message: "The public profile did not load. Open the latest guide to check for missing shows." });
+    return { items, checks };
+  }
+
+  const guideNodes = nodes.filter((node) => /\b(?:live\s+music\s+guide|music\s+guide|weekend\s+(?:guide|lineup))\b/i.test(node.caption?.text || ""));
+  const skipped=nodes.filter(n=>!n.caption?.text).length;
+  if (!guideNodes.length || skipped) {
+    checks[0].status="review";
+    checks[0].message=(!guideNodes.length?"No recent guide was identified. ":"")+
+      (skipped?skipped+" posts had no readable caption. ":"")+"Check the original profile for omissions.";
+  } else checks[0].message="Checked "+nodes.length+" recent posts.";
+  for (const node of guideNodes.slice(0, 3)) {
+    const url = postURL(node);
+    const dates = guideDates(node.caption.text, today);
+    if (dates.length && dates.every(date=>date<today)) continue;
+    const imageURL = candidateImage(node);
+    if (!dates.length || !imageURL) {
+      items.push(reviewItem(node, !dates.length ? "the guide date range could not be resolved." : "the guide image URL was absent.", dates));
+      checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: "Guide post found, but its date range or image needs manual review." });
+      continue;
+    }
+    const extension = imageURL.includes(".png") ? ".png" : ".jpg";
+    const imagePath = path.join(directory, `instagram-${shortcodeFor(node)}${extension}`);
+    try {
+      fs.writeFileSync(imagePath, await get(safeMediaURL(imageURL), { binary: true }));
+      const tsv = await tesseract(imagePath);
+      const detected = parseGuideTsv(tsv, dates, catalog, url);
+      if (!detected.length) {
+        items.push(reviewItem(node, "OCR returned no individual rows. Open the exact post and transcribe the guide.", dates));
+        checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: "Guide image downloaded, but no individual rows passed OCR parsing." });
+      } else {
+        items.push(...detected);
+        const uncertain = detected.filter((item) => item.notes.startsWith("Review required")).length;
+        checks.push({
+          name: `instagram-guide-${shortcodeFor(node)}`,
+          url,
+          status: uncertain ? "review" : "ok",
+          message: `Extracted ${detected.length} individual listings from the guide image${uncertain ? `; ${uncertain} need field review` : ""}.`,
+        });
+      }
+    } catch (error) {
+      items.push(reviewItem(node, `guide OCR failed (${error.message}).`, dates));
+      checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: `Public guide found, but OCR failed: ${error.message}` });
+    }
+  }
+
+  let captionCount = 0;
+  for (const node of nodes) {
+    if (guideNodes.includes(node)) continue;
+    const fallback = captionFallback(node, catalog, today);
+    if (fallback.length) {
+      captionCount += fallback.length;
+      items.push(...fallback);
+    }
+  }
+  checks.push({
+    name: "instagram-caption-fallback",
+    url: PROFILE_URL,
+    status: captionCount ? "review" : "ok",
+    message: captionCount
+      ? `Found ${captionCount} caption-derived listing${captionCount === 1 ? "" : "s"}; caption-derived fields require approval.`
+      : "No additional explicit-date, venue, and time caption listings were found.",
+  });
+  return { items: uniqueItems(items), checks };
+}
+
+module.exports = {
+  collect,
+  _test: {
+    captionFallback,
+    extractProfileNodes,
+    guideDates,
+    matchVenue,
+    parseGuideTsv,
+    parseTimes,
+    parseTsv,
+    postURL,
+    safeMediaURL,
+    shortcodeFromPk,
+    venueIndex,
+  },
+};
