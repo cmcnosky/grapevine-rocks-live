@@ -3,7 +3,7 @@
 #login-view .login-panel{align-items:center;background:linear-gradient(25deg,#33104d,#0e0914 80%)}
 #login-view .login-art{background:linear-gradient(75deg,#200d3c4a,transparent),url("../assets/photos/artists/the-alternatives.webp") center 39% / cover no-repeat}
 #login-view .login-brand{box-shadow:none;padding:0;border:none;align-self:center;background:transparent;color:white;gap:.7rem}
-#login-view .login-mark{width:5.5rem;height:auto;border-radius:.35rem}
+#login-view .login-mark{width:6.75rem;height:6.75rem;aspect-ratio:1}
 #login-view .wordmark{display:block;font-size:1.46rem}
 #login-view .login-card{background:#ede0ff;box-shadow:6px 6px #ff873a}
 #login-view .primary-button:hover{background:#ff8c49;color:#120b14}
@@ -14,4 +14,4 @@
 
 #workspace #owner-guide-export-trigger{display:block;grid-column:1/-1;padding:.75rem 1rem;text-align:center;text-decoration:none;background:#41215d;color:white;font:800 1rem/1.3 var(--body,system-ui);border:2px solid #180c20}
 #workspace #owner-guide-export-trigger:hover{background:#762661}
-#workspace .desk-brand img{height:3.1rem;width:auto;display:block;border-radius:5px}
+#workspace .desk-brand img{width:3.9rem;height:3.9rem}

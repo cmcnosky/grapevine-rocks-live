@@ -79,21 +79,34 @@
     resources,
     directId = "";
 
+  function schedule(v) {
+    const next = v.nextShow();
+    if (!next) return '<p class="am-none">No upcoming shows listed.</p>';
+    return `<div class="am-next"><span>On the schedule</span><a href="${showLink(next)}">${esc(next.title)} ${icon("arrow")}</a>
+      <p>${next.timeHTML}</p></div>`;
+  }
+
+  // Replace only the show that changed. Keep the selected pin, zoom, and search.
+  function refreshSchedule() {
+    const selected = document.getElementById("grl-map-selection");
+    const v = selected && catalog.find(item => item.id === selected.dataset.venueId);
+    const current = selected?.querySelector(".am-next,.am-none");
+    if (!v || !current || current.contains(document.activeElement)) return;
+    const t = document.createElement("template");
+    t.innerHTML = schedule(v);
+    const fresh = t.content.firstElementChild;
+    if (!current.isEqualNode(fresh)) current.replaceWith(fresh);
+  }
+
   function details(v) {
     if (!v)
       return '<div class="am-info am-empty"><h2>No matching venues</h2><p>Try a different name or street.</p><button type="button" data-reset>Show all venues</button></div>';
-    const next = v.shows[0];
     return `<div class="am-photo">${photo(v)}${v.partner ? partner : ""}</div>
       <div class="am-info">
         <h2><a href="${profile(v)}">${esc(v.name)}</a></h2>
         <p class="am-address">${esc(v.address)}</p>
         <div class="am-links">${directions(v)}<a class="am-profile" href="${profile(v)}">Venue guide ${icon("arrow")}</a></div>
-        ${
-          next
-            ? `<div class="am-next"><span>Next show</span><a href="${showLink(next)}">${esc(next.title)} ${icon("arrow")}</a>
-          <p>${esc(next.when)}</p></div>`
-            : '<p class="am-none">No upcoming shows listed.</p>'
-        }
+        ${schedule(v)}
       </div>`;
   }
 
@@ -734,5 +747,5 @@
         message("Streets unavailable. Choose a venue below for directions.");
       });
   }
-  window.GRLCityMap = { view, bind };
+  window.GRLCityMap = { view, bind, refreshSchedule };
 })();

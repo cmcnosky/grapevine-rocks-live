@@ -66,21 +66,25 @@ a.grl-music-guide-button:focus-visible {
   .mast .menu-toggle { outline: 2px solid ButtonText; outline-offset: -2px; }
 }
 
-/* Frame the whole GRL mark, not the pick or lettering individually. */
-:is(.mast .brand, .login-brand, .booking-brand, .footer .foot-name) {
+/* Keep the two bands on the official artwork, separate from adjacent text. */
+img[src$="/grl-official.jpg"] {
+  --mark-band: 5px;
   box-sizing: border-box;
-  width: fit-content;
-  max-width: 100%;
-  border: 2px solid var(--grl-guide-button-orange);
-  border-radius: .45rem;
-  padding: .15rem .4rem;
-  box-shadow: 0 0 0 2px var(--grl-guide-button-green);
+  display: block;
+  padding: var(--mark-band);
+  border: var(--mark-band) solid #39d829;
+  border-radius: calc(2 * var(--mark-band) + 2px);
+  background: linear-gradient(#000 0 0) content-box, #ff8b38;
+  object-fit: contain;
 }
-.footer .foot-name {
-  display: inline-block;
-  padding-inline-start: 3.15rem;
-  background-position: .34rem center;
+.booking-brand img[src$="/grl-official.jpg"], .desk-brand img[src$="/grl-official.jpg"] {
+  --mark-band: 3px;
+  width: 58px;
+  height: 58px;
 }
+.mast-in .brand img[src$="/grl-official.jpg"] { width: 108px; height: 108px; }
+.footer .foot-name { display: inline-block; }
+.footer .foot-name img { width: 130px; height: 130px; }
 @media (forced-colors: active) {
-  :is(.mast .brand, .login-brand, .booking-brand, .footer .foot-name) { border-color: LinkText; }
+  img[src$="/grl-official.jpg"] { border-color: LinkText; }
 }

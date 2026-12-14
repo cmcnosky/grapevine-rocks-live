@@ -212,7 +212,7 @@
       )
       .join("");
   // A tab can remain open across a show's start, end, or Grapevine midnight.
-  let homeClockTimer, homeClockKey = "", deferredClockControl;
+  let guideClockTimer, homeClockKey = "", deferredClockControl;
   function homeClockSignature(schedule) {
     return JSON.stringify([
       schedule.local.date,
@@ -1088,18 +1088,20 @@
     document.getElementById("site-announcer").textContent =
       route === "home" ? "Grapevine Rocks Live home" : title;
     if (!options.preserveScroll) window.scrollTo(0, 0);
-    scheduleHomeClock();
+    scheduleGuideClock();
     catalogNote.hidden = !stale || !scheduleRoute();
     guideClockKey = homeClockSignature(window.GRLGuide.homeSchedule());
   }
-  function scheduleHomeClock() {
-    window.clearTimeout(homeClockTimer);
-    const route = location.hash.slice(1);
-    if (document.hidden || (route && route !== "home")) return;
-    homeClockTimer = window.setTimeout(refreshHomeClock, 60020 - Date.now() % 60000);
+  // Align all schedule views to the next minute even if the page opened mid-minute.
+  function scheduleGuideClock() {
+    window.clearTimeout(guideClockTimer);
+    if (document.hidden || !scheduleRoute()) return;
+    guideClockTimer = window.setTimeout(() => {
+      scheduleGuideClock();
+      updateOpenGuide();
+    }, 60020 - Date.now() % 60000);
   }
   function refreshHomeClock() {
-    scheduleHomeClock();
     const route = location.hash.slice(1);
     if (document.hidden || (route && route !== "home")) return;
     const tonight = main.querySelector(".home-opening .grl-tonight");
@@ -1147,9 +1149,11 @@
   }
   async function updateOpenGuide(force = false) {
     if (document.hidden || !scheduleRoute()) return;
+    window.GRLGuide.refreshTimeStates();
     refreshHomeClock();
     const route = location.hash.slice(1).split("/")[0];
-    if (["guide","saved","show","venue","artist","shows-archive"].includes(route)) {
+    if (route === "map") window.GRLCityMap.refreshSchedule();
+    if (["guide","saved","show","venue","artist","artists","shows-archive"].includes(route)) {
       const key = homeClockSignature(window.GRLGuide.homeSchedule());
       if (guideClockKey && guideClockKey !== key) refreshPublicGuide();
       guideClockKey = key;
@@ -1162,8 +1166,7 @@
   });
   window.addEventListener("grl:catalog-status", event => showCatalogStatus(event.detail));
   window.GRLGuide.ready.then(showCatalogStatus);
-  window.setInterval(updateOpenGuide, 60000);
-  document.addEventListener("visibilitychange", () => { scheduleHomeClock(); if (!document.hidden) updateOpenGuide(true); });
+  document.addEventListener("visibilitychange", () => { scheduleGuideClock(); if (!document.hidden) updateOpenGuide(true); });
   window.addEventListener("online", () => updateOpenGuide(true));
   window.addEventListener("hashchange", () => {
     render();
@@ -1171,7 +1174,7 @@
     updateOpenGuide();
   });
   window.addEventListener("pageshow", (e) => {
-    if (e.persisted) updateOpenGuide(true);
+    if (e.persisted) { scheduleGuideClock(); updateOpenGuide(true); }
   });
   function refreshPublicGuide(event) {
     const hash = location.hash;

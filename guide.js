@@ -956,7 +956,7 @@
       '<span class="grl-paid-label">Paid advertisement</span><h2>Featured shows</h2><ul>' +
       featured.map(event => '<li><a href="#show/' + encodeURIComponent(event.id) + '">' +
         escapeHTML(event.title) + '</a><time datetime="' + escapeHTML(event.date + "T" + event.time) +
-        '">' + escapeHTML(formatDate(event.date) + " · " + formatTime(event.time)) + '</time>' +
+        '">' + escapeHTML(formatDate(event.date) + " · ") + startedTimeMarkup(event, formatTime(event.time)) + '</time>' + liveNowMarkup(event) +
         ticketAction(event) + '</li>').join("") + '</ul></aside>';
   }
 
@@ -1059,13 +1059,65 @@
     };
   }
 
-  function isPlayingNow(event, local = chicagoTimeKey()) {
-    if (cancelled(event) || !event.endTime || !isVerified(event, local)) return false;
+  function liveEndKey(event, local) {
+    if (event.endTime) {
+      const endDate = minutes(event.endTime) <= minutes(event.time) ? nextDate(event.date) : event.date;
+      return endDate + "T" + event.endTime;
+    }
+    // When a source omits the end time, use a short display window without
+    // presenting the inferred limit as an event time.
+    const startMinutes = minutes(event.time);
+    const limitMinutes = Math.min(startMinutes + 60, 24 * 60);
+    const limitKey = limitMinutes === 24 * 60
+      ? nextDate(event.date) + "T00:00"
+      : event.date + "T" + String(Math.floor(limitMinutes / 60)).padStart(2, "0") + ":" +
+        String(limitMinutes % 60).padStart(2, "0");
     const startKey = event.date + "T" + event.time;
-    const endDate = minutes(event.endTime) <= minutes(event.time) ? nextDate(event.date) : event.date;
-    const endKey = endDate + "T" + event.endTime;
+    const nextAtVenue = publicEvents().find(candidate => candidate.id !== event.id &&
+      candidate.venueId === event.venueId && candidate.time && !cancelled(candidate) &&
+      isVerified(candidate, local) && candidate.date + "T" + candidate.time > startKey &&
+      candidate.date + "T" + candidate.time < limitKey);
+    return nextAtVenue ? nextAtVenue.date + "T" + nextAtVenue.time : limitKey;
+  }
+
+  function isPlayingNow(event, local = chicagoTimeKey()) {
+    if (!event.time || event.date > local.date || (!event.endTime && event.date < local.date) ||
+        cancelled(event) || !isVerified(event, local)) return false;
+    const startKey = event.date + "T" + event.time;
     const nowKey = local.date + "T" + local.time;
-    return startKey <= nowKey && nowKey < endKey;
+    return startKey <= nowKey && nowKey < liveEndKey(event, local);
+  }
+
+  function startedTimeMarkup(event, label, local = chicagoTimeKey(), options = {}) {
+    const eligible = !options.historical && !options.continuingOvernight &&
+      !cancelled(event) && Boolean(event.time) && event.date >= local.date;
+    const started = eligible && event.date === local.date && event.time <= local.time;
+    return '<span class="grl-start-time' + (started ? ' grl-time-started' : '') + '"' +
+      (eligible ? ' data-grl-start-date="' + escapeHTML(event.date) + '" data-grl-start-time="' +
+        escapeHTML(event.time) + '"' : '') + '>' + (options.html || escapeHTML(label)) + '</span>';
+  }
+
+  function liveNowMarkup(event, local = chicagoTimeKey()) {
+    if (cancelled(event) || !event.time || !isVerified(event, local)) return "";
+    const playing = isPlayingNow(event, local);
+    return '<span class="grl-live-now" data-grl-live-event="' + escapeHTML(event.id) + '"' +
+      (playing ? '' : ' hidden') + '><span class="grl-live-dot" aria-hidden="true"></span>' +
+      '<span>Live now</span></span>';
+  }
+
+  function refreshTimeStates(now = new Date()) {
+    if (typeof document === "undefined") return;
+    const local = chicagoTimeKey(now);
+    document.querySelectorAll("[data-grl-start-date][data-grl-start-time]").forEach(node => {
+      node.classList.toggle("grl-time-started", node.dataset.grlStartDate === local.date &&
+        node.dataset.grlStartTime <= local.time);
+    });
+    const events = new Map(catalog.events.map(event => [event.id, event]));
+    document.querySelectorAll("[data-grl-live-event]").forEach(node => {
+      const playing = isPlayingNow(events.get(node.dataset.grlLiveEvent) || {}, local);
+      node.hidden = !playing;
+      node.closest(".grl-event-row, .grl-tonight-list li")?.classList.toggle("is-playing", playing);
+    });
   }
 
   function playingNowEvents(local = chicagoTimeKey()) {
@@ -1452,7 +1504,7 @@
     const href = "#show/" + encodeURIComponent(event.id);
     const media = listingImages(listingPhoto("artists", event), options.atVenue ? null : listingPhoto("venues", venue), event, venue);
     const local = options.homeLocal || chicagoTimeKey();
-    const playing = options.homeLocal && isPlayingNow(event, local);
+    const playing = isPlayingNow(event, local);
     const continuingOvernight = playing && event.date < local.date;
     const time = continuingOvernight ? "Until " + formatTime(event.endTime)
       : formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");
@@ -1460,17 +1512,21 @@
       ? "Today" : formatDate(event.date);
     const status = cancelled(event)
       ? '<span class="grl-cancelled-label">Cancelled</span> '
-      : hasEnded(event, local) ? '<span class="grl-archive-label">Past</span> '
-        : playing ? '<span class="grl-playing-label"><span aria-hidden="true"></span>Playing now</span> ' : "";
+      : hasEnded(event, local) ? '<span class="grl-archive-label">Past</span> ' : "";
+    const timeMarkup = (options.grouped ? "" : escapeHTML(date + " · ")) + startedTimeMarkup(event, time, local, {
+      historical: options.historical,
+      continuingOvernight,
+    });
+    const liveMarkup = options.historical ? "" : liveNowMarkup(event, local);
     const profile = !options.omitProfile && (getBandProfile(event.artist) || { artist: event.artist });
     const sub = profile ? '<p class="grl-performer">' + artistLink(profile, event.artist === event.title ? "Artist profile" : event.artist) + '</p>' : "";
     const venueName = escapeHTML(venue ? venue.name : "Venue TBA");
     const schedule = options.inlineDetails
       ? '<div class="grl-listing-schedule"><p class="grl-listing-date"><time datetime="' +
         escapeHTML(event.date) + '">' + escapeHTML(date) + '</time></p><p class="grl-listing-time">' +
-        status + escapeHTML(time) +
+        status + startedTimeMarkup(event, time, local, { historical: options.historical, continuingOvernight }) + liveMarkup +
         (event.sourceNote ? ' <span class="grl-time-note">' + (/times differ/i.test(event.sourceStatus) ? 'Times differ' : 'Check details') + '</span>' : '') + '</p></div>'
-      : '<p class="grl-listing-time">' + status + escapeHTML((options.grouped ? "" : date + " · ") + time) +
+      : '<p class="grl-listing-time">' + status + timeMarkup + liveMarkup +
         (event.sourceNote ? ' <span class="grl-time-note">' + (/times differ/i.test(event.sourceStatus) ? 'Times differ' : 'Check details') + '</span>' : '') + '</p>';
     return '<article class="grl-event-row' + (options.compact ? ' grl-event-row--compact' : '') +
       (media ? ' with-media' : '') + '" data-event-id="' + escapeHTML(event.id) + '" data-venue-id="' +
@@ -1488,7 +1544,7 @@
           escapeHTML(event.title) + ' details">Details</a>') + '</article>';
   }
 
-  function daySections(events) {
+  function daySections(events, options = {}) {
     const days = new Map();
     for (const event of events) {
       if (!days.has(event.date)) days.set(event.date, []);
@@ -1500,7 +1556,11 @@
         weekday: "long", month: "long", day: "numeric", timeZone: CALENDAR_TIMEZONE
       }).format(new Date(date + "T12:00:00Z"))) + '</h2><span class="grl-day-count">' +
       listings.length + (listings.length === 1 ? ' show' : ' shows') + '</span></div>' +
-      listings.map(event => eventRow(event, { grouped: true, inlineDetails: true })).join("") + '</section>'
+      listings.map(event => eventRow(event, {
+        grouped: true,
+        inlineDetails: true,
+        historical: options.historical,
+      })).join("") + '</section>'
     ).join("");
   }
 
@@ -1530,7 +1590,11 @@
       const startDate = continuingOvernight ? nextDate(event.date) : event.date;
       const startLabel = (continuingOvernight ? "Until " : "") + formatTime(start);
       const startMarkup = start
-        ? '<time datetime="' + escapeHTML(startDate + "T" + start) + '">' + escapeHTML(startLabel) + '</time>'
+        ? startedTimeMarkup(event, startLabel, local, {
+            continuingOvernight,
+            html: '<time datetime="' + escapeHTML(startDate + "T" + start) + '">' +
+              escapeHTML(startLabel) + '</time>',
+          })
         : escapeHTML(startLabel);
       const endDate = event.endTime && event.endTime <= event.time ? nextDate(event.date) : event.date;
       const endMarkup = !continuingOvernight && event.endTime
@@ -1539,9 +1603,8 @@
       const artistPhoto = listingPhoto("artists", event);
       const photo = artistPhoto || listingPhoto("venues", venue);
       return '<li' + (playing ? ' class="is-playing"' : '') + '><p class="grl-tonight-time">' +
-        (playing ? '<span class="grl-playing-label"><span aria-hidden="true"></span>Playing now</span> ' : '') +
         (cancelled(event) ? '<span class="grl-cancelled-label">Cancelled</span> ' : '') +
-        startMarkup + endMarkup + '</p>' +
+        startMarkup + endMarkup + liveNowMarkup(event, local) + '</p>' +
         '<a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
         encodeURIComponent(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) + '">' +
         (photo ? '<span class="grl-tonight-photo' + (artistPhoto ? '' : ' grl-tonight-photo--venue') + '" aria-hidden="true">' +
@@ -1645,13 +1708,13 @@
       weekend: "This weekend.",
       upcoming: "Live music guide.",
     };
-    let intro = mode === "now" ? "Confirmed shows with published start and end times that are in progress now." :
+    let intro = mode === "now" ? "Based on scheduled times. Shows without a listed end time appear here for up to an hour." :
       mode === "tonight" ? "Grapevine, Texas · " + formatDate(chicagoDateKey()) :
         mode === "tomorrow" ? "Grapevine, Texas · " + formatDate(nextDate(chicagoDateKey())) :
           mode === "weekend" ? "Friday through Sunday in Grapevine." :
             "Live shows, DJ sets & karaoke in Grapevine.";
     if (!events.length) {
-      intro = mode === "now" ? "No confirmed show with a published end time is playing right now." :
+      intro = mode === "now" ? "No shows are scheduled to be playing right now." :
         mode === "tonight" ? "No confirmed shows are listed for tonight." :
           mode === "tomorrow" ? "No confirmed shows are listed for tomorrow." :
             mode === "weekend" ? "No confirmed shows are listed for this weekend." :
@@ -1811,7 +1874,7 @@
         " " +
         (matches.length === 1 ? "listing" : "listings");
       results.innerHTML = matches.length
-        ? daySections(matches)
+        ? daySections(matches, { historical: archive })
         : emptyState(
             queryInput.value || date || venueId ? "No listings match" : archive ? "No past shows yet" :
               mode === "now" ? "Nothing confirmed as playing now" :
@@ -1946,7 +2009,7 @@
   }
 
   function artistDirectoryCard(record) {
-    const next = record.upcoming[0];
+    const next = record.upcoming.find(show => isPlayingNow(show)) || record.upcoming[0];
     const venue = next ? getVenue(next.venueId) : null;
     return '<article class="grl-artist-card" data-artist-id="' + escapeHTML(record.id) + '">' +
       (record.photo ? '<a class="grl-artist-card-photo" href="' + escapeHTML(artistRoute(record.artist)) +
@@ -1957,8 +2020,9 @@
       escapeHTML(artistRoute(record.artist)) + '">' + escapeHTML(record.artist) + '</a></h2>' +
       favoriteButton("artist", record.id, record.artist, true) + '</div>' +
       (record.profile?.bio ? '<p>' + escapeHTML(record.profile.bio) + '</p>' : '<p>Artist listings from the Grapevine live-music guide.</p>') +
-      (next ? '<p class="grl-artist-next"><span>Next show</span><a href="#show/' + encodeURIComponent(next.id) + '">' +
-        escapeHTML(formatDate(next.date) + " · " + formatTime(next.time)) + '</a><a href="#venue/' +
+      (next ? '<p class="grl-artist-next"><span>' + (isPlayingNow(next) ? 'On stage' : 'Next show') + '</span><a href="#show/' + encodeURIComponent(next.id) + '">' +
+        escapeHTML(formatDate(next.date) + " · ") + startedTimeMarkup(next, formatTime(next.time)) +
+        liveNowMarkup(next) + '</a><a href="#venue/' +
         encodeURIComponent(next.venueId) + '">' + escapeHTML(venue?.name || "Venue TBA") + '</a></p>' :
         '<p class="grl-artist-next"><span>No upcoming date listed</span></p>') +
       '<div class="grl-card-actions"><a href="' + escapeHTML(artistRoute(record.artist)) + '">Artist profile</a>' +
@@ -2083,17 +2147,20 @@
   }
 
   function mapView(requested) {
-    const today = chicagoDateKey();
     const venues = catalog.venues.slice().sort(window.GRLScene.compareVenues).map(venue => {
       const pin = VENUE_COORDINATES[venue.id];
-      const shows = upcomingForVenue(venue.id).filter(show => !cancelled(show));
       return {
         ...venue, pin, photo: listingPhoto("venues", venue),
         directions: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(venue.address),
-        shows: shows.map(show => ({
-          id: show.id, title: show.title || show.artist,
-          when: (isPlayingNow(show) ? "Playing now" : show.date === today ? "Tonight" : formatDate(show.date)) + " · " + formatTime(show.time),
-        })),
+        nextShow() {
+          const local = chicagoTimeKey();
+          const shows = upcomingForVenue(venue.id);
+          const show = shows.find(event => isPlayingNow(event, local)) || shows[0];
+          if (!show) return null;
+          const date = show.date === local.date ? "Today" : formatDate(show.date);
+          return { id: show.id, title: show.title || show.artist,
+            timeHTML: escapeHTML(date + " · ") + startedTimeMarkup(show, formatTime(show.time), local) + liveNowMarkup(show, local) };
+        },
       };
     });
     return window.GRLCityMap.view(venues, requested);
@@ -2192,7 +2259,7 @@
         : emptyState("No upcoming shows are listed", "Check the artist’s own channels for new dates."),
       '</section>',
       past.length ? '<section class="grl-section grl-band-listings" aria-labelledby="grl-band-past"><header class="grl-section-heading"><h2 id="grl-band-past">Past shows</h2></header>' +
-        '<div class="grl-event-list">' + past.map(event => eventRow(event, { omitProfile: true })).join("") + '</div></section>' : '',
+        '<div class="grl-event-list">' + past.map(event => eventRow(event, { omitProfile: true, historical: true })).join("") + '</div></section>' : '',
       window.GRLScene.rail({artist:profile.artist,shows:all}),
       '<a class="grl-band-update" href="', escapeHTML(artistRoute(profile.artist, "submit-band")), '">Update this band profile</a>',
       '</section>',
@@ -2215,10 +2282,12 @@
     const sources = eventSources(event);
     const artistPhoto = listingPhoto("artists", event);
     const profile = getBandProfile(event.artist);
+    const local = chicagoTimeKey();
+    const showTime = formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");
 
     const status = cancelled(event)
       ? '<span class="grl-cancelled-label">Cancelled</span>'
-      : hasEnded(event, chicagoTimeKey()) ? '<span class="grl-archive-label">Past</span>' : "";
+      : hasEnded(event, local) ? '<span class="grl-archive-label">Past</span>' : "";
     const mediaLinks = (Array.isArray(event.mediaLinks) ? event.mediaLinks : []).concat(event.coverageUrl ? [{url:event.coverageUrl,label:event.coverageTitle||"See GRL coverage"}] : [])
       .map(link => ({ label: optionalString(link?.label), url: artistWebURL(link?.url) }))
       .filter(link => link.label && link.url);
@@ -2237,15 +2306,14 @@
     return [
       '<section class="grl-page grl-show-page" aria-labelledby="show-title" data-event-id="',
       escapeHTML(event.id), '" data-venue-id="', escapeHTML(event.venueId), '">',
-      hasEnded(event, chicagoTimeKey()) ? '<a class="grl-back-link" href="#shows-archive">Back to past shows</a>'
+      hasEnded(event, local) ? '<a class="grl-back-link" href="#shows-archive">Back to past shows</a>'
         : '<a class="grl-back-link grl-music-guide-button" href="#guide">Back to the music guide</a>',
       photoHeader("grl-gig-head", artistPhoto), '<div class="grl-gig-type">',
       '<p class="grl-gig-date">', status, escapeHTML(formatDate(event.date, true)), '</p>',
       '<h1 id="show-title">', escapeHTML(event.title), '</h1>',
       '<p class="grl-gig-artist">' + artistLink(profile || { artist: event.artist },
         event.artist === event.title ? "Artist profile" : event.artist) + '</p>',
-      '<p class="grl-gig-time">', escapeHTML(formatTime(event.time)),
-      event.endTime ? '–' + escapeHTML(formatTime(event.endTime)) : '', '</p>',
+      '<p class="grl-gig-time">', startedTimeMarkup(event, showTime, local), liveNowMarkup(event, local), '</p>',
       venue ? '<a class="grl-gig-room" href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) + '</a>' +
         partnerBadge(venue) + mapAddress(venue, "grl-row-address") : '',
       '</div>', creditedPhoto(artistPhoto, "grl-performer-photo"), '</header>',
@@ -2605,6 +2673,7 @@
         setInlineDetailsExpanded(button, button.getAttribute("aria-expanded") !== "true");
       }));
     }
+    refreshTimeStates();
     document.title =
       (main.querySelector("h1")?.textContent || "Music guide") +
       " | Grapevine Rocks Live";
@@ -2728,6 +2797,7 @@
       return personalizedFeedURL(readFavorites(), subset || "all", Boolean(webcal));
     },
     playingNow: function () { return clone(playingNowEvents()); },
+    refreshTimeStates: refreshTimeStates,
     calendarLinks: function () {
       return {
         download: CALENDAR_DOWNLOAD,
