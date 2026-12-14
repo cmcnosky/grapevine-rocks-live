@@ -22,30 +22,36 @@
     {
       id: "garys-rock-run",
       name: "Gary’s Rock Run",
-      // Grapevine Rocks Live official reel Dd_32adNwnf, 00:13.50.
-      art: "series/garys-rock-run-v1",
-      grade: "grl-run",
-      still: "Gary on location in Grapevine in the first Gary’s Rock Run episode",
+      // GRL interview DcHfKxExSq5 — cover, 00:34.50, and 00:27.40. Concert footage DbNA6WHtFmB.
+      art: { file: "series/gary-horns-v2", alt: "Gary flashing the horns on stage at Tolbert’s" },
+      portrait: { file: "series/gary-at-the-door-v2", alt: "Gary laughing at the host stand at Tolbert’s" },
+      broadcast: {
+        host: { file: "series/gary-on-stage-v2", alt: "Gary on stage at Tolbert’s" },
+        band: { file: "photos/artists/the-alternatives", alt: "The Alternatives performing at Tolbert’s", width: 1012, height: 1800 },
+      },
       label: "GRL original",
     },
     {
       id: "melissa-on-main",
       name: "Melissa on Main",
-      // GRL's own Dec. 12 Melissa On Main announcement, TikTok 7718538617685052685, 00:04.00.
-      art: "series/melissa-on-main-v2",
-      grade: "grl-melissa",
-      colorLayer: "series/melissa-on-main-color-v3",
-      stillHeight: 720,
-      still: "Melissa smiling in Grapevine Rocks Live’s Melissa On Main announcement",
+      // GRL photo DfvBNDqtCbh and profile DfX5C0ItDbp at 00:08.20 and 00:13.25.
+      // Incognito at Tolbert’s, Dg4OYoKNBLS at 01:34.00.
+      art: { file: "series/melissa-toast-v4", alt: "Melissa raising a glass in her Grapevine Rocks Live shirt", width: 1248, height: 1664 },
+      portrait: { file: "series/melissa-portrait-v4", alt: "Melissa smiling against a floral backdrop" },
+      broadcast: {
+        host: { file: "series/melissa-on-location-v4", alt: "Melissa out in Grapevine" },
+        band: { file: "series/incognito-tolberts-v1", alt: "Incognito on stage at Tolbert’s", width: 716, height: 1272 },
+      },
       label: "GRL original",
     },
     {
       id: "real-bartenders",
       name: "The Real Bartenders of Grapevine",
       // Grapevine Rocks Live official premiere reel De-TDy1N-Iy, 02:17.00.
-      art: "series/real-bartenders-v1",
-      grade: "grl-bar",
-      still: "Donaven Richie of Willhoite’s in the premiere of The Real Bartenders of Grapevine",
+      art: {
+        file: "series/real-bartenders-v1", height: 432, grade: "grl-bar",
+        alt: "Donaven Richie of Willhoite’s in the premiere of The Real Bartenders of Grapevine",
+      },
       label: "GRL original",
     },
     {
@@ -131,19 +137,19 @@
     "</h1>" +
     (sub ? '<p class="sub">' + sub + "</p>" : "") +
     "</div></section>";
-  const seriesImage = (s, lazy = false) => {
-    const img = '<img src="assets/' + esc(s.art) + '.webp" width="' +
-      (s.still ? 720 : 724) + '" height="' + (s.stillHeight || (s.still ? 432 : 724)) + '"' +
-      (lazy ? ' loading="lazy"' : '') + ' decoding="async" alt="' +
-      esc(s.still || "") + '"' +
-      (s.grade ? ' data-photo-grade="' + esc(s.grade) + '"' : '') + '>';
-    // Colorization is chroma only: the original still supplies all luminance and detail.
-    return s.colorLayer
-      ? '<span class="series-colorized-photo">' + img +
-        '<img class="series-color-layer" src="assets/' + esc(s.colorLayer) +
-        '.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></span>'
-      : img;
-  };
+  function seriesImage(s, placement = "series") {
+    const photo = ({ file, alt, width = 720, height = 1280, grade }, role) =>
+      '<img class="' + s.id + '-' + role + '" src="assets/' + esc(file) + '.webp" width="' +
+      width + '" height="' + height + '" alt="' + esc(alt) + '" decoding="async"' +
+      (placement === "series" ? "" : ' loading="lazy"') +
+      (grade ? ' data-photo-grade="' + esc(grade) + '"' : '') + '>';
+    if (placement === "tv" && s.broadcast) {
+      return photo(s.broadcast.host, "host") +
+        '<span class="stage-cut">' + photo(s.broadcast.band, "band") + '</span>';
+    }
+    if (placement === "crew") return photo(s.portrait, "portrait");
+    return photo(s.art, "cover");
+  }
   const profileLinks = () =>
     window.GRLProfileIcons
       ? '<span class="grl-social-icons">' + window.GRLProfileIcons(social.profiles) + "</span>"
@@ -223,9 +229,9 @@
     "melissa-on-main":"Catch the bands, the crowd, and the Main Street moments Melissa brings home."
   };
   const shot=(code,alt="",eager=false)=>`<img src="assets/dispatch/${code}.jpg" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
-  const channel=(id)=>{
+  const channel=(id, placement="home")=>{
     const s=series.find(show=>show.id===id);
-    let art=s.art?seriesImage(s,true):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
+    let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
     return `<a class="channel ${id}" href="#series/${id}"><div class="screen">${art}</div><div class="channel-info"><h3>${s.name}</h3><p>${lineup[id]}</p><b>${id==="band-of-the-month"?"Suggest a band":"See coverage"} <span aria-hidden="true">→</span></b></div></a>`;
   };
   function home() {
@@ -252,7 +258,7 @@
     </section>
     <div class="wrap email-slot">${window.GRLEmail.form("home")}</div>
     <section class="transmission"><div class="wrap"><div class="scene-line"><h2>GRL TV</h2><a href="#tv">All shows →</a></div>
-      <div class="channels">${["real-bartenders","garys-rock-run","melissa-on-main"].map(channel).join("")}</div>
+      <div class="channels">${["real-bartenders","garys-rock-run","melissa-on-main"].map(id=>channel(id)).join("")}</div>
       <div class="show-tools"><a href="#crew">Meet the GRL Crew</a><a href="photos/">GRL in photos</a><a href="#archive">Post archive</a></div></div></section>
     ${window.GRLScene.partnerStrip()}
     <section class="night-out"><div class="wrap"><a href="#local">Around town ↗</a><a href="shop/">GRL merch ↗</a><a href="#partners">Work with GRL ↗</a></div></section>`;
@@ -260,8 +266,8 @@
   function television(){
     return `<div class="transmission tv-page"><div class="wrap">
       <div class="scene-line"><h1>GRL TV</h1><a href="#crew">Meet the GRL Crew →</a></div>
-      <section><h2>GRL Originals</h2><div class="channels four">${["party-like-kelly","real-bartenders","band-of-the-month","late-night-lauren"].map(channel).join("")}</div></section>
-      <section><h2>Live From Grapevine</h2><div class="channels duo">${["garys-rock-run","melissa-on-main"].map(channel).join("")}</div></section>
+      <section><h2>GRL Originals</h2><div class="channels four">${["party-like-kelly","real-bartenders","band-of-the-month","late-night-lauren"].map(id=>channel(id)).join("")}</div></section>
+      <section><h2>Live From Grapevine</h2><div class="channels duo">${["garys-rock-run","melissa-on-main"].map(id=>channel(id,"tv")).join("")}</div></section>
       <nav class="show-tools" aria-label="More from GRL"><a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
     </div></div>`;
   }
@@ -270,8 +276,8 @@
       ["Jaime Paxton","Founder","Jaime started GRL to give Grapevine’s musicians a little more noise. She pulls the week’s shows together and puts the guide in your hands.",shot("DcsJi0btzxQ","Jaime Paxton"),"https://www.instagram.com/reel/DcsJi0btzxQ/","Meet Jaime"],
       ["Kelly Wheeler","Party Like Kelly","From a lakeside concert to a Halloween dispatch, Kelly takes the mic wherever Grapevine is celebrating.",shot("DeXfdHstnIH","Kelly Wheeler reporting from the lake"),"#series/party-like-kelly","Party Like Kelly"],
       ["Lauren Jackson","Late Night Lauren","Lauren’s first stops with GRL included Willhoite’s and Chill. Her beat starts when the lights go down.",shot("DeV2YqUtEEp","Lauren Jackson’s introduction on GRL"),"#series/late-night-lauren","Late Night Lauren"],
-      ["Gary","Gary’s Rock Run","You may know Gary from the door at Tolbert’s. You’ve probably seen a show through his lens, too.",seriesImage(series.find(s=>s.id==="garys-rock-run"),true),"#series/garys-rock-run","Gary’s Rock Run"],
-      ["Melissa","Melissa on Main","Melissa takes us into the crowd, from Mission 5 at Willhoite’s to Ashmore at Tolbert’s.",seriesImage(series.find(s=>s.id==="melissa-on-main"),true),"#series/melissa-on-main","Melissa on Main"],
+      ["Gary","Gary’s Rock Run","You may know Gary from the door at Tolbert’s. You’ve probably seen a show through his lens, too.",seriesImage(series.find(s=>s.id==="garys-rock-run"),"crew"),"#series/garys-rock-run","Gary’s Rock Run"],
+      ["Melissa","Melissa on Main","Melissa takes us into the crowd, from Mission 5 at Willhoite’s to Ashmore at Tolbert’s.",seriesImage(series.find(s=>s.id==="melissa-on-main"),"crew"),"#series/melissa-on-main","Melissa on Main"],
       ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<img class="crew-mark" loading="lazy" src="assets/grl-official.jpg" alt="Grapevine Rocks Live">',"#guide","Explore the guide"]
     ];
     const shows=window.GRLGuide.getCatalog().shows;
@@ -317,7 +323,7 @@
       '">' +
       (s.art ? seriesImage(s) : "") +
       '<section><h2 class="section-title">' +
-      (eps.length ? "From the series" : "Music guide archive") +
+      (s.broadcast ? "Show coverage" : eps.length ? "From the series" : "Music guide archive") +
       "</h2>" +
       (eps.length
         ? episodeList(eps)

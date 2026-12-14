@@ -77,9 +77,28 @@ body .band.setlist{background:#fffaf7}
 .channel:nth-child(2n){border-color:var(--orange)}
 .channel:nth-child(3){border-color:#a76aff}
 .channel .screen,.portrait{position:relative;aspect-ratio:1.68;overflow:hidden;background:#170c21}
-.screen img,.screen .series-colorized-photo,.portrait img,.portrait .series-colorized-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.screen .series-colorized-photo,.portrait .series-colorized-photo{position:absolute;inset:0}
-.portrait .series-color-layer,.screen .series-color-layer{position:absolute;inset:0;mix-blend-mode:color}
+.screen img,.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+
+/* Compose each crop for its actual frame, with room for hands and faces. */
+section.transmission .channels .screen{aspect-ratio:1.42}
+.screen img.garys-rock-run-cover{object-position:50% 22.5%;filter:saturate(.93)}
+.screen img.melissa-on-main-cover{object-position:50% 48%;filter:saturate(.94) brightness(1.03);object-view-box:inset(7% 12% 15% 10%)}
+.series-layout>img.garys-rock-run-cover,.series-layout>img.melissa-on-main-cover{aspect-ratio:4/5;object-fit:cover}
+.series-layout>img.garys-rock-run-cover{object-position:center top}
+.series-layout>img.melissa-on-main-cover{object-position:center}
+.portrait img.garys-rock-run-portrait{object-position:50% 4.5%}
+.portrait img.melissa-on-main-portrait{object-position:50% 55.5%}
+
+/* Live From Grapevine pairs each host with a performance they covered. */
+.screen img.garys-rock-run-host{width:74%;object-position:50% 42.3%;filter:saturate(.64) brightness(.98)}
+.screen img.melissa-on-main-host{width:56%;object-position:50% 23%;filter:saturate(.92) brightness(1.035)}
+.stage-cut{
+  display:block;position:absolute;inset:0 0 0 46%;background:var(--paper);
+  --edge:polygon(18% 0,17% 6%,17.5% 8%,16% 12%,16.4% 13%,13.6% 22%,14% 23%,13.1% 26%,14% 25.8%,12% 34%,12.6% 36%,11% 39%,11.7% 39.5%,10% 46%,10.5% 50%,9.6% 51%,8% 56%,8.6% 58%,7% 61%,7.5% 67%,6% 70%,6.6% 70.3%,4% 78%,4.5% 82%,3% 86%,2.2% 92%,1.7% 91.7%,0 100%,100% 100%,100% 0);
+  clip-path:var(--edge);
+}
+.stage-cut img{clip-path:var(--edge);width:98.4%;margin-left:auto;object-position:50% 47%}
+.stage-cut img.melissa-on-main-band{object-position:50% 25%;filter:brightness(1.13)}
 .late-night-lauren .screen img,.portrait-2 img{object-position:center 49%}
 .electric-type{display:block;position:absolute;inset:0;display:grid;place-content:center;background:repeating-linear-gradient(115deg,#3f1f5a 0 10%,#472166 10% 20%);color:#fff;transform:scale(1.16) rotate(-6deg);font:900 clamp(1.3rem,2.4vw,2.45rem)/.84 var(--display)}
 .electric-type span{position:absolute;top:24%;right:18%;color:#ff8a45}
@@ -111,10 +130,10 @@ body .band.setlist{background:#fffaf7}
 .scene-label{font-weight:850;color:#a60044;font-size:1rem;line-height:1.22;margin-bottom:.4rem}
 .crew-grid article,.work-examples .channel{box-shadow:0 0 0 1px #20132829}
 .crew-grid .portrait{aspect-ratio:1.32}
+.crew-grid .portrait:has(.garys-rock-run-portrait,.melissa-on-main-portrait,.crew-mark){aspect-ratio:1.18}
 .crew-page .portrait-0 img{object-position:50% 36%}
 .crew-page .portrait-1 img,.party-like-kelly .screen img{object-position:50% 47%}
 .crew-page .portrait-2 img{object-position:50% 100%}
-.portrait-3 img,.portrait-4 img{object-position:center}
 .grl-email{font-family:var(--body)}
 .grl-email h2{font-family:var(--display);font-size:clamp(2.5rem,5.25vw,5.1rem)}
 .channel h3,.crew-page article h2,.scene-line h2,.tv-page section>h2,.transmission h1,.crew-page h1{letter-spacing:.004em}

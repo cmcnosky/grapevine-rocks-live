@@ -1,4 +1,4 @@
-// Verified, first-party public profiles and posts retrieved November 20, 2026.
+// GRL's public profiles and selected posts. Featured performances checked December 14, 2026.
 // Links may open an account or sign-in prompt depending on the platform.
 window.GRLSocial = {
   profiles: [
@@ -29,6 +29,14 @@ window.GRLSocial = {
     },
   ],
   episodes: [
+    {
+      title: "Incognito at Tolbert’s",
+      series: "melissa-on-main",
+      platform: "Instagram",
+      url: "https://www.instagram.com/reel/Dg4OYoKNBLS/",
+      date: "Dec 13, 2026",
+      description: "Melissa catches Incognito up close, with help from Elexis on the dance floor.",
+    },
     {
       title: "Kelly’s Halloween dispatch",
       series: "party-like-kelly",
@@ -89,6 +97,14 @@ window.GRLSocial = {
       date: "Oct 2, 2026",
       description:
         "The launch-night invitation follows Gary and his camera from show to show around Grapevine.",
+    },
+    {
+      title: "The Alternatives at Tolbert’s",
+      series: "garys-rock-run",
+      platform: "Instagram",
+      url: "https://www.instagram.com/reel/DbNA6WHtFmB/",
+      date: "Jul 25, 2026",
+      description: "Gary takes us right up to the stage for The Alternatives.",
     },
     {
       title: "GrapeFest Live Music Guide",

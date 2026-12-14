@@ -11,63 +11,7 @@
   filter: url("#photo-finish-artwork");
 }
 
-/* Match the editorial crop across Home and GRL TV. The source frame
-   remains untouched, and the episode page shows it at its full aspect ratio. */
-.photo-finish-ready img[data-photo-grade="grl-run"] { filter: url("#photo-finish-grl-run"); }
-.photo-finish-ready img[data-photo-grade="grl-melissa"] { filter: url("#photo-finish-grl-melissa"); }
 .photo-finish-ready img[data-photo-grade="grl-bar"] { filter: url("#photo-finish-grl-bar"); }
-.series-portrait {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-  background: #282523;
-}
-.series-card .series-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-position: var(--portrait-x, 50%) var(--portrait-y, 50%);
-}
-.series-card .series-portrait img[data-photo-grade="grl-run"] {
-  --portrait-x: 53%;
-  transform: scale(1.115);
-  transform-origin: 51% 47%;
-}
-.series-card .series-portrait img[data-photo-grade="grl-melissa"] {
-  --portrait-y: 46%;
-}
-.series-card .series-portrait img[data-photo-grade="grl-bar"] {
-  --portrait-x: 34%;
-  transform: scale(1.16);
-  transform-origin: 38% 53%;
-}
-
-.series-colorized-photo {
-  display: block;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #272422;
-}
-.series-portrait .series-colorized-photo { height: 100%; }
-.series-layout > .series-colorized-photo { border: 2px solid var(--ink); }
-.series-layout .series-colorized-photo > img:not(.series-color-layer) { display: block; width: 100%; height: auto; }
-.series-colorized-photo > img.series-color-layer {
-  position: absolute;
-  display: block;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
-  object-position: 50% 46%;
-  mix-blend-mode: color;
-  opacity: .92;
-  filter: blur(2px) saturate(.86);
-  pointer-events: none;
-}
-
 .full-photograph {
   box-sizing: border-box;
   width: fit-content;
