@@ -30,6 +30,14 @@ window.GRLSocial = {
   ],
   episodes: [
     {
+      title: "Saturday Night with Melissa On Main",
+      series: "melissa-on-main",
+      platform: "TikTok",
+      url: "https://www.tiktok.com/@grapevinerockslive/video/7718538617685052685",
+      date: "Dec 12, 2026",
+      description: "GRL’s Saturday-night live music picks for Melissa On Main.",
+    },
+    {
       title: "Nov. 20–22 Live Music Guide",
       series: "live-music-guide",
       platform: "Instagram",

@@ -11,6 +11,20 @@
   filter: url("#photo-finish-artwork");
 }
 
+/* Match the editorial crop across Home and GRL TV. The source frame
+   remains untouched, and the episode page shows it at its full aspect ratio. */
+.photo-finish-ready img[data-photo-grade="grl-run"] { filter: url("#photo-finish-grl-run"); }
+.photo-finish-ready img[data-photo-grade="grl-melissa"] { filter: url("#photo-finish-grl-melissa"); }
+.photo-finish-ready img[data-photo-grade="grl-bar"] { filter: url("#photo-finish-grl-bar"); }
+.series-card :is(img[data-photo-grade="grl-run"], img[data-photo-grade="grl-melissa"], img[data-photo-grade="grl-bar"]) {
+  display: block;
+  aspect-ratio: 4 / 3;
+  object-position: center var(--series-focal-y, 17%);
+}
+.series-card img[data-photo-grade="grl-run"] { --series-focal-y: 0%; }
+.series-card img[data-photo-grade="grl-melissa"] { --series-focal-y: 17%; }
+.series-card img[data-photo-grade="grl-bar"] { --series-focal-y: 47%; }
+
 .full-photograph {
   box-sizing: border-box;
   width: fit-content;

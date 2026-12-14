@@ -11,6 +11,35 @@
     texture: { curve: [0, .129, .268, .402, .534, .659, .777, .887, 1], clarity: .11, detail: .25 },
     interior: { curve: [0, .144, .282, .420, .550, .674, .786, .893, 1], clarity: .15, detail: .38 },
     dusk: { curve: [0, .126, .276, .426, .566, .694, .806, .909, 1], warmth: [.023, .002, -.027], clarity: .16, detail: .65 },
+    // Editorial stills keep real ambient light and texture. Different sources
+    // need different corrections; avoid sharpening compression noise.
+    "grl-run": {
+      curve: [0, .148, .286, .421, .551, .671, .784, .892, 1],
+      matrix: [
+        .70, .20, .09, 0, 0,
+        .178, .790, .034, 0, 0,
+        .147, .088, .755, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .035, detail: .29
+    },
+    "grl-melissa": {
+      curve: [0, .130, .261, .391, .515, .638, .747, .847, .969],
+      matrix: [
+        .488, .465, .047, 0, 0,
+        .138, .815, .047, 0, 0,
+        .138, .465, .397, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .02, detail: .19
+    },
+    "grl-bar": {
+      curve: [0, .133, .262, .388, .514, .638, .757, .876, 1],
+      matrix: [
+        .925, .054, .012, 0, 0,
+        .020, .973, .010, 0, 0,
+        .031, .048, .941, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .04, detail: .24
+    },
     artwork: { clarity: 0, detail: .23 }
   };
   const svgNS = "http://www.w3.org/2000/svg";
@@ -60,6 +89,13 @@
       });
       input = "tone";
     }
+    if (settings.matrix) {
+      svgElement(filter, "feColorMatrix", {
+        in: input, type: "matrix", values: settings.matrix.join(" "), result: "balanced"
+      });
+      input = "balanced";
+    }
+    const base = input;
     if (settings.clarity) {
       unsharp(filter, input, "local-contrast", 3.2, settings.clarity);
       input = "local-contrast";
@@ -69,7 +105,7 @@
       // Feather sharpening out of deep shadows and specular highlights. A bright
       // window, a black stage curtain and the center of a face need different amounts.
       svgElement(filter, "feColorMatrix", {
-        in: "tone", type: "matrix", result: "luminance",
+        in: base, type: "matrix", result: "luminance",
         values: "0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .2126 .7152 .0722 0 0"
       });
       const mask = svgElement(filter, "feComponentTransfer", {in: "luminance", result: "detail-mask"});
@@ -80,7 +116,7 @@
         in: "edge-detail", in2: "detail-mask", operator: "in", result: "protected-detail"
       });
       svgElement(filter, "feComposite", {
-        in: "protected-detail", in2: "tone", operator: "over"
+        in: "protected-detail", in2: base, operator: "over"
       });
     }
   }

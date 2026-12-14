@@ -23,15 +23,18 @@
       name: "Gary’s Rock Run",
       // Grapevine Rocks Live official reel Dd_32adNwnf, 00:13.50.
       art: "series/garys-rock-run-v1",
+      grade: "grl-run",
       still: "Gary on location in Grapevine in the first Gary’s Rock Run episode",
       label: "GRL original",
     },
     {
       id: "melissa-on-main",
       name: "Melissa On Main",
-      // Official reel Df9K4tntCbB, 00:44.00; Ashmore, not a portrait of Melissa.
-      art: "series/melissa-on-main-v1",
-      still: "Ashmore playing at Tolbert’s in Melissa On Main’s Grapevine Rocks Live coverage",
+      // GRL's own Dec. 12 Melissa On Main announcement, TikTok 7718538617685052685, 00:04.00.
+      art: "series/melissa-on-main-v2",
+      grade: "grl-melissa",
+      stillHeight: 720,
+      still: "Melissa smiling in Grapevine Rocks Live’s Melissa On Main announcement",
       label: "GRL original",
     },
     {
@@ -39,6 +42,7 @@
       name: "The Real Bartenders of Grapevine",
       // Grapevine Rocks Live official premiere reel De-TDy1N-Iy, 02:17.00.
       art: "series/real-bartenders-v1",
+      grade: "grl-bar",
       still: "Donaven Richie of Willhoite’s in the premiere of The Real Bartenders of Grapevine",
       label: "GRL original",
     },
@@ -127,10 +131,10 @@
     "</div></section>";
   const seriesImage = (s, lazy = false) =>
     '<img src="assets/' + esc(s.art) + '.webp" width="' +
-    (s.still ? 720 : 724) + '" height="' + (s.still ? 432 : 724) + '"' +
+    (s.still ? 720 : 724) + '" height="' + (s.stillHeight || (s.still ? 432 : 724)) + '"' +
     (lazy ? ' loading="lazy"' : '') + ' decoding="async" alt="' +
     esc(s.still || "") + '"' +
-    (s.still && lazy ? ' style="object-position:center 18%"' : '') + '>';
+    (s.grade ? ' data-photo-grade="' + esc(s.grade) + '"' : '') + '>';
   const card = (s) =>
     '<a class="series-card" href="#series/' +
     s.id +
