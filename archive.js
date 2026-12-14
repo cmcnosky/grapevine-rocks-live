@@ -45,6 +45,8 @@
     "Parade of Lights",
     "GrapeFest",
     "Concert on the Lake",
+    "Music Bingo",
+    "Live music",
     "Open jam",
     "Karaoke",
   ];

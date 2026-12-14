@@ -35,7 +35,7 @@
   const nonPerformers = new Set([
     "Gary","Melissa","Kelly Wheeler","Lauren","Gary’s Rock Run",
     "Melissa On Main","Late Night Lauren","The Real Bartenders of Grapevine",
-    "Live music guide","Karaoke","Open jam","Carol of Lights",
+    "Live music guide","Live music","Music Bingo","Karaoke","Open jam","Carol of Lights",
     "Parade of Lights","GrapeFest"
   ]);
   const photoMap = new Map();
