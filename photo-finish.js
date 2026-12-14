@@ -19,8 +19,60 @@
         .031, .959, .014, 0, 0,
         .040, .057, .913, 0, 0,
         0, 0, 0, 1, 0
-      ], clarity: .032, detail: .24
+      ], clarity: .10, detail: .52
     },
+    // Source-specific finishing for the vertical GRL social captures. These
+    // treatments recover useful edge detail while keeping faces believable.
+    "host-neutral": {
+      curve: [0, .105, .235, .372, .508, .640, .765, .882, 1],
+      matrix: [
+        .76, .19, .02, 0, 0,
+        .06, .92, .02, 0, 0,
+        .06, .20, .77, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .12, detail: .55
+    },
+    "host-stage-neutral": {
+      curve: [0, .103, .232, .370, .507, .642, .768, .884, 1],
+      matrix: [
+        .68, .22, .02, 0, 0,
+        .07, .91, .02, 0, 0,
+        .06, .20, .84, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .12, detail: .55
+    },
+    "portrait-neutral": {
+      curve: [0, .108, .239, .378, .518, .654, .778, .888, 1],
+      matrix: [
+        .78, .08, .02, 0, 0,
+        .03, .95, .02, 0, 0,
+        .03, .11, .99, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .08, detail: .46
+    },
+    "portrait-stage-neutral": {
+      curve: [0, .105, .236, .376, .516, .652, .777, .888, 1],
+      matrix: [
+        .75, .08, .02, 0, 0,
+        .03, .96, .02, 0, 0,
+        .03, .12, 1.00, 0, 0,
+        0, 0, 0, 1, 0
+      ], clarity: .08, detail: .46
+    },
+    "stage-clear": {
+      curve: [0, .118, .263, .405, .535, .660, .780, .891, 1],
+      clarity: .14, detail: .58
+    },
+    "night-clear": {
+      curve: [0, .092, .220, .362, .515, .666, .798, .908, 1],
+      clarity: .15, detail: .67
+    },
+    // Keep the catalog's existing per-photo grades for varied lighting. Only
+    // performer photos get the added midtone definition and color balance.
+    "band-daylight": {curve:[0,.104,.245,.393,.536,.668,.785,.894,1], clarity:.15, detail:.58},
+    "band-soft": {curve:[0,.104,.249,.405,.556,.692,.81,.909,1], clarity:.19, detail:.74},
+    "band-bright": {curve:[0,.111,.248,.391,.526,.652,.762,.878,.992], clarity:.15, detail:.48},
+    "band-texture": {curve:[0,.114,.260,.409,.547,.674,.793,.897,1], clarity:.13, detail:.41},
     artwork: { clarity: 0, detail: .23 }
   };
   const svgNS = "http://www.w3.org/2000/svg";

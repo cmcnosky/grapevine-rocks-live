@@ -15,9 +15,12 @@ async function submit(file) {
       const data=await res.json();
       if(!Number.isInteger(data.accepted))throw Error("Missing receipt");
       console.log("Private inbox received %d suggestions. %d skipped.",data.accepted,data.skipped);
-      if(!items.length || checks.some(c=>c.status==="error"&&/instagram/i.test(c.name))) {
+      if(!items.length) {
         console.error("Incomplete scan. Check Show inbox for the source report.");
         process.exitCode=1;
+      } else if(checks.some(c=>c.status==="error"&&/instagram/i.test(c.name))) {
+        console.warn("::warning::Instagram needs a second check. Source alert saved in the private inbox.");
+        if (!process.env.GITHUB_ACTIONS) process.exitCode=1;
       }
       return;
     }

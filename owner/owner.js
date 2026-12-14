@@ -1351,6 +1351,7 @@
     state.activeTab = tab;
     const items = [
       ["overview", desk("overview-tab"), desk("overview-panel")],
+      ["scout", desk("scout-tab"), desk("scout-panel")],
       ["shows", elements.showsTab, elements.showsPanel],
       ["venues", elements.venuesTab, elements.venuesPanel],
       ["operations", elements.operationsTab, elements.operationsPanel],
@@ -1363,6 +1364,7 @@
       panel.hidden = !selected;
     }
     if (focus) items.find(([name]) => name === tab)?.[1].focus();
+    if (tab === "scout" && window.innerWidth <= 700) desk("scout-panel").scrollIntoView({block:"start"});
   }
 
   function localDate() {
@@ -2100,6 +2102,9 @@
       const index = collection.findIndex((item) => item.id === updated.id);
       if (state.editor.isNew) {
         if (index !== -1) throw new Error("This ID is already in use.");
+        if (type === "show" && /^show-[a-f0-9]{32}$/.test(updated.id) &&
+            collection.some(other=>scheduleKey(other)===scheduleKey(updated)))
+          throw new Error("That show is already on the schedule. Edit the existing show instead.");
         collection.push(updated);
       } else {
         if (index === -1) throw new Error("This record no longer exists.");
@@ -2437,7 +2442,7 @@
   function handleTabKeys(event) {
     if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
     event.preventDefault();
-    const order = ["overview", "shows", "venues", "operations", "edition"];
+    const order = ["overview", "scout", "shows", "venues", "operations", "edition"];
     if (event.key === "Home") return selectTab(order[0], true);
     if (event.key === "End") return selectTab(order.at(-1), true);
     const current = order.indexOf(state.activeTab),
@@ -3460,6 +3465,7 @@
     },
   });
   window.GRLOwnerBridge = ownerBridge;
+  window.GRLInstallScout?.(ownerBridge);
   window.GRLInstallGuideExport?.({
     anchor: desk("desk-add-venue"),
     ...ownerBridge,
@@ -3496,6 +3502,7 @@
     openEditor("show");
   });
   elements.addVenue.addEventListener("click", () => openEditor("venue"));
+  desk("scout-tab").addEventListener("click", () => selectTab("scout"));
   elements.showsTab.addEventListener("click", () => selectTab("shows"));
   elements.venuesTab.addEventListener("click", () => selectTab("venues"));
   elements.operationsTab.addEventListener("click", () => selectTab("operations"));

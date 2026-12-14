@@ -23,11 +23,11 @@
       id: "garys-rock-run",
       name: "Gary’s Rock Run",
       // GRL interview DcHfKxExSq5 — cover, 00:34.50, and 00:27.40. Concert footage DbNA6WHtFmB.
-      art: { file: "series/gary-horns-v2", alt: "Gary flashing the horns on stage at Tolbert’s" },
-      portrait: { file: "series/gary-at-the-door-v2", alt: "Gary laughing at the host stand at Tolbert’s" },
+      art: { file: "series/gary-horns-v2", alt: "Gary flashing the horns on stage at Tolbert’s", grade: "host-neutral" },
+      portrait: { file: "series/gary-at-the-door-v2", alt: "Gary laughing at the host stand at Tolbert’s", grade: "host-neutral" },
       broadcast: {
-        host: { file: "series/gary-on-stage-v2", alt: "Gary on stage at Tolbert’s" },
-        band: { file: "photos/artists/the-alternatives", alt: "The Alternatives performing at Tolbert’s", width: 1012, height: 1800 },
+        host: { file: "series/gary-on-stage-v2", alt: "Gary on stage at Tolbert’s", grade: "host-stage-neutral" },
+        band: { file: "photos/artists/the-alternatives", alt: "The Alternatives performing at Tolbert’s", width: 1012, height: 1800, grade: "stage-clear" },
       },
       label: "GRL original",
     },
@@ -36,11 +36,11 @@
       name: "Melissa on Main",
       // GRL photo DfvBNDqtCbh and profile DfX5C0ItDbp at 00:08.20 and 00:13.25.
       // Incognito at Tolbert’s, Dg4OYoKNBLS at 01:34.00.
-      art: { file: "series/melissa-toast-v4", alt: "Melissa raising a glass in her Grapevine Rocks Live shirt", width: 1248, height: 1664 },
-      portrait: { file: "series/melissa-portrait-v4", alt: "Melissa smiling against a floral backdrop" },
+      art: { file: "series/melissa-toast-v4", alt: "Melissa raising a glass in her Grapevine Rocks Live shirt", width: 1248, height: 1664, grade: "portrait-neutral" },
+      portrait: { file: "series/melissa-portrait-v4", alt: "Melissa smiling against a floral backdrop", grade: "portrait-neutral" },
       broadcast: {
-        host: { file: "series/melissa-on-location-v4", alt: "Melissa out in Grapevine" },
-        band: { file: "series/incognito-tolberts-v1", alt: "Incognito on stage at Tolbert’s", width: 716, height: 1272 },
+        host: { file: "series/melissa-on-location-v4", alt: "Melissa out in Grapevine", grade: "portrait-stage-neutral" },
+        band: { file: "series/incognito-tolberts-v1", alt: "Incognito on stage at Tolbert’s", width: 716, height: 1272, grade: "stage-clear" },
       },
       label: "GRL original",
     },
@@ -49,7 +49,7 @@
       name: "The Real Bartenders of Grapevine",
       // Grapevine Rocks Live official premiere reel De-TDy1N-Iy, 02:17.00.
       art: {
-        file: "series/real-bartenders-v1", height: 432, grade: "grl-bar",
+        file: "series/real-bartenders-v1", width: 720, height: 432, grade: "grl-bar",
         alt: "Donaven Richie of Willhoite’s in the premiere of The Real Bartenders of Grapevine",
       },
       label: "GRL original",
@@ -229,7 +229,7 @@
     "garys-rock-run":"Follow Gary from stage to stage with his camera.",
     "melissa-on-main":"Catch the bands, the crowd, and the Main Street moments Melissa brings home."
   };
-  const shot=(code,alt="",eager=false)=>`<img src="assets/dispatch/${code}.jpg" alt="${esc(alt)}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
+  const shot=(code,alt="",eager=false,grade="soft")=>`<img src="assets/dispatch/${code}.jpg" alt="${esc(alt)}" data-photo-grade="${esc(grade)}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
   const channel=(id, placement="home")=>{
     const s=series.find(show=>show.id===id);
     let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
@@ -248,8 +248,8 @@
             <div class="handbill-links"><a href="#guide">Live Music Guide →</a><a href="#tv">Watch GRL TV</a></div>
           </div>
           <div class="spread">
-            <a href="https://www.instagram.com/reel/DbNA6WHtFmB/" target="_blank" rel="noreferrer"><img src="assets/photos/artists/the-alternatives.webp" fetchpriority="high" alt="The Alternatives onstage at Tolbert’s, photographed by Gary for GRL"><span>The Alternatives • Tolbert’s ↗</span></a>
-            <a href="https://www.instagram.com/reel/Ddx96fltdrc/" target="_blank" rel="noreferrer">${shot("Ddx96fltdrc","The crowd dancing during Fable’s set at Willhoite’s",true)}<span>Willhoite’s ↗</span></a>
+            <a href="https://www.instagram.com/reel/DbNA6WHtFmB/" target="_blank" rel="noreferrer"><img src="assets/photos/artists/the-alternatives.webp" fetchpriority="high" data-photo-grade="stage-clear" alt="The Alternatives onstage at Tolbert’s, photographed by Gary for GRL"><span>The Alternatives • Tolbert’s ↗</span></a>
+            <a href="https://www.instagram.com/reel/Ddx96fltdrc/" target="_blank" rel="noreferrer">${shot("Ddx96fltdrc","The crowd dancing during Fable’s set at Willhoite’s",true,"night-clear")}<span>Willhoite’s ↗</span></a>
           </div>
         </div>
       </section>

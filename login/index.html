@@ -25,10 +25,10 @@
     <link rel="stylesheet" href="../owner/forms.css?v=access-dec10">
     <link rel="stylesheet" href="../owner/operations.css?v=13-ops2">
     <link rel="stylesheet" href="../owner/reports.css?v=13-stats2">
-    <link rel="stylesheet" href="../photo-finish.css?v=08b971e7ec">
-    <script defer src="../photo-finish.js?v=12304a5b39"></script>
-    <script defer src="../listing-photos.js?v=78452f0a1a"></script>
-    <script defer src="../owner/owner-config.js?v=13-ops2"></script>
+    <link rel="stylesheet" href="../photo-finish.css?v=c7aa4b7a94">
+    <script defer src="../photo-finish.js?v=45de1449e5"></script>
+    <script defer src="../listing-photos.js?v=631d92e8fc"></script>
+    <script defer src="../owner/owner-config.js?v=3e64382415"></script>
     <script defer src="../owner/draft-store.js?v=drafts-1"></script>
     <script defer src="../owner/draft-sync.js?v=drafts-1"></script>
     <link rel="stylesheet" href="../owner/monetize.css?v=2" />
@@ -38,7 +38,9 @@
     <script defer src="../owner/reports.js?v=13-stats2"></script>
     <link rel="stylesheet" href="../owner/guide-export.css?v=14a">
     <script defer src="../owner/guide-export.js?v=347daefdf7"></script>
-    <script defer src="../owner/owner.js?v=d7c01eea9c"></script>
+    <link rel="stylesheet" href="../owner/scout.css?v=449d7df760">
+    <script defer src="../owner/scout.js?v=5c5fa2f17e"></script>
+    <script defer src="../owner/owner.js?v=31a6d5bbb1"></script>
     <link rel="stylesheet" href="../music-guide-cta.css?v=1">
   <link rel="stylesheet" href="../owner/night.css?v=705d0cac41">
   </head>
@@ -186,11 +188,13 @@
 
         <div class="tabs desk-tabs" role="tablist" aria-label="Guide sections">
           <button id="overview-tab" role="tab" aria-selected="true" aria-controls="overview-panel" tabindex="0" type="button">Overview</button>
+          <button id="scout-tab" role="tab" aria-selected="false" aria-controls="scout-panel" tabindex="-1" type="button">Show inbox <span id="scout-badge" hidden></span></button>
           <button id="shows-tab" role="tab" aria-selected="false" aria-controls="shows-panel" tabindex="-1" type="button">Shows</button>
           <button id="venues-tab" role="tab" aria-selected="false" aria-controls="venues-panel" tabindex="-1" type="button">Venues</button>
           <button id="operations-tab" role="tab" aria-selected="false" aria-controls="operations-panel" tabindex="-1" type="button">Operations</button>
           <button id="edition-tab" role="tab" aria-selected="false" aria-controls="edition-panel" tabindex="-1" type="button">Edition</button>
         </div>
+        <section id="scout-panel" role="tabpanel" aria-labelledby="scout-tab" hidden></section>
         <section id="overview-panel" role="tabpanel" aria-labelledby="overview-tab">
           <div class="edition-poster">
             <div class="edition-poster-copy">
@@ -204,6 +208,7 @@
             </div>
             <div class="desk-art" aria-hidden="true"><img src="../assets/photos/artists/the-alternatives.webp" alt="" width="1350" height="900" decoding="async"></div>
           </div>
+          <button type="button" id="scout-overview" data-desk-tab="scout" hidden></button>
           <div class="desk-columns">
             <aside class="desk-side" aria-label="Editing and publication">
               <section class="desk-add">

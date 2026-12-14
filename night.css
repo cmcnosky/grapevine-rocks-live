@@ -55,10 +55,10 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border-
 .handbill-links a:first-child:hover,.work-intro .wrap>a:hover{background:var(--pink)}
 .spread{position:relative;width:100%;aspect-ratio:1.64;isolation:isolate}
 .spread a{position:absolute;left:0;top:-4%;width:57%;height:106%;transform:rotate(-5deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
-.spread a+a{left:53%;top:3%;width:43%;height:99%;transform:rotate(6deg);z-index:0;box-shadow:7px 7px var(--orange)}
+.spread a+a{left:52%;top:6%;width:46%;height:92%;transform:rotate(6deg);z-index:0;box-shadow:7px 7px var(--orange)}
 .spread a span{position:absolute;bottom:2%;left:-3%;font:800 clamp(.81rem,1.13vw,1.03rem)/1.1 var(--body);color:#fff;background:#09080b;padding:.4em .6em}
 .spread a+a span{left:auto;right:-3%;white-space:nowrap}
-.spread img{width:100%;height:100%;object-fit:cover;object-position:50% 43%}
+.spread img{width:100%;height:100%;object-fit:cover;object-position:50% 43%;backface-visibility:hidden;image-rendering:auto}
 .spread a+a img{object-position:50% 73%}
 .spread::before{content:"";position:absolute;inset:-24% 3% -27% 32%;background:repeating-conic-gradient(from 0deg,#ff33763d 0deg 8deg,transparent 8deg 16deg);border-radius:50%}
 .spread a:is(:hover,:focus-visible){z-index:2;border-color:#ffb078}
@@ -81,8 +81,8 @@ body .band.setlist{background:var(--paper)}
 
 /* Compose each crop for its actual frame, with room for hands and faces. */
 section.transmission .channels .screen{aspect-ratio:1.42}
-.screen img.garys-rock-run-cover{object-position:50% 22.5%;filter:saturate(.93)}
-.screen img.melissa-on-main-cover{object-position:50% 48%;filter:saturate(.94) brightness(1.03);object-view-box:inset(7% 12% 15% 10%)}
+.screen img.garys-rock-run-cover{object-position:50% 22.5%}
+.screen img.melissa-on-main-cover{object-position:50% 48%}
 .series-layout>img.garys-rock-run-cover,.series-layout>img.melissa-on-main-cover{aspect-ratio:4/5;object-fit:cover}
 .series-layout>img.garys-rock-run-cover{object-position:center top}
 .series-layout>img.melissa-on-main-cover{object-position:center}
@@ -90,15 +90,15 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 .portrait img.melissa-on-main-portrait{object-position:50% 55.5%}
 
 /* Live From Grapevine pairs each host with a performance they covered. */
-.screen img.garys-rock-run-host{width:74%;object-position:50% 42.3%;filter:saturate(.64) brightness(.98)}
-.screen img.melissa-on-main-host{width:56%;object-position:50% 23%;filter:saturate(.92) brightness(1.035)}
+.screen img.garys-rock-run-host{width:74%;object-position:50% 42.3%}
+.screen img.melissa-on-main-host{width:56%;object-position:50% 23%}
 .stage-cut{
   display:block;position:absolute;inset:0 0 0 46%;background:var(--paper);
   --edge:polygon(18% 0,17% 6%,17.5% 8%,16% 12%,16.4% 13%,13.6% 22%,14% 23%,13.1% 26%,14% 25.8%,12% 34%,12.6% 36%,11% 39%,11.7% 39.5%,10% 46%,10.5% 50%,9.6% 51%,8% 56%,8.6% 58%,7% 61%,7.5% 67%,6% 70%,6.6% 70.3%,4% 78%,4.5% 82%,3% 86%,2.2% 92%,1.7% 91.7%,0 100%,100% 100%,100% 0);
   clip-path:var(--edge);
 }
 .stage-cut img{clip-path:var(--edge);width:98.4%;margin-left:auto;object-position:50% 47%}
-.stage-cut img.melissa-on-main-band{object-position:50% 25%;filter:brightness(1.13)}
+.stage-cut img.melissa-on-main-band{object-position:50% 25%}
 .late-night-lauren .screen img,.portrait-2 img{object-position:center 49%}
 .electric-type{display:block;position:absolute;inset:0;display:grid;place-content:center;background:repeating-linear-gradient(115deg,#3f1f5a 0 10%,#472166 10% 20%);color:#fff;transform:scale(1.16) rotate(-6deg);font:900 clamp(1.3rem,2.4vw,2.45rem)/.84 var(--display)}
 .electric-type span{position:absolute;top:24%;right:18%;color:#ff8a45}

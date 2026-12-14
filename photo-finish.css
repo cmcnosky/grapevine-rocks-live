@@ -6,8 +6,18 @@
 .photo-finish-ready [data-photo-grade="texture"] { filter: url("#photo-finish-texture"); }
 .photo-finish-ready [data-photo-grade="interior"] { filter: url("#photo-finish-interior"); }
 .photo-finish-ready [data-photo-grade="dusk"] { filter: url("#photo-finish-dusk"); }
+.photo-finish-ready [data-photo-grade="band-daylight"] { filter: url("#photo-finish-band-daylight"); }
+.photo-finish-ready [data-photo-grade="band-soft"] { filter: url("#photo-finish-band-soft"); }
+.photo-finish-ready [data-photo-grade="band-bright"] { filter: url("#photo-finish-band-bright"); }
+.photo-finish-ready [data-photo-grade="band-texture"] { filter: url("#photo-finish-band-texture"); }
+.photo-finish-ready [data-photo-grade="host-neutral"] { filter: url("#photo-finish-host-neutral"); }
+.photo-finish-ready [data-photo-grade="host-stage-neutral"] { filter: url("#photo-finish-host-stage-neutral"); }
+.photo-finish-ready [data-photo-grade="portrait-neutral"] { filter: url("#photo-finish-portrait-neutral"); }
+.photo-finish-ready [data-photo-grade="portrait-stage-neutral"] { filter: url("#photo-finish-portrait-stage-neutral"); }
+.photo-finish-ready [data-photo-grade="stage-clear"] { filter: url("#photo-finish-stage-clear"); }
+.photo-finish-ready [data-photo-grade="night-clear"] { filter: url("#photo-finish-night-clear"); }
 
-.photo-finish-ready :is(.poster img, .series-card img, .tv-feature > img, .series-layout > img, .desk-art img, .login-art) {
+.photo-finish-ready :is(.poster img, .series-card img, .tv-feature > img, .series-layout > img, .desk-art img, .login-art):not([data-photo-grade]) {
   filter: url("#photo-finish-artwork");
 }
 

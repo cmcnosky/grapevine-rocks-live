@@ -4,7 +4,7 @@ window.GRLPhotos = {
     "Aautumn": {
       "alt": "Aautumn singing and playing acoustic guitar on the PIAF patio",
       "credit": "Grapevine Rocks Live / Gary",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 1800,
       "position": "50% 22%",
       "source": "https://www.instagram.com/reel/DeDuTx6thfW/",
@@ -16,7 +16,7 @@ window.GRLPhotos = {
     "Andrea Venezio": {
       "alt": "Andrea Venezio smiling while leaning on an outdoor staircase railing.",
       "credit": "Venezio Music",
-      "grade": "daylight",
+      "grade": "band-daylight",
       "height": 1492,
       "position": "45% 45%",
       "source": "https://www.veneziomusic.com/",
@@ -29,7 +29,7 @@ window.GRLPhotos = {
       "alt": "Bobby Falk Group performing contemporary jazz onstage, with Bobby Falk at the drums",
       "caption": "Bobby Falk Group in concert.",
       "credit": "Bobby Falk Music",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 1200,
       "position": "50% 50%",
       "source": "https://www.bobbyfalkmusic.com/about",
@@ -41,7 +41,7 @@ window.GRLPhotos = {
     "Brendon Preece": {
       "alt": "Brendon Preece holding an acoustic guitar by the beach.",
       "credit": "LuLu's / Brendon Preece event listing",
-      "grade": "bright",
+      "grade": "band-bright",
       "height": 1267,
       "position": "50% 25%",
       "source": "https://lulusfunfoodmusic.com/event/brendon-preece-destin/2025-04-28/",
@@ -58,7 +58,7 @@ window.GRLPhotos = {
           "fit": "contain"
         }
       },
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 800,
       "position": "50% 38%",
       "source": "https://www.brentrozell.com/photos.html",
@@ -70,7 +70,7 @@ window.GRLPhotos = {
     "Chasing Angels": {
       "alt": "Chasing Angels performing together onstage at Rock & Brews Grapevine",
       "credit": "Grapevine Rocks Live / Shots from Gary",
-      "grade": "soft",
+      "grade": "band-soft",
       "height": 960,
       "position": "50% 48%",
       "source": "https://www.instagram.com/p/DduwS30jRO4/",
@@ -82,7 +82,7 @@ window.GRLPhotos = {
     "Chaz Marie Band": {
       "alt": "Chaz Marie Band performing on the GrapeFest gazebo stage.",
       "credit": "Grapevine Rocks Live / Elexis Rice",
-      "grade": "daylight",
+      "grade": "band-daylight",
       "height": 900,
       "position": "50% 31%",
       "source": "https://www.instagram.com/p/DdaMZEWisDE/",
@@ -100,7 +100,7 @@ window.GRLPhotos = {
           "position": "50% 48%"
         }
       },
-      "grade": "texture",
+      "grade": "band-texture",
       "height": 1239,
       "position": "50% 48%",
       "source": "https://cherrybombtexas.com/",
@@ -112,7 +112,7 @@ window.GRLPhotos = {
     "Christian Haworth": {
       "alt": "Christian Haworth singing and playing acoustic guitar with fellow musicians at the VFW.",
       "credit": "Grapevine Rocks Live",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 900,
       "position": "50% 33%",
       "source": "https://www.instagram.com/p/Daws9IttHvf/",
@@ -124,7 +124,7 @@ window.GRLPhotos = {
     "Corey Breedlove": {
       "alt": "Corey Breedlove holding an electric guitar beside a vintage microphone in a studio portrait",
       "credit": "Corey Breedlove",
-      "grade": "daylight",
+      "grade": "band-daylight",
       "height": 1200,
       "position": "56% 50%",
       "source": "https://www.coreybreedlove.com/",
@@ -136,7 +136,7 @@ window.GRLPhotos = {
     "DJ Junior in the Mix": {
       "alt": "DJ Junior standing with headphones around his neck.",
       "credit": "Radio DJs / DJ Junior in the Mix",
-      "grade": "texture",
+      "grade": "band-texture",
       "height": 576,
       "position": "50% 40%",
       "source": "https://radiodjs.com/portfolio_item/junior/",
@@ -148,7 +148,7 @@ window.GRLPhotos = {
     "Dan Shinedling": {
       "alt": "Dan Shinedling playing electric guitar at a Ramblin’ Aid event as attendees dance",
       "credit": "Dan Shinedling Jr. / Ramblin’ Aid",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 800,
       "position": "70% 50%",
       "source": "https://www.linkedin.com/posts/danshinedlingjr_ramblin-aid-activity-7366251073772113920-y0Rq",
@@ -161,7 +161,7 @@ window.GRLPhotos = {
       "alt": "Dathan Martin singing and playing electric guitar with a one-man-band drum setup at Willhoite’s",
       "caption": "Dathan Martin at Willhoite’s.",
       "credit": "Grapevine Rocks Live and Dathan Martin",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 1279,
       "position": "50% 27%",
       "source": "https://www.instagram.com/reel/DdX8qxrNbhm/",
@@ -173,7 +173,7 @@ window.GRLPhotos = {
     "Dusty Moats": {
       "alt": "Country artist Dusty Moats standing with folded arms against a pale-blue wood backdrop",
       "credit": "Dusty Moats press kit",
-      "grade": "texture",
+      "grade": "band-texture",
       "height": 1200,
       "position": "50% 12%",
       "source": "https://www.dropbox.com/scl/fo/pkp787kspv1pldst86okw/APITi6sij0JowMkl-PktUwQ/17E4A7E5-F3B2-4CD4-9F91-A3CE5DF72E89.JPEG?rlkey=mipz6di586t8i39oit6iuurc8&dl=0",
@@ -185,7 +185,7 @@ window.GRLPhotos = {
     "Ford Nelson": {
       "alt": "Ford Nelson seated with an electric guitar during a performance at Chez Fabien",
       "credit": "Grapevine Rocks Live / Patricia",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 1280,
       "position": "50% 48%",
       "source": "https://www.instagram.com/reel/Ddc_8OWtflX/",
@@ -197,7 +197,7 @@ window.GRLPhotos = {
     "Guy Patrick": {
       "alt": "Guy Patrick singing and playing electric guitar at Napoli's.",
       "credit": "Grapevine Rocks Live / Shots from Gary",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 1080,
       "position": "50% 10%",
       "source": "https://www.instagram.com/p/DeSkAD9tusk/",
@@ -209,7 +209,7 @@ window.GRLPhotos = {
     "JD Monson": {
       "alt": "JD Monson wearing a cowboy hat and holding an acoustic guitar.",
       "credit": "JD Monson",
-      "grade": "bright",
+      "grade": "band-bright",
       "height": 1050,
       "position": "50% 45%",
       "source": "https://jdmonson.com/home",
@@ -221,7 +221,7 @@ window.GRLPhotos = {
     "Jordan Whitmore": {
       "alt": "Jordan Whitmore singing and playing acoustic guitar during a live set.",
       "credit": "Jordan Whitmore EPK",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 683,
       "position": "40% 50%",
       "source": "https://www.jordanwhitmore.com/epk",
@@ -233,7 +233,7 @@ window.GRLPhotos = {
     "Josh Ingram": {
       "alt": "Josh Ingram singing and playing acoustic guitar on the AJ’s on Main patio",
       "credit": "Grapevine Rocks Live / Shots from Gary",
-      "grade": "soft",
+      "grade": "band-soft",
       "height": 960,
       "position": "50% 0%",
       "source": "https://www.instagram.com/p/Dc73cyOlgCO/",
@@ -245,7 +245,7 @@ window.GRLPhotos = {
     "Open blues jam hosted by Mister Fantastic Blues Band": {
       "alt": "Members of Mister Fantastic Blues Band performing with saxophones and guitars at Bohemian Bull.",
       "credit": "Grapevine Rocks Live / Gary",
-      "grade": "soft",
+      "grade": "band-soft",
       "height": 870,
       "position": "50% 18%",
       "source": "https://www.instagram.com/p/DdhxHQbjTKV/",
@@ -257,7 +257,7 @@ window.GRLPhotos = {
     "Road Trip": {
       "alt": "The three members of Road Trip standing outdoors with acoustic and electric guitars.",
       "credit": "Grape Vine Springs Winery",
-      "grade": "texture",
+      "grade": "band-texture",
       "height": 802,
       "position": "50% 38%",
       "source": "https://www.grapevinespringswinery.com/events/2025/10/4/live-music-road-trip",
@@ -269,7 +269,7 @@ window.GRLPhotos = {
     "Shannon Morales & The Max": {
       "alt": "Shannon Morales singing with The Max during a live set at Bohemian Bull.",
       "credit": "Grapevine Rocks Live / Shots from Gary",
-      "grade": "soft",
+      "grade": "band-soft",
       "height": 850,
       "position": "50% 38%",
       "source": "https://www.instagram.com/p/DeDgxgDtrZb/",
@@ -281,7 +281,7 @@ window.GRLPhotos = {
     "Sing with Shag, hosted by Shannon Cobb": {
       "alt": "Shannon Cobb singing into a handheld microphone during a live performance.",
       "credit": "Photo published with Shannon Cobb's VoyageDallas profile",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 720,
       "position": "55% 45%",
       "source": "https://voyagedallas.com/interview/daily-inspiration-meet-shannon-cobb/",
@@ -298,7 +298,7 @@ window.GRLPhotos = {
           "fit": "contain"
         }
       },
-      "grade": "daylight",
+      "grade": "band-daylight",
       "height": 720,
       "position": "50% 38%",
       "source": "https://www.youtube.com/watch?v=ECg1Rcy9dYY",
@@ -310,7 +310,7 @@ window.GRLPhotos = {
     "Sylvester Jones Jr.": {
       "alt": "Sylvester Jones Jr. playing saxophone on the Piaf patio.",
       "credit": "Grapevine Rocks Live / Gary",
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 960,
       "position": "50% 10%",
       "source": "https://www.instagram.com/p/Dd-uM5hNE98/",
@@ -327,7 +327,7 @@ window.GRLPhotos = {
           "fit": "contain"
         }
       },
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 1080,
       "position": "50% 45%",
       "source": "https://8tracksband.com/",
@@ -339,7 +339,7 @@ window.GRLPhotos = {
     "The Alternatives": {
       "alt": "The Alternatives performing together under red stage lights at Tolbert’s",
       "credit": "Grapevine Rocks Live / Gary",
-      "grade": "texture",
+      "grade": "stage-clear",
       "height": 1800,
       "position": "50% 45%",
       "source": "https://www.instagram.com/reel/DbNA6WHtFmB/",
@@ -356,7 +356,7 @@ window.GRLPhotos = {
           "fit": "contain"
         }
       },
-      "grade": "stage",
+      "grade": "stage-clear",
       "height": 1243,
       "position": "50% 50%",
       "source": "https://www.thehalftonesband.com/theband",

@@ -39,8 +39,10 @@
     "Parade of Lights","GrapeFest"
   ]);
   const photoMap = new Map();
+  const railGrades = new Map();
   for(const [name,photo] of Object.entries(window.GRLPhotos.artists)){
     const code = photo.source?.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([\w-]+)/)?.[1];
+    railGrades.set(photo.thumb || photo.src,photo.grade);
     if(code) photoMap.set(code,{...photo,name});
   }
   function rail({venue,artist,crew,shows=[],title="From the GRL archive"}) {
@@ -85,14 +87,14 @@
       const performer = exactArtist || people.find(name=>!nonPerformers.has(name));
       const contributor = people.find(matchCrew);
       const label = performer || photo?.name || contributor || place;
-      if(!directIds.has(code) && !items.has(code))add(ig(code,type),label,[type,place!==label?place:"",contributor,date].filter(Boolean).join(" · "),photo?.thumb || (art.has(code)?"assets/dispatch/"+code+".jpg":null));
+      if(!directIds.has(code) && !items.has(code))add(ig(code,type),label,[type,place!==label?place:"",contributor,date].filter(Boolean).join(" · "),photo?.thumb || photo?.src || (art.has(code)?"assets/dispatch/"+code+".jpg":null));
     }
     if(!items.size && !direct.length)return "";
     const priority = new Set(direct.map(item=>item.url));
     const archive=[...items.values()].filter(item=>!priority.has(item.url)).sort((a,b)=>Number(!!b.image)-Number(!!a.image));
     const chosen=[...direct,...archive].slice(0,6);
     return `<section class="dispatch"><div class="scene-line"><h2>${esc(title)}</h2><a href="#archive">Post archive →</a></div>
-      <div class="dispatch-grid">${chosen.map(({url,label,detail,image})=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${image?`<img loading="lazy" src="${esc(image)}" alt="">`:""}<span><b>${esc(label)} ↗</b><small>${esc(detail)}</small></span></a>`).join("")}</div></section>`;
+      <div class="dispatch-grid">${chosen.map(({url,label,detail,image})=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${image?`<img loading="lazy" data-photo-grade="${esc(railGrades.get(image)||'band-soft')}" src="${esc(image)}" alt="">`:""}<span><b>${esc(label)} ↗</b><small>${esc(detail)}</small></span></a>`).join("")}</div></section>`;
   }
   window.GRLScene={rail,partnerStrip,compareVenues};
 })();

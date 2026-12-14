@@ -1,0 +1,257 @@
+(() => {
+  "use strict";
+  const el = (tag, cls, txt) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt) n.textContent = txt;
+    return n;
+  };
+  const button = (label, action, cls = "") => {
+    const b = el("button", cls, label);
+    b.type = "button";
+    b.addEventListener("click", action);
+    return b;
+  };
+  const link = (url, label) => {
+    const a = el("a", "", label);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  };
+  const instagram = url => /(^|\.)instagram\.com$/i.test(new URL(url).hostname);
+  const stamp = seconds => new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Chicago", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName:"short"
+  }).format(seconds * 1000);
+  const clean = s => s.toLowerCase().normalize("NFKD").replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
+  const names = item => new Set([item.artist, item.title].filter(Boolean).map(clean).filter(Boolean));
+  const equalAct = (x,y) => [...names(x)].some(n => names(y).has(n));
+  const groups = { pending:"To review", ready:"New", check:"Check details", saved:"In guide or draft", stale:"Not seen lately", hidden:"Dismissed" };
+
+  window.GRLInstallScout = api => {
+    const panel = document.getElementById("scout-panel");
+    const badge = document.getElementById("scout-badge");
+    const overview = document.getElementById("scout-overview");
+    let box, editionEnd="", rows=[], epoch=0, busy=false, limit=25, group="pending", filter="", search="";
+    const review = button("Review changes",()=>document.getElementById("desk-review-changes").click());
+    const intro = el("div","sc-intro"), heading=el("div");
+    const title = el("h2","","Show inbox"), last = el("p");
+    heading.append(title,last);
+    const refresh = button("Refresh inbox",load);
+    intro.append(heading,refresh,review);
+    const note = el("p","sc-note","Approve shows for your draft. Select Publish changes when you’re ready to go live.");
+    const status = el("p","sc-status");
+    status.setAttribute("role","status");
+    const checks = el("details","sc-checks");
+    const controls = el("div","sc-filters"), filters=el("div","sc-groups");
+    const q=el("input"), source=el("select");
+    q.type="search"; q.placeholder="Find an artist or venue"; q.setAttribute("aria-label",q.placeholder);
+    source.setAttribute("aria-label","Filter by source");
+    for (const [val,label] of [["","All sources"],["ig","GRL Instagram"],["venue","Venue calendars"]])
+      source.add(new Option(label,val));
+    const groupMenu=el("select","sc-menu");
+    groupMenu.setAttribute("aria-label","Filter by review status");
+    groupMenu.onchange=()=>{group=groupMenu.value;limit=25;message("");showList();};
+    controls.append(groupMenu,source,q);
+    const list=el("div","sc-list");
+    panel.append(intro,note,checks,status,filters,controls,list);
+    const message = txt => { status.textContent = txt; };
+    const valid = ticket => epoch===ticket && api.isSignedIn();
+    const matches = (item, catalog) => {
+      const corrected = catalog.shows.find(s=>s.id==="show-"+item.id);
+      if (corrected) return corrected;
+      if (!item.date || !item.venueId || !item.artist) return null;
+      if (!item.time && !item.action) {
+        const exact=catalog.shows.filter(s=>s.date===item.date && s.venueId===item.venueId && equalAct(s,item));
+        return exact.length===1 ? exact[0] : null;
+      }
+      if (!item.time) return null;
+      return catalog.shows.find(s=>s.date===item.date && s.venueId===item.venueId && s.time===item.time &&
+        equalAct(s,item) && (!item.endTime || item.endTime===s.endTime));
+    };
+    function classify(item,catalog,live) {
+      const venue = catalog.venues.find(v=>v.id===item.venueId);
+      const found = matches(item,catalog);
+      const published = matches(item,live);
+      const complete = venue && item.date && item.time && item.artist && !item.action;
+      const concerns=[];
+      const others = catalog.shows.filter(s=>s.date===item.date && s.venueId===item.venueId &&
+        (s.time===item.time || equalAct(s,item) || !item.time || !item.artist));
+      const otherReports = box.items.filter(s=>s.id!==item.id && !s.hidden && item.venueId &&
+        s.date===item.date && s.venueId===item.venueId && (item.time && s.time===item.time || equalAct(s,item))
+        && !others.some(o=>o.time===s.time && equalAct(o,s) && (!s.endTime || o.endTime===s.endTime)));
+      if (item.action) concerns.push("Possible schedule change");
+      if (!venue) concerns.push("Confirm venue");
+      if (!item.date) concerns.push("Confirm date");
+      if (!item.time) concerns.push("Confirm time");
+      if (!item.artist) concerns.push("Confirm act");
+      if (item.seen<box.scannedAt) concerns.push("Check the original again");
+      if (item.notes && complete) concerns.push("Check the source");
+      if (otherReports.length && !found) concerns.push("Compare reports");
+      if (others.length && !found) concerns.push("Compare with schedule");
+      if (published && !found) concerns.push("Already live");
+      if (found && (!item.action || found.id==="show-"+item.id)) return {item,venue:catalog.venues.find(v=>v.id===found.venueId),kind:"saved",found,reason:published?"Published":"In draft"};
+      const kind = item.hidden ? "hidden" : item.misses>=2 ? "stale" : complete && !concerns.length ? "ready" : "check";
+      return {item, venue, kind, reason:concerns.join(" · "), others, otherReports};
+    }
+    function draw() {
+      if (!box || !api.isSignedIn()) return;
+      const catalog=api.getCatalog(), live=api.getPublishedCatalog();
+      if (!catalog || !live) return;
+      editionEnd=catalog.edition.endDate;
+      review.hidden=!api.getState().changed;
+      const today=api.localDate();
+      rows = box.items.filter(x=>!x.date || x.date>=today).map(x=>classify(x,catalog,live))
+        .sort((a,b)=>((a.item.date||"9999")+a.item.time).localeCompare((b.item.date||"9999")+b.item.time));
+      const pending=rows.filter(r=>["ready","check"].includes(r.kind)).length;
+      badge.textContent=String(pending); badge.hidden=!pending;
+      const stale = box.scannedAt && Date.now()/1000-box.scannedAt>10*3600;
+      const warnings=box.checks.filter(x=>x.status!=="ok").length;
+      overview.hidden=false;
+      overview.textContent = "Show inbox  ·  "+pending+" to review"+(stale?"  ·  Check overdue":warnings?"  ·  "+warnings+" source "+(warnings===1?"alert":"alerts"):"");
+      last.textContent=box.scannedAt? "Last scan  ·  "+stamp(box.scannedAt)+(stale?"  ·  Overdue":""):"Waiting for the first scan";
+      checks.hidden=!box.checks.length;
+      checks.classList.toggle("sc-warning",!!(stale||warnings));
+      const summary=el("summary","",warnings?"Check "+warnings+" source"+(warnings===1?"":"s")+" by hand":"Source checks ("+box.checks.length+")");
+      checks.replaceChildren(summary);
+      if (stale) checks.append(el("p","","The last scan is over ten hours old. Open the source links to check for changes."));
+      for (const check of [...box.checks].sort((a,b)=>(a.status==="ok")-(b.status==="ok"))) {
+        const line=el("div","sc-checkline");
+        line.append(el("strong","",({error:"Unavailable",review:"Check",ok:"Checked"})[check.status]),
+          check.url?link(check.url,check.name||"Source"):el("span","",check.name), el("span","",check.message+(check.checkedAt && check.checkedAt!==box.scannedAt?" · "+stamp(check.checkedAt):"")));
+        checks.append(line);
+      }
+      showList();
+    }
+    function showList() {
+      const filtered = rows.filter(({item:x,venue}) => (!filter || x.sources.some(s=>instagram(s.url)===(filter==="ig"))) &&
+        (!search || clean([x.artist,x.title,x.venueName,venue?.name,x.date].join(" ")).includes(search)));
+      const inGroup=(r,key)=>key==="pending"?["check","ready"].includes(r.kind):r.kind===key;
+      filters.replaceChildren(); groupMenu.replaceChildren();
+      for (const [key,label] of Object.entries(groups)) {
+        if (key==="stale" && !rows.some(r=>r.kind==="stale") && group!=="stale") continue;
+        const btn=button(label+" ("+filtered.filter(r=>inGroup(r,key)).length+")",()=>{
+          group=key; limit=25; message(""); showList(); filters.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+        });
+        groupMenu.add(new Option(btn.textContent,key,false,key===group));
+        btn.setAttribute("aria-pressed",String(key===group));
+        filters.append(btn);
+      }
+      const selected = filtered.filter(r=>inGroup(r,group));
+      list.replaceChildren();
+      for (const row of selected.slice(0,limit)) list.append(card(row));
+      if (selected.length>limit) list.append(button("Show more",()=>{const n=limit; limit+=25; showList(); list.children[n]?.focus();}));
+      if (!selected.length) list.append(el("p","sc-empty",search||filter?"No matches. Try another search or source.":group==="pending"?
+        "No suggestions waiting. Check the source report for gaps.":"No shows in this group."));
+    }
+    q.oninput=()=>{search=clean(q.value);limit=25;showList();};
+    source.onchange=()=>{filter=source.value;limit=25;showList();};
+    function seed(row) {
+      const x=row.item;
+      const category=/karaoke/i.test(x.title)?"Karaoke":/\bDJ\b/i.test(x.title)?"DJ":"Live music";
+      return {id:"show-"+x.id,artist:x.artist,title:x.title||x.artist,date:x.date,time:x.time,endTime:x.endTime,
+        venueId:row.venue?.id||"",genres:category,cover:"Not listed",summary:"",sourceNote:"",
+        verifiedAt:api.localDate(),sourceStatus:x.sources.some(s=>instagram(s.url))?"GRL guide":"Venue calendar",
+        sources:x.sources.map(s=>({label:s.label,url:s.url}))};
+    }
+    function moveFocus(index) {
+      if (panel.hidden) return;
+      const next=list.children[Math.min(index,list.children.length-1)];
+      if (next?.tagName==="ARTICLE") next.focus({preventScroll:true});
+      else (groupMenu.offsetWidth?groupMenu:filters.querySelector('[aria-pressed="true"]'))?.focus({preventScroll:true});
+    }
+    function approve(row,index) {
+      const draft=api.getCatalog();
+      if (busy || !draft || row.item.date<api.localDate() || classify(row.item,draft,api.getPublishedCatalog()).kind!=="ready") {
+        message("Refresh the inbox before adding this show."); return;
+      }
+      const record=seed(row);
+      draft.shows.push(record);
+      try {
+        api.stageCatalog(draft,record.artist+" added to the draft.");
+        message(record.artist+" added to the draft. Use Review changes before publishing.");
+        moveFocus(index);
+      } catch { message("Couldn’t add this show. Check the draft status and try again."); }
+    }
+    async function toggle(row,index) {
+      if (busy) return;
+      const ticket=epoch, hidden=!row.item.hidden;
+      busy=true; refresh.disabled=true;
+      try {
+        const value=await api.request("/scout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:row.item.id,hidden})});
+        if(!valid(ticket)) return;
+        row.item.hidden=value.hidden;
+        draw(); moveFocus(index);
+        message(hidden?"Dismissed. Restore it from Dismissed.":"Restored for review.");
+      } catch { if(valid(ticket)) message("Couldn’t save that decision. Refresh the inbox and try again."); }
+      finally { if(valid(ticket)) {busy=false;refresh.disabled=false;} }
+    }
+    function when(x) {
+      return [api.formatDate(x.date)||"Date needed",api.formatTime(x.time)||"Time needed"].join("  ·  ")+(x.endTime?" – "+api.formatTime(x.endTime):"");
+    }
+    function card(row) {
+      const x=row.item, n=el("article","sc-card sc-"+row.kind);
+      n.tabIndex=-1; n.setAttribute("aria-label",x.artist||x.title||"Check post");
+      const main=el("div","sc-info"),actions=el("div","sc-actions");
+      const index=()=>Array.from(list.children).indexOf(n);
+      const display=row.found||x;
+      main.append(el("p","sc-time",when(display)),el("h3","",display.artist||display.title||"Check the original post"),
+        el("p","sc-place",row.venue?.name||x.venueName||"Venue needed"));
+      if (!row.found && x.title && clean(x.title)!==clean(x.artist) && x.artist) main.append(el("p","",x.title));
+      if (row.reason) main.append(el("strong","sc-flag",row.reason));
+      if (x.notes && !row.found) main.append(el("p","sc-evidence",x.notes.replace(/^Review required: /i,"").replace(/OCR text: /i,"On the poster — ")));
+      if (!row.found && x.date && x.date>editionEnd) main.append(el("p","sc-later","After the current edition"));
+      for (const s of (row.others||[]).slice(0,4)) {
+        const comp=el("div","sc-compare");
+        comp.append(el("span","","On schedule  ·  "+s.artist+"  ·  "+when(s)),button("Edit existing",()=>api.openShow(s.id)));
+        main.append(comp);
+      }
+      for (const s of (row.otherReports||[]).slice(0,3)) {
+        const comp=el("div","sc-compare");
+        comp.append(el("span","","Also reported  ·  "+(s.artist||s.title)+"  ·  "+when(s)),link(s.sources[0].url,"Check source"));
+        main.append(comp);
+      }
+      const refs=el("div","sc-refs");
+      for (const s of x.sources) refs.append(link(s.url,instagram(s.url)?"Instagram post":s.label));
+      if(x.seen!==box.scannedAt) refs.append(el("span","","Last seen "+stamp(x.seen)));
+      main.append(refs);
+      if(row.kind==="hidden") actions.append(button("Restore",()=>toggle(row,index())));
+      else if(row.found) actions.append(button("Edit show",()=>api.openShow(row.found.id)));
+      else {
+        if(row.kind==="ready") actions.append(button("Approve for draft",()=>approve(row,index()),"sc-approve"));
+        if (x.action && row.others.length) {
+          actions.append(el("strong","sc-flag","Check the existing show before changing it."));
+        } else {
+          const label=row.kind==="ready"?"Edit first":row.others.length?"Add separate show":"Review details";
+          actions.append(button(label,()=>api.openShow("",seed(row)),row.kind==="check" && !row.others.length?"sc-approve":""));
+        }
+        actions.append(button("Dismiss",()=>toggle(row,index()),"sc-dismiss"));
+      }
+      n.append(main,actions);
+      return n;
+    }
+    async function load() {
+      if (!api.isSignedIn() || busy) return;
+      const ticket=epoch;
+      busy=true; refresh.disabled=true;message("Loading suggestions…");
+      try {
+        const data=await api.request("/scout");
+        if(!valid(ticket))return;
+        box=data;draw();message("");
+      } catch {
+        if(valid(ticket)){
+          message("Couldn’t load the latest inbox. Refresh to try again.");
+          overview.hidden=false;overview.textContent="Show inbox  ·  Refresh needed";
+        }
+      } finally { if(valid(ticket)) {busy=false;refresh.disabled=false;} }
+    }
+    window.addEventListener("grl-owner-session",e=>{
+      epoch++; busy=false; refresh.disabled=false; box=null; rows=[]; q.value=search=filter=source.value="";
+      group="pending";limit=25;list.replaceChildren();checks.replaceChildren();checks.open=false;groupMenu.replaceChildren();review.hidden=true;
+      filters.replaceChildren();badge.hidden=overview.hidden=true;last.textContent=overview.textContent=badge.textContent="";
+      message("");
+      if(e.detail.signedIn) load();
+    });
+    window.addEventListener("grl-owner-catalog",()=>{message("");draw();});
+  };
+})();
