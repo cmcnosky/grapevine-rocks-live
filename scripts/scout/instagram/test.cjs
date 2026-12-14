@@ -13,6 +13,7 @@ assert.deepEqual(_test.guideDates("Dec 31-Jan 2 weekend guide", "2026-12-30"), [
 ]);
 assert.deepEqual(_test.parseTimes("7-9 PM"), [{ time: "19:00", endTime: "21:00" }]);
 assert.deepEqual(_test.parseTimes("8 PM-MIDNIGHT"), [{ time: "20:00", endTime: "00:00" }]);
+assert.deepEqual(_test.parseTimes("MIDNIGHT"), [{ time: "", endTime: "00:00" }]);
 assert.deepEqual(_test.parseTimes("3 PM & 7:30 PM"), [
   { time: "15:00", endTime: "" }, { time: "19:30", endTime: "" },
 ]);

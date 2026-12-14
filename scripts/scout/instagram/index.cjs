@@ -271,7 +271,10 @@ function parseClock(raw, meridiem) {
 }
 
 function parseTimes(raw) {
-  let text = String(raw || "")
+  const original = String(raw || "").toUpperCase();
+  if (/\bMIDNIGHT\b/.test(original) && !/\d/.test(original))
+    return [{ time: "", endTime: "00:00" }];
+  let text = original
     .toUpperCase()
     .replace(/[–—]/g, "-")
     .replace(/\bNOON\b/g, "12 PM")
@@ -357,6 +360,15 @@ function joinWords(words) {
     .trim();
 }
 
+function cleanGuideCell(value) {
+  return String(value || "")
+    .replace(/^\s*\d?\s*(?:MONDAY|TUESDAY|WEDNESDAY|THURSDAY|FRIDAY|SATURDAY|SUNDAY)\s*,?\s*/i, "")
+    .replace(/^\s*(?:JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUN(?:E)?|JUL(?:Y)?|AUG(?:UST)?|SEP(?:T(?:EMBER)?)?|OCT(?:OBER)?|NOV(?:EMBER)?|DEC(?:EMBER)?)\.?\s*\d{1,2}\b\s*/i, "")
+    .replace(/^\s*[-|*]+\s*|\s*[-|*]+\s*$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function parseGuideTsv(tsv, dates, catalog, sourceURL) {
   const parsed = parseTsv(tsv);
   if (!parsed.width || !parsed.height || !dates.length) return [];
@@ -411,11 +423,11 @@ function parseGuideTsv(tsv, dates, catalog, sourceURL) {
         const centerY = word.y + word.h / 2;
         return centerY >= top && centerY < bottom;
       });
-      const venueRaw = joinWords(rowWords.filter((word) => (word.x + word.w / 2 - box.x) / box.w < 0.42));
-      const titleRaw = joinWords(rowWords.filter((word) => {
+      const venueRaw = cleanGuideCell(joinWords(rowWords.filter((word) => (word.x + word.w / 2 - box.x) / box.w < 0.42)));
+      const titleRaw = cleanGuideCell(joinWords(rowWords.filter((word) => {
         const x = (word.x + word.w / 2 - box.x) / box.w;
         return x >= 0.42 && x < 0.76;
-      }));
+      })));
       const venue = matchVenue(venueRaw, index) || carryVenue;
       if (venue) carryVenue = venue;
       const title = titleRaw.replace(/^[-|*\s]+|[-|*\s]+$/g, "").trim() || "Instagram listing";
@@ -423,6 +435,7 @@ function parseGuideTsv(tsv, dates, catalog, sourceURL) {
         const uncertainty = [];
         if (!venue) uncertainty.push(`venue OCR was not confidently matched (${venueRaw || "blank"})`);
         if (title === "Instagram listing") uncertainty.push("artist or program OCR was blank");
+        if (!time.time) uncertainty.push("start time OCR was unresolved");
         items.push({
           artist: title,
           title,
@@ -433,9 +446,7 @@ function parseGuideTsv(tsv, dates, catalog, sourceURL) {
           endTime: time.endTime,
           sourceURL,
           sourceLabel: SOURCE_LABEL,
-          notes: uncertainty.length
-            ? `Review required: ${uncertainty.join("; ")}. OCR text: ${venueRaw} | ${titleRaw} | ${row.raw}`
-            : `Detected from the GRL guide image by OCR. OCR text: ${venueRaw} | ${titleRaw} | ${row.raw}`,
+          notes: `Review required: OCR candidates are never auto-approved${uncertainty.length ? `; ${uncertainty.join("; ")}` : ""}. OCR text: ${venueRaw} | ${titleRaw} | ${row.raw}`,
         });
       }
     }
