@@ -602,17 +602,17 @@
     "willhoites": { lat: 32.9365549, lng: -97.0786849 },
     "ajs-on-main": { lat: 32.9345050, lng: -97.0781957 },
     "third-rail": { lat: 32.9331727, lng: -97.0773779 },
-    "glass-cactus": { lat: 32.9546653, lng: -97.0641182 },
+    "glass-cactus": { lat: 32.9595800, lng: -97.0642200 },
     "napolis": { lat: 32.9386144, lng: -97.0781224 },
     "hop-and-sting": { lat: 32.9324816, lng: -97.0747736 },
     "hotel-vin-lobby": { lat: 32.9332605, lng: -97.0769268 },
-    "rock-and-brews": { lat: 32.9245511, lng: -97.0835672 },
+    "rock-and-brews": { lat: 32.9245148, lng: -97.0825653 },
     "chez-fabien": { lat: 32.9385088, lng: -97.0785365 },
     "piaf": { lat: 32.9402258, lng: -97.0780343 },
     "grapevine-elks": { lat: 32.9526499, lng: -97.0665300 },
     "airport-cities-vfw": { lat: 32.9422351, lng: -97.0778619 },
-    "chill": { lat: 32.9333894, lng: -97.0784556 },
-    "bohemian-bull": { lat: 32.9411646, lng: -97.0867679 },
+    "chill": { lat: 32.9329611, lng: -97.0787680 },
+    "bohemian-bull": { lat: 32.9414117, lng: -97.0870453 },
     "grape-vine-springs": { lat: 32.9373570, lng: -97.0782502 },
   });
   let bandProfiles;
@@ -2067,149 +2067,21 @@
       '</section>';
   }
 
-  function mapVenues() {
-    return catalog.venues.map(function (venue) {
-      const point = VENUE_COORDINATES[venue.id];
-      return point ? { venue: venue, lat: point.lat, lng: point.lng } : null;
-    }).filter(Boolean);
-  }
-
-  function mapMarkerPosition(point, points) {
-    const lats = points.map(item => item.lat);
-    const lngs = points.map(item => item.lng);
-    const minLat = Math.min(...lats);
-    const maxLat = Math.max(...lats);
-    const minLng = Math.min(...lngs);
-    const maxLng = Math.max(...lngs);
-    return {
-      x: 7 + ((point.lng - minLng) / Math.max(0.00001, maxLng - minLng)) * 86,
-      y: 7 + ((maxLat - point.lat) / Math.max(0.00001, maxLat - minLat)) * 86,
-    };
-  }
-
-  function layoutMarkers(plot) {
-    const markers = Array.from(plot.querySelectorAll(".grl-map-marker"));
-    const points = mapVenues();
-    if (!plot.isConnected || !plot.clientWidth || markers.length !== points.length) return;
-    const w = plot.clientWidth, h = plot.clientHeight - plot.querySelector(".grl-map-key").offsetHeight - 18;
-    const anchors = points.map(point => {
-      const pos = mapMarkerPosition(point, points);
-      return { x: 26 + (w - 52) * (pos.x - 7) / 86, y: 26 + (h - 52) * (pos.y - 7) / 86 };
+  function mapView(requested) {
+    const today = chicagoDateKey();
+    const venues = catalog.venues.slice().sort(window.GRLScene.compareVenues).map(venue => {
+      const pin = VENUE_COORDINATES[venue.id];
+      const shows = upcomingForVenue(venue.id).filter(show => !cancelled(show));
+      return {
+        ...venue, pin, photo: listingPhoto("venues", venue),
+        directions: "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(venue.address),
+        shows: shows.map(show => ({
+          id: show.id, title: show.artist || show.title,
+          when: (isPlayingNow(show) ? "Playing now" : show.date === today ? "Tonight" : formatDate(show.date)) + " · " + formatTime(show.time),
+        })),
+      };
     });
-    const positions = anchors.map(anchor => ({...anchor}));
-    // Resolve collisions in CSS pixels. A percent gap was too small on narrow screens.
-    for (let pass = 0; pass < 125; pass++) {
-      positions.forEach((a,i) => {
-        for (const b of positions.slice(i + 1)) {
-          const dx=b.x-a.x, dy=b.y-a.y, distance=Math.hypot(dx,dy);
-          if(distance >= 49) continue;
-          const delta = (49 - distance) * .51;
-          const angle = distance < .01 ? i * 2.4 : Math.atan2(dy,dx);
-          const px = Math.cos(angle)*delta, py = Math.sin(angle)*delta;
-          a.x-=px; a.y-=py; b.x+=px; b.y+=py;
-        }
-      });
-      positions.forEach((pos,i) => {
-        const pull = pass < 70 ? .013 : 0;
-        pos.x = Math.max(24,Math.min(w-24,pos.x+(anchors[i].x-pos.x)*pull));
-        pos.y = Math.max(24,Math.min(h-24,pos.y+(anchors[i].y-pos.y)*pull));
-      });
-    }
-    markers.forEach((marker,i) => {
-      const pos = positions[i];
-      marker.style.setProperty("--map-x", pos.x+"px");
-      marker.style.setProperty("--map-y", pos.y+"px");
-      marker.classList.toggle("label-left",pos.x>w/2);
-    });
-  }
-
-  function mapView() {
-    const points = mapVenues();
-    const first = points[0];
-    const displayPositions = points.map(point => mapMarkerPosition(point,points));
-    return '<section class="grl-page grl-map-page" aria-labelledby="grl-map-title" data-grl-discovery>' +
-      '<header class="grl-page-head"><p class="grl-eyebrow">' + points.length + ' plotted venues</p><h1 id="grl-map-title">Venue map.</h1>' +
-      '<p class="grl-page-intro">Choose a venue for directions and upcoming shows.</p>' +
-      '<div class="grl-card-actions"><a href="#venues">Venue guide</a><a class="grl-music-guide-button" href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
-      '<div class="grl-map-search"><label for="grl-map-search">Find a venue</label><input id="grl-map-search" type="search" placeholder="Venue or street" autocomplete="off">' +
-      '<span id="grl-map-count" role="status"></span></div><div class="grl-map-layout"><div class="grl-map-plot" role="group" aria-label="Geographic venue positions">' +
-      '<span class="grl-map-north" aria-hidden="true">N ↑</span><p class="grl-map-key">Marker positions are approximate. Use Directions for the current route.</p>' +
-      points.map(function (point, index) {
-        const position = displayPositions[index];
-        return '<button type="button" class="grl-map-marker' + (index === 0 ? ' is-active' : '') + '" style="--map-x:' +
-          position.x.toFixed(3) + '%;--map-y:' + position.y.toFixed(3) + '%" data-lat="' + point.lat.toFixed(7) + '" data-lng="' +
-          point.lng.toFixed(7) + '" data-grl-action="map-select" data-map-venue="' +
-          escapeHTML(point.venue.id) + '" data-map-search="' + escapeHTML(searchableText(point.venue.name + " " + point.venue.address)) +
-          '" aria-label="Show ' + escapeHTML(point.venue.name) + ' map details"><span>' + (index + 1) + '</span><strong>' +
-          escapeHTML(point.venue.name) + '</strong></button>';
-      }).join("") + '</div><aside class="grl-map-selection" id="grl-map-selection" aria-live="polite"' +
-      (first ? ' data-venue-id="' + escapeHTML(first.venue.id) + '"' : '') + '>' +
-      (first ? '<p class="grl-eyebrow">Selected venue</p><h2>' + escapeHTML(first.venue.name) + '</h2><p>' +
-        escapeHTML(first.venue.address) + '</p><div class="grl-card-actions"><a href="#venue/' + encodeURIComponent(first.venue.id) +
-        '">Venue & lineup</a><a href="' + escapeHTML(directionsURL(first.venue.address)) +
-        '" target="_blank" rel="noreferrer">Directions</a></div>' : '') + '</aside></div>' +
-      '<div class="grl-map-list" id="grl-map-list">' + points.map(function (point, index) {
-        const upcoming = upcomingForVenue(point.venue.id).filter(event => !cancelled(event)).length;
-        return '<button type="button" data-grl-action="map-select" data-map-venue="' + escapeHTML(point.venue.id) +
-          '" data-map-search="' + escapeHTML(searchableText(point.venue.name + " " + point.venue.address)) + '"><span>' +
-          (index + 1) + '</span><strong>' + escapeHTML(point.venue.name) + '</strong><small>' +
-          escapeHTML(point.venue.address) + '</small><em>' + upcoming + (upcoming === 1 ? ' show' : ' shows') + '</em></button>';
-      }).join("") + '</div></section>';
-  }
-
-  let mapQuery = "";
-
-  function bindMap() {
-    const input = document.querySelector("#grl-map-search");
-    const count = document.querySelector("#grl-map-count");
-    const selection = document.querySelector("#grl-map-selection");
-    if (!input || !count || !selection) return;
-    const plot = document.querySelector(".grl-map-plot");
-    layoutMarkers(plot);
-    if (window.ResizeObserver) new ResizeObserver(() => layoutMarkers(plot)).observe(plot);
-    input.value = mapQuery;
-    const selectVenue = function (id) {
-      const venue = getVenue(id);
-      if (!venue) return;
-      document.querySelectorAll("[data-map-venue]").forEach(node => {
-        const selected = node.dataset.mapVenue === id;
-        node.classList.toggle("is-active",selected);
-        node.setAttribute("aria-pressed", String(selected));
-      });
-      const next = upcomingForVenue(id).find(show => !cancelled(show));
-      selection.dataset.venueId = id;
-      selection.innerHTML = '<p class="grl-eyebrow">Selected venue</p><h2>' + escapeHTML(venue.name) + '</h2><p>' +
-        escapeHTML(venue.address) + '</p><div class="grl-card-actions"><a href="#venue/' + encodeURIComponent(id) +
-        '">Venue & lineup</a><a href="' + escapeHTML(directionsURL(venue.address)) +
-        '" target="_blank" rel="noreferrer">Directions</a></div>' +
-        (next ? '<div class="grl-map-next"><strong>Next show</strong><a href="#show/' + encodeURIComponent(next.id) + '">' +
-          escapeHTML(next.title || next.artist) + '</a><span>' + escapeHTML(formatDate(next.date) + " · " + formatTime(next.time)) + '</span></div>' : '');
-    };
-    document.querySelector(".grl-map-page")?.addEventListener("click", function (clickEvent) {
-      const trigger = clickEvent.target.closest("[data-map-venue]");
-      if (!trigger) return;
-      selectVenue(trigger.dataset.mapVenue);
-      if (trigger.closest(".grl-map-list")) selection.scrollIntoView({block:"nearest"});
-    });
-    const draw = function () {
-      mapQuery = input.value;
-      const words = searchableText(input.value).split(/\s+/).filter(Boolean);
-      let visible = 0;
-      document.querySelectorAll("[data-map-search]").forEach(node => {
-        const matches = words.every(word => node.dataset.mapSearch.includes(word));
-        node.hidden = !matches;
-        if (matches && node.closest("#grl-map-list")) visible += 1;
-      });
-      count.textContent = visible + (visible === 1 ? " venue" : " venues");
-      const first = plot.querySelector(".grl-map-marker.is-active:not([hidden])") || plot.querySelector(".grl-map-marker:not([hidden])");
-      if (first) selectVenue(first.dataset.mapVenue);
-      else {
-        delete selection.dataset.venueId;
-        selection.innerHTML = "<p>No matching venue. Try a street or part of a name.</p>";
-      }
-    };
-    input.addEventListener("input", draw);
-    draw();
+    return window.GRLCityMap.view(venues, requested);
   }
 
   function venueView(id) {
@@ -2242,7 +2114,9 @@
       escapeHTML(directionsURL(venue.address)),
       '" target="_blank" rel="noreferrer" aria-label="Get directions to ',
       escapeHTML(venue.name),
-      '">Directions</a>', favoriteButton("venue", venue.id, venue.name), '</div></div>',
+      '">Directions</a>',
+      VENUE_COORDINATES[venue.id] ? '<a href="#map/' + encodeURIComponent(venue.id) + '">View on map</a>' : '',
+      favoriteButton("venue", venue.id, venue.name), '</div></div>',
       creditedPhoto(venuePhoto, "grl-venue-photo"),
       '</header>', venueUpgrade(venue),
       '<section class="grl-section" aria-labelledby="venue-shows-title"><div class="grl-section-heading">',
@@ -2703,13 +2577,13 @@
     if (route === "artist") main.innerHTML = bandProfileView(decodedId);
     if (route === "artists") main.innerHTML = artistsView();
     if (route === "saved") main.innerHTML = savedView();
-    if (route === "map") main.innerHTML = mapView();
+    if (route === "map") main.innerHTML = mapView(decodedId);
     if (route === "guide") bindGuide(guideMode, preservedState);
     if (route === "shows-archive") bindGuide("archive", preservedState);
     if (route === "venues") bindVenues();
     if (route === "show") bindShow(decodedId);
     if (route === "artists") bindArtists();
-    if (route === "map") bindMap();
+    if (route === "map") window.GRLCityMap.bind();
     if (route === "saved") {
       main.querySelectorAll(".grl-details-toggle").forEach(button => button.addEventListener("click", function () {
         setInlineDetailsExpanded(button, button.getAttribute("aria-expanded") !== "true");
