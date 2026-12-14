@@ -16,14 +16,32 @@
 .photo-finish-ready img[data-photo-grade="grl-run"] { filter: url("#photo-finish-grl-run"); }
 .photo-finish-ready img[data-photo-grade="grl-melissa"] { filter: url("#photo-finish-grl-melissa"); }
 .photo-finish-ready img[data-photo-grade="grl-bar"] { filter: url("#photo-finish-grl-bar"); }
-.series-card :is(img[data-photo-grade="grl-run"], img[data-photo-grade="grl-melissa"], img[data-photo-grade="grl-bar"]) {
+.series-portrait {
   display: block;
+  overflow: hidden;
   aspect-ratio: 4 / 3;
-  object-position: center var(--series-focal-y, 17%);
+  background: #282523;
 }
-.series-card img[data-photo-grade="grl-run"] { --series-focal-y: 0%; }
-.series-card img[data-photo-grade="grl-melissa"] { --series-focal-y: 17%; }
-.series-card img[data-photo-grade="grl-bar"] { --series-focal-y: 47%; }
+.series-card .series-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-position: var(--portrait-x, 50%) var(--portrait-y, 50%);
+}
+.series-card .series-portrait img[data-photo-grade="grl-run"] {
+  --portrait-x: 53%;
+  transform: scale(1.115);
+  transform-origin: 51% 47%;
+}
+.series-card .series-portrait img[data-photo-grade="grl-melissa"] {
+  --portrait-y: 46%;
+}
+.series-card .series-portrait img[data-photo-grade="grl-bar"] {
+  --portrait-x: 34%;
+  transform: scale(1.16);
+  transform-origin: 38% 53%;
+}
 
 .full-photograph {
   box-sizing: border-box;

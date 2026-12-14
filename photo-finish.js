@@ -3,6 +3,14 @@
 
   // Curves use evenly spaced sRGB input values. The channel offsets taper to zero
   // at black and white to keep the ends of the tonal range neutral.
+  // One neutral-warm monochrome print for the series. The original
+  // recordings remain untouched; source-specific exposure is mapped below.
+  const portraitMono = (r, g, b) => [
+    r, g, b, 0, 0,
+    r * .985, g * .985, b * .985, 0, 0,
+    r * .963, g * .963, b * .963, 0, 0,
+    0, 0, 0, 1, 0
+  ];
   const treatments = {
     daylight: { curve: [0, .115, .249, .388, .524, .653, .776, .885, 1], clarity: .13, detail: .46 },
     soft: { curve: [0, .113, .252, .400, .547, .678, .796, .895, 1], clarity: .17, detail: .64 },
@@ -11,34 +19,17 @@
     texture: { curve: [0, .129, .268, .402, .534, .659, .777, .887, 1], clarity: .11, detail: .25 },
     interior: { curve: [0, .144, .282, .420, .550, .674, .786, .893, 1], clarity: .15, detail: .38 },
     dusk: { curve: [0, .126, .276, .426, .566, .694, .806, .909, 1], warmth: [.023, .002, -.027], clarity: .16, detail: .65 },
-    // Editorial stills keep real ambient light and texture. Different sources
-    // need different corrections; avoid sharpening compression noise.
     "grl-run": {
-      curve: [0, .148, .286, .421, .551, .671, .784, .892, 1],
-      matrix: [
-        .70, .20, .09, 0, 0,
-        .178, .790, .034, 0, 0,
-        .147, .088, .755, 0, 0,
-        0, 0, 0, 1, 0
-      ], clarity: .035, detail: .29
+      curve: [0, .179, .347, .501, .638, .760, .856, .928, .983],
+      matrix: portraitMono(.40, .51, .09), clarity: .035, detail: .26
     },
     "grl-melissa": {
-      curve: [0, .130, .261, .391, .515, .638, .747, .847, .969],
-      matrix: [
-        .488, .465, .047, 0, 0,
-        .138, .815, .047, 0, 0,
-        .138, .465, .397, 0, 0,
-        0, 0, 0, 1, 0
-      ], clarity: .02, detail: .19
+      curve: [0, .105, .215, .323, .439, .551, .666, .792, .955],
+      matrix: portraitMono(.255, .665, .08), clarity: .025, detail: .24
     },
     "grl-bar": {
-      curve: [0, .133, .262, .388, .514, .638, .757, .876, 1],
-      matrix: [
-        .925, .054, .012, 0, 0,
-        .020, .973, .010, 0, 0,
-        .031, .048, .941, 0, 0,
-        0, 0, 0, 1, 0
-      ], clarity: .04, detail: .24
+      curve: [0, .118, .242, .366, .493, .620, .753, .875, .983],
+      matrix: portraitMono(.25, .646, .104), clarity: .045, detail: .26
     },
     artwork: { clarity: 0, detail: .23 }
   };
@@ -77,6 +68,12 @@
       "color-interpolation-filters": "sRGB"
     });
     let input = "SourceGraphic";
+    if (settings.matrix) {
+      svgElement(filter, "feColorMatrix", {
+        in: input, type: "matrix", values: settings.matrix.join(" "), result: "balanced"
+      });
+      input = "balanced";
+    }
     if (settings.curve) {
       const transfer = svgElement(filter, "feComponentTransfer", {in: input, result: "tone"});
       ["R", "G", "B"].forEach((channel, index) => {
@@ -88,12 +85,6 @@
         svgElement(transfer, "feFunc" + channel, {type: "table", tableValues: table.join(" ")});
       });
       input = "tone";
-    }
-    if (settings.matrix) {
-      svgElement(filter, "feColorMatrix", {
-        in: input, type: "matrix", values: settings.matrix.join(" "), result: "balanced"
-      });
-      input = "balanced";
     }
     const base = input;
     if (settings.clarity) {

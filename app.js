@@ -138,7 +138,8 @@
   const card = (s) =>
     '<a class="series-card" href="#series/' +
     s.id +
-    '">' + seriesImage(s, true) + '<div class="card-body"><span class="tag">' +
+    '">' + (s.grade ? '<span class="series-portrait">' + seriesImage(s, true) + '</span>' : seriesImage(s, true)) +
+    '<div class="card-body"><span class="tag">' +
     s.label +
     "</span><h3>" +
     s.name +
