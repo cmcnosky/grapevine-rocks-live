@@ -287,3 +287,57 @@
   .home-opening .hero-actions .home-action-long{display:none}
   .home-opening .hero-actions .home-action-short{display:inline}
 }
+
+/* Stage wings use the same Row as the artwork, so they never push the shows down. */
+.home-opening{
+  grid-template-columns:minmax(0,1fr);
+  isolation:isolate;
+  --stage-wing-width:var(--opening-width);
+  --stage-wing-detail:linear-gradient(120deg,transparent 16%,#fff2ce12 16.3%,transparent 17.1%);
+}
+.home-opening::before,
+.home-opening .pick-stage{grid-area:1 / 1}
+.home-opening::before{
+  content:"";
+  position:relative;
+  order:-4;
+  z-index:-1;
+  align-self:stretch;
+  justify-self:center;
+  width:var(--stage-wing-width);
+  min-width:0;
+  border-radius:.9rem .33rem .9rem .33rem;
+  pointer-events:none;
+  background:
+    var(--stage-wing-detail),
+    radial-gradient(ellipse at 3% 104%,#39d82939 0%,transparent 47%),
+    radial-gradient(ellipse at 99% 2%,#ff9c3d3b 0%,transparent 47%),
+    linear-gradient(112deg,#54296b,#311d42 39%,#3c224c 62%,#612b59);
+  box-shadow:inset 0 0 0 1px #e5bfef2b;
+}
+.home-opening .pick-stage{position:relative;justify-self:center;align-self:start}
+
+@media (width > 49rem) and ((height > 32rem) or (orientation: portrait)){
+  .home-opening{
+    --stage-wing-width:var(--wide-opening);
+    --desktop-art-reserve:24rem;
+    --stage-wing-detail:
+      linear-gradient(97deg,transparent 2%,#ffc36b2e 2.1% 2.3%,transparent 2.4% 12%,#bd7ec82a 12.1% 12.22%,transparent 12.4%),
+      linear-gradient(263deg,transparent 2%,#6be94d31 2.1% 2.3%,transparent 2.4% 12%,#bd7ec82a 12.1% 12.22%,transparent 12.4%),
+      repeating-radial-gradient(circle at -8% 91%,transparent 0 9px,#f2dff718 10px,transparent 11px 17px),
+      repeating-radial-gradient(circle at 108% 9%,transparent 0 9px,#f2dff718 10px,transparent 11px 17px);
+  }
+  .home-opening:has(.grl-tonight-list li:nth-child(3)){--desktop-art-reserve:32.5rem}
+  .home-opening::before{
+    background:
+      linear-gradient(90deg,transparent 5%,#39244ce6 35%,#39244ce6 65%,transparent 95%),
+      var(--stage-wing-detail),
+      radial-gradient(ellipse at 3% 97%,#52dc4b72 0%,#25573b61 19%,transparent 46%),
+      radial-gradient(ellipse at 98% 1%,#fa8e4368 0%,#a0466b51 21%,transparent 46%),
+      linear-gradient(105deg,#492d64,#2d203b 40%,#392448 60%,#682953);
+    box-shadow:inset 0 0 0 1px #bf9ec55c,0 4px 18px #24152d50;
+  }
+  .home-opening .pick-stage{
+    width:min(calc(100% - 3rem),clamp(21rem,calc((100svh - var(--desktop-art-reserve)) * 1.5),46rem));
+  }
+}
