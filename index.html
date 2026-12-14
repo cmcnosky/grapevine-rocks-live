@@ -48,6 +48,35 @@
     <link rel="stylesheet" href="guide-discovery.css?v=13a">
     <link rel="stylesheet" href="connect.css?v=13a">
     <link rel="stylesheet" href="home-opening.css?v=2">
+    <style>
+      /* Keep the header logo legible without a background image under its letters. */
+      .mast .brand {
+        color: #fff4dc;
+        background-color: #191311;
+        border-radius: .24rem;
+      }
+      .mast .brand-icon {
+        color: inherit;
+        background: #4a2868;
+        border-radius: .3rem;
+        height: 2rem;
+        font: italic 900 1.85rem / 1 var(--display);
+        letter-spacing: -.065em;
+        box-shadow: 0 0 0 1px #875ca4;
+      }
+      body:has(.home-opening) .mast .brand-icon { font-size: 1.85rem; }
+      .mast .brand :is(.brand-icon, .wordmark) {
+        text-shadow: -1px 0 #191023, 1px 0 #191023, 0 -1px #191023, 0 1px #191023;
+        -webkit-text-stroke: 1.1px #191023;
+        paint-order: stroke fill;
+      }
+      @media (forced-colors: active) {
+        .mast .brand :is(.brand-icon, .wordmark) {
+          -webkit-text-stroke: 0;
+          text-shadow: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
