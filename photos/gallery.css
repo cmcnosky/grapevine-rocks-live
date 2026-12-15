@@ -22,7 +22,7 @@ figcaption strong{font-size:1rem}figcaption a{font-size:.86rem;color:var(--soft)
 
 /* Dense archive grid: preserve every photograph while reducing page travel. */
 .mast-in{padding-block:.55rem}
-.mast-in .brand img{width:64px;height:64px}
+.mast-in .brand .grl-pick{width:108px;height:108px}
 .hero-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,33rem);column-gap:1.25rem;align-items:end;max-width:none;padding-block:clamp(.75rem,2.2vw,1.35rem)}
 .hero-copy p:first-child,.hero-copy h1{grid-column:1}
 .hero-copy h1{margin:.25rem 0 0;font-size:clamp(2.65rem,7vw,5.25rem)}

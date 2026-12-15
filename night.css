@@ -8,11 +8,11 @@
 }
 body .mast {background:#000;color:white;border-bottom:4px solid var(--grl-bright-green)}
 .mast .official-mark{
-  width:clamp(4rem,19vw,6.25rem);height:auto;aspect-ratio:1;--mark-band:4px
+  width:clamp(4.25rem,22.5vw,6.25rem);--mark-band:3px
 }
 .mast .mast-inner{min-height:0;padding-block:.4rem;gap:clamp(.45rem,2vw,1rem);width:min(94%,1540px)}
 .mast .brand{
-  padding:0;flex:none;gap:clamp(.5rem,2.8vw,1rem);border:0;box-shadow:none;background:none
+  padding:0;flex:none;gap:clamp(.65rem,3.2vw,1rem);border:0;box-shadow:none;background:none
 }
 .mast .mast-title{
   display:block;color:white;font:900 min(7.65vw,2.75rem)/.9 var(--display);
@@ -26,12 +26,13 @@ body .mast {background:#000;color:white;border-bottom:4px solid var(--grl-bright
 .mast .menu-toggle{flex:none}
 @media (max-width:22rem){
   .mast .mast-inner .menu-toggle{padding-inline:.55rem}
-  .mast .official-mark{--mark-band:3px}
+}
+@media (min-width:28rem){
+  .mast .official-mark{--mark-band:4px}
 }
 @container mast (width > 86rem){
   .mast .mast-inner{width:min(96%,1540px)}
   .mast .mast-title{font-size:clamp(2.25rem,2.75vw,2.85rem)}
-  .mast .official-mark{width:clamp(5.75rem,6.7vw,6.5rem)}
   .mast #primary{flex:1;justify-content:space-between;gap:.5rem}
   .mast #primary a{font-size:clamp(1rem,1.12vw,1.155rem)}
 }
@@ -50,7 +51,6 @@ body .mast .menu-toggle{color:#100c11;background-color:var(--pink);border:4px so
   .mast-inner #primary a{display:flex;justify-content:center;align-items:center;min-height:44px;text-align:center;white-space:normal;padding:.4rem .2rem;line-height:1.25}
 }
 .footer{background:#070608;color:white}
-.foot-name img{display:block}
 .footer .foot-inner>div>p{font-size:1.25rem;max-width:16rem;font-weight:800;color:#ff659c}
 body .home-opening.night-opening {display:block;justify-items:stretch;padding:0;width:100%;min-height:0;height:auto;background:#0c0a10;overflow:visible}
 .night-opening::after {display:none}
@@ -420,7 +420,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 }
 .grl-map-plot{width:100%}
 .crew-grid .portrait:has(.crew-mark){display:grid;place-items:center;background:#09080b}
-.portrait .crew-mark{width:72%;max-width:225px;height:auto;aspect-ratio:1;object-fit:contain;object-position:center}
+.portrait .crew-mark{width:72%;max-width:225px}
 .dispatch{margin-top:2rem;padding-block:1.5rem;border-top:2px solid #26102f}
 .dispatch .scene-line h2{font-size:clamp(2rem,3vw,2.6rem)}
 .dispatch-grid{gap:.8rem}

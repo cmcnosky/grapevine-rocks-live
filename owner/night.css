@@ -16,7 +16,7 @@ body{background:var(--grl-canvas)}
 
 #workspace #owner-guide-export-trigger{display:block;grid-column:1/-1;padding:.75rem 1rem;text-align:center;text-decoration:none;background:#41215d;color:white;font:800 1rem/1.3 var(--body,system-ui);border:2px solid #180c20}
 #workspace #owner-guide-export-trigger:hover{background:#762661}
-#workspace .desk-brand img{width:3.9rem;height:3.9rem}
+#workspace .desk-brand .grl-pick{width:3.9rem;height:3.9rem}
 
 /* Compact GRL desk
    The editor carries the same orange, purple, lavender and green system as the
@@ -54,7 +54,7 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #workspace .desk-body,#workspace .desk-mast-inner{width:min(95%,88rem)}
 #workspace .desk-mast{border-bottom-color:#ff3d8b}
 #workspace .desk-mast-inner{padding-block:.4rem}
-#workspace .desk-brand img{width:3.25rem;height:3.25rem}
+#workspace .desk-brand .grl-pick{width:3.25rem;height:3.25rem}
 #venues-panel .map-art-kit{margin-block:.2rem .65rem;max-width:68ch;line-height:1.4}
 #venues-panel .map-art-kit summary{width:fit-content;cursor:pointer;font-weight:800;padding:.55rem 0;text-decoration:underline;text-underline-offset:.15em}
 #venues-panel .map-art-kit p{margin:0 0 .45rem}

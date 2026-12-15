@@ -75,30 +75,65 @@ a.grl-music-guide-button:focus-visible {
   .mast .menu-toggle { outline: 2px solid ButtonText; outline-offset: -2px; }
 }
 
-/* Orange touches the pick, green frames it, pink sits outside the layout.
-   The outer ring leaves the original image area intact at small sizes. */
-img[src$="/grl-official.jpg"] {
+/* Keep the three frame colors independent of the neon artwork. */
+.grl-pick {
+  min-height: 0;
   --mark-band: 5px;
-  box-sizing: border-box;
   display: block;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  aspect-ratio: 1;
   padding: var(--mark-band);
   border: var(--mark-band) solid var(--grl-bright-green);
-  border-radius: calc(2 * var(--mark-band) + 2px);
+  border-radius: calc(2 * var(--mark-band) + 3px);
   background: linear-gradient(#000 0 0) content-box, #ff8b38;
   box-shadow: 0 0 0 var(--mark-band) #ff347e;
+}
+/* The artwork is slightly below and right of center in the original square.
+   Trim only its black margin and preserve the star and the tip of the pick. */
+picture.grl-pick > img {
+  display: block;
+  width: 100%;
+  height: auto;
   object-fit: contain;
+  clip-path: inset(8% 4% 4% 8.5% round 3px);
+  transform: scale(1.12) translate(-2.5%, -2%);
+  filter: brightness(1.36) contrast(1.18) saturate(1.2);
 }
-.error-brand img[src$="/grl-official.jpg"] { --mark-band: 3px; }
-.booking-brand img[src$="/grl-official.jpg"], .desk-brand img[src$="/grl-official.jpg"] {
-  --mark-band: 3px;
-  width: 58px;
-  height: 58px;
-}
-.mast-in .brand img[src$="/grl-official.jpg"] { width: 108px; height: 108px; }
+:is(.error-brand, .booking-brand, .desk-brand) .grl-pick { --mark-band: 3px; }
 .footer .foot-name { display: inline-block; }
-.footer .foot-name img { width: 130px; height: 130px; }
+.footer .foot-name .grl-pick { width: 130px; }
+
+/* Only the lead mark pulses. Its frame and lettering stay in place. */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.mast, .booking-header, .error-mast) .grl-pick::after,
+  .grl-pick.login-mark::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: calc(-1 * var(--mark-band));
+    border-radius: inherit;
+    border: var(--mark-band) solid #a7ff67;
+    box-shadow: 0 0 4px #a1ff39, 0 0 10px 3px #ff328761, 0 0 20px 5px #ff1c745e,
+                inset 0 0 5px #e5ff784d;
+    animation: pick-halo 3s ease-in-out infinite;
+  }
+  :is(.mast, .booking-header, .error-mast) .grl-pick > img,
+  .grl-pick.login-mark > img {
+    animation: pick-neon 3s ease-in-out infinite;
+  }
+  @keyframes pick-halo {
+    0%, 5%, 95%, 100% { opacity: 1 }
+    45%, 55% { opacity: 0 }
+  }
+  @keyframes pick-neon {
+    0%, 5%, 95%, 100% { filter: brightness(1.72) contrast(1.22) saturate(1.22) }
+    45%, 55% { filter: brightness(1.27) contrast(1.16) saturate(1.2) }
+  }
+}
 @media (forced-colors: active) {
-  img[src$="/grl-official.jpg"] { border-color: LinkText; }
+  .grl-pick { border-color: LinkText; }
 }
 
 /* Keep one hover treatment across public pages and the editor. The layer

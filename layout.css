@@ -18,10 +18,8 @@ body .mast #primary a[aria-current="page"]:not(.grl-music-guide-button) {
   text-decoration-color: #ff3888; text-decoration-thickness: .18em;
 }
 body .mast .mast-inner { padding-block: .45rem }
-body .mast .official-mark { width: clamp(4rem, 17.5vw, 5rem) }
 body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 @media (max-height: 32rem) and (orientation: landscape) {
-  body .mast .official-mark { width: 3.65rem }
   body .mast .mast-title { font-size: 1.75rem }
 }
 #main .wrap, body .night-opening .grl-tonight-inner,
@@ -589,7 +587,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 .footer .foot-inner nav a { display: flex; align-items: center; min-height: 2.15rem; font: 620 1rem/1.25 var(--body); padding-block: .22rem }
 .footer .foot-inner .grl-music-guide-button { min-height: 44px }
 .footer .foot-inner > div > p { margin: .36rem 0 0; line-height: 1.25; font-size: 1.1rem }
-.footer .foot-name img { width: 5.9rem; height: 5.9rem }
+.footer .foot-name .grl-pick { width: 5.9rem; height: 5.9rem }
 .footer .foot-meta { display: flex; flex-wrap: wrap; gap: .32rem .8rem; justify-content: space-between; align-items: center; margin-top: .8rem; border-top: 1px solid #694c6c; padding-top: .4rem }
 .footer .foot-meta .foot-social, .footer .grl-privacy { padding: 0; width: auto; margin: 0; border: 0; max-width: 100% }
 .footer .grl-privacy[open] { flex-basis: 100% }
@@ -602,7 +600,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   .footer .foot-inner > div { display: flex; align-items: center; gap: .9rem }
   .footer .foot-inner > div > p { margin: 0 }
   .footer .foot-name { flex: none }
-  .footer .foot-name img { --mark-band: 3px; width: 4.15rem; height: 4.15rem }
+  .footer .foot-name .grl-pick { --mark-band: 3px; width: 4.15rem; height: 4.15rem }
 }
 @media (max-width: 38rem) {
   .footer .foot-inner nav { grid-template-columns: repeat(2,minmax(0,1fr)) }

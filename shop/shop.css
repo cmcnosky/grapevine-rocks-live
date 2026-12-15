@@ -199,7 +199,6 @@
 
 /* Keep the catalog fast to scan without reducing tap targets. */
 .grl-shop .mast-inner{padding-block:.45rem}
-.grl-shop .mast .official-mark{width:64px;height:64px}
 .rack-head .wrap{padding-block:.7rem}
 .rack-head h1{font-size:clamp(2.45rem,6.6vw,5.25rem);margin:.1em 0}
 .rack-head #merch-ordering{max-width:52ch;line-height:1.35}
@@ -216,7 +215,7 @@
 .rack-section .product-views{padding:.35rem .4rem 0}
 .rack-section .variant-card-control{padding:0 .4rem .4rem}
 .grl-shop .footer .foot-inner{padding-block:1.1rem .65rem;gap:1rem}
-.grl-shop .footer .foot-name img{width:84px;height:84px}
+.grl-shop .footer .foot-name .grl-pick{width:84px;height:84px}
 .grl-shop .footer .foot-links{gap:.45rem 1rem}
 .stage-collection{margin-block:.8rem;padding:clamp(.65rem,1.6vw,1rem);gap:.6rem 1rem}
 .stage-copy h2{font-size:clamp(2.25rem,4.8vw,4rem)}

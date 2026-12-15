@@ -29,7 +29,7 @@
 #main .tv-id a {display:inline-flex; text-decoration:none; color:white}
 .tv-bug {font:900 1.78rem/.97 var(--display); gap:.18em; white-space:nowrap; flex-wrap:nowrap; letter-spacing:0}
 .tv-bug b {display:inline-block; background:var(--tv-pink); padding:.04em .15em .08em; color:#16091c; transform:skew(-7deg); font-weight:900; border-radius:.1em}
-#main .tv-bug img {--mark-band:2px;width:1.8em; height:1.8em; margin-right:.22em;min-width:32px;min-height:32px}
+#main .tv-bug .grl-pick {--mark-band:2px;width:1.8em; height:1.8em; margin-right:.22em;min-width:32px;min-height:32px}
 #main .tv-poster h1 {
   grid-area:name; margin:0; font:900 clamp(3.2rem,6.45vw,6rem)/.96 var(--display); letter-spacing:-.015em;
   text-transform:uppercase; color:#fff; text-shadow:.035em .045em #6d267b; text-wrap:balance;
@@ -120,7 +120,7 @@
 #main .tv-headline {padding:.7rem 1.2rem;gap:.5rem 1.6rem;margin-bottom:1rem}
 #main .tv-headline h1 {color:white; margin:0;text-shadow:none;-webkit-text-stroke:0;display:flex;padding-right:.12em}
 #main .tv-headline .tv-bug {font-size:clamp(2.6rem,4.8vw,4.4rem)}
-#main .tv-headline .tv-bug img {width:1.3em;height:1.3em}
+#main .tv-headline .tv-bug .grl-pick {width:1.3em;height:1.3em}
 #main .tv-headline p {margin:0 auto 0 0;max-width:58ch;flex:1 1 20rem;font:600 1.15rem/1.36 var(--body)}
 #main .tv-send {margin:1.5rem 0}
 #main .tv-send ol {display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;list-style:none;padding:0;margin:1rem 0}
@@ -159,7 +159,7 @@
   .tv-garys-rock-run .primary img {object-position:50% 15%}
   #main .tv-poster p {margin:0;font-size:1rem}
   #main .tv-poster .tv-actions > :first-child {padding-inline:.62rem}
-  #main .tv-id .tv-bug img {width:2.1em;height:2.1em}
+  #main .tv-id .tv-bug .grl-pick {width:2.1em;height:2.1em}
   .tv-actions {gap:.23rem .75rem}
   #main .tv-actions :is(button,a), #main .tv-actions > :first-child {font-size:1rem}
   #main .tv-actions > :first-child {padding:.4rem .65rem}

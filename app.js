@@ -292,7 +292,7 @@
       ["Lauren Jackson","Late Night Lauren","Lauren’s first stops with GRL included Willhoite’s and Chill. Her beat starts when the lights go down.",shot("DeV2YqUtEEp","Lauren Jackson’s introduction on GRL"),"#series/late-night-lauren","Late Night Lauren"],
       ["Gary","Gary’s Rock Run","You may know Gary from the door at Tolbert’s. You’ve probably seen a show through his lens, too.",seriesImage(series.find(s=>s.id==="garys-rock-run"),"crew"),"#series/garys-rock-run","Gary’s Rock Run"],
       ["Melissa","Melissa on Main","Melissa takes us into the crowd, from Mission 5 at Willhoite’s to Ashmore at Tolbert’s.",seriesImage(series.find(s=>s.id==="melissa-on-main"),"crew"),"#series/melissa-on-main","Melissa on Main"],
-      ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<img class="crew-mark" loading="lazy" src="assets/grl-official.jpg" alt="Grapevine Rocks Live">',"#guide","Explore the guide"]
+      ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<picture class="grl-pick crew-mark"><img loading="lazy" src="assets/grl-official.jpg" alt="Grapevine Rocks Live"></picture>',"#guide","Explore the guide"]
     ];
     const shows=window.GRLGuide.getCatalog().shows;
     return `<div class="wrap crew-page"><div class="scene-line"><h1>Meet the GRL Crew</h1><a href="#tv">Watch GRL TV →</a></div>
@@ -413,7 +413,7 @@
     </section>`;
   }
 
-  const tvBadge = `<span class="tv-bug"><img src="assets/grl-official.jpg" width="60" height="60" alt="">GRL <b>TV</b></span>`;
+  const tvBadge = `<span class="tv-bug"><picture class="grl-pick"><img src="assets/grl-official.jpg" width="150" height="150" alt=""></picture>GRL <b>TV</b></span>`;
   function seriesView(id) {
     const s = series.find(item=>item.id===id);
     const program = social.programs?.[id];
