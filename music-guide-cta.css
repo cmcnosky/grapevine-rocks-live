@@ -107,7 +107,7 @@ picture.grl-pick > img {
   position: absolute;
   inset: var(--mark-band);
   z-index: 1;
-  background: center / contain no-repeat url("assets/grl-pick-neon.svg");
+  background: center / contain no-repeat url("assets/grl-pick-neon.svg?v=51bee8ff17");
   pointer-events: none;
   border-radius: 3px;
 }
@@ -115,10 +115,14 @@ picture.grl-pick > img {
 .footer .foot-name { display: inline-block; }
 .footer .foot-name .grl-pick { width: 130px; }
 
-/* Crossfade identical paths on the lead mark. Keep the static sign elsewhere. */
-@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  :is(.mast, .booking-header, .error-mast) .grl-pick::after,
-  .grl-pick.login-mark::after {
+/* Lift the low point on hover without restarting the 3.6 s cycle. */
+@property --grl-pick-floor {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@media screen and (forced-colors: none) {
+  .grl-pick::after {
     content: "";
     position: absolute;
     pointer-events: none;
@@ -126,15 +130,30 @@ picture.grl-pick > img {
     border-radius: inherit;
     z-index: 2;
     padding: var(--mark-band);
-    border: var(--mark-band) solid #a7ff67;
-    background: center / contain no-repeat content-box url("assets/grl-pick-neon.svg#bright");
-    box-shadow: 0 0 4px #a1ff39, 0 0 10px 3px #ff328761, 0 0 20px 5px #ff1c745e,
-                inset 0 0 5px #e5ff784d;
-    animation: pick-halo 3s ease-in-out infinite;
+    border: var(--mark-band) solid #b5ff75;
+    background: center / contain no-repeat content-box url("assets/grl-pick-neon.svg?v=51bee8ff17#bright");
+    box-shadow: 0 0 6px #9aff39, 0 0 14px 4px #ff327faa, 0 0 24px 6px #ff1c745e,
+                inset 0 0 5px #e5ff7888;
+    opacity: var(--grl-pick-floor, 0);
+  }
+  .grl-pick:hover,
+  a:focus-visible .grl-pick {
+    --grl-pick-floor: 1;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .grl-pick { transition: --grl-pick-floor .24s ease-in-out; }
+  :is(.mast, .booking-header, .error-mast) .grl-pick::before,
+  .grl-pick.login-mark::before {
+    filter: brightness(.48);
+  }
+  :is(.mast, .booking-header, .error-mast) .grl-pick::after,
+  .grl-pick.login-mark::after {
+    animation: pick-halo 3.6s ease-in-out infinite;
   }
   @keyframes pick-halo {
-    0%, 5%, 95%, 100% { opacity: 1 }
-    45%, 55% { opacity: 0 }
+    0%, 100% { opacity: 1 }
+    50% { opacity: var(--grl-pick-floor, 0) }
   }
 }
 @media (forced-colors: active) {
