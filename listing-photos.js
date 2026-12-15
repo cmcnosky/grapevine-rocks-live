@@ -380,16 +380,16 @@ window.GRLPhotos = {
       "width": 972
     },
     "ajs-on-main": {
-      "alt": "AJ's on Main brick restaurant and patio on South Main Street in Grapevine.",
-      "credit": "AJ's on Main",
-      "grade": "texture",
-      "height": 523,
-      "position": "50% 50%",
+      "alt": "AJ’s on Main, with a red brick storefront and a shaded patio behind a black fence on South Main Street.",
+      "credit": "Original photo: AJ’s on Main",
+      "grade": "none",
+      "height": 1014,
+      "position": "48% 65%",
       "source": "https://www.ajsonmaintx.com/",
-      "src": "assets/photos/venues/ajs-on-main.webp",
-      "thumb": "assets/photos/thumbs/venues/ajs-on-main.webp",
-      "thumbWidth": 600,
-      "width": 800
+      "src": "assets/photos/venues/ajs-on-main-daylight-v1.webp",
+      "thumb": "assets/photos/thumbs/venues/ajs-on-main-daylight-v1.webp",
+      "thumbWidth": 720,
+      "width": 1551
     },
     "bohemian-bull": {
       "alt": "Bohemian Bull’s Grapevine frontage, with red patio umbrellas and a fenced outdoor seating area.",

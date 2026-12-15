@@ -307,7 +307,7 @@
       ${window.GRLScene.partnerStrip(false)}
       <section class="wrap work-examples"><h2>What we make in Grapevine</h2>
       <div class="channels">
-        <a class="channel" href="#guide"><div class="screen"><img src="assets/photos/venues/ajs-on-main.webp" loading="lazy" alt="AJ’s on Main"></div><div class="channel-info"><h3>Two guides a week</h3><p>Fans plan Monday through Thursday and Friday through Sunday with show times, venue photos, and directions. Send us a schedule for review.</p><b>See the guide →</b></div></a>
+        <a class="channel" href="#guide"><div class="screen"><img src="${esc(window.GRLPhotos.venues["ajs-on-main"].src)}" loading="lazy" alt="AJ’s on Main"></div><div class="channel-info"><h3>Two guides a week</h3><p>Fans plan Monday through Thursday and Friday through Sunday with show times, venue photos, and directions. Send us a schedule for review.</p><b>See the guide →</b></div></a>
         ${channel("real-bartenders")}
         <a class="channel" href="https://www.instagram.com/reel/DfxKCfYNUvn/"><div class="screen">${shot("DfxKCfYNUvn","Mission 5 playing at Willhoite’s")}</div><div class="channel-info"><h3>From the floor</h3><p>Melissa caught Mission 5 bringing the crowd back for an encore at Willhoite’s. See what a night in the room looks like through GRL’s lens.</p><b data-social-slot>Watch the reel ↗</b></div></a>
       </div>
@@ -385,7 +385,7 @@
     const mark = partnerMarks[venue];
     const thumb = photo ? `<img src="${esc(photo)}" alt="" loading="lazy">`
       : mark ? `<img class="tv-room-mark" src="assets/venue-marks/${mark}" alt="${esc(venueName)}" loading="lazy">`
-      : venue ? `<img src="assets/photos/thumbs/venues/${venue}.webp" alt="${esc(venueName)}" loading="lazy">`
+      : venue ? `<img src="${esc(window.GRLPhotos.venues[venue]?.thumb || `assets/photos/thumbs/venues/${venue}.webp`)}" alt="${esc(venueName)}" loading="lazy">`
       : `<span class="tv-dateprint" aria-hidden="true">${esc(posted.slice(0,3))}<b>${esc(posted.match(/\d+/)[0])}</b></span>`;
     return `<article class="tv-cut${kind && kind!=="Video"?" tv-graphic":""}" data-post="${code}">
       <div class="tv-thumb">${thumb}</div>
