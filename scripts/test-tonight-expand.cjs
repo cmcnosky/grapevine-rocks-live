@@ -28,6 +28,11 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "../guide.js"), "utf8"), co
   await window.GRLGuide.ready;
   const schedule = window.GRLGuide.homeSchedule();
   assert(schedule.tonight.length > 3, "Fixture date must have more than three shows");
+  const rows = window.GRLGuide.homeRows(schedule);
+  const todaysDates = rows.match(/class="grl-listing-date grl-date-today"><time [^>]+>Today<\/time>/g);
+  assert.equal(todaysDates?.length, schedule.tonight.length, "Highlight every Today badge");
+  assert.match(rows, /class="grl-listing-date"><time [^>]+>[^<]+<\/time>/, "Later dates keep their usual color");
+  assert.doesNotMatch(window.GRLGuide.homeRows({ ...schedule, tonight: [] }), /grl-date-today/);
   const html = window.GRLGuide.tonightView(schedule);
   assert.match(html, /data-grl-tonight-toggle/);
   assert.match(html, new RegExp("See All " + schedule.tonight.length + " Shows"));

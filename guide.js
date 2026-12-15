@@ -1605,8 +1605,8 @@
     const continuingOvernight = playing && event.date < local.date;
     const time = continuingOvernight ? "Until " + formatTime(event.endTime)
       : formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");
-    const date = options.homeLocal && (event.date === local.date || continuingOvernight)
-      ? "Today" : formatDate(event.date);
+    const showToday = options.homeLocal && (event.date === local.date || continuingOvernight);
+    const date = showToday ? "Today" : formatDate(event.date);
     const status = cancelled(event)
       ? '<span class="grl-cancelled-label">Cancelled</span> '
       : hasEnded(event, local) ? '<span class="grl-archive-label">Past</span> ' : "";
@@ -1618,7 +1618,8 @@
     const save = favoriteButton("show", event.id, event.title, true);
     const venueName = escapeHTML(venue ? venue.name : "Venue TBA")
       .replace(/^(Tolbert’s|Willhoite’s)( Restaurant(?: &amp; Chili Parlor)?)$/, '$1<span class="grl-long-name">$2</span>');
-    const schedule = '<div class="grl-listing-schedule"><p class="grl-listing-date"><time datetime="' +
+    const schedule = '<div class="grl-listing-schedule"><p class="grl-listing-date' +
+        (showToday ? ' grl-date-today' : '') + '"><time datetime="' +
         escapeHTML(event.date) + '">' + escapeHTML(date) + '</time></p><p class="grl-listing-time">' +
         status + startedTimeMarkup(event, time, local, { historical: options.historical, continuingOvernight }) + liveMarkup +
         (event.sourceNote ? ' <span class="grl-time-note">' + (/times differ/i.test(event.sourceStatus) ? 'Times differ' : 'Check details') + '</span>' : '') + '</p></div>';
@@ -2429,9 +2430,10 @@
           const shows = upcomingForVenue(venue.id);
           const show = shows.find(event => isPlayingNow(event, local)) || shows[0];
           if (!show) return null;
-          const date = show.date === local.date ? "Today" : formatDate(show.date);
+          const date = show.date === local.date
+            ? '<span class="grl-date-today">Today</span>' : escapeHTML(formatDate(show.date));
           return { id: show.id, title: show.title || show.artist,
-            timeHTML: escapeHTML(date + " · ") + startedTimeMarkup(show, formatTime(show.time), local) + liveNowMarkup(show, local) };
+            timeHTML: date + " · " + startedTimeMarkup(show, formatTime(show.time), local) + liveNowMarkup(show, local) };
         },
       };
     });
