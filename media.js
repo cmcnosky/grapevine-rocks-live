@@ -135,3 +135,104 @@ window.GRLSocial = {
     },
   ],
 };
+
+// Each pick points to a first-party post. Dates and post formats come from
+// the Instagram index. Outing dates describe the local night of the show.
+window.GRLSocial.programs = {
+  "garys-rock-run": {
+    title: ["Gary’s", "Rock Run"],
+    intro: "You might know Gary from the door at Tolbert’s. Follow his camera from bluegrass in the Hop & Sting beer garden to ’70s rock back at Tolbert’s.",
+    groups: [
+      { name: "Five stops with Gary", night: "2026-12-11", picks: [
+        { code: "Dg1Uftptr8f", artist: "Green Lincoln", venue: "hop-and-sting", note: "First stop, the Hop & Sting beer garden for a bluegrass set." },
+        { code: "Dg1W336NRIq", artist: "Gen X Blossoms", venue: "third-rail", note: "Back to the ’90s with “Hey Jealousy” at Harvest Hall." },
+        { code: "Dg1hUucty4-", artist: "Corey Breedlove", venue: "hotel-vin-lobby", note: "Gary ducks into Hotel Vin for Live in the Living Room." },
+        { code: "Dg1kTm9tYpT", artist: "Darron Williams", venue: "ajs-on-main", note: "Gary and Melissa catch the crowd spilling out onto Main Street." },
+        { code: "Dg2eLuItqnd", artist: "Fossil Rock", venue: "tolberts", note: "A night of ’70s rock classics from the stage at Tolbert’s." },
+      ] },
+      { name: "Behind the camera", picks: [
+        { code: "Dg09YnmjcKQ", title: "Gary’s Friday lineup", image: "series/Dg09YnmjcKQ.webp", note: "Swipe through the original Dec 11 announcement for the night’s schedule." },
+        { code: "DcHfKxExSq5", title: "Meet Gary", image: "series/gary-at-the-door-v2.webp", venue: "tolberts", note: "Step up to the host stand at Tolbert’s and meet the man who photographs so many of our shows." },
+        { code: "Dd_32adNwnf", title: "The first Rock Run invitation", image: "series/Dd_32adNwnf.webp", note: "Gary invites Grapevine out for the launch of his Friday night rounds." },
+        { code: "DbNA6WHtFmB", artist: "The Alternatives", venue: "tolberts", image: "dispatch/the-alternatives-tolberts-33s21-restored-v1-240.webp", note: "Before the first Rock Run, Gary was already up front filming The Alternatives." },
+      ] },
+    ],
+  },
+  "melissa-on-main": {
+    title: ["Melissa", "on Main"],
+    intro: "Melissa Bass went from cheering for her favorite bands to filming them for GRL when Gary headed to Terlingua. Follow her from the patio at AJ’s to the dance floor at Tolbert’s.",
+    groups: [
+      { name: "Saturday on Main", night: "2026-12-12", picks: [
+        { code: "Dg4CDT4tPpG", artist: "Graceland Ninjaz", venue: "third-rail", note: "Melissa starts at Harvest Hall with mashups and a little Elvis swagger." },
+        { code: "Dg4IY07NEBe", image: "series/Dg4IY07NEBe.webp", artist: "Brendon Preece", venue: "ajs-on-main", note: "A patio set with a little camera help from Lauren and Cody." },
+        { code: "Dg4OYoKNBLS", artist: "Incognito", venue: "tolberts", note: "Melissa covers the stage while Elexis gets the view from the dance floor." },
+        { code: "Dg4eKPfNcqV", artist: "One Last Remedy", venue: "willhoites", note: "Kelly Wheeler joins Melissa for the show, with Donaven and the crew behind the bar." },
+      ] },
+      { name: "More from Melissa", picks: [
+        { code: "Dg3TozEFHzg", title: "Melissa’s Saturday lineup", image: "series/Dg3TozEFHzg.webp", note: "The original Dec 12 guide includes the acts at each venue and set times." },
+        { code: "DfX5C0ItDbp", title: "Meet Melissa Bass", image: "series/melissa-portrait-v4.webp", note: "From Johnny Cash to Ashmore, get to know the music Melissa loves." },
+        { code: "DgCVYKWNRak", artist: "Cherry Bomb", venue: "tolberts", note: "A tribute to the women of rock on Main Street." },
+        { code: "Df9K4tntCbB", artist: "Ashmore", venue: "tolberts", image: "dispatch/Df9K4tntCbB.jpg", note: "Gary and Melissa team up to film one of Melissa’s favorite bands." },
+        { code: "DfxKCfYNUvn", artist: "Mission 5", venue: "willhoites", image: "dispatch/DfxKCfYNUvn.jpg", note: "The crowd asks for an encore. Mission 5 obliges." },
+        { code: "7718538617685052685", title: "Melissa’s Saturday picks", image: "series/melissa-on-location-v4.webp" },
+      ] },
+    ],
+  },
+  "party-like-kelly": {
+    title: ["Party Like", "Kelly"],
+    intro: "Kelly Wheeler takes the GRL microphone to the parade route, the lake, and the crowd on Main Street. Look for her interviews, local celebrations, and the occasional ride-home reminder.",
+    groups: [
+      { name: "Kelly on location", picks: [
+        { code: "Dgx_B3dT7DG", title: "Parade of Lights", note: "Kelly catches the lights, the bubbles, and the crowd lining Main Street." },
+        { code: "DgTWY-XtAjK", title: "Sleigher at Carol of Lights", artist: "Sleigher", note: "Kelly and Nolin Wheeler cover the start of Sleigher’s holiday season." },
+        { code: "Dg5pIB1NNqy", image: "series/Dg5pIB1NNqy.webp", title: "From karaoke to lead singer", artist: "Red Solo Cup Tx.", venue: "grapevine-elks", note: "Kelly helps capture Chris Eric’s Grapevine debut with Red Solo Cup Texas after his karaoke start at Willhoite’s." },
+        { code: "DfFKxopN1Co", title: "Kelly’s Halloween dispatch", note: "Costumes on, ride home sorted. Kelly checks in with a Halloween safety message." },
+        { code: "DbjkgazNVc4", title: "Meet Kelly Wheeler", image: "series/DbjkgazNVc4.webp", note: "GRL’s first mini rock documentary introduces the local real estate agent you’ll spot at shows all over town." },
+        { code: "DeXfdHstnIH", title: "Concert on Lake Grapevine", image: "dispatch/DeXfdHstnIH.jpg", note: "Four bands and daylight for a change. Kelly reports from the waterfront." },
+      ] },
+    ],
+  },
+  "real-bartenders": {
+    title: ["The Real Bartenders", "of Grapevine"],
+    intro: "Donaven Richie of Willhoite’s wanted the people who hear everyone else’s stories to get a turn behind the microphone. His coworkers started with him.",
+    groups: [
+      { name: "Behind the bar", picks: [
+        { code: "De-TDy1N-Iy", title: "Donaven Richie", venue: "willhoites", image: "series/real-bartenders-v1.webp", note: "In the premiere, Sarah, Jess, and Dawn tell us what makes Donaven special." },
+        { code: "Df3BniVt2Sc", title: "Alister King", venue: "airport-cities-vfw", also: "grapevine-elks", image: "series/Df3BniVt2Sc.webp", note: "Meet the Grapevine dad and soccer coach who makes people feel at home at both the VFW and the Elks Lodge." },
+        { code: "DeuUFDIN-_T", title: "The series trailer", image: "bartenders.webp", note: "See the original announcement and tag a bartender you’d like GRL to interview." },
+      ] },
+    ],
+  },
+  "late-night-lauren": {
+    title: ["Late Night", "Lauren"],
+    intro: "Lauren Jackson is a Grapevine mom, business owner, and live music fan. She takes the mic into the crowd to find out who’s singing, who’s dancing, and who’s giving back.",
+    groups: [
+      { name: "Out with Lauren", picks: [
+        { code: "DeV2YqUtEEp", title: "Meet Lauren Jackson", image: "dispatch/DeV2YqUtEEp.jpg", venue: "willhoites", also: "chill", note: "Lauren’s first two stops take her from Willhoite’s to Chill." },
+        { code: "De6HA6JN9w8", title: "Episode 2 at AJ’s", venue: "ajs-on-main", note: "Lauren turns the microphone over to the local rock stars at AJ’s on Main." },
+        { code: "DfG8YTAtmhG", title: "Karaoke with DJ Mike", venue: "ajs-on-main", note: "Rylee Burk and Chris McPike join Lauren for karaoke." },
+        { code: "DgOsee7NEvl", title: "Thanksgiving on Main", venue: "tolberts", also: "chill", additional: "ajs-on-main", note: "Lauren catches up with Andy Pearce at Tolbert’s, Darron Williams at AJ’s, and DJ Junior at Chill." },
+        { code: "DgxkU5WNjxr", title: "Elevate Our City", note: "Kathleen Bryant talks with Lauren about raising money to pay off local students’ lunch debt." },
+      ] },
+    ],
+  },
+  "live-music-guide": {
+    title: ["Live Music", "Guide"],
+    intro: "GRL puts out two guides each week, Monday through Thursday and Friday through Sunday. Browse the original posts here or check the current guide for changes before heading out.",
+    groups: [
+      { name: "Guide editions", picks: [
+        { code: "Dg773s_NX4e", image: "series/Dg773s_NX4e.webp", title: "Dec 14–17, 2026", note: "Weeknight rock, country, holiday concerts, open jams, karaoke, and music bingo." },
+        { code: "DgvggLnFJmm", title: "Dec 11–13, 2026", note: "Dueling pianos, blues, and Chris Eric’s first Grapevine show with Red Solo Cup Texas." },
+        { code: "Df6zjpSFMKI", image: "series/Df6zjpSFMKI.webp" },
+        { code: "DeQ9vHUtQfw", title: "A Friday Rock Run", image: "series/DeQ9vHUtQfw.webp", note: "The illustrated Oct 9 lineup pairs the evening’s set times with a heads-up about Gary’s Rock Run." },
+        { code: "DdWfQ6hlHMA" },
+        { code: "DaMro4CjV06", title: "The June roundup", note: "See how GRL put the week’s music on one calendar in June 2026." },
+      ] },
+    ],
+  },
+  "band-of-the-month": {
+    title: ["Band of", "the Month"],
+    intro: "Who should Grapevine hear next? Send GRL a local act and the one song you’d play for a friend who’s never heard them.",
+    groups: [],
+  },
+};

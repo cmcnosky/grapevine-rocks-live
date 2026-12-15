@@ -117,12 +117,15 @@
     return kind === "Video" ? "GRL live video" : "GRL " + kind.toLowerCase();
   }
   const perPage = 16;
-  const render = () =>
-    '<section class="pagehead lav"><div class="wrap"><p class="kicker">From GRL on Instagram</p><h1 class="big-title">Instagram archive</h1><p class="sub">Browse ' +
-    posts.length +
-    " posts from Grapevine Rocks Live, from " +
-    archiveRange +
-    '.</p></div></section><div class="wrap compact"><a class="trail" href="#tv">Back to GRL TV</a><form id="archive-filter" class="archive-controls"><label>Search archive<input type="search" name="q" enterkeyhint="search" placeholder="Try Tolbert’s, Ashmore, or Melissa"></label><label>Month<select name="month"><option value="">All months</option>' +
+  const render = (badge = "GRL TV") =>
+    `<div class="wrap compact tv-archive">
+      <header class="tv-headline"><a class="archive-brand" href="#tv" aria-label="GRL TV">${badge}</a>
+        <div><h1>Instagram archive</h1><p>${posts.length} GRL posts · ${archiveRange}</p></div>
+      </header>
+      <a class="trail" href="#tv">Back to GRL TV</a>` +
+    '<form id="archive-filter" class="archive-controls"><label>Search archive<input type="search" name="q" enterkeyhint="search" list="grl-archive-topics" placeholder="Try Tolbert’s, Ashmore, or Melissa"><datalist id="grl-archive-topics">' +
+    [...seriesTerms.values()].map(term=>'<option value="'+esc(term)+'"></option>').join("")+
+    '</datalist></label><label>Month<select name="month"><option value="">All months</option>' +
     months
       .map(
         (m) =>
@@ -139,6 +142,25 @@
     ["melissa-on-main", "Melissa On Main"], ["late-night-lauren", "Late Night Lauren"],
     ["live-music-guide", "Live music guide"], ["real-bartenders", "The Real Bartenders of Grapevine"],
   ]);
+  // Keep curated features searchable even when the original post lacks a hashtag.
+  const keys = new Map(posts.map(([code, date, kind, place, tags]) => [
+    code, textKey([date, kind, place, ...tags, curated.get(code)?.title || ""].join(" ")),
+  ]));
+  for (const [id, program] of Object.entries(window.GRLSocial.programs || {})) {
+    for (const { picks } of program.groups) {
+      for (const pick of picks) {
+        if (!keys.has(pick.code)) continue;
+        const featureTitle = pick.title || pick.artist;
+        if (featureTitle && !curated.has(pick.code)) curated.set(pick.code,{title:featureTitle});
+        keys.set(pick.code, keys.get(pick.code) + " " +
+          textKey([seriesTerms.get(id), pick.artist, pick.title].filter(Boolean).join(" ")));
+      }
+    }
+  }
+  function count(id) {
+    const query = textKey(seriesTerms.get(id) || "");
+    return query ? posts.filter(([code]) => keys.get(code).includes(query)).length : 0;
+  }
   function bind(series) {
     const f = document.querySelector("#archive-filter");
     if (!f) return;
@@ -160,15 +182,10 @@
         month = f.elements.month.value,
         format = f.elements.format.value;
       const selected = posts.filter(
-        ([code, date, kind, place, tags]) =>
+        ([code, date, kind]) =>
           (!month || date.startsWith(month)) &&
           (!format || kind === format) &&
-          (!q ||
-            textKey(
-              [date, kind, place, ...tags, curated.get(code)?.title || ""].join(
-                " ",
-              ),
-            ).includes(q)),
+          (!q || keys.get(code).includes(q)),
       );
       const pages = Math.ceil(selected.length / perPage);
       page = Math.max(0, Math.min(page, pages - 1));
@@ -247,5 +264,5 @@
     next.addEventListener("click", () => turn(1));
     draw();
   }
-  window.GRLArchive = { render, bind };
+  window.GRLArchive = { render, bind, count };
 })();
