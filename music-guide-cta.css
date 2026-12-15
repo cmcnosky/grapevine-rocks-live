@@ -72,9 +72,9 @@ img[src$="/grl-official.jpg"] {
   box-sizing: border-box;
   display: block;
   padding: var(--mark-band);
-  border: var(--mark-band) solid #39d829;
+  border: var(--mark-band) solid #ff8b38;
   border-radius: calc(2 * var(--mark-band) + 2px);
-  background: linear-gradient(#000 0 0) content-box, #ff8b38;
+  background: linear-gradient(#000 0 0) content-box, #39d829;
   object-fit: contain;
 }
 .booking-brand img[src$="/grl-official.jpg"], .desk-brand img[src$="/grl-official.jpg"] {

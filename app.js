@@ -243,7 +243,7 @@
       <section class="handbill" aria-labelledby="cover-title">
         <div class="wrap handbill-inner">
           <div class="handbill-copy">
-            <h1 id="cover-title"><span>Grapevine</span><span>Rocks Live<span class="cover-star" aria-hidden="true">★</span></span></h1>
+            <h1 id="cover-title"><span>Grapevine</span> <span>Rocks <span class="brand-live">Live</span><span class="cover-star" aria-hidden="true">★</span></span></h1>
             <p>Your ultimate guide for live music in Grapevine, Texas</p>
             <div class="handbill-links"><a href="#guide">Live Music Guide →</a><a href="#tv">Watch GRL TV</a></div>
           </div>

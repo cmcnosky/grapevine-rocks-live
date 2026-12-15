@@ -236,11 +236,11 @@
       context.clip();
       coverImage(context, logo, 58, 42, 118, 118);
       context.restore();
-      context.strokeStyle = "#39d829";
+      context.strokeStyle = COLORS.orange;
       context.lineWidth = 6;
       roundedRect(context, 52, 36, 130, 130, 22);
       context.stroke();
-      context.strokeStyle = COLORS.orange;
+      context.strokeStyle = "#39d829";
       roundedRect(context, 58, 42, 118, 118, 16);
       context.stroke();
     } else {

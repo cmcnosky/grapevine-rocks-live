@@ -8,26 +8,39 @@
   --grl-guide-button-orange:#ff873a; --grl-guide-button-ink:#151018;
 }
 body .mast {background:#000;color:white;border-bottom:2px solid var(--pink)}
-.mast .official-mark {
-  width:clamp(3.5rem,7.6vw,5rem);height:auto;aspect-ratio:1;--mark-band:3px;
+.mast .official-mark{
+  width:clamp(4rem,19vw,6.25rem);height:auto;aspect-ratio:1;--mark-band:4px
 }
-@media(max-height:32rem) and (orientation:landscape){
-  .mast .official-mark{width:3.35rem}
+.mast .mast-inner{min-height:0;padding-block:.4rem;gap:clamp(.45rem,2vw,1rem);width:min(94%,1540px)}
+.mast .brand{
+  padding:0;flex:none;gap:clamp(.5rem,2.8vw,1rem);border:0;box-shadow:none;background:none
 }
-.mast .mast-inner {min-height:0;padding-block:.45rem;gap:.85rem;width:min(94%,1440px)}
-.mast .brand{padding:0;flex-shrink:0;border:0;box-shadow:none;background:none}
-.mast-title{display:none}
-@container mast (max-width:86rem){
-  .mast .brand{flex:0 1 auto;min-width:0;gap:clamp(.5rem,1.5vw,.8rem)}
-  .mast .mast-title{
-    display:block;max-inline-size:24ch;
-    color:white;font:900 clamp(1.12rem,3.6vw,1.85rem)/.97 var(--display);
-    letter-spacing:.014em;text-transform:uppercase;
-  }
-  .mast .menu-toggle{flex:none}
+.mast .mast-title{
+  display:block;color:white;font:900 min(7.65vw,2.75rem)/.9 var(--display);
+  letter-spacing:.025em;text-transform:uppercase;transform:skew(-5deg) rotate(-2deg);
+  text-shadow:.045em .055em 0 #632679
 }
-.mast #primary{gap:clamp(.6rem,1.32vw,1.55rem)}
-.mast #primary a {font-size:clamp(1rem,1.19vw,1.155rem);font-weight:730;letter-spacing:0;white-space:nowrap}
+.mast-title>span,.handbill h1>span{display:block;white-space:nowrap}
+.mast-title>span+span,.handbill h1>span+span{color:#ff397f}
+.brand-live{color:#67f850}
+.cover-star{font:900 .42em/1 var(--body);vertical-align:top;color:var(--orange);margin-left:.1em}
+.mast .menu-toggle{flex:none}
+@media (max-width:22rem){
+  .mast .mast-inner .menu-toggle{padding-inline:.55rem}
+  .mast .official-mark{--mark-band:3px}
+}
+@container mast (width > 86rem){
+  .mast .mast-inner{width:min(96%,1540px)}
+  .mast .mast-title{font-size:clamp(2.25rem,2.75vw,2.85rem)}
+  .mast .official-mark{width:clamp(5.75rem,6.7vw,6.5rem)}
+  .mast #primary{flex:1;justify-content:space-between;gap:.5rem}
+  .mast #primary a{font-size:clamp(1rem,1.12vw,1.155rem)}
+}
+@media (max-height:32rem) and (orientation:landscape){
+  .mast .official-mark{width:4rem;--mark-band:3px}
+  .mast .mast-title{font-size:1.95rem}
+}
+.mast #primary a {font-weight:730;letter-spacing:0;white-space:nowrap}
 .mast #primary a.nav-cta{color:#fff;border-color:var(--pink);padding:.46rem .55rem}
 .mast #primary a.nav-cta:hover{color:#ff8eb7}
 body .mast .menu-toggle{color:#100c11;background-color:var(--pink);border:4px solid var(--grl-guide-button-green);box-shadow:none;border-radius:.48rem}
@@ -134,10 +147,12 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .handbill::before,.transmission::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff6 1px,transparent 1.1px) 0 0/5px 5px;mask-image:linear-gradient(110deg,transparent 3%,#0003 40%,#0009 100%);pointer-events:none}
 .handbill-inner{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-block:clamp(1.5rem,4vw,4rem);gap:3.5%;position:relative}
 .handbill h1,.transmission h1,.crew-page h1,.scene-line h2,.transmission section>h2,.work-examples h2,.venue-break h2{font:900 clamp(2.6rem,5.2vw,5.8rem)/.98 var(--display);text-transform:uppercase;letter-spacing:-.018em;margin:0}
-.handbill h1{font-size:clamp(3.7rem,8.05vw,7.95rem);line-height:.83;letter-spacing:.014em;transform:skew(-7deg) rotate(-3deg);padding:0 0 .04em .065em;filter:drop-shadow(.035em .04em #40144c)}
-.handbill h1>span{display:block;white-space:nowrap}
-.handbill h1>span+span{color:#ff397f}
-.cover-star{font:900 .4em/1 var(--body);vertical-align:top;color:var(--orange);margin-left:.15em}
+.handbill-copy{container-type:inline-size}
+.handbill h1{
+  font-size:clamp(3.7rem,8.4vw,8.35rem);font-size:19.8cqi;
+  line-height:.875;letter-spacing:.024em;transform:skew(-5deg) rotate(-2deg);
+  padding:0 0 .04em .065em;filter:drop-shadow(.035em .04em #40144c)
+}
 .handbill-copy p{font-size:clamp(1.15rem,1.75vw,1.7rem);line-height:1.25;font-weight:670;max-width:30ch;margin:1.65rem 0 1.4rem}
 .handbill-links,.show-tools,.scene-line,.night-out .wrap,.venue-break{display:flex;align-items:center;gap:.85rem 1.45rem;flex-wrap:wrap}
 .handbill-links a,.show-tools a,.scene-line>a,.venue-invite,.venue-break a,.work-intro .wrap>a,.crew-page article a{font-weight:800;display:inline-flex;align-items:center;min-height:44px;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.2;text-underline-offset:.2em}
@@ -284,6 +299,23 @@ section.transmission .channels .screen{aspect-ratio:1.42}
     --offset:#711d64;
   }
   .transmission section+section>h2{--trim:var(--pink)}
+  /* Vary the airbrush behind the title while keeping the trim tight to the letterforms. */
+  .handbill-copy{position:relative}
+  .handbill-copy::before{
+    content:"";pointer-events:none;position:absolute;
+    inset:-7cqi -2cqi auto -8cqi;height:51cqi;
+    background:
+      radial-gradient(ellipse 22% 43% at 23% 44%,#5dff5d92,transparent),
+      radial-gradient(ellipse 27% 31% at 66% 30%,#81ff545e,transparent),
+      radial-gradient(ellipse 20% 29% at 53% 69%,#44ff657d,transparent)
+  }
+  .handbill h1{
+    filter:drop-shadow(.027em .03em #2c103d)
+           drop-shadow(-.013em -.009em .002em #c3ff81)
+           drop-shadow(.019em .02em .001em #4cec38)
+           drop-shadow(-.021em -.01em .066em #52ff5abf)
+  }
+  .handbill .brand-live{-webkit-text-stroke-color:#29123a;paint-order:stroke fill}
   .cover-star{-webkit-text-stroke:0;text-shadow:none}
   .handbill h1>span{-webkit-text-stroke-width:clamp(1.65px,.039em,4px)}
   .setlist .grl-event-copy h3{letter-spacing:.008em}
@@ -331,9 +363,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 }
 @media(max-width:49rem){
   .handbill-inner{grid-template-columns:1fr;gap:1.4rem;padding:1.35rem 0 1.6rem}
-  .handbill-copy{max-width:32rem;width:100%;margin:auto}
-  .handbill h1{font-size:min(15.75vw,5.45rem)}
-  .handbill h1>span{white-space:nowrap}
+  .handbill-copy{max-width:33rem;width:100%;margin:auto}
   .handbill-copy p{font-size:1.075rem;margin:.95rem 0 .7rem;max-width:35ch}
   .spread{width:93%;max-width:28rem;aspect-ratio:1.85;margin:0 auto}
   .spread a{border-width:3px;box-shadow:4px 4px var(--pink)}
