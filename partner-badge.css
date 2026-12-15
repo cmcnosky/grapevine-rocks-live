@@ -1,0 +1,40 @@
+/* One venue designation for the public listings, map, and guide editor. */
+.grl-partner-badge {
+  --partner-yellow: #e3ff38;
+  --partner-black: #130c19;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-self: start;
+  gap: .42em;
+  width: max-content;
+  margin-block: .14em;
+  padding: 0 .52em 0 0;
+  border: 2px solid var(--partner-black);
+  border-radius: .34rem;
+  background: var(--partner-yellow);
+  color: var(--partner-black);
+  font: 900 .9rem/1.06 "DM Sans", Arial, sans-serif;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-shadow: none;
+}
+.grl-partner-badge::before {
+  content: "★";
+  content: "★" / "";
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  padding: .18em .24em .18em .16em;
+  background: var(--partner-black);
+  color: var(--partner-yellow);
+  font: 1.27em/1 "DM Sans", Arial, sans-serif;
+}
+@media (max-width: 30rem) {
+  .grl-partner-badge {
+    font-size: .8rem;
+    letter-spacing: .02em;
+  }
+}

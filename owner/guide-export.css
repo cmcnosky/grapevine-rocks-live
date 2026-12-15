@@ -214,7 +214,6 @@
 .grl-guide-coverage-row.is-warning { background: #fff2df; }
 .grl-guide-coverage-row input { width: 1.35rem; height: 1.35rem; margin-top: .15rem; accent-color: var(--guide-purple); }
 .grl-guide-coverage-name strong { display: block; font-size: 1.1rem; }
-.grl-guide-partner-mark { color: #a31952; font-weight: 900; }
 .grl-guide-check-meta { color: #5b4d55; font-size: .95rem; }
 .grl-guide-warning { color: #8d3218; font-weight: 800; }
 .grl-guide-source-links { display: flex; flex-wrap: wrap; gap: .25rem .65rem; }

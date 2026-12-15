@@ -611,7 +611,7 @@
         checkbox.setAttribute("aria-label", `Mark ${venue.name} checked`);
         const name = element("div", "grl-guide-coverage-name");
         name.append(element("strong", "", venue.name));
-        if ((venues.get(venueId)?.partner === true)) name.append(element("span", "grl-guide-partner-mark", "★ GRL Partner Venue"));
+        if ((venues.get(venueId)?.partner === true)) name.append(element("span", "grl-partner-badge", "GRL Partner"));
         const status = element("div", "grl-guide-check-meta");
         status.append(element("strong", "", `${venueRangeShows.length} published ${venueRangeShows.length === 1 ? "show" : "shows"}`));
         status.append(document.createElement("br"));

@@ -248,8 +248,14 @@
             <div class="handbill-links"><a href="#guide">Live Music Guide →</a><a href="#tv">Watch GRL TV</a></div>
           </div>
           <div class="spread">
-            <a href="https://www.instagram.com/reel/DbNA6WHtFmB/" target="_blank" rel="noreferrer"><img src="assets/photos/artists/the-alternatives.webp" fetchpriority="high" data-photo-grade="stage-clear" alt="The Alternatives onstage at Tolbert’s, photographed by Gary for GRL"><span>The Alternatives • Tolbert’s ↗</span></a>
-            <a href="https://www.instagram.com/reel/Ddx96fltdrc/" target="_blank" rel="noreferrer">${shot("Ddx96fltdrc","The crowd dancing during Fable’s set at Willhoite’s",true,"night-clear")}<span>Willhoite’s ↗</span></a>
+            <a href="https://www.instagram.com/reel/Dg4OYoKNBLS/" target="_blank" rel="noreferrer">
+              <img src="assets/dispatch/incognito-tolberts-Dg4OYoKNBLS.webp" width="716" height="1272" fetchpriority="high" data-photo-grade="stage-clear" alt="Incognito’s guitarist playing under pink and blue lights at Tolbert’s">
+              <span><b>Incognito • </b>Tolbert’s ↗</span>
+            </a>
+            <a href="https://www.instagram.com/reel/DgSvs5WOftL/" target="_blank" rel="noreferrer">
+              <img src="assets/dispatch/fable-willhoites-DgSvs5WOftL.webp" width="720" height="1280" fetchpriority="high" data-photo-grade="night-clear" alt="Kelly laughing with Fable’s bass player in the crowd at Willhoite’s">
+              <span><b>Fable • </b>Willhoite’s ↗</span>
+            </a>
           </div>
         </div>
       </section>

@@ -145,38 +145,57 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
   font: 700 1rem/1.2 var(--body);
 }
 .grl-day .grl-event-row {
-  --listing-inset: clamp(.85rem, 1.6vw, 1.3rem);
+  --listing-inset: clamp(.7rem, 1.1vw, 1rem);
   align-items: center;
   background: var(--grl-show-surface);
   border: 1px solid var(--board-plum);
   border-radius: .95rem;
-  gap: .95rem clamp(1rem, 2vw, 1.55rem);
+  gap: .6rem clamp(.85rem, 1.55vw, 1.35rem);
   margin-bottom: .65rem;
   padding: var(--listing-inset);
   transition: border-color .16s ease;
 }
 .grl-day .grl-event-row.with-media {
-  grid-template-columns: clamp(11rem, 21vw, 16.5rem) minmax(0, 1fr) auto;
+  grid-template-columns: clamp(10.75rem, 24vw, 18.25rem) minmax(0, 1fr) auto;
 }
 .grl-day .grl-event-row:focus-within,
 .grl-day .grl-event-row:has(.grl-details-toggle[aria-expanded="true"]) { border-color: var(--board-plum); }
 .grl-day .grl-event-row:hover h3 a:not(:hover) { text-decoration: none; }
 .grl-day .grl-listing-images {
-  border: 0;
-  border-radius: .55rem;
+  width: 100%;
+  aspect-ratio: 1.7;
+  border: 3px solid var(--grl-photo-mat);
+  border-radius: .65rem;
 }
-/* The mat shares the photo's grid cell so a tall listing can keep its original crop. */
-@media screen {
-  .grl-day .with-media:has(.venue-shot)::before,
-  .grl-day .grl-listing-images:has(.venue-shot) { grid-area: 1 / 1; }
-  .grl-day .with-media:has(.venue-shot)::before {
-    align-self: stretch;
-    background: var(--grl-photo-mat);
-    content: "";
-    margin-block: calc(-1 * var(--listing-inset));
-    pointer-events: none;
-  }
+.grl-day .grl-listing-images.paired { aspect-ratio: 1.8; }
+.grl-day .grl-listing-tools {
+  display: grid;
+  justify-items: stretch;
+  align-content: center;
+  gap: .5rem;
 }
+.grl-day .grl-listing-tools .grl-details-toggle {
+  justify-self: stretch;
+  justify-content: space-between;
+}
+.grl-day .grl-listing-tools .grl-save-button {
+  justify-content: center;
+  font-size: 1rem;
+  min-height: 2.75rem;
+  border-radius: .65rem;
+}
+.grl-day .grl-listing-tools .grl-save-label { min-width: 0; }
+.grl-day .grl-listing-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .08rem .75rem;
+  margin: .27rem 0;
+}
+.grl-day .grl-listing-heading > * { min-width: 0; }
+.grl-day .grl-listing-heading .grl-performer,
+.grl-day .grl-event-copy .grl-event-venue { margin: 0; }
+.grl-day .grl-listing-heading .grl-performer { overflow-wrap: anywhere; }
 .grl-day .grl-listing-images .grl-room-label {
   background: #2b183ae8;
   border-top-left-radius: .4rem;
@@ -211,9 +230,9 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 }
 .grl-day .grl-listing-time { font: 700 clamp(1rem, 1.45vw, 1.15rem)/1.4 var(--body); }
 .grl-day .grl-event-copy h3 {
-  font-size: clamp(2rem, 3.7vw, 3.15rem);
+  font-size: clamp(1.96rem, 3.5vw, 3rem);
   line-height: 1;
-  margin: .4rem 0 .36rem;
+  margin: 0;
 }
 .grl-day .grl-artist-link {
   display: inline-flex;
@@ -339,26 +358,51 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
   }
   .grl-day .grl-event-copy { grid-column: 1 / -1; grid-row: 1; }
   .grl-day .grl-event-row.with-media .grl-listing-images {
-    aspect-ratio: 2.1;
+    aspect-ratio: 1.5;
     grid-column: 1;
-    max-width: 16rem;
     width: 100%;
+    max-height: 8rem;
+    min-height: 6.25rem;
   }
-  .grl-day .with-media:has(.venue-shot)::before,
-  .grl-day .grl-listing-images:has(.venue-shot) { grid-row: 2; }
-  .grl-day .with-media:has(.venue-shot)::before {
-    margin-top: -.4rem;
-    max-width: 16rem;
-    width: 100%;
+  .grl-day .grl-listing-tools { grid-column: 2; }
+  .grl-day .grl-event-row:not(.with-media) .grl-listing-tools {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0,1fr);
   }
-  .grl-day .grl-details-toggle { grid-column: 2; }
-  .grl-day .grl-event-row:not(.with-media) .grl-details-toggle { grid-column: 1 / -1; justify-self: start; }
+  .grl-day .grl-listing-images .grl-room-label {
+    font-size: .775rem;
+    padding: .15rem .24rem;
+  }
   .grl-day .grl-inline-details {
     border-radius: 0 0 .9rem .9rem;
     margin: 0 calc(-1 * var(--listing-inset)) calc(-1 * var(--listing-inset));
     padding-inline: var(--listing-inset);
   }
   .grl-inline-facts, .grl-inline-actions { column-gap: .7rem; }
+}
+/* Mid-size screens have room for a photo and controls beside the show information. */
+@media screen and (min-width: 34rem) and (max-width: 53rem) {
+  .grl-day .grl-event-row.with-media {
+    grid-template-columns: minmax(11rem, 31%) minmax(0, 1fr);
+    gap: .55rem 1rem;
+  }
+  .grl-day .grl-event-row.with-media .grl-event-copy { grid-area: 1 / 2 / 3 / 3; }
+  .grl-day .grl-event-row.with-media .grl-listing-images {
+    grid-area: 1 / 1;
+    aspect-ratio: 1.8;
+    align-self: end;
+  }
+  .grl-day .grl-event-row.with-media .grl-listing-tools { grid-area: 2 / 1; align-self: start; }
+  .grl-day .grl-event-row.with-media .grl-inline-details { grid-row: 3; }
+}
+@media screen and (min-width: 42rem) and (max-width: 53rem) {
+  .grl-day .grl-event-row.with-media { grid-template-columns: 15.5rem minmax(0, 1fr); }
+  .grl-day .grl-event-row.with-media .grl-listing-tools {
+    grid-template-columns: 1fr auto;
+    gap: .4rem;
+  }
+  .grl-day .grl-listing-tools .grl-details-toggle { font-size: 1rem; padding-left: .55rem; gap: .35rem; }
+  .grl-day .grl-listing-tools .grl-save-button { padding-inline: .45rem; }
 }
 @media (max-width: 24rem) {
   .grl-guide-page { padding-top: 1rem; }
@@ -368,7 +412,10 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
   .grl-day .grl-listing-date { padding-inline: .5rem; }
   .grl-day .grl-listing-date::before { display: none; }
   .grl-day .grl-listing-schedule { column-gap: .5rem; }
-  .grl-details-toggle { gap: .36rem; padding-inline-start: .58rem; }
+  .grl-details-toggle { gap: .3rem; padding-inline-start: .5rem; font-size: .965rem; }
+  .grl-details-icon { width: 1.8rem; height: 1.8rem; }
+  .grl-day .grl-listing-images.paired { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .grl-day .grl-listing-images .grl-room-label { white-space: nowrap; padding-inline: .14rem; letter-spacing: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .grl-inline-details:not([hidden]) { animation: guide-reveal .18s ease-out; }
@@ -383,7 +430,7 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 @media print {
   .band:has(.home-guide) { background: white; color: black; }
   .grl-guide-page, .grl-day .grl-event-row, .grl-inline-details { background: white; color: black; }
-  .grl-day .grl-details-toggle, .grl-guide-page .grl-filter-disclosure, .grl-inline-actions { display: none; }
+  .grl-day .grl-listing-tools, .grl-guide-page .grl-filter-disclosure, .grl-inline-actions { display: none; }
   .grl-day .grl-listing-date { background: white; border: 1px solid; color: black; }
   .grl-day-heading { background: white; border-color: black; break-after: avoid; color: black; }
   .grl-day-count { color: black; }

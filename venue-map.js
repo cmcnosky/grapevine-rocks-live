@@ -71,7 +71,7 @@
   const pointOf = (v) => [v.pin.lat, v.pin.lng];
   const directions = (v) =>
     `<a class="am-dir" href="${esc(v.directions)}" target="_blank" rel="noopener noreferrer">${icon("directions")} Directions</a>`;
-  const partner = '<span class="am-partner">★ GRL partner</span>';
+  const partner = '<span class="grl-partner-badge">GRL Partner</span>';
   const briefAddress = (v) => v.address.split(/, Grapevine/i)[0];
   let catalog = [],
     previous = null,
@@ -101,9 +101,12 @@
   function details(v) {
     if (!v)
       return '<div class="am-info am-empty"><h2>No matching venues</h2><p>Try a different name or street.</p><button type="button" data-reset>Show all venues</button></div>';
-    return `<div class="am-photo">${photo(v)}${v.partner ? partner : ""}</div>
+    return `<div class="am-photo">${photo(v)}</div>
       <div class="am-info">
-        <h2><a href="${profile(v)}">${esc(v.name)}</a></h2>
+        <div class="am-heading">
+          ${v.partner ? partner : ""}
+          <h2><a href="${profile(v)}">${esc(v.name)}</a></h2>
+        </div>
         <p class="am-address">${esc(v.address)}</p>
         <div class="am-links">${directions(v)}<a class="am-profile" href="${profile(v)}">Venue guide ${icon("arrow")}</a></div>
         ${schedule(v)}

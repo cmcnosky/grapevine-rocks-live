@@ -1220,7 +1220,7 @@
 
   function partnerBadge(venue) {
     return venue?.partner === true
-      ? ' <span class="grl-partner-badge"><span aria-hidden="true">★</span> GRL partner</span>'
+      ? ' <span class="grl-partner-badge">GRL Partner</span>'
       : "";
   }
 
@@ -1541,7 +1541,10 @@
     });
     const liveMarkup = options.historical ? "" : liveNowMarkup(event, local);
     const profile = !options.omitProfile && (getBandProfile(event.artist) || { artist: event.artist });
-    const sub = profile ? '<p class="grl-performer">' + artistLink(profile, event.artist === event.title ? "Artist profile" : event.artist) + '</p>' : "";
+    const namedInTitle = event.artist === event.title || (options.inlineDetails && event.title.includes(event.artist));
+    const sub = profile ? '<p class="grl-performer">' + artistLink(profile, namedInTitle ? "Artist profile" : event.artist) + '</p>' : "";
+    const title = '<h3><a href="' + href + '">' + escapeHTML(event.title) + '</a></h3>' + sub;
+    const save = favoriteButton("show", event.id, event.title, true);
     const venueName = escapeHTML(venue ? venue.name : "Venue TBA");
     const schedule = options.inlineDetails
       ? '<div class="grl-listing-schedule"><p class="grl-listing-date"><time datetime="' +
@@ -1553,15 +1556,16 @@
     return '<article class="grl-event-row' + (options.compact ? ' grl-event-row--compact' : '') +
       (media ? ' with-media' : '') + '" data-event-id="' + escapeHTML(event.id) + '" data-venue-id="' +
       escapeHTML(event.venueId) + '">' + media +
-      '<div class="grl-event-copy">' + schedule + '<h3><a href="' + href + '">' + escapeHTML(event.title) + '</a></h3>' + sub +
+      '<div class="grl-event-copy">' + schedule +
+      (options.inlineDetails ? '<div class="grl-listing-heading">' + title + '</div>' : title) +
       (options.atVenue ? '' : '<p class="grl-event-venue"><a class="grl-venue-name" href="#venue/' + encodeURIComponent(event.venueId) + '">' + venueName + '</a>' + partnerBadge(venue) + '</p>' +
         mapAddress(venue, "grl-row-address")) +
-      ticketAction(event) + favoriteButton("show", event.id, event.title, true) + '</div>' + (options.inlineDetails
-        ? '<button class="grl-details-toggle" id="grl-details-toggle-' + escapeHTML(event.id) +
+      ticketAction(event) + (options.inlineDetails ? "" : save) + '</div>' + (options.inlineDetails
+        ? '<div class="grl-listing-tools"><button class="grl-details-toggle" id="grl-details-toggle-' + escapeHTML(event.id) +
           '" type="button" aria-expanded="false" aria-controls="grl-inline-details-' +
           escapeHTML(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) +
           '"><span class="grl-details-label">Show details</span><span class="grl-details-icon" aria-hidden="true"></span></button>' +
-          inlineEventDetails(event, venue, href)
+          save + '</div>' + inlineEventDetails(event, venue, href)
         : '<a class="grl-row-link" href="' + href + '" aria-label="Open ' +
           escapeHTML(event.title) + ' details">Details</a>') + '</article>';
   }
@@ -1641,6 +1645,9 @@
     const date = escapeHTML(formatDate(local.date));
     const listings = tonight.slice(0, 3).map(event => {
       const venue = getVenue(event.venueId);
+      const venueName = venue?.name || "Venue TBA";
+      const badge = partnerBadge(venue);
+      const mobileVenue = badge ? venueName.replace(/^(Tolbert’s|Willhoite’s) Restaurant(?: & Chili Parlor)?$/, "$1") : venueName;
       const playing = isPlayingNow(event, local);
       const continuingOvernight = event.date < local.date;
       const start = continuingOvernight ? event.endTime : event.time;
@@ -1663,15 +1670,16 @@
         (cancelled(event) ? '<span class="grl-cancelled-label">Cancelled</span> ' : '') +
         startMarkup + endMarkup + liveNowMarkup(event, local) + '</p>' +
         '<a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
-        encodeURIComponent(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) + '">' +
+        encodeURIComponent(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title + " at " + venueName) +
+        (badge ? ', GRL partner' : '') + '">' +
         (photo ? '<span class="grl-tonight-photo' + (artistPhoto ? '' : ' grl-tonight-photo--venue') + '" aria-hidden="true">' +
           photoImage(photo, true, "listing", "") + '</span>' : '') +
         '<span class="grl-tonight-show-copy"><strong>' + escapeHTML(event.title) +
         '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span><span class="grl-tonight-mobile-venue">' +
-        escapeHTML(venue?.name || "Venue TBA") + '</span></span></a>' +
+        escapeHTML(mobileVenue) + badge + '</span></span></a>' +
         '<div class="grl-tonight-place">' +
         (venue ? '<a class="grl-venue-name" href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) +
-          '</a>' + partnerBadge(venue) + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div>' + ticketAction(event) + '</li>';
+          '</a>' + badge + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div>' + ticketAction(event) + '</li>';
     }).join("");
     return '<section class="grl-tonight" aria-labelledby="grl-tonight-title"><div class="wrap grl-tonight-inner">' +
       '<header class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +

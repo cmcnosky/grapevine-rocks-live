@@ -1264,7 +1264,7 @@
   .grl-tonight-detail-cue { display: none; }
 }
 .grl-row-address { display: block; font-size: .9rem; margin-top: .2rem; overflow-wrap: anywhere; }
-.grl-partner-badge,.grl-cancelled-label {
+.grl-cancelled-label {
   display: inline-block;
   padding: .1rem .4rem;
   border: 1px solid currentColor;

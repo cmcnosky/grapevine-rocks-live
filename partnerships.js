@@ -170,7 +170,7 @@
       </div>
       <article class="partner-demo-card" aria-label="Example partner listing">
         <span class="partner-demo-date">FRI<br><strong>20</strong></span>
-        <span><small>6:00 PM</small><strong>Live music at a participating venue</strong><em>GRL partner</em></span>
+        <span><small>6:00 PM</small><strong>Live music at a participating venue</strong><span class="grl-partner-badge">GRL Partner</span></span>
       </article>
     </section>`;
   const serviceCard = service => `

@@ -224,7 +224,6 @@
 .partner-demo-card > span:last-child { display: grid; gap: .18rem; }
 .partner-demo-card small { font: 760 .78rem/1.2 var(--mono); text-transform: uppercase; }
 .partner-demo-card strong { font-size: 1.08rem; line-height: 1.2; }
-.partner-demo-card em { width: fit-content; padding: .13rem .4rem; border: 1px solid var(--partner-ink); border-radius: 999px; font-size: .76rem; font-style: normal; font-weight: 850; text-transform: uppercase; }
 
 .partner-projects {
   color: var(--partner-paper);

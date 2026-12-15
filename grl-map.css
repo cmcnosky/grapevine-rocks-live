@@ -362,17 +362,7 @@
   object-fit: cover;
   object-position: center;
 }
-.am-partner {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  background: var(--map-pink);
-  color: #12061b;
-  font: 850 0.93rem/1.2 var(--body);
-  padding: 5px 9px;
-  border-radius: 3px;
-  box-shadow: 3px 3px 0 #17101e;
-}
+.am-heading .grl-partner-badge { margin: 0 0 .35rem; }
 .am-info {
   padding: clamp(18px, 1.75vw, 27px);
   min-width: 0;
@@ -674,23 +664,16 @@
   .am-photo img {
     border-radius: 5px;
   }
-  .am-partner {
-    left: 0;
-    bottom: 0;
-    font-size: 0.76rem;
-    width: 100%;
-    padding: 4px 1px;
-    text-align: center;
-    box-shadow: none;
-  }
   .am-info {
     display: contents;
   }
-  #main .am-info h2 {
-    font-size: 1.52rem;
+  .am-heading {
     grid-column: 2;
     grid-row: 1;
     padding: 14px 10px 0 12px;
+  }
+  #main .am-info h2 {
+    font-size: 1.52rem;
     text-wrap: pretty;
   }
   .am-selected .am-address {
