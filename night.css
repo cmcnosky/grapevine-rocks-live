@@ -54,7 +54,32 @@ body .mast .menu-toggle{color:#100c11;background-color:var(--pink);border:4px so
 .footer .foot-inner>div>p{font-size:1.25rem;max-width:16rem;font-weight:800;color:#ff659c}
 body .home-opening.night-opening {display:block;justify-items:stretch;padding:0;width:100%;min-height:0;height:auto;background:#0c0a10;overflow:visible}
 .night-opening::after {display:none}
-body .night-opening .grl-tonight{width:100%;margin:0;padding:0;background:#26123a;color:white;border:0}
+/* The frame sits in the existing gutters. Only its light layer changes opacity. */
+body .night-opening .grl-tonight{
+  --rim:clamp(5px,.68vw,9px);
+  position:relative;width:100%;margin:0;padding:var(--rim) 0;
+  background:#26123a;color:white;border:0;border-top:2px solid #100c16
+}
+.night-opening .grl-tonight::before,.night-opening .grl-tonight::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  border:var(--rim) solid var(--grl-bright-green)
+}
+.night-opening .grl-tonight::after{content:none}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .night-opening .grl-tonight::after{
+    content:"";border-color:#96ff57;
+    box-shadow:inset 0 0 clamp(7px,1.25vw,12px) 1px #51ff36aa;
+    animation:tonight-pulse 2.65s ease-in-out infinite
+  }
+  .night-opening .grl-tonight:focus-within::after{animation-play-state:paused}
+}
+@keyframes tonight-pulse{
+  0%,82%,100%{opacity:0}
+  36%{opacity:var(--pulse-peak,1)}
+}
+@media(forced-colors:active){
+  .night-opening .grl-tonight::before{border-color:CanvasText}
+}
 body .night-opening .grl-tonight-inner{background:none;color:white;border-radius:0;border:0;padding:0;width:min(1380px,92%)}
 body .night-opening .grl-tonight-heading{background:none;border:none;color:white;padding-inline:0}
 body .night-opening .grl-tonight-heading::before{display:none}
@@ -271,18 +296,23 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 }
 .venue-invite{margin-top:.75rem}
 .night-out{background:var(--orange);padding:1.1rem 0}
-.night-out .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.75rem,2vw,1.7rem)}
+.night-out .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.7rem)}
 .night-out a{
   display:flex;align-items:center;justify-content:center;min-height:48px;
   font:900 clamp(1.15rem,3.1vw,1.38rem)/1 var(--display);padding:.51rem .4rem;
   color:var(--ink);text-decoration:none;text-transform:uppercase;
-  border:4px solid var(--grl-guide-button-green);border-radius:.48rem;
-  --shadow-pink:#d50b5b;
-  box-shadow:0 0 0 1px var(--shadow-pink),0 4px 0 1px var(--shadow-pink)
+  background:var(--pink);border:3px solid var(--grl-guide-button-green);border-radius:.52rem;
+  --lift:3px;
+  box-shadow:inset 0 0 0 2px var(--ink),0 0 0 2px var(--ink),0 var(--lift) 0 2px var(--ink)
 }
 @media(min-width:43rem){.night-out a{font-size:clamp(1.38rem,2.5vw,2.4rem)}}
-.night-out a:active{transform:translateY(2px);box-shadow:0 0 0 1px var(--shadow-pink)}
-.night-out a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+.night-out a:is(:focus-visible,:active){background:var(--grl-bright-green)}
+.night-out a:focus-visible{outline:3px solid var(--ink);outline-offset:5px;--lift:0px}
+.night-out a:active{transform:translateY(3px);--lift:0px}
+@media(forced-colors:active){
+  .night-out a{border-color:LinkText}
+  .night-out a:focus-visible{outline-color:Highlight}
+}
 @media(max-width:36rem){
   .night-out .wrap{grid-template-columns:1fr}
   .night-out a{min-height:46px;padding-block:.34rem;font-size:1.38rem}

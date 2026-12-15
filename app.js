@@ -235,6 +235,15 @@
     let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
     return `<a class="channel ${id}" href="#series/${id}"><div class="screen">${art}</div><div class="channel-info"><h3>${s.name}</h3><p>${lineup[id]}</p><b>${id==="band-of-the-month"?"Suggest a band":"See coverage"} <span aria-hidden="true">→</span></b></div></a>`;
   };
+  // Change the beat at its dimmest point. CSS owns playback, focus and motion preferences.
+  main.addEventListener("animationiteration", event => {
+    if (event.animationName !== "tonight-pulse") return;
+    const panel = event.target;
+    panel.style.setProperty("--pulse-peak", 0.55 + Math.random() * 0.45);
+    const pulse = panel.getAnimations?.({ subtree: true }).find(a => a.animationName === event.animationName);
+    pulse?.updatePlaybackRate?.(0.72 + Math.random() * 0.8);
+  });
+
   function home() {
     const schedule=window.GRLGuide.homeSchedule();
     homeClockKey=homeClockSignature(schedule);
