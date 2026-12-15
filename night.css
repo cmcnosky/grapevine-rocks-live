@@ -147,7 +147,7 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .handbill::before,.transmission::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff6 1px,transparent 1.1px) 0 0/5px 5px;mask-image:linear-gradient(110deg,transparent 3%,#0003 40%,#0009 100%);pointer-events:none}
 .handbill-inner{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-block:clamp(1.5rem,4vw,4rem);gap:3.5%;position:relative}
 .handbill h1,.transmission h1,.crew-page h1,.scene-line h2,.transmission section>h2,.work-examples h2,.venue-break h2{font:900 clamp(2.6rem,5.2vw,5.8rem)/.98 var(--display);text-transform:uppercase;letter-spacing:-.018em;margin:0}
-.handbill-copy{container-type:inline-size}
+.handbill-copy{container-type:inline-size;z-index:1}
 .handbill h1{
   font-size:clamp(3.7rem,8.4vw,8.35rem);font-size:19.8cqi;
   line-height:.875;letter-spacing:.024em;transform:skew(-5deg) rotate(-2deg);
@@ -159,12 +159,13 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .handbill-links a,.work-intro .wrap>a{color:#100818;background:var(--orange);padding:.8rem 1rem;text-decoration:none;box-shadow:4px 4px var(--purple)}
 .handbill-links a:first-child:hover,.work-intro .wrap>a:hover{background:var(--pink)}
 .handbill-links a{
-  justify-content:center;border:4px solid var(--grl-guide-button-green);border-radius:.48rem;
-  box-shadow:4px 5px 0 #fff6e9;
-  padding:calc(.8rem - 4px) calc(1rem - 4px)
+  --outer:var(--pink);--trim-green:inset 0 0 0 var(--inner-width,3px) var(--grl-guide-button-green);
+  justify-content:center;border:3px solid var(--outer);border-radius:.55rem;
+  box-shadow:var(--trim-green),3px 4px 0 var(--outer);
+  padding:calc(.8rem - 3px) calc(1rem - 3px)
 }
-.handbill-links a:active{transform:translate(2px,2px);box-shadow:2px 3px 0 #fff6e9}
-.handbill-links a[href="#tv"]{background:var(--pink)}
+.handbill-links a:active{transform:translate(2px,2px);box-shadow:var(--trim-green),1px 2px 0 var(--outer)}
+.handbill-links a[href="#tv"]{--outer:var(--orange);background:var(--pink)}
 .handbill-links a[href="#tv"]:hover{background:#ff71a6}
 .spread{position:relative;width:100%;aspect-ratio:1.64;isolation:isolate}
 .spread a{position:absolute;left:0;top:-4%;width:57%;height:106%;transform:rotate(-5deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
@@ -355,10 +356,11 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 .venue-break h2{font-size:clamp(2rem,3.4vw,3.3rem)}
 .grl-guide-page>.grl-page-head .grl-page-intro,.pagehead .sub{color:inherit}
 #main :is(.transmission,.handbill,.night-opening) :focus-visible{outline:3px solid #ff9558;outline-offset:3px}
+#main .handbill-links a:focus-visible{outline-color:white;outline-offset:5px}
 @media(max-width:62rem){
   .channels.four,.crew-grid,.dispatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .handbill-links{gap:1rem}
-  .handbill-links a{font-size:1rem}
+  .handbill-links a{font-size:1rem;padding-inline:.7rem}
   .handbill-copy p{margin:.95rem 0}
 }
 @media(max-width:49rem){
@@ -369,7 +371,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   .spread a{border-width:3px;box-shadow:4px 4px var(--pink)}
   .spread a+a{box-shadow:4px 4px var(--orange)}
   .spread a span{font-size:clamp(.72rem,2.96vw,.83rem);line-height:1.2;white-space:nowrap}
-  .handbill-links a{padding:calc(.55rem - 4px) calc(.75rem - 4px)}
+  .handbill-links a{padding:calc(.55rem - 3px) calc(.75rem - 3px)}
   body .night-opening .grl-tonight-inner{padding:.45rem 0}
   .channels,.scene-trio,.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .scene-line{margin-bottom:.8rem}
@@ -379,11 +381,12 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   .handbill-links{gap:.5rem clamp(.375rem,calc(20vw - 3.625rem),.9rem)}
   .handbill-links a{
     font-size:clamp(.93rem,4.5vw,.98rem);
-    padding-inline:clamp(.25rem,calc(10vw - 1.75rem),.5rem)
+    padding-inline:clamp(.3125rem,calc(10vw - 1.6875rem),.5625rem)
   }
   .electric-type{font-size:2.4rem}
   .transmission .scene-line h1{width:100%}
 }
+@media(max-width:22rem){.handbill-links{--inner-width:2px}}
 @media(forced-colors:active){body .mast,.night-opening .grl-tonight,.transmission,.handbill,.channel{background:Canvas;color:CanvasText}}
 
 
