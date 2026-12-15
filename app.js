@@ -258,11 +258,18 @@
                    width="941" height="1672" fetchpriority="high" alt="The Alternatives’ guitarists lean into a riff in front of the drum kit at Tolbert’s"></div>
               <span><b>The Alternatives</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
-            <a href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch Cherry Bomb at Tolbert’s on Grapevine Rocks Live’s Instagram (opens in a new tab)">
-              <div class="spread-frame"><img src="assets/dispatch/cherry-bomb-tolberts-Dc5eMZAljoj-1018.webp"
-                   width="720" height="960" fetchpriority="high" data-photo-grade="stage-clear" alt="Jennifer Bangs of Cherry Bomb with the microphone lowered under violet lights at Tolbert’s"></div>
-              <span><b>Cherry Bomb</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
-            </a>
+            <div class="singer-card">
+              <a class="spread-frame" href="#artist/Cherry%20Bomb" aria-label="Cherry Bomb artist profile">
+                <img src="assets/dispatch/cherry-bomb-lime-portrait-v1.webp"
+                     srcset="assets/dispatch/cherry-bomb-lime-portrait-v1-600.webp 600w, assets/dispatch/cherry-bomb-lime-portrait-v1.webp 1122w"
+                     sizes="(max-width: 49rem) min(57vw, 19rem), min(31vw, 454px)"
+                     width="1122" height="1402" fetchpriority="high"
+                     alt="Smiling in lime green, Jennifer Bangs raises a cocktail glass">
+              </a>
+              <a class="singer-reel" href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch GRL’s Cherry Bomb reel from Tolbert’s on Instagram (opens in a new tab)">
+                <b>Cherry Bomb</b><i aria-hidden="true"></i>Tolbert’s reel ↗
+              </a>
+            </div>
           </div>
         </div>
       </section>

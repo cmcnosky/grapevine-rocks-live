@@ -213,17 +213,19 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 }
 .handbill-links a[href="#tv"]{background:var(--pink)}
 .spread{position:relative;width:100%;aspect-ratio:1.62;isolation:isolate;container-type:inline-size}
-.spread a{position:absolute;left:0;top:-1%;width:49.5%;height:100%;transform:rotate(-4deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
-.spread a+a{left:auto;right:0;top:1%;transform:rotate(4deg);z-index:0;box-shadow:7px 7px var(--orange)}
-.spread-frame{width:100%;height:100%;overflow:hidden}
+.spread > :is(a,.singer-card){position:absolute;left:0;top:-1%;width:49.5%;height:100%;transform:rotate(-4deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
+.spread .singer-card{left:auto;right:0;top:1%;transform:rotate(4deg);z-index:0;box-shadow:7px 7px var(--orange)}
+.spread-frame{display:block;width:100%;height:100%;overflow:hidden}
 .spread img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.16);transform-origin:52% 43%}
-.spread a+a img{object-position:50% 22%;transform:scale(1.17);transform-origin:55% 18%}
-.spread a span{position:absolute;bottom:2%;left:-3%;font:800 clamp(.75rem,2.85cqi,1.05rem)/1.15 var(--body);color:#ffad68;background:#09080b;padding:.32em .65em .38em}
-.spread a+a span{left:auto;right:-3%;text-align:right}
-.spread a span b{display:block;color:#fff;font:900 clamp(.95rem,4.55cqi,1.8rem)/1.08 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.08em}
-.spread a span i{display:inline-block;vertical-align:.02em;border-left:.65em solid currentColor;border-block:.38em solid transparent;margin-right:.36em}
+.spread .singer-card img{object-position:50% 0;transform:scale(1.32);transform-origin:52% 0}
+.spread :is(a span,.singer-reel){position:absolute;bottom:2%;left:-3%;font:800 clamp(.75rem,2.85cqi,1.05rem)/1.15 var(--body);color:#ffad68;background:#09080b;padding:.32em .65em .38em}
+.spread .singer-reel{left:auto;right:-3%;text-align:right;min-height:44px;align-content:center;text-decoration:none;white-space:nowrap}
+.spread .singer-reel:is(:hover,:focus-visible){color:var(--grl-guide-button-green)}
+#main .spread .singer-card a:focus-visible{outline:3px solid var(--grl-guide-button-green);outline-offset:-3px}
+.spread :is(a span,.singer-reel) b{display:block;color:#fff;font:900 clamp(.95rem,4.55cqi,1.8rem)/1.08 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.08em}
+.spread :is(a span,.singer-reel) i{display:inline-block;vertical-align:.02em;border-left:.65em solid currentColor;border-block:.38em solid transparent;margin-right:.36em}
 .spread::before{content:"";position:absolute;inset:-24% 3% -27% 32%;background:repeating-conic-gradient(from 0deg,#ff33763d 0deg 8deg,transparent 8deg 16deg);border-radius:50%}
-.spread a:is(:hover,:focus-visible){z-index:2;border-color:#ffb078}
+.spread > a:is(:hover,:focus-visible),.spread .singer-card:is(:hover,:focus-within){z-index:2;border-color:#ffb078}
 .scene-line,.venue-break{justify-content:space-between;gap:.5rem 1rem;margin:0 0 1.2rem}
 .scene-line h2,.work-examples h2,.venue-break h2{font-size:clamp(2.25rem,4vw,4.2rem)}
 .transmission,.crew-page,.scene-partners,.work-examples,body .band.setlist{padding-block:clamp(1.8rem,4.1vw,4rem)}
@@ -465,8 +467,8 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   .handbill-copy{max-width:33rem;width:100%;margin:auto}
   .handbill-copy p{font-size:1.075rem;margin:.95rem 0 .7rem;max-width:35ch}
   .spread{width:93%;max-width:28rem;margin:0 auto}
-  .spread a{border-width:3px;box-shadow:4px 4px var(--pink)}
-  .spread a+a{box-shadow:4px 4px var(--orange)}
+  .spread > :is(a,.singer-card){border-width:3px;box-shadow:4px 4px var(--pink)}
+  .spread .singer-card{box-shadow:4px 4px var(--orange)}
   .handbill-links a{padding:calc(.55rem - 4px) calc(.75rem - 4px)}
   body .night-opening .grl-tonight-inner{padding:.45rem 0}
   .channels,.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
