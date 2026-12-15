@@ -2070,9 +2070,19 @@
     });
   }
 
+  // A past listing is evidence of a scheduled date, not of a performance.
+  function artistListingLink(event, label) {
+    if (!event) return "";
+    const venue = getVenue(event.venueId);
+    const summary = [formatDate(event.date, true), venue?.name].filter(Boolean).join(" · ");
+    return '<a href="#show/' + encodeURIComponent(event.id) + '">' +
+      escapeHTML(label + " · " + summary) + '</a>';
+  }
+
   function artistDirectoryCard(record) {
     const next = record.upcoming.find(show => isPlayingNow(show)) || record.upcoming[0];
     const venue = next ? getVenue(next.venueId) : null;
+    const last = next ? null : record.events.slice().reverse().find(event => !cancelled(event));
     return '<article class="grl-artist-card" data-artist-id="' + escapeHTML(record.id) + '">' +
       (record.photo ? '<a class="grl-artist-card-photo" href="' + escapeHTML(artistRoute(record.artist)) +
         '" aria-label="Open ' + escapeHTML(record.artist) + ' profile">' + photoImage(record.photo, true, "directory") + '</a>' :
@@ -2081,12 +2091,12 @@
       '<div class="grl-artist-card-copy"><div class="grl-artist-card-heading"><h2><a href="' +
       escapeHTML(artistRoute(record.artist)) + '">' + escapeHTML(record.artist) + '</a></h2>' +
       favoriteButton("artist", record.id, record.artist, true) + '</div>' +
-      (record.profile?.bio ? '<p>' + escapeHTML(record.profile.bio) + '</p>' : '<p>Artist listings from the Grapevine live-music guide.</p>') +
+      (record.profile?.bio ? '<p>' + escapeHTML(record.profile.bio) + '</p>' : '') +
       (next ? '<p class="grl-artist-next"><span>' + (isPlayingNow(next) ? 'On stage' : 'Next show') + '</span><a href="#show/' + encodeURIComponent(next.id) + '">' +
         escapeHTML(formatDate(next.date) + " · ") + startedTimeMarkup(next, formatTime(next.time)) +
         liveNowMarkup(next) + '</a><a href="#venue/' +
         encodeURIComponent(next.venueId) + '">' + escapeHTML(venue?.name || "Venue TBA") + '</a></p>' :
-        '<p class="grl-artist-next"><span>No upcoming date listed</span></p>') +
+        '<p class="grl-artist-next"><span>No upcoming date listed</span>' + artistListingLink(last, "Last listed") + '</p>') +
       '<div class="grl-card-actions"><a href="' + escapeHTML(artistRoute(record.artist)) + '">Artist profile</a>' +
       (record.profile?.listenUrl ? '<a href="' + escapeHTML(record.profile.listenUrl) + '" target="_blank" rel="noreferrer">Listen</a>' : '') +
       (record.profile?.siteUrl || record.profile?.officialUrl ? '<a href="' +
@@ -2295,6 +2305,9 @@
     const all = publicEvents().filter(event => artistKey(event.artist) === artistKey(profile.artist));
     const next = all.filter(event => !hasEnded(event, local) && !cancelled(event));
     const past = all.filter(event => hasEnded(event, local)).reverse();
+    const featured = next.find(event => isPlayingNow(event)) || next[0];
+    const listing = featured ? artistListingLink(featured, isPlayingNow(featured) ? "On stage" : "Next show") :
+      artistListingLink(past.find(event => !cancelled(event)), "Last listed");
     const artistRecord = all[0] || { artist: profile.artist };
     const directoryPhoto = profile.photo || listingPhoto("artists", artistRecord);
     const photo = directoryPhoto ? creditedPhoto(directoryPhoto, "grl-band-photo") : "";
@@ -2305,7 +2318,7 @@
       '<header class="grl-band-head', photo ? ' with-photo' : '', '"><div class="grl-band-copy">',
       '<p class="grl-eyebrow">Artist profile</p><h1 id="grl-band-title">', escapeHTML(profile.artist), '</h1>',
       profile.bio ? '<p class="grl-band-bio">' + escapeHTML(profile.bio) + '</p>' :
-        '<p class="grl-band-bio grl-band-bio--pending">Upcoming and past Grapevine listings for this artist.</p>',
+        listing ? '<p class="grl-band-bio">' + listing + '</p>' : "",
       '<div class="grl-band-actions">',
       favoriteButton("artist", favoriteId, profile.artist),
       profile.listenUrl ? '<a class="grl-button" href="' + escapeHTML(profile.listenUrl) + '" target="_blank" rel="noreferrer">Listen ↗</a>' : '',

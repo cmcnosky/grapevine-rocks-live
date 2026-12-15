@@ -46,7 +46,25 @@
       if (titleKey && !titles.has(titleKey)) titles.set(titleKey, product);
     });
   }
+  // Keep the original catalog keys for saved carts, sizes, and owner edits.
+  // Describe the artwork only while both the stock name and image are in use.
+  const designs = new Map([
+    ["grapevine-after-dark-tee", ["Shirt 3", "Cowboy Hat & Guitar Tee"]],
+    ["last-stop-south-main-tee", ["Shirt 6", "Vintage Mic Tee"]],
+    ["the-marquee-tee", ["Shirt 4", "Guitar Amp Tee"]],
+    ["two-sides-of-main-tee", ["Shirt 5", "Guitar Strings Tee"]],
+    ["find-your-next-show-tee", ["Shirt 7", "Pedalboard Tee"]],
+    ["turn-it-up-boxy-tee", ["Shirt 9", "Cowboy Boots Tee"]],
+    ["the-encore-long-sleeve", ["Shirt 8", "Drum Kit Tee"]],
+    ["grl-star-dad-cap", ["Hat 1", "GRL Star Cap"]],
+    ["grl-roadcase-trucker", ["Hat 2", "Grapevine Rocks Live Cap"]],
+  ]);
   const api = {
+    displayTitle(id, original, commerce) {
+      const title = commerce?.title || original;
+      const design = designs.get(id);
+      return design && design[0] === title && !commerce?.imageUrl ? design[1] : title;
+    },
     get(id, title) {
       return products.get(clean(id, 180)) || titles.get(normalizedTitle(title)) || null;
     },

@@ -86,7 +86,12 @@ function renderCart(focusKey,focusControl) {
 }
 dom("cart-copy").addEventListener("click",async()=>{
   if(!cart.size)return;
-  const lines=Array.from(cart.values(),row=>row.qty+" × "+catalog.get(row.id).title+" · "+row.color+" · "+row.size);
+  const lines=Array.from(cart.values(),row=>{
+    const item=catalog.get(row.id);
+    const label=item.commerce?.title || item.originalTitle;
+    const name=item.title===label ? item.title : item.title+" ("+label+")";
+    return row.qty+" × "+name+" · "+row.color+" · "+row.size;
+  });
   const message=["Hi GRL! Could you confirm the price and availability of these items?",...lines].join("\n");
   const manual=dom("cart-message");
   const status=dom("cart-copy-status");
@@ -189,7 +194,7 @@ async function mount() {
         return {color:o.color,sizes};
       });
     if(!choices.length)continue;
-    const product={...p,title:commerce?.title||p.title,originalTitle:p.title,commerce,options:choices};catalog.set(p.id,product);
+    const product={...p,title:storefront?.displayTitle?.(p.id,p.title,commerce)||p.title,originalTitle:p.title,commerce,options:choices};catalog.set(p.id,product);
     byTitle.set(p.title,product);
   }
   window.GRLVisuals?.catalog(catalog.values());

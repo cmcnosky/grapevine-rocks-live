@@ -74,7 +74,7 @@
 .product-subtitle { font-size: .88rem; font-weight: 750; }
 .product-not-shown { display: grid; place-items: center; min-height: 8rem; background: var(--cream); }
 .product-dialog-media { background: #f9f8f4; display: grid; place-items: center; }
-.product-dialog-media img { width: 100%; max-height: 58dvh; object-fit: contain; }
+.product-dialog-media img { width: 100%; height: auto; max-height: 58dvh; object-fit: contain; }
 .product-dialog-copy { padding: .9rem 1rem 1rem; }
 .product-dialog-copy .art-open-full { margin: .75rem 0 0; padding-inline: 0; }
 .product-specs { margin: .75rem 0; display: grid; gap: .6rem 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); font-size: .96rem; }
@@ -155,6 +155,8 @@
 .fitted-visual{border:1px solid var(--ink);margin-bottom:.55rem}
 .fitted-option .variant-card-control{margin-top:.5rem;padding:0}
 .variant-form select{font-size:1rem}
+.variant-form label[hidden]+label{grid-column:1/-1}
+@media(max-width:28rem){.variant-form{grid-template-columns:minmax(0,1fr)}}
 
 /* Owner-published pricing and availability. Unpublished provider costs stay private. */
 .product-commerce{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;margin:0 0 .8rem}

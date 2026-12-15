@@ -183,6 +183,7 @@ function renderGallery() {
       const commerce = storefront?.get(productId, p.title);
       if (commerce) matched.add(commerce.id);
       if ((authoritative && !commerce) || commerce?.active === false) return null;
+      const title = storefront?.displayTitle?.(productId, p.title, commerce) || p.title;
       const configuredImage = remoteArt(commerce?.imageUrl);
       const views = configuredImage ? [{
         label: "Product",
@@ -190,12 +191,12 @@ function renderGallery() {
         full: configuredImage,
         alt: commerce.alt || commerce.title || p.title,
       }] : Array.isArray(p.views) ? p.views.filter(v => localArt(v?.src) && clean(v?.label) && clean(v?.alt))
-        .map(v => ({...v, full: localArt(v.full)})) : [];
+        .map(v => ({...v, full: localArt(v.full), alt: clean(v.alt).replace(p.title, () => title)})) : [];
       return {
         ...p,
         id: productId,
         originalTitle: p.title,
-        title: clean(commerce?.title) || p.title,
+        title,
         subtitle: clean(commerce?.subtitle) || clean(p.subtitle),
         group: commerce?.category || sections[p.category] || "small-goods",
         commerce,
