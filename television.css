@@ -93,6 +93,7 @@
 #main .tv-meta {font:800 .84rem/1.2 var(--body);color:#633266}
 #main .tv-meta span {color:#a91856; margin:0 .2rem}
 #main .tv-info h3 {display:inline;margin:0 .62rem 0 0;font:900 var(--card-title)/1.1 var(--display);vertical-align:middle;color:var(--tv-dark);letter-spacing:.005em}
+.tv-related:empty {display:none}
 .tv-related {display:inline-flex;flex-wrap:wrap;gap:.1rem .88rem;vertical-align:middle;max-width:100%}
 #main .tv-related a {display:inline-flex;align-items:center;min-height:32px;font:800 1rem/1.18 var(--body);color:#532477;text-decoration:underline;text-decoration-thickness:1.5px}
 .tv-play {display:contents}

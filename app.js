@@ -343,8 +343,33 @@
       <div class="tv-print primary">${s.art?seriesImage(s):photo(covers[s.id])}</div></div>`;
   }
 
+  function tvCatalog() {
+    const {venues,shows} = window.GRLGuide.getCatalog();
+    return {venues:new Set(venues.map(v=>v.id)), artists:new Set(shows.map(show=>show.artist))};
+  }
+  function tvLinks(pick, catalog) {
+    const {venue, also, artist} = pick;
+    const rooms = [venue,also,pick.additional].filter(id=>id && catalog.venues.has(id));
+    const links = rooms.map(id=>`<a href="#venue/${id}">${esc(roomLabels[id])}</a>`);
+    if (artist && catalog.artists.has(artist)) links.push(`<a href="#artist/${encodeURIComponent(artist)}">${pick.title?esc(artist):"Artist profile"}</a>`);
+    return links.join("");
+  }
+  // Direct series visits start with the bundled catalog. Update just the profile
+  // links as the live catalog arrives so an open video stays mounted.
+  function syncSeriesLinks() {
+    const id = main.querySelector(".tv-show")?.dataset.series;
+    const groups = social.programs?.[id]?.groups;
+    if (!groups) return;
+    const catalog = tvCatalog();
+    const picks = new Map(groups.flatMap(group => group.picks).map(p => [p.code,p]));
+    for (const card of main.querySelectorAll(".tv-cut[data-post]")) {
+      const target = card.querySelector(".tv-related");
+      const html = tvLinks(picks.get(card.dataset.post), catalog);
+      if (target.innerHTML !== html) target.innerHTML = html;
+    }
+  }
   function tvPick(pick, catalog) {
-    const { code, artist, venue, also } = pick;
+    const { code, artist, venue } = pick;
     const original = tvCurated.get(code);
     const [, date, kind] = tvPosts.get(code) || [];
     if (!date && !original) return "";
@@ -354,9 +379,6 @@
     const url = original?.url || `https://www.instagram.com/${kind==="Video"?"reel":"p"}/${code}/`;
     const posted = date ? displayDate(date,{month:"short",day:"numeric",year:"numeric"}) : original.date;
     const venueName = roomLabels[venue];
-    const rooms = [venue,also,pick.additional].filter(id=>id && catalog.venues.has(id));
-    const links = rooms.map(id=>`<a href="#venue/${id}">${esc(roomLabels[id])}</a>`);
-    if (artist && catalog.artists.has(artist)) links.push(`<a href="#artist/${encodeURIComponent(artist)}">${pick.title?esc(artist):"Artist profile"}</a>`);
     const media = artist && window.GRLShowMedia?.artists?.[artist.toLowerCase().replace(/\./g,"")]?.photo;
     const exact = media?.source?.includes("/"+code+"/");
     const photo = pick.image ? "assets/"+pick.image : exact ? media.src : "";
@@ -370,7 +392,7 @@
       <div class="tv-info">
         <p class="tv-meta">${kind==="Video"||platform==="TikTok"?"Video":kind==="Carousel"?"Carousel":"Photo"} <span aria-hidden="true">/</span> Posted ${esc(posted)}</p>
         <h3>${esc(title)}</h3>
-        ${links.length?`<div class="tv-related">${links.join("")}</div>`:""}
+        <div class="tv-related">${tvLinks(pick,catalog)}</div>
       </div>
       ${note?`<p class="tv-note">${esc(note)}</p>`:""}
       <div class="tv-play">
@@ -394,8 +416,7 @@
     const program = social.programs?.[id];
     if (!s || !program) return missing();
     const guide = id==="live-music-guide", band = id==="band-of-the-month";
-    const {venues,shows} = window.GRLGuide.getCatalog();
-    const catalog = {venues:new Set(venues.map(v=>v.id)), artists:new Set(shows.map(show=>show.artist))};
+    const catalog = tvCatalog();
     const count = window.GRLArchive.count(id);
     const category = s.broadcast ? "Live From Grapevine" : guide ? "Guide editions" : "GRL Originals";
     const archive = count ? `<a href="#archive/${id}">Archive · ${count} posts <span aria-hidden="true">→</span></a>` : "";
@@ -403,7 +424,7 @@
       `<button type="button" data-jump="collection-0">${s.broadcast?"See stops":"Browse videos"} ↓</button>`;
     const next = s.broadcast ? (id==="garys-rock-run"?"melissa-on-main":"garys-rock-run") : null;
     const related = next ? [next] : ["party-like-kelly","real-bartenders","late-night-lauren","band-of-the-month"].filter(n=>n!==id);
-    return `<div class="tv-show wrap tv-${id}">
+    return `<div class="tv-show wrap tv-${id}" data-series="${id}">
       <nav class="tv-trail" aria-label="Series navigation"><a class="trail" href="#tv">Back to GRL TV</a><a href="#crew">Meet the crew →</a></nav>
       <header class="tv-poster">
         <div class="tv-id"><a href="#tv" aria-label="All GRL TV series">${tvBadge}</a><span>${category}</span></div>
@@ -1406,6 +1427,11 @@
   function refreshPublicGuide(event) {
     const hash = location.hash;
     const route = hash.slice(1).split("/")[0];
+    if (route === "series") {
+      if (event?.type === "grl:catalog-ready") syncSeriesLinks();
+      return;
+    }
+    if (route === "tv" || route === "archive") return;
     if (event?.type === "grl:catalog-ready" && !scheduleRoute()) return;
     // Keep navigation focus and form drafts intact when the music catalog refreshes.
     if (["inquiry", "submit-band", "submit"].includes(route)) return;
