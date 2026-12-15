@@ -9,13 +9,23 @@
 }
 body .mast {background:#000;color:white;border-bottom:2px solid var(--pink)}
 .mast .official-mark {
-  width:clamp(7.5rem,11.6vw,166px);height:auto;aspect-ratio:1;
+  width:clamp(3.5rem,7.6vw,5rem);height:auto;aspect-ratio:1;--mark-band:3px;
 }
 @media(max-height:32rem) and (orientation:landscape){
-  .mast .official-mark{width:6.35rem;--mark-band:4px}
+  .mast .official-mark{width:3.35rem}
 }
 .mast .mast-inner {min-height:0;padding-block:.45rem;gap:.85rem;width:min(94%,1440px)}
 .mast .brand{padding:0;flex-shrink:0;border:0;box-shadow:none;background:none}
+.mast-title{display:none}
+@container mast (max-width:77em){
+  .mast .brand{flex:0 1 auto;min-width:0;gap:clamp(.5rem,1.5vw,.8rem)}
+  .mast .mast-title{
+    display:block;max-inline-size:13ch;
+    color:white;font:900 clamp(1.12rem,3.6vw,1.85rem)/.97 var(--display);
+    letter-spacing:.014em;text-transform:uppercase;
+  }
+  .mast .menu-toggle{flex:none}
+}
 .mast #primary{gap:clamp(.6rem,1.32vw,1.55rem)}
 .mast #primary a {font-size:clamp(1rem,1.19vw,1.155rem);font-weight:730;letter-spacing:0;white-space:nowrap}
 .mast #primary a.nav-cta{color:#fff;border-color:var(--pink);padding:.46rem .55rem}
@@ -317,3 +327,19 @@ body .footer .foot-name{padding:0;box-shadow:none;background:none;border:0}
 #show-submit-form.report-change :is(input[readonly],.composer-fields,label[for="show-venue"],label[for="show-artist"],label[for="show-end-time"]){display:none}
 .grl-report-change{font-weight:700;text-decoration:underline;text-underline-offset:.18em}
 .contact-composer .notice a{font-weight:800}
+
+/* Give the listings the wide part of the opening, not the section heading. */
+@media (min-width: 57.01rem){
+  body .night-opening .grl-tonight-inner{
+    grid-template-columns:clamp(11.75rem,22%,16rem) minmax(0,1fr);
+    column-gap:clamp(.6rem,1.6vw,1.15rem);
+  }
+  body .night-opening .grl-tonight-list li{
+    grid-template-columns:minmax(4.55rem,max-content) minmax(0,1.18fr) minmax(0,1fr);
+    gap:.15rem clamp(.45rem,1.15vw,.85rem);
+    padding-block:.22rem;
+  }
+  body .night-opening .grl-tonight-list .grl-tonight-photo{
+    width:2.45rem;height:2.45rem;
+  }
+}
