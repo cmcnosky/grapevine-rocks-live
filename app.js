@@ -1208,6 +1208,21 @@
     ["artist", "artist profile"], ["venue", "venue schedule"], ["saved", "saved music"],
   ]);
   const detailLinks = 'a[href^="#show/"], a[href^="#artist/"], a[href^="#venue/"], a[href^="#business/"], a[href^="#series/"]';
+  // Keep an expanded lineup only when returning to the same night.
+  function expandedLineupDate() {
+    const lineup = main.querySelector(".grl-tonight");
+    if (lineup?.querySelector('[data-grl-tonight-toggle][aria-expanded="true"]')) {
+      return lineup.querySelector(".grl-tonight-date time")?.dateTime;
+    }
+  }
+  function restoreLineup(date) {
+    if (!date) return;
+    const lineup = main.querySelector(".grl-tonight");
+    if (lineup?.querySelector(".grl-tonight-date time")?.dateTime === date) {
+      window.GRLGuide.setTonightExpanded(lineup.querySelector("[data-grl-tonight-toggle]"), true);
+    }
+  }
+
   let openingShow = null;
   main.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
@@ -1228,6 +1243,7 @@
       from: location.hash, to: link.hash,
       linkClass: link.className, offset: link.getBoundingClientRect().top,
       expandedEventIds: window.GRLGuide.openShows(main),
+      lineupDate: expandedLineupDate(),
       filterExpanded: main.querySelector("#grl-filter-toggle:not([hidden])")?.getAttribute("aria-expanded") === "true",
     };
     const filters = main.querySelector("#grl-guide-filters");
@@ -1302,6 +1318,7 @@
     });
     if (!window.GRLGuide.handles(route)) {
       const openRows = route === "home" && options.preserveFocus ? window.GRLGuide.openShows(main) : [];
+      const lineupDate = options.listing?.lineupDate || (options.preserveFocus && expandedLineupDate());
       if (formRoutes.has(route)) mountedForm = route + "/" + id;
       const draft = drafts.get(route);
       if (draft && draft.key === mountedForm && draft.fragment.querySelector("form[data-draft], form[aria-busy=true]")) {
@@ -1309,6 +1326,7 @@
         drafts.delete(route);
       } else {
         main.innerHTML = Object.hasOwn(routes, route) ? routes[route](id) : missing();
+        if (route === "home") restoreLineup(lineupDate);
         window.GRLGuide.restoreOpenShows(options.listing?.expandedEventIds || openRows);
         bindInquiry();
         bindShowSubmission(id);
@@ -1378,13 +1396,9 @@
     template.innerHTML = window.GRLGuide.tonightView(schedule);
     const freshTonight = template.content.querySelector(".grl-tonight");
     if (!freshTonight) return;
-    const priorDate = tonight.querySelector(".grl-tonight-date time")?.getAttribute("datetime");
-    const restoreExpanded = priorDate === schedule.local.date &&
-      Boolean(tonight.querySelector("[data-grl-tonight-toggle][aria-expanded=\"true\"]"));
+    const lineupDate = expandedLineupDate();
     tonight.replaceWith(freshTonight);
-    if (restoreExpanded) {
-      window.GRLGuide.setTonightExpanded(freshTonight.querySelector("[data-grl-tonight-toggle]"), true);
-    }
+    restoreLineup(lineupDate);
     const openRows = window.GRLGuide.openShows(next);
     next.innerHTML = window.GRLGuide.homeRows(schedule);
     window.GRLGuide.restoreOpenShows(openRows);
