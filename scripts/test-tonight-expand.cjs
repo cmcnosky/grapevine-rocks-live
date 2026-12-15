@@ -33,7 +33,13 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "../guide.js"), "utf8"), co
   assert.match(html, new RegExp("See All " + schedule.tonight.length + " Shows"));
   assert.equal((html.match(/data-grl-tonight-overflow-item hidden/g) || []).length,
     schedule.tonight.length - 3);
-  assert.match(html, /href="#guide\/tonight">Full calendar/);
+  assert.match(html, /href="#guide\/tonight"[^>]*>Calendar/);
+
+  for (const count of [0, 1, 2, 3, 4]) {
+    const variant = window.GRLGuide.tonightView({ ...schedule, tonight: schedule.tonight.slice(0, count) });
+    assert.equal(variant.includes("data-grl-tonight-toggle"), count > 3);
+    assert.equal((variant.match(/data-grl-tonight-overflow-item hidden/g) || []).length, Math.max(0, count - 3));
+  }
 
   const items = Array.from({ length: schedule.tonight.length - 3 }, () => ({ hidden: true }));
   const classes = new Set();
@@ -46,7 +52,6 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "../guide.js"), "utf8"), co
     classList: { toggle(name, on) { if (on) classes.add(name); else classes.delete(name); } },
   };
   const toggle = {
-    dataset: { grlTonightCount: String(schedule.tonight.length) },
     getAttribute: name => attributes.get(name) || null,
     setAttribute: (name, value) => attributes.set(name, value),
     querySelector: selector => selector === ".home-action-long" ? longLabel : shortLabel,

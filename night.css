@@ -111,15 +111,25 @@ body .night-opening .grl-tonight-empty{color:white;background:none;border:none}
 .night-opening .grl-tonight-shortcuts a+a::before{
   content:"";display:block;width:1px;height:1em;background:#976ca5;margin-right:.6rem
 }
+.night-opening .grl-tonight-heading:has(.grl-tonight-overflow) .grl-tonight-shortcuts a::before{display:none}
 .night-opening .grl-tonight-heading :is(.grl-next-set,.grl-tonight-shortcuts a):hover{color:white;text-decoration:underline}
 body .night-opening .grl-tonight-heading{overflow:visible}
+.night-opening .grl-tonight-heading h2 span{white-space:nowrap}
+.night-opening .grl-tonight-heading:has(.grl-tonight-overflow) .grl-tonight-shortcuts svg{display:none}
 body .night-opening .grl-tonight-empty a{color:#ffb179}
 @media (width > 49rem) and ((height > 32rem) or (orientation:portrait)){
-  .night-opening .grl-tonight-heading{container:tonight / inline-size}
+  body .night-opening .grl-tonight-heading{container:tonight / inline-size;padding-inline-end:1rem}
   .night-opening .grl-tonight-links .primary:only-child{width:min(100%,13.75rem);justify-content:center}
-  .night-opening .grl-tonight-links:has(a+a) .home-action-long{display:none}
-  .night-opening .grl-tonight-links:has(a+a) .home-action-short{display:inline}
+  .night-opening .grl-tonight-links:has(.primary+a) .home-action-long{display:none}
+  .night-opening .grl-tonight-links:has(.primary+a) .home-action-short{display:inline}
   .night-opening .grl-tonight-links .grl-tonight-overflow{padding-inline:.55rem}
+  .night-opening .grl-tonight-heading:has(.grl-tonight-overflow) .grl-tonight-shortcuts{gap:.25rem .42rem;justify-content:space-between}
+  .night-opening .grl-tonight-heading:has(.grl-tonight-overflow) .grl-tonight-shortcuts a{font-size:clamp(.86rem,5.75cqi,.92rem)}
+}
+@container tonight (width < 15.75rem){
+  .night-opening .grl-tonight-shortcuts .grl-map-context{display:none}
+  .night-opening .grl-tonight-shortcuts a[href="#map"]{text-transform:capitalize}
+  .night-opening .grl-tonight-heading:has(.grl-tonight-overflow) .grl-tonight-shortcuts svg{display:block}
 }
 @container tonight (width < 14.6rem){
   .night-opening .grl-next-set{font-size:.9rem}
@@ -127,8 +137,8 @@ body .night-opening .grl-tonight-empty a{color:#ffb179}
   .night-opening .grl-next-set span{text-decoration:underline}
   .night-opening .grl-tonight-shortcuts{gap:.5rem;justify-content:space-between}
   .night-opening .grl-tonight-shortcuts a{font-size:.875rem;gap:.22rem}
-  body .night-opening .grl-tonight-links:has(a+a) .primary{font-size:.925rem;padding-inline:.48rem}
-  .night-opening .grl-tonight-links:has(a+a) .primary::after{display:none}
+  body .night-opening .grl-tonight-links:has(.primary+a) .primary{font-size:.925rem;padding-inline:.48rem}
+  .night-opening .grl-tonight-links:has(.primary+a) .primary::after{display:none}
 }
 @media(max-width:49rem),(orientation:landscape) and (max-height:32rem){
   .night-opening .grl-tonight-inner{grid-template-columns:minmax(0,1fr)}
@@ -145,7 +155,7 @@ body .night-opening .grl-tonight-empty a{color:#ffb179}
     flex:none;width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2
   }
   .night-opening .grl-tonight-mobile-venue a:is(:hover,:focus-visible){color:white}
-  .night-opening .grl-tonight-heading:not(:has(.grl-tonight-overflow))>div{
+  .night-opening .grl-tonight-heading:not(:has(.grl-tonight-overflow))>div:first-child{
     grid-column:1/-1;display:flex;flex-flow:row-reverse wrap;align-items:center;justify-content:space-between;gap:.15rem
   }
   .night-opening .grl-tonight-heading:not(:has(.grl-tonight-overflow)) .grl-tonight-date{
@@ -157,11 +167,17 @@ body .night-opening .grl-tonight-empty a{color:#ffb179}
     align-items:center;min-height:0
   }
   .night-opening .grl-tonight-heading h2{flex:1 0 auto;min-height:1.9rem;display:flex;align-items:center;gap:.2em}
-  .night-opening .grl-tonight-links{grid-area:1/2;justify-self:end}
+  .night-opening .grl-tonight-heading:has(.grl-tonight-overflow){grid-template-columns:minmax(0,1fr) auto auto}
+  .night-opening .grl-tonight-heading:has(.grl-tonight-overflow)>div:first-child{grid-area:1/1/2/3}
+  .night-opening .grl-tonight-links{grid-area:1/-2/2/-1;justify-self:end}
   .night-opening .grl-next-set{grid-area:2/1;font-size:clamp(.82rem,3.8vw,.96rem)}
-  .night-opening .grl-tonight-shortcuts{grid-area:2/2;justify-self:end}
+  .night-opening .grl-tonight-shortcuts{grid-area:2/2/3/-1;justify-self:end;gap:.6rem}
   .night-opening .grl-tonight-shortcuts a{font-size:.88rem}
   .night-opening .grl-tonight-shortcuts a.grl-tonight-past{display:none}
+}
+@media(max-width:23rem){
+  .night-opening .grl-tonight-shortcuts .grl-map-context,.night-opening .grl-next-set::after{display:none}
+  .night-opening .grl-tonight-shortcuts a[href="#map"]{text-transform:capitalize}
 }
 
 .grl-time-started{color:#086236}
@@ -186,8 +202,10 @@ body .night-opening .grl-tonight-list .grl-time-started time,
 }
 @media print{.grl-live-now:not([hidden]){display:none}}
 body .night-opening .grl-tonight-links .primary{background:var(--orange);border:4px solid var(--grl-guide-button-green);color:var(--ink)}
+body .night-opening .grl-tonight-links button.primary::after{transform:rotate(135deg);margin-bottom:.22rem}
+body .night-opening .grl-tonight-links button.primary[aria-expanded=true]::after{transform:rotate(-45deg);margin:.22rem 0 0}
 body .night-opening .grl-tonight-links button.primary{
-  align-items:center;display:inline-flex;font:650 1rem/1.3 var(--body);min-height:2.75rem;cursor:pointer
+  align-items:center;display:inline-flex;font:700 1rem/1.3 var(--body);min-height:2.75rem;cursor:pointer;text-decoration:none
 }
 body .night-opening .grl-tonight :is(a,button):focus-visible{outline:3px solid var(--grl-guide-button-green);outline-offset:3px}
 .handbill{background:radial-gradient(ellipse at 80% 20%,#521452,transparent 54%),#0b090d;color:white;position:relative;isolation:isolate;overflow:hidden;border-bottom:7px solid var(--pink)}
