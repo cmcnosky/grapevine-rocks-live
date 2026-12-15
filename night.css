@@ -84,7 +84,8 @@ body .night-opening .grl-tonight-heading::before{display:none}
 body .night-opening .grl-tonight-heading h2,body .night-opening .grl-tonight-heading h2 span{font-family:var(--display);color:#fff;text-transform:uppercase;letter-spacing:.06em}
 body .night-opening .grl-tonight-heading .grl-tonight-date{color:#ffc4d9}
 body .night-opening .grl-tonight-list{background:transparent;color:white;border:0;border-radius:0;padding-inline:0}
-body .night-opening .grl-tonight-list li,body .night-opening .grl-tonight-list li:hover{background:transparent;border-color:#976ca5}
+body .night-opening .grl-tonight-list li,body .night-opening .grl-tonight-list li:hover{background:transparent;border-color:#55c979}
+body .night-opening .grl-tonight-list li[hidden]{display:none}
 body .night-opening .grl-tonight-list :is(.grl-tonight-show strong,.grl-tonight-show,.grl-tonight-detail-cue,.grl-venue-name){color:white}
 body .night-opening .grl-tonight-list :is(.grl-tonight-time,.grl-tonight-time time,.grl-tonight-mobile-venue){color:#ffb179}
 body .night-opening .grl-tonight-list :is(.grl-tonight-address,.grl-tonight-end,.grl-tonight-end time),.night-opening .grl-tonight-links .grl-tonight-past{color:#ebd7ff}
@@ -185,6 +186,10 @@ body .night-opening .grl-tonight-list .grl-time-started time,
 }
 @media print{.grl-live-now:not([hidden]){display:none}}
 body .night-opening .grl-tonight-links .primary{background:var(--orange);border:4px solid var(--grl-guide-button-green);color:var(--ink)}
+body .night-opening .grl-tonight-links button.primary{
+  align-items:center;display:inline-flex;font:650 1rem/1.3 var(--body);min-height:2.75rem;cursor:pointer
+}
+body .night-opening .grl-tonight :is(a,button):focus-visible{outline:3px solid var(--grl-guide-button-green);outline-offset:3px}
 .handbill{background:radial-gradient(ellipse at 80% 20%,#521452,transparent 54%),#0b090d;color:white;position:relative;isolation:isolate;overflow:hidden;border-bottom:7px solid var(--pink)}
 .handbill::before,.transmission::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff6 1px,transparent 1.1px) 0 0/5px 5px;mask-image:linear-gradient(110deg,transparent 3%,#0003 40%,#0009 100%);pointer-events:none}
 .handbill-inner{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-block:clamp(1.5rem,4vw,4rem);gap:3.5%;position:relative}

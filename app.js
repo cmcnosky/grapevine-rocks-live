@@ -1378,7 +1378,13 @@
     template.innerHTML = window.GRLGuide.tonightView(schedule);
     const freshTonight = template.content.querySelector(".grl-tonight");
     if (!freshTonight) return;
+    const priorDate = tonight.querySelector(".grl-tonight-date time")?.getAttribute("datetime");
+    const restoreExpanded = priorDate === schedule.local.date &&
+      Boolean(tonight.querySelector("[data-grl-tonight-toggle][aria-expanded=\"true\"]"));
     tonight.replaceWith(freshTonight);
+    if (restoreExpanded) {
+      window.GRLGuide.setTonightExpanded(freshTonight.querySelector("[data-grl-tonight-toggle]"), true);
+    }
     const openRows = window.GRLGuide.openShows(next);
     next.innerHTML = window.GRLGuide.homeRows(schedule);
     window.GRLGuide.restoreOpenShows(openRows);

@@ -1713,7 +1713,8 @@
     const upcoming = nextSetLink(schedule);
     const { local, tonight, dateCovered } = schedule;
     const date = escapeHTML(formatDate(local.date));
-    const listings = tonight.slice(0, 3).map(event => {
+    const hasOverflow = tonight.length > 3;
+    const listings = tonight.map((event, index) => {
       const venue = getVenue(event.venueId);
       const venueName = venue?.name || "Venue TBA";
       const badge = partnerBadge(venue);
@@ -1742,7 +1743,8 @@
           escapeHTML(formatTime(event.endTime)) + '</time></span>' : "";
       const artistPhoto = listingPhoto("artists", event);
       const photo = artistPhoto || listingPhoto("venues", venue);
-      return '<li' + (playing ? ' class="is-playing"' : '') + '><p class="grl-tonight-time">' +
+      return '<li' + (playing ? ' class="is-playing"' : '') +
+        (index > 2 ? ' data-grl-tonight-overflow-item hidden' : '') + '><p class="grl-tonight-time">' +
         (cancelled(event) ? '<span class="grl-cancelled-label">Cancelled</span> ' : '') +
         startMarkup + endMarkup + liveNowMarkup(event, local) + '</p>' +
         '<div class="grl-tonight-bill"><a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
@@ -1765,19 +1767,40 @@
       '<a class="grl-next-set" href="' + escapeHTML(upcoming?.href || "#guide") + '"' + (upcoming ? '' : ' hidden') + '>' +
       '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>' +
       '<span>' + escapeHTML(upcoming?.label) + '</span></a>' +
-      '<nav class="grl-tonight-links" aria-label="Show navigation"><a href="' +
-      (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide primary' +
-      (tonight.length > 3 ? ' grl-tonight-overflow' : ' grl-music-guide-button') + '">' +
-      (tonight.length > 3 ? '<span class="home-action-long">See All ' + tonight.length + ' Shows</span><span class="home-action-short">All ' + tonight.length + ' shows</span>' : 'Music Guide') +
-      '</a>' + (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Live now</a>' : '') +
-      '</nav><div class="grl-tonight-shortcuts"><a href="#map">' +
+      '<nav class="grl-tonight-links" aria-label="Show navigation">' +
+      (hasOverflow
+        ? '<button type="button" class="grl-tonight-guide primary grl-tonight-overflow" data-grl-tonight-toggle ' +
+          'data-grl-tonight-count="' + tonight.length + '" aria-expanded="false" aria-controls="grl-tonight-list">' +
+          '<span class="home-action-long">See All ' + tonight.length + ' Shows</span>' +
+          '<span class="home-action-short">All ' + tonight.length + ' shows</span></button>'
+        : '<a href="#guide" class="grl-tonight-guide primary grl-music-guide-button">Music Guide</a>') +
+      (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Live now</a>' : '') +
+      '</nav><div class="grl-tonight-shortcuts"><a href="#guide/tonight">Full calendar</a><a href="#map">' +
       '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Venue map</a>' +
       '<a class="grl-tonight-past" href="#shows-archive">Past Shows</a></div></header>' +
-      (listings ? '<ul class="grl-tonight-list">' + listings + '</ul>'
+      (listings ? '<ul class="grl-tonight-list" id="grl-tonight-list">' + listings + '</ul>'
         : '<p class="grl-tonight-empty">' + (dateCovered
           ? 'No confirmed shows are listed for tonight.'
           : 'Tonight’s lineup has not been verified.') +
         ' <a href="#venues">Check venue schedules</a></p>') + '</div></section>' + sponsorPlacement(local.date);
+  }
+
+  function setTonightExpanded(toggle, expanded) {
+    if (!toggle) return false;
+    const controls = toggle.getAttribute("aria-controls");
+    const list = controls && document.getElementById(controls);
+    if (!list) return false;
+    const count = Number(toggle.dataset.grlTonightCount) || list.children.length;
+    list.querySelectorAll("[data-grl-tonight-overflow-item]").forEach(item => {
+      item.hidden = !expanded;
+    });
+    list.classList.toggle("is-expanded", expanded);
+    toggle.setAttribute("aria-expanded", String(expanded));
+    const longLabel = toggle.querySelector(".home-action-long");
+    const shortLabel = toggle.querySelector(".home-action-short");
+    if (longLabel) longLabel.textContent = expanded ? "Show fewer" : "See All " + count + " Shows";
+    if (shortLabel) shortLabel.textContent = expanded ? "Show fewer" : "All " + count + " shows";
+    return true;
   }
 
   function homeRows(schedule = getHomeSchedule()) {
@@ -2995,6 +3018,11 @@
       toggle.focus();
     });
     document.addEventListener("click", function (event) {
+      const tonightToggle = event.target.closest("[data-grl-tonight-toggle]");
+      if (tonightToggle) {
+        setTonightExpanded(tonightToggle, tonightToggle.getAttribute("aria-expanded") !== "true");
+        return;
+      }
       const shortcut = event.target.closest("[data-show-action]");
       if (shortcut) {
         const id = shortcut.closest(".grl-event-row")?.dataset.eventId;
@@ -3054,6 +3082,7 @@
     openShows,
     restoreOpenShows,
     tonightView: tonightView,
+    setTonightExpanded: setTonightExpanded,
     refreshNextSet: refreshNextSet,
     homeSchedule: getHomeSchedule,
     handles: function (route) {
