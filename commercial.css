@@ -24,7 +24,7 @@
 .grl-venue-extra { margin-block: 1rem; }
 .grl-venue-extra img { inline-size: min(100%, 12rem); max-block-size: 8.5rem; object-fit: cover; }
 .grl-venue-extra-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
-.grl-venue-widget { margin: 0; color: #221a1d; background: #fff7e7; font: 1rem/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
+.grl-venue-widget { margin: 0; color: #221a1d; background: var(--grl-canvas); font: 1rem/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
 .grl-venue-widget main { max-inline-size: 38rem; padding: 1rem; margin: auto; }
 .grl-venue-widget h1 { font-size: clamp(1.4rem, 4cqi, 1.8rem); line-height: 1.14; margin: .25rem 0 .55rem; }
 .grl-venue-widget p { margin: .35rem 0; }

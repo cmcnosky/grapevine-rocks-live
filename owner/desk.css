@@ -1,14 +1,14 @@
 /* The editing desk uses the same paper, ink and display type as the public guide. */
 .workspace, .desk-review-dialog {
   --ink: #191719;
-  --muted: #544a4f;
+  --muted: #392735;
   --line: #bcb0a5;
   --surface: #fffaf1;
   --accent: #ff4387;
   --accent-dark: #ff76a2;
   color: var(--ink);
 }
-body:has(#workspace:not([hidden])) { background: #faf4e8; }
+body:has(#workspace:not([hidden])) { background: var(--grl-canvas); }
 .workspace { width: 100%; max-width: none; margin: 0; padding: 0 0 3rem; overflow-wrap: anywhere; font-size: clamp(1.125rem, 1rem + .45vw, 1.35rem); }
 .workspace [hidden], .desk-review-dialog [hidden] { display: none !important; }
 .desk-body, .desk-mast-inner { width: min(91%, 81rem); margin-inline: auto; }
@@ -42,7 +42,7 @@ body:has(#workspace:not([hidden])) { background: #faf4e8; }
 .workspace .change-state::before { content:""; width:.52rem; height:.52rem; border-radius:50%; background:#417452; }
 .workspace .change-state.unsaved::before { background:#b94c0f; }
 .workspace .desk-tabs { display:flex; flex-flow:row wrap; gap:0; border-bottom:2px solid var(--ink); margin-block:0 1.3rem; }
-.workspace .desk-tabs button { display:flex; align-items:center; justify-content:center; flex:0 1 auto; background:transparent; border:0; color:#574c52; border-radius:0; min-height:46px; font-size:1.15rem; padding:.6rem clamp(.65rem,1.9vw,1.7rem); position:relative; }
+.workspace .desk-tabs button { display:flex; align-items:center; justify-content:center; flex:0 1 auto; background:transparent; border:0; color:var(--muted); border-radius:0; min-height:46px; font-size:1.15rem; padding:.6rem clamp(.65rem,1.9vw,1.7rem); position:relative; }
 .workspace .desk-tabs button[aria-selected=true] { color:var(--ink); }
 .workspace .desk-tabs button[aria-selected=true]::after { content:""; position:absolute; bottom:-2px; inset-inline:0; height:5px; background:#b32359; }
 .workspace .desk-tabs button:hover { background:#f0e6d6; }
@@ -75,7 +75,7 @@ body:has(#workspace:not([hidden])) { background: #faf4e8; }
 .desk-show-name span, #desk-change-list span { color:var(--muted); font-size:1.05rem; line-height:1.35; }
 .desk-agenda-actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:.1rem .75rem; }
 .desk-agenda-actions .desk-link { font-size:1rem; }
-.desk-agenda-actions .desk-cancellation-link { color:#8c1742; }
+.desk-agenda-actions .desk-cancellation-link { color:#651032; }
 .desk-add, .desk-review { border-top:3px solid var(--ink); padding:1rem 0; }
 .desk-actions { flex-wrap:wrap; gap:.6rem; margin-top:.85rem; }
 .desk-review p { margin:.75rem 0; }

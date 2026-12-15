@@ -1,14 +1,16 @@
 :root{--grl-guide-button-green:#ff8b38}
-#login-view{--brand-paper:#261235;--brand-ink:var(--grl-media-background);--brand-pink:#ff458e}
-#login-view .login-panel{align-items:center;background:linear-gradient(25deg,#33104d,var(--grl-media-background) 80%)}
+body{background:var(--grl-canvas)}
+#login-view{background:var(--grl-canvas);--brand-paper:var(--grl-canvas);--brand-ink:var(--grl-media-background);--brand-pink:#ff458e}
+#login-view .login-panel{align-items:center}
+#login-view .login-panel::before{display:none}
 #login-view .login-art{background:linear-gradient(75deg,#200d3c4a,transparent),url("../assets/photos/artists/the-alternatives.webp") center 39% / cover no-repeat}
-#login-view .login-brand{box-shadow:none;padding:0;border:none;align-self:center;background:transparent;color:white;gap:.7rem}
+#login-view .login-brand{box-shadow:none;padding:0;border:none;align-self:center;background:transparent;color:var(--grl-page-ink);gap:.7rem}
 #login-view .login-mark{width:6.75rem;height:6.75rem;aspect-ratio:1}
 #login-view .wordmark{display:block;font-size:1.46rem}
-#login-view .login-card{background:var(--grl-canvas);box-shadow:6px 6px #ff873a}
+#login-view .login-card{background:var(--grl-panel);box-shadow:6px 6px #341446}
 #login-view .primary-button:hover{background:#ff8c49;color:#120b14}
 #login-view .primary-button:focus-visible{outline:3px solid #501884}
-#login-view .login-brand:focus-visible{outline:3px solid #ff9e6d}
+#login-view .login-brand:focus-visible{outline:3px solid #341446}
 #workspace .desk-art img{object-fit:cover;object-position:center 35%}
 
 

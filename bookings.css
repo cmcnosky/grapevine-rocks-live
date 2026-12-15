@@ -1,5 +1,5 @@
 @font-face{font-family:Barlow Condensed;src:url("assets/barlow-condensed-black.woff2") format("woff2");font-weight:900;font-display:swap}
-:root{color-scheme:light;--accent:#56248c;--muted:#4e365c;--line:#705383}
+:root{color-scheme:light;--accent:#421d67;--muted:#372542;--line:#705383}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--grl-canvas);color:var(--grl-page-ink);font:1rem/1.55 system-ui,sans-serif;min-height:100vh}
