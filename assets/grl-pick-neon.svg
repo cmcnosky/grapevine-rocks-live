@@ -11,14 +11,12 @@
       --hand: #84fcff;
       --rim: #ff60a9;
       --bloom: .92;
-      --halo: 1;
       --orange-top: #ffbe52;
       --orange-base: #ff9224;
     }
     .script { stroke: var(--script, #21dc43) }
     .star { fill: var(--star, #ff2680); stroke: var(--star-edge, #ff8fc3) }
     .hand { stroke: var(--hand, #34e9ff) }
-    .halo { opacity: var(--halo, 0) }
     .glow { opacity: var(--bloom, .27) }
     .rim { stroke: var(--rim, #ff388a) }
   </style>
@@ -26,14 +24,6 @@
     <filter id="bloom" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="12"/>
     </filter>
-    <filter id="aura" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="62"/>
-    </filter>
-    <linearGradient id="backlight" x1="0" x2=".2" y1="0" y2="1">
-      <stop stop-color="#ff6dbc"/>
-      <stop offset=".34" stop-color="#ffa3ca"/>
-      <stop offset="1" stop-color="#62f6ff"/>
-    </linearGradient>
     <linearGradient id="orange" x1="0" x2="0" y1="0" y2="1">
       <stop stop-color="var(--orange-top, #ffa32f)"/>
       <stop offset=".68" stop-color="var(--orange-base, #ff8319)"/>
@@ -41,6 +31,9 @@
     </linearGradient>
     <path id="outline" d="M754 464 C795 350 791 236 718 174 C599 78 354 78 220 166
       C114 236 121 357 177 495 C229 621 392 829 460 829 C518 829 644 660 691 589"/>
+    <clipPath id="pick-interior">
+      <use xlink:href="#outline"/>
+    </clipPath>
     <g id="tubes" stroke-linejoin="round" stroke-linecap="round">
       <use xlink:href="#outline" class="rim" stroke-width="20"/>
       <use xlink:href="#outline" stroke="#ffacd3" stroke-width="7"/>
@@ -88,11 +81,10 @@
         L698 550 L638 571 L666 514 L626 466 L690 476 Z"/>
     </g>
   </defs>
-  <rect x="85" y="78" width="776" height="776" fill="#020104"/>
-  <g class="halo">
-    <use xlink:href="#outline" stroke="url(#backlight)" stroke-width="362" filter="url(#aura)"/>
-    <use xlink:href="#outline" fill="#110522" stroke="#110522" stroke-width="37" stroke-linejoin="round"/>
+  <rect x="85" y="78" width="776" height="776" fill="#000"/>
+  <!-- Clip the glow to the pick while keeping the full rim and star. -->
+  <g clip-path="url(#pick-interior)">
+    <use xlink:href="#tubes" class="glow" filter="url(#bloom)"/>
   </g>
-  <use xlink:href="#tubes" class="glow" filter="url(#bloom)"/>
   <use xlink:href="#tubes"/>
 </svg>

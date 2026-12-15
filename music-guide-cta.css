@@ -102,13 +102,17 @@ picture.grl-pick > img {
   filter: brightness(1.36) contrast(1.18) saturate(1.2);
 }
 /* Keep the original image and its alt text beneath the scalable neon sign. */
-.grl-pick::before {
+.grl-pick::before,
+.grl-pick::after {
   content: "";
   position: absolute;
   inset: var(--mark-band);
-  z-index: 1;
-  background: center / contain no-repeat url("assets/grl-pick-neon.svg?v=51bee8ff17");
   pointer-events: none;
+  background: center / contain no-repeat;
+}
+.grl-pick::before {
+  z-index: 1;
+  background-image: url("assets/grl-pick-neon.svg?v=2c66e14df3");
   border-radius: 3px;
 }
 :is(.error-brand, .booking-brand, .desk-brand) .grl-pick { --mark-band: 3px; }
@@ -123,17 +127,10 @@ picture.grl-pick > img {
 }
 @media screen and (forced-colors: none) {
   .grl-pick::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-    inset: calc(-1 * var(--mark-band));
-    border-radius: inherit;
     z-index: 2;
-    padding: var(--mark-band);
-    border: var(--mark-band) solid #b5ff75;
-    background: center / contain no-repeat content-box url("assets/grl-pick-neon.svg?v=51bee8ff17#bright");
-    box-shadow: 0 0 6px #9aff39, 0 0 14px 4px #ff327faa, 0 0 24px 6px #ff1c745e,
-                inset 0 0 5px #e5ff7888;
+    /* Keep the animated layer clear of the frame's rounded corners. */
+    border-radius: 20%;
+    background-image: url("assets/grl-pick-neon.svg?v=2c66e14df3#bright");
     opacity: var(--grl-pick-floor, 0);
   }
   .grl-pick:hover,
