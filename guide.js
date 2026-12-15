@@ -1747,7 +1747,8 @@
         (venue ? '<a class="grl-venue-name" href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) +
           '</a>' + badge + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div>' + ticketAction(event) + '</li>';
     }).join("");
-    return '<section class="grl-tonight" aria-labelledby="grl-tonight-title"><div class="wrap grl-tonight-inner">' +
+    return '<section class="grl-tonight" aria-labelledby="grl-tonight-title">' +
+      '<span class="grl-tonight-rim" aria-hidden="true"><i></i><i></i></span><div class="wrap grl-tonight-inner">' +
       '<header class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +
       '</time> · Grapevine, TX</p><h2 id="grl-tonight-title"><span class="grl-tonight-lead">Tonight’s</span> ' +
       '<span class="grl-tonight-title-main">Live Music</span></h2></div>' +

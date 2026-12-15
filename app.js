@@ -235,14 +235,24 @@
     let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
     return `<a class="channel ${id}" href="#series/${id}"><div class="screen">${art}</div><div class="channel-info"><h3>${s.name}</h3><p>${lineup[id]}</p><b>${id==="band-of-the-month"?"Suggest a band":"See coverage"} <span aria-hidden="true">→</span></b></div></a>`;
   };
-  // Change the beat at its dimmest point. CSS owns playback, focus and motion preferences.
-  main.addEventListener("animationiteration", event => {
+  // Each band moves on its own beat. Begin the next pass exactly where the last one ended.
+  function moveTonightLight(event) {
     if (event.animationName !== "tonight-pulse") return;
-    const panel = event.target;
-    panel.style.setProperty("--pulse-peak", 0.55 + Math.random() * 0.45);
-    const pulse = panel.getAnimations?.({ subtree: true }).find(a => a.animationName === event.animationName);
-    pulse?.updatePlaybackRate?.(0.72 + Math.random() * 0.8);
-  });
+    const light = event.target;
+    const pulse = light.getAnimations?.().find(a => a.animationName === event.animationName);
+    const reverse = pulse?.effect?.getComputedTiming().currentIteration % 2 === 1;
+    const origin = reverse ? "--to" : "--from";
+    const destination = reverse ? "--from" : "--to";
+    const last = parseFloat(light.style.getPropertyValue(origin) ||
+      (light.previousElementSibling ? "27" : "-27"));
+    const next = last + (last > 0 ? -1 : 1) * (18 + Math.random() * 42);
+    light.style.setProperty(origin, last + "%");
+    light.style.setProperty(destination, Math.max(-48, Math.min(48, next)) + "%");
+    light.style.setProperty("--spread", 0.84 + Math.random() * 0.38);
+    pulse?.updatePlaybackRate?.(0.8 + Math.random() * 0.52);
+  }
+  main.addEventListener("animationstart", moveTonightLight);
+  main.addEventListener("animationiteration", moveTonightLight);
 
   function home() {
     const schedule=window.GRLGuide.homeSchedule();
