@@ -1108,6 +1108,8 @@
     const next = main.querySelector(".home-guide");
     if (!tonight || !next) return;
     const schedule = window.GRLGuide.homeSchedule();
+    // Keep the countdown current even when the lineup is unchanged or a link has focus.
+    window.GRLGuide.refreshNextSet(tonight, schedule);
     const key = homeClockSignature(schedule);
     if (key === homeClockKey) return;
     const control = document.activeElement;

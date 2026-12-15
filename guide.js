@@ -1579,7 +1579,42 @@
     );
   }
 
+  // Only count down to verified starts on today's Grapevine calendar.
+  function nextSetLink({ local, tonight, next }) {
+    const upcoming = tonight.filter(event => event.date === local.date && event.time > local.time);
+    if (!upcoming.length) {
+      if (!next.length) return null;
+      return {
+        label: "Next up · " + formatDate(next[0].date),
+        href: next[0].date === nextDate(local.date) ? "#guide/tomorrow" : "#guide",
+      };
+    }
+    const first = upcoming[0];
+    const count = upcoming.filter(event => event.time === first.time).length;
+    const gap = minutes(first.time) - minutes(local.time);
+    const hours = Math.floor(gap / 60);
+    const duration = [hours && hours + " hr", gap % 60 && gap % 60 + " min"].filter(Boolean).join(" ");
+    // Use the wall time overnight, when the daylight saving change can shift the interval.
+    const when = local.time < "03:00" ? " at " + formatTime(first.time) : " in " + duration;
+    return {
+      label: (count > 1 ? count + " shows" : "Next set") + when,
+      href: count > 1 ? "#guide/tonight" : "#show/" + encodeURIComponent(first.id),
+    };
+  }
+
+  function refreshNextSet(panel, schedule) {
+    const link = panel.querySelector(".grl-next-set");
+    if (!link) return;
+    const target = nextSetLink(schedule);
+    link.hidden = !target;
+    if (!target) return;
+    const label = link.querySelector("span");
+    if (label.textContent !== target.label) label.textContent = target.label;
+    if (link.getAttribute("href") !== target.href) link.setAttribute("href", target.href);
+  }
+
   function tonightView(schedule = getHomeSchedule()) {
+    const upcoming = nextSetLink(schedule);
     const { local, tonight, dateCovered } = schedule;
     const date = escapeHTML(formatDate(local.date));
     const listings = tonight.slice(0, 3).map(event => {
@@ -1620,12 +1655,17 @@
       '<header class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +
       '</time> · Grapevine, TX</p><h2 id="grl-tonight-title"><span class="grl-tonight-lead">Tonight’s</span> ' +
       '<span class="grl-tonight-title-main">Live Music</span></h2></div>' +
-      '<nav class="grl-tonight-links" aria-label="Show navigation">' +
-      (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Playing now</a>' : '') + '<a href="' +
+      '<a class="grl-next-set" href="' + escapeHTML(upcoming?.href || "#guide") + '"' + (upcoming ? '' : ' hidden') + '>' +
+      '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>' +
+      '<span>' + escapeHTML(upcoming?.label) + '</span></a>' +
+      '<nav class="grl-tonight-links" aria-label="Show navigation"><a href="' +
       (tonight.length > 3 ? '#guide/tonight' : '#guide') + '" class="grl-tonight-guide primary' +
       (tonight.length > 3 ? ' grl-tonight-overflow' : ' grl-music-guide-button') + '">' +
       (tonight.length > 3 ? '<span class="home-action-long">See All ' + tonight.length + ' Shows</span><span class="home-action-short">All ' + tonight.length + ' shows</span>' : 'Music Guide') +
-      '</a><a class="grl-tonight-past" href="#shows-archive">Past Shows</a></nav></header>' +
+      '</a>' + (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Live now</a>' : '') +
+      '</nav><div class="grl-tonight-shortcuts"><a href="#map">' +
+      '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Venue map</a>' +
+      '<a class="grl-tonight-past" href="#shows-archive">Past Shows</a></div></header>' +
       (listings ? '<ul class="grl-tonight-list">' + listings + '</ul>'
         : '<p class="grl-tonight-empty">' + (dateCovered
           ? 'No confirmed shows are listed for tonight.'
@@ -2774,6 +2814,7 @@
     render: render,
     homeRows: homeRows,
     tonightView: tonightView,
+    refreshNextSet: refreshNextSet,
     homeSchedule: getHomeSchedule,
     handles: function (route) {
       return handledRoutes.has(route);

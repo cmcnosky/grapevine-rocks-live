@@ -54,6 +54,60 @@ body .night-opening .grl-tonight-list :is(.grl-tonight-show strong,.grl-tonight-
 body .night-opening .grl-tonight-list :is(.grl-tonight-time,.grl-tonight-time time,.grl-tonight-mobile-venue){color:#ffb179}
 body .night-opening .grl-tonight-list :is(.grl-tonight-address,.grl-tonight-end,.grl-tonight-end time),.night-opening .grl-tonight-links .grl-tonight-past{color:#ebd7ff}
 body .night-opening .grl-tonight-empty{color:white;background:none;border:none}
+
+/* Tonight's clock and local shortcuts share one row on phones. */
+.night-opening .grl-next-set:not([hidden]),.night-opening .grl-tonight-shortcuts a{
+  display:inline-flex;align-items:center;gap:.4rem;width:fit-content;
+  min-height:2rem;font-weight:750;line-height:1.2;text-underline-offset:.18em
+}
+.night-opening .grl-next-set{
+  color:#ffb179;font-size:1rem;font-variant-numeric:tabular-nums;text-decoration:none
+}
+.night-opening .grl-next-set::after{
+  content:"";width:.42em;height:.42em;border:solid currentColor;
+  border-width:2px 2px 0 0;transform:rotate(45deg);margin-inline-end:.18em
+}
+.night-opening .grl-tonight-heading svg{
+  width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round
+}
+.night-opening .grl-tonight-shortcuts{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.night-opening .grl-tonight-shortcuts a{color:#ebd7ff;font-size:.92rem}
+.night-opening .grl-tonight-shortcuts a+a::before{
+  content:"";display:block;width:1px;height:1em;background:#976ca5;margin-right:.6rem
+}
+.night-opening .grl-tonight-heading :is(.grl-next-set,.grl-tonight-shortcuts a):hover{color:white;text-decoration:underline}
+body .night-opening .grl-tonight-heading{overflow:visible}
+body .night-opening .grl-tonight-empty a{color:#ffb179}
+@media (width > 49rem) and ((height > 32rem) or (orientation:portrait)){
+  .night-opening .grl-tonight-heading{container:tonight / inline-size}
+  .night-opening .grl-tonight-links .primary:only-child{width:min(100%,13.75rem);justify-content:center}
+  .night-opening .grl-tonight-links:has(a+a) .home-action-long{display:none}
+  .night-opening .grl-tonight-links:has(a+a) .home-action-short{display:inline}
+  .night-opening .grl-tonight-links .grl-tonight-overflow{padding-inline:.55rem}
+}
+@container tonight (width < 14.6rem){
+  .night-opening .grl-next-set{font-size:.9rem}
+  .night-opening .grl-next-set::after,.night-opening .grl-tonight-shortcuts a+a::before{display:none}
+  .night-opening .grl-next-set span{text-decoration:underline}
+  .night-opening .grl-tonight-shortcuts{gap:.5rem;justify-content:space-between}
+  .night-opening .grl-tonight-shortcuts a{font-size:.875rem;gap:.22rem}
+  body .night-opening .grl-tonight-links:has(a+a) .primary{font-size:.925rem;padding-inline:.48rem}
+  .night-opening .grl-tonight-links:has(a+a) .primary::after{display:none}
+}
+@media(max-width:49rem),(orientation:landscape) and (max-height:32rem){
+  .night-opening .grl-tonight-inner{grid-template-columns:minmax(0,1fr)}
+  .night-opening .grl-tonight-heading{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .25rem;
+    align-items:center;min-height:0
+  }
+  .night-opening .grl-tonight-heading h2{min-height:1.9rem;display:flex;align-items:center;gap:.2em}
+  .night-opening .grl-tonight-links{grid-area:1/2;justify-self:end}
+  .night-opening .grl-next-set{grid-area:2/1;font-size:clamp(.82rem,3.8vw,.96rem)}
+  .night-opening .grl-tonight-shortcuts{grid-area:2/2;justify-self:end}
+  .night-opening .grl-tonight-shortcuts a{font-size:.88rem}
+  .night-opening .grl-tonight-shortcuts a.grl-tonight-past{display:none}
+}
+
 .grl-time-started{color:#086236}
 body .night-opening .grl-tonight-list .grl-time-started time,
 .grl-gig-head .grl-time-started,.am-next .grl-time-started{color:#70f485}
@@ -185,7 +239,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   box-shadow:0 0 0 1px var(--shadow-pink),0 4px 0 1px var(--shadow-pink)
 }
 @media(min-width:43rem){.night-out a{font-size:clamp(1.38rem,2.5vw,2.4rem)}}
-.night-out a:hover{background:var(--ink);color:white}
+.night-out a:hover{background:var(--grl-guide-button-green);color:var(--ink)}
 .night-out a:active{transform:translateY(2px);box-shadow:0 0 0 1px var(--shadow-pink)}
 .night-out a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
 @media(max-width:36rem){
@@ -329,7 +383,7 @@ body .footer .foot-name{padding:0;box-shadow:none;background:none;border:0}
 .contact-composer .notice a{font-weight:800}
 
 /* Give the listings the wide part of the opening, not the section heading. */
-@media (min-width: 57.01rem){
+@media (width > 57rem) and (height > 32rem){
   body .night-opening .grl-tonight-inner{
     grid-template-columns:clamp(11.75rem,22%,16rem) minmax(0,1fr);
     column-gap:clamp(.6rem,1.6vw,1.15rem);
