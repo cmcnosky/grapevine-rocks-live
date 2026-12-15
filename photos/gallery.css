@@ -19,3 +19,28 @@ figcaption strong{font-size:1rem}figcaption a{font-size:.86rem;color:var(--soft)
 .foot{color:var(--soft);padding-bottom:2rem}
 @media(min-width:37rem){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:61rem){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Dense archive grid: preserve every photograph while reducing page travel. */
+.mast-in{padding-block:.55rem}
+.mast-in .brand img{width:64px;height:64px}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(16rem,33rem);column-gap:1.25rem;align-items:end;max-width:none;padding-block:clamp(.75rem,2.2vw,1.35rem)}
+.hero-copy p:first-child,.hero-copy h1{grid-column:1}
+.hero-copy h1{margin:.25rem 0 0;font-size:clamp(2.65rem,7vw,5.25rem)}
+.hero-copy p:last-child{grid-area:1/2/3;margin:0;align-self:end;line-height:1.4}
+.gallery{gap:clamp(.55rem,1.4vw,.9rem)}
+.photo{border-radius:.55rem;box-shadow:.16rem .2rem 0 #130c13}
+figcaption{display:grid;grid-template-columns:minmax(0,1fr);gap:.1rem;padding:.45rem .58rem;line-height:1.25}
+figcaption strong{font-size:.96rem}
+figcaption a{display:inline-flex;align-items:center;min-height:32px;font-size:.82rem}
+.more{margin:1rem 0;padding:.7rem 0}
+.foot{padding-bottom:1rem}
+@media(max-width:43rem){
+  .hero-copy{display:block}
+  .hero-copy p:last-child{margin:.35rem 0 0}
+}
+@media(min-width:22rem) and (max-width:36.999rem){
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  figcaption{padding:.4rem .45rem}
+  figcaption strong{font-size:1rem}
+  figcaption a{font-size:.9rem;overflow-wrap:anywhere}
+}

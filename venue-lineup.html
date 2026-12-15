@@ -8,9 +8,21 @@
   <link rel="stylesheet" href="commercial.css?v=be8a56abcf">
   <script defer src="owner-source.js?v=monetize-1"></script>
   <script defer src="commercial.js?v=monetize-1"></script>
-  <script defer src="guide.js?v=4e78c967e3"></script>
+  <script defer src="guide.js?v=d6d33030a5"></script>
   <script defer src="venue-lineup.js?v=monetize-1"></script>
   <link rel="stylesheet" href="music-guide-cta.css?v=4c622cd833">
+  <style>
+    .grl-venue-widget main{max-inline-size:42rem;padding:.7rem}
+    .grl-venue-widget .grl-paid-label{color:#421d67}
+    .grl-venue-widget h1{margin:.12rem 0 .28rem}
+    .grl-venue-widget ol{margin:.35rem 0}
+    .grl-venue-widget li{display:grid;grid-template-columns:minmax(6.5rem,.45fr) minmax(0,1fr);gap:.2rem .65rem;padding:.4rem .45rem;background:#f2e5ff;border-inline-start:4px solid #421d67}
+    .grl-venue-widget li:nth-child(even){background:#ffd9e8}
+    .grl-venue-widget li time{grid-column:1}
+    .grl-venue-widget li a{grid-column:2;padding:.18rem 0}
+    .grl-venue-widget .grl-music-guide-button:hover{background:#39d829}
+    @media(max-width:27rem){.grl-venue-widget li{grid-template-columns:1fr}.grl-venue-widget li :is(time,a){grid-column:1}}
+  </style>
 </head>
 <body class="grl-venue-widget">
   <main>

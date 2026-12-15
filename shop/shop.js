@@ -140,7 +140,6 @@ function card(product, priority=false) {
   let selected = 0;
   if (product.views.length) {
     const photoLink = el("a", "product-media");
-    photoLink.setAttribute("aria-label", "See product details for " + product.title);
     const image = el("img", "product-photo");
     image.loading = priority ? "eager" : "lazy";
     image.decoding = "async";
@@ -153,7 +152,6 @@ function card(product, priority=false) {
     update(0);
     photoLink.addEventListener("click", (event) => showProduct(event, product, selected));
     const action = el("span", "product-enlarge", "See options");
-    action.setAttribute("aria-hidden", "true");
     photoLink.append(image, action);
     item.append(photoLink);
   } else {

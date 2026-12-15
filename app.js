@@ -497,7 +497,7 @@
         id ? "Send a correction or cancellation for GRL to verify." : "Bands and venues can send a show, a time change, or a cancellation for GRL to review.",
         "rose",
       ) +
-      '<div class="wrap compact"><a href="#guide" class="trail grl-music-guide-button">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews each show before listing it. Include an official link if you have one.</p><form id="show-submit-form"><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label></div><label for="show-end-time">End time (Central) <span>(optional)</span></label><input id="show-end-time" name="endTime" type="time"><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="800" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
+      '<div class="wrap compact"><a href="#guide" class="trail grl-music-guide-button">Back to the music guide</a><div class="content-form contact-composer"><div><p class="notice">GRL reviews each show before listing it. Include an official link if you have one.</p><form id="show-submit-form"><div class="field-pair"><div><label for="show-artist">Artist or event</label><input id="show-artist" name="artist" type="text" maxlength="120" placeholder="Artist or event name" required></div><div><label for="show-venue">Venue</label><input id="show-venue" name="venue" type="text" maxlength="120" placeholder="Venue name" required></div></div><div class="composer-fields"><label for="show-date">Date<input id="show-date" name="date" type="date" required></label><label for="show-time">Start time (Central)<input id="show-time" name="time" type="time" required></label><label for="show-end-time">End time (optional)<input id="show-end-time" name="endTime" type="time"></label></div><label for="show-source">Official event or artist link <span>(optional)</span></label><input id="show-source" name="source" type="url" maxlength="500" inputmode="url" placeholder="https://"><label for="show-notes">Useful details <span>(optional)</span></label><textarea id="show-notes" name="notes" maxlength="800" placeholder="Cover, age policy, ticket details or a schedule note."></textarea><button class="btn" type="submit">' + (directIntake ? "Submit to GRL" : "Prepare submission") +
       '</button>' + (directIntake ? '<button type="button" class="grl-text-button" id="show-message-fallback">Prepare a direct message instead</button><p id="show-intake-status" role="status" aria-live="polite"></p>' : '') +
       '</form></div><aside class="contact-panel" aria-labelledby="show-contact-title"><h2 class="box-title" id="show-contact-title">Contact GRL</h2><p>Already have a show poster or complete listing? Send it directly to GRL.</p>' +
       contactDestinations() +
@@ -514,17 +514,17 @@
       '<div class="content-form contact-composer grl-band-form"><div>' +
       (endpoint ? '<p class="notice" id="band-form-note">Jaime reviews every submission. Nothing goes live automatically.</p>' +
         '<form id="band-submit-form" aria-describedby="band-form-note">' +
-        '<label for="band-artist">Artist or band name</label><input id="band-artist" name="artist" type="text" required maxlength="140" value="' + esc(artist) + '">' +
-        '<label for="band-official">Official band link</label><input id="band-official" name="officialUrl" type="url" required maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-official-help"><p id="band-official-help" class="grl-band-help">Your website, official artist page, or public band account.</p>' +
+        '<div class="field-pair"><div><label for="band-artist">Artist or band name</label><input id="band-artist" name="artist" type="text" required maxlength="140" value="' + esc(artist) + '">' +
+        '</div><div><label for="band-official">Official band link</label><input id="band-official" name="officialUrl" type="url" required maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-official-help"></div></div><p id="band-official-help" class="grl-band-help">Your website, official artist page, or public band account.</p>' +
         '<label for="band-bio">Short bio <span>(optional)</span></label><textarea id="band-bio" name="bio" maxlength="900" rows="4"></textarea>' +
-        '<label for="band-listen">Listen link <span>(optional)</span></label><input id="band-listen" name="listenUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
-        '<label for="band-site">Website link <span>(optional)</span></label><input id="band-site" name="siteUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
+        '<div class="field-pair"><div><label for="band-listen">Listen link <span>(optional)</span></label><input id="band-listen" name="listenUrl" type="url" maxlength="500" inputmode="url" placeholder="https://">' +
+        '</div><div><label for="band-site">Website link <span>(optional)</span></label><input id="band-site" name="siteUrl" type="url" maxlength="500" inputmode="url" placeholder="https://"></div></div>' +
         '<fieldset class="grl-band-photo-fields"><legend>Band photo <span>(optional)</span></legend>' +
         '<p id="band-photo-rules" class="grl-band-help">Use a photo you’re allowed to share. Upload one image or give a link.</p>' +
         '<label for="band-photo-url">Direct image link</label><input id="band-photo-url" name="photoUrl" type="url" maxlength="500" inputmode="url" placeholder="https://" aria-describedby="band-photo-rules">' +
         '<label for="band-photo-file">Or upload an image</label><input id="band-photo-file" name="photoUpload" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" aria-describedby="band-photo-limit"><p id="band-photo-limit" class="grl-band-help">JPG, PNG, or WebP up to 15 MB. Your browser resizes large photos before sending a copy.</p>' +
-        '<label for="band-photo-alt">Brief image description</label><input id="band-photo-alt" name="photoAlt" type="text" maxlength="180" placeholder="For visitors who can’t see the image">' +
-        '<label for="band-photo-credit">Photo credit</label><input id="band-photo-credit" name="photoCredit" type="text" maxlength="120" placeholder="Photographer or rights holder"><label class="choice grl-band-photo-permission"><input name="photoPermission" type="checkbox"> <span>I own this photo or have permission for GRL to publish it.</span></label></fieldset>' +
+        '<div class="field-pair"><div><label for="band-photo-alt">Brief image description</label><input id="band-photo-alt" name="photoAlt" type="text" maxlength="180" placeholder="For visitors who can’t see the image">' +
+        '</div><div><label for="band-photo-credit">Photo credit</label><input id="band-photo-credit" name="photoCredit" type="text" maxlength="120" placeholder="Photographer or rights holder"></div></div><label class="choice grl-band-photo-permission"><input name="photoPermission" type="checkbox"> <span>I own this photo or have permission for GRL to publish it.</span></label></fieldset>' +
         '<button class="btn" type="submit">Send for review</button><p class="composer-status" id="band-submit-status" role="status" aria-live="polite"></p></form>'
         : '<p class="notice">Online submissions are unavailable. Send your band name, bio, links and a photo you’re allowed to share to GRL directly.</p>') +
       '</div><aside class="contact-panel" aria-labelledby="band-contact-title"><h2 id="band-contact-title" class="box-title">Contact GRL</h2><p>Reach GRL directly about your band profile or an existing submission.</p>' +
@@ -1083,9 +1083,11 @@
       else a.removeAttribute("aria-current");
     });
     if (!window.GRLGuide.handles(route)) {
+      const openRows = route === "home" && options.preserveFocus ? window.GRLGuide.openShows(main) : [];
       main.innerHTML = Object.hasOwn(routes, route)
         ? routes[route](id)
         : missing();
+      window.GRLGuide.restoreOpenShows(openRows);
       bindInquiry();
       bindShowSubmission(id);
       bindBandSubmission();
@@ -1146,7 +1148,9 @@
     const freshTonight = template.content.querySelector(".grl-tonight");
     if (!freshTonight) return;
     tonight.replaceWith(freshTonight);
+    const openRows = window.GRLGuide.openShows(next);
     next.innerHTML = window.GRLGuide.homeRows(schedule);
+    window.GRLGuide.restoreOpenShows(openRows);
     homeClockKey = key;
   }
   // A tab left open through a cancellation, a set ending, or midnight must catch up.

@@ -177,19 +177,7 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .scene-line h2,.work-examples h2,.venue-break h2{font-size:clamp(2.25rem,4vw,4.2rem)}
 .transmission,.crew-page,.scene-partners,.work-examples,body .band.setlist{padding-block:clamp(1.8rem,4.1vw,4rem)}
 body .band.setlist{background:var(--orange);color:var(--ink)}
-#main .setlist .home-guide{
-  --cream:#fff1dc;
-  align-items:stretch;
-}
-#main .setlist .grl-event-row{
-  padding:0 0 .9rem;
-  border:2px solid var(--ink);
-  box-shadow:4px 4px 0 var(--ink);
-}
-#main .setlist .grl-event-row:is(:hover,:focus-within){background:#fff7eb}
-.setlist .home-guide .grl-event-copy{padding-inline:clamp(.75rem,1.25vw,1.15rem)}
-.setlist .home-guide .grl-row-link{margin-inline-start:clamp(.75rem,1.25vw,1.15rem);margin-top:auto}
-.setlist .show-tools{margin-top:1.35rem}
+.setlist .show-tools{margin-top:.65rem}
 .transmission{color:white;background:var(--grl-media-background);isolation:isolate;position:relative;--ink-on-dark:#fff}
 .transmission .scene-line>a,.transmission .show-tools a{color:#ffad70}
 .transmission section>h2{color:#ff5894;font-size:clamp(2.05rem,3.65vw,3.6rem);margin:1.6rem 0 .9rem}
