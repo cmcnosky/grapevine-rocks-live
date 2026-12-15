@@ -267,9 +267,9 @@
                    width="941" height="1672" fetchpriority="high" alt="The Alternatives’ guitarists lean into a riff in front of the drum kit at Tolbert’s"></div>
               <span><b>The Alternatives</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
-            <a href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch Cherry Bomb at Tolbert’s on Instagram (opens in a new tab)">
-              <div class="spread-frame"><img src="assets/dispatch/cherry-bomb-tolberts-Dc5eMZAljoj.webp"
-                   width="720" height="960" fetchpriority="high" data-photo-grade="stage-clear" alt="Cherry Bomb’s lead singer at the microphone with the drummer behind her at Tolbert’s"></div>
+            <a href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch Cherry Bomb at Tolbert’s on Grapevine Rocks Live’s Instagram (opens in a new tab)">
+              <div class="spread-frame"><img src="assets/dispatch/cherry-bomb-tolberts-Dc5eMZAljoj-1283.webp"
+                   width="720" height="960" fetchpriority="high" data-photo-grade="stage-clear" alt="Cherry Bomb’s lead singer holding the microphone under blue stage lights at Tolbert’s"></div>
               <span><b>Cherry Bomb</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
           </div>
