@@ -17,10 +17,10 @@ body .mast {background:#000;color:white;border-bottom:2px solid var(--pink)}
 .mast .mast-inner {min-height:0;padding-block:.45rem;gap:.85rem;width:min(94%,1440px)}
 .mast .brand{padding:0;flex-shrink:0;border:0;box-shadow:none;background:none}
 .mast-title{display:none}
-@container mast (max-width:77em){
+@container mast (max-width:86rem){
   .mast .brand{flex:0 1 auto;min-width:0;gap:clamp(.5rem,1.5vw,.8rem)}
   .mast .mast-title{
-    display:block;max-inline-size:13ch;
+    display:block;max-inline-size:24ch;
     color:white;font:900 clamp(1.12rem,3.6vw,1.85rem)/.97 var(--display);
     letter-spacing:.014em;text-transform:uppercase;
   }
