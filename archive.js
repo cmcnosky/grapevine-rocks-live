@@ -120,7 +120,7 @@
   const render = (badge = "GRL TV") =>
     `<div class="wrap compact tv-archive">
       <header class="tv-headline"><a class="archive-brand" href="#tv" aria-label="GRL TV">${badge}</a>
-        <div><h1>Instagram archive</h1><p>${posts.length} GRL posts · ${archiveRange}</p></div>
+        <div><h1 data-social-label="instagram">Instagram archive</h1><p>${posts.length} GRL posts · ${archiveRange}</p></div>
       </header>
       <a class="trail" href="#tv">Back to GRL TV</a>` +
     '<form id="archive-filter" class="archive-controls"><label>Search archive<input type="search" name="q" enterkeyhint="search" list="grl-archive-topics" placeholder="Try Tolbert’s, Ashmore, or Melissa"><datalist id="grl-archive-topics">' +
@@ -136,7 +136,7 @@
           "</option>",
       )
       .join("") +
-    '</select></label><label>Format<select name="format"><option value="">All formats</option><option>Video</option><option>Photo</option><option>Carousel</option></select></label><button class="btn light" type="reset">Clear filters</button></form><p class="archive-help">Search by performer, venue, or series. Each result opens the original Instagram post.</p><p class="meta" id="archive-count" aria-live="polite"></p><div id="archive-rows"></div><div class="pages"><button type="button" class="btn light" id="prev-posts">Previous</button><span id="page-of" aria-live="polite"></span><button type="button" class="btn light" id="next-posts">Next</button></div></div>';
+    '</select></label><label>Format<select name="format"><option value="">All formats</option><option>Video</option><option>Photo</option><option>Carousel</option></select></label><button class="btn light" type="reset">Clear filters</button></form><p class="archive-help">Search by performer, venue, or series. Each result opens the original post.</p><p class="meta" id="archive-count" aria-live="polite"></p><div id="archive-rows"></div><div class="pages"><button type="button" class="btn light" id="prev-posts">Previous</button><span id="page-of" aria-live="polite"></span><button type="button" class="btn light" id="next-posts">Next</button></div></div>';
   const seriesTerms = new Map([
     ["party-like-kelly", "Kelly Wheeler"], ["garys-rock-run", "Gary’s Rock Run"],
     ["melissa-on-main", "Melissa On Main"], ["late-night-lauren", "Late Night Lauren"],

@@ -58,7 +58,9 @@
     const note = el("div","sc-note");
     const submissions = button("Band & venue submissions",()=>document.getElementById("owner-submission-inbox-trigger").click());
     submissions.setAttribute("aria-haspopup","dialog");
-    note.append(el("p","","Instagram and venue checks are scheduled every 15 minutes. Approve shows for your draft, then select Publish changes to go live."),submissions);
+    const cadence = el("p","","Instagram and venue checks are scheduled every 15 minutes. Approve shows for your draft, then select Publish changes to go live.");
+    cadence.dataset.socialLabel = "instagram";
+    note.append(cadence,submissions);
     const status = el("p","sc-status");
     status.setAttribute("role","status");
     const checks = el("details","sc-checks");
@@ -66,7 +68,7 @@
     const q=el("input"), source=el("select");
     q.type="search"; q.placeholder="Find an artist or venue"; q.setAttribute("aria-label",q.placeholder);
     source.setAttribute("aria-label","Filter by source");
-    for (const [val,label] of [["","All sources"],["ig","GRL Instagram"],["venue","Venue calendars"]])
+    for (const [val,label] of [["","All sources"],["ig","Instagram"],["venue","Venue calendars"]])
       source.add(new Option(label,val));
     const groupMenu=el("select","sc-menu");
     groupMenu.setAttribute("aria-label","Filter by review status");
@@ -76,7 +78,11 @@
     period.add(new Option("All dates",""));
     period.onchange=()=>{limit=25;showList();};
     controls.hidden=true;
-    controls.append(groupMenu,source,period,q);
+    const sourceField=el("div","sc-source");
+    const sourceIcon=el("span","sc-source-icon");
+    sourceIcon.dataset.socialLabel="instagram";
+    sourceField.append(sourceIcon,source);
+    controls.append(groupMenu,sourceField,period,q);
     const list=el("div","sc-list");
     panel.append(intro,note,checks,status,filters,controls,list);
     const message = txt => { status.textContent = txt; };

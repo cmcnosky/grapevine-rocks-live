@@ -1,0 +1,81 @@
+/* Compact platform tiles keep their own contrast on dark, pastel and lime surfaces. */
+svg.grl-social-mark {
+  box-sizing: border-box;
+  display: inline-block;
+  width: var(--mark-size, clamp(18px, 1.3em, 24px));
+  height: var(--mark-size, clamp(18px, 1.3em, 24px));
+  vertical-align: -.26em;
+  flex: none;
+  margin-inline-end: .34em;
+  padding: 2px;
+  background: #fff;
+  fill: #0a0a0a;
+  border-radius: 24%;
+  box-shadow: 0 0 0 1px #170d2433;
+  pointer-events: none;
+}
+svg.grl-social-mark[data-platform="instagram"] {
+  background: radial-gradient(circle at 28% 106%, #ffd363 0%, #fc6041 27%, #e90066 52%, #b400b5 75%, #5558db 100%);
+  padding: .17em;
+  fill: #fff;
+}
+svg.grl-social-mark[data-platform="facebook"] { background: #fff; fill: #0866ff; border-radius: 50%; padding: 1px }
+svg.grl-social-mark[data-platform="tiktok"] { background: #080808; fill: #fff; padding: 3px }
+svg.grl-social-mark[data-platform="tiktok"] path { filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55) }
+svg.grl-social-mark[data-platform="youtube"] { fill: #f00 }
+svg.grl-social-mark[data-platform="linkedin"] { fill: #0a66c2 }
+svg.grl-social-mark[data-platform="spotify"] { background:#1ed760; border-radius:50%; padding:0 }
+svg.grl-social-mark[data-platform="bandcamp"] { fill: #14758d }
+svg.grl-social-mark[data-platform="applemusic"] { fill: #ed2250 }
+svg.grl-social-mark[data-platform="applepodcasts"] { fill: #9127cd }
+svg.grl-social-mark[data-platform="reverbnation"] { fill: #df261b }
+svg.grl-social-mark[data-platform="linktree"] { background: #43e660; padding:3px }
+svg.grl-social-mark[data-platform="soundcloud"] { fill: #f50 }
+svg.grl-social-mark[data-platform="bluesky"] { fill: #087bff }
+svg.grl-social-mark[data-platform="whatsapp"] { background:#137b42; fill:#fff }
+svg.grl-social-mark[data-platform="pinterest"] { fill:#cf001c }
+svg.grl-social-mark[data-platform="snapchat"] { background:#fffc00 }
+
+/* Reuse each component’s spacing when the link already has a flex gap. */
+#main :is(.grl-artist-links a, .tv-original, .tv-actions a) > .grl-social-mark { margin: 0 }
+#main .grl-artist-links a:has(.grl-social-mark) { gap:.35em; max-width:100%; overflow-wrap:anywhere }
+#main .grl-artist-links a:has(.grl-social-mark) span { margin-left:auto }
+#main .spread i[data-social-slot] { font-style:normal; margin:0; border:0; vertical-align:baseline }
+.spread .grl-social-mark { --mark-size: 1.14em; margin-inline-end:.25em; vertical-align:-.18em }
+.tv-archive h1 .grl-social-mark { --mark-size: .84em; margin-inline-end:.22em; vertical-align:0 }
+.archive-item .grl-social-mark { vertical-align:-.15em; margin-inline-end:.28em }
+#main .tv-cut .tv-original { gap:.24em; padding-inline:0 }
+#main .tv-cut .tv-original .grl-social-mark { --mark-size: 1.22em }
+#main .tv-cut summary { padding-inline:.28rem }
+#main .tv-open .grl-social-mark { --mark-size:1.16em; vertical-align:-.2em }
+@media (forced-colors:active) {
+  svg.grl-social-mark { forced-color-adjust:none; outline:1px solid CanvasText }
+}
+
+/* Keep the logo with its label when links flow onto another line. */
+#main .contact-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1rem;
+  margin-top: .5rem;
+  padding-top: .4rem;
+  border-top: 1px solid #ffffff55;
+}
+#main .contact-sources a,
+#main :is(.grl-inline-facts, .grl-detail-shot figcaption, .about-copy, .grl-credit) a:has(> .grl-social-mark) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#main .contact-sources a { min-height: 2.2rem }
+.grl-inline-facts .grl-inline-wide:has(.grl-social-mark) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .65rem;
+  align-items: center;
+}
+.grl-inline-wide:has(.grl-social-mark) dd { display: contents }
+.grl-inline-wide:has(.grl-social-mark) dd span[aria-hidden] { display: none }
+.grl-inline-wide:has(.grl-social-mark) .grl-inline-checked { margin: 0 }

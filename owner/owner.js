@@ -1520,6 +1520,7 @@
   }) {
     const wrapper = makeElement("label", full ? "full-field" : "");
     const labelText = makeElement("span", "", label);
+    if (name === "coverageUrl") labelText.dataset.socialLabel = "instagram";
     wrapper.append(labelText);
     const control =
       type === "textarea"

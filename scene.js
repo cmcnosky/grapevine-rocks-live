@@ -114,7 +114,7 @@
     const archive=[...items.values()].filter(item=>!priority.has(item.url)).sort((a,b)=>Number(!!b.image)-Number(!!a.image));
     const chosen=[...direct,...archive].slice(0,6);
     return `<section class="dispatch"><div class="scene-line"><h2>${esc(title)}</h2><a href="#archive">Post archive →</a></div>
-      <div class="dispatch-grid">${chosen.map(({url,label,detail,image})=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${image?`<img loading="lazy" data-photo-grade="${esc(railGrades.get(image)||'band-soft')}" src="${esc(image)}" alt="">`:""}<span><b>${esc(label)} ↗</b><small>${esc(detail)}</small></span></a>`).join("")}</div></section>`;
+      <div class="dispatch-grid">${chosen.map(({url,label,detail,image})=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${image?`<img loading="lazy" data-photo-grade="${esc(railGrades.get(image)||'band-soft')}" src="${esc(image)}" alt="">`:""}<span><b data-social-slot>${esc(label)} ↗</b><small>${esc(detail)}</small></span></a>`).join("")}</div></section>`;
   }
   window.GRLScene={rail,partnerStrip,compareVenues};
 })();

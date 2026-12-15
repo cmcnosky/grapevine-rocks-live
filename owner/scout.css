@@ -79,3 +79,28 @@
   #scout-panel .sc-note {margin:.6rem 0}
   #scout-panel {scroll-margin-top:5.5rem}
 }
+
+/* Native WebKit menus can paint over the selected source’s icon. Keep the
+   platform picker native, with room for both the label and disclosure arrow. */
+#scout-panel .sc-filters select {
+  -webkit-appearance:none;
+  appearance:none;
+  min-height:44px;
+  padding-right:1.32rem;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),
+                   linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:right .72rem center, right .42rem center;
+  background-size:.31rem .31rem;
+  background-repeat:no-repeat;
+}
+#scout-panel .sc-source { position:relative; min-width:0 }
+#scout-panel .sc-source select { width:100% }
+#scout-panel .sc-source-icon { display:none; position:absolute; top:50%; left:.45rem; transform:translateY(-50%); pointer-events:none }
+#scout-panel .sc-source:has(option[value="ig"]:checked) .sc-source-icon { display:flex }
+#scout-panel .sc-source:has(option[value="ig"]:checked) select { padding-left:2.15rem }
+@media (forced-colors:active) {
+  #scout-panel .sc-filters select { appearance:auto; padding-right:.25rem }
+  #scout-panel .sc-source:has(option[value="ig"]:checked) { display:flex; align-items:center; gap:.25rem }
+  #scout-panel .sc-source-icon { position:static; transform:none }
+  #scout-panel .sc-source:has(option[value="ig"]:checked) select { padding-left:.25rem }
+}

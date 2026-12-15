@@ -165,11 +165,11 @@
     )
       return "";
     return (
-      `<details class="post-reader"><summary><span class="tv-open">${e.kind==="Video"?"▶ Watch":"View post"}</span><span class="tv-close">× Close</span><span class="tv-sr"> ${esc(e.title)} on Instagram</span></summary><div data-embed="` +
+      `<details class="post-reader"><summary><span class="tv-open" data-social-label="instagram">${e.kind==="Video"?"Watch":"View post"}</span><span class="tv-close">× Close</span><span class="tv-sr"> ${esc(e.title)} on Instagram</span></summary><div data-embed="` +
       esc(e.url.replace(/\/$/, "") + "/embed/") +
       '" data-caption="' +
       esc(e.title) +
-      '"></div><small>If the player asks you to sign in, open the original on Instagram.</small></details>'
+      '"></div><small>If you’re asked to sign in, use the original post link.</small></details>'
     );
   }
   function bindReaders() {
@@ -240,7 +240,7 @@
                            assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp 941w"
                    sizes="(max-width: 49rem) min(43vw, 14rem), min(23vw, 340px)"
                    width="941" height="1672" fetchpriority="high" alt="The Alternatives’ guitarists lean into a riff in front of the drum kit at Tolbert’s"></div>
-              <span><b>The Alternatives</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
+              <span><b>The Alternatives</b><i data-social-slot aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
             <div class="singer-card">
               <a class="spread-frame" href="#artist/Cherry%20Bomb" aria-label="Cherry Bomb artist profile">
@@ -251,7 +251,7 @@
                      alt="Smiling in lime green, Jennifer Bangs raises a cocktail glass">
               </a>
               <a class="singer-reel" href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch GRL’s Cherry Bomb reel from Tolbert’s on Instagram (opens in a new tab)">
-                <b>Cherry Bomb</b><i aria-hidden="true"></i>Tolbert’s reel ↗
+                <b>Cherry Bomb</b><i data-social-slot aria-hidden="true"></i>Tolbert’s reel ↗
               </a>
             </div>
           </div>
@@ -309,9 +309,9 @@
       <div class="channels">
         <a class="channel" href="#guide"><div class="screen"><img src="assets/photos/venues/ajs-on-main.webp" loading="lazy" alt="AJ’s on Main"></div><div class="channel-info"><h3>Two guides a week</h3><p>Fans plan Monday through Thursday and Friday through Sunday with show times, venue photos, and directions. Send us a schedule for review.</p><b>See the guide →</b></div></a>
         ${channel("real-bartenders")}
-        <a class="channel" href="https://www.instagram.com/reel/DfxKCfYNUvn/"><div class="screen">${shot("DfxKCfYNUvn","Mission 5 playing at Willhoite’s")}</div><div class="channel-info"><h3>From the floor</h3><p>Melissa caught Mission 5 bringing the crowd back for an encore at Willhoite’s. See what a night in the room looks like through GRL’s lens.</p><b>Watch the reel ↗</b></div></a>
+        <a class="channel" href="https://www.instagram.com/reel/DfxKCfYNUvn/"><div class="screen">${shot("DfxKCfYNUvn","Mission 5 playing at Willhoite’s")}</div><div class="channel-info"><h3>From the floor</h3><p>Melissa caught Mission 5 bringing the crowd back for an encore at Willhoite’s. See what a night in the room looks like through GRL’s lens.</p><b data-social-slot>Watch the reel ↗</b></div></a>
       </div>
-      <p class="work-archive"><a href="#archive">Explore the GRL archive →</a> ${window.GRLPostIndex.length} posts from GRL on Instagram</p>
+      <p class="work-archive"><a href="#archive">Explore GRL’s Instagram archive →</a> ${window.GRLPostIndex.length} posts</p>
       <div class="business-outro"><h2>What’s coming up at your place?</h2><p>Tell us the date, who you want to reach, and what you’re planning. We can talk through an interview, a live feature, or a guide sponsorship and put together a quote.</p>
       <div class="show-tools"><a href="#inquiry/production">Plan a feature</a><a href="#inquiry/sponsorship">Ask about sponsorship</a><a href="#local">Around town</a></div></div></section>`;
   }
@@ -458,7 +458,7 @@
         "org",
       ) +
       '<div class="wrap compact"><p class="directory-note">Start at 1641 W. Northwest Highway. You can visit two local shops without moving the car.</p>' +
-      '<a class="local-spotlight" href="https://www.instagram.com/p/Dd7zZY7NKOb/"><img src="assets/dispatch/Dd7zZY7NKOb.jpg" alt="Guitar Joe holding a gold electric guitar at Grapevine Guitar Loft"><div><span>GRL on location</span><h2>Meet Guitar Joe</h2><p>Upstairs at Grapevine Guitar Loft, Joe fixes guitars and plays them, too. The GRL crew has trusted him with their own instruments for years.</p><b>Watch on Instagram ↗</b></div></a>' +
+      '<a class="local-spotlight" href="https://www.instagram.com/p/Dd7zZY7NKOb/"><img src="assets/dispatch/Dd7zZY7NKOb.jpg" alt="Guitar Joe holding a gold electric guitar at Grapevine Guitar Loft"><div><span>GRL on location</span><h2>Meet Guitar Joe</h2><p>Upstairs at Grapevine Guitar Loft, Joe fixes guitars and plays them, too. The GRL crew has trusted him with their own instruments for years.</p><b data-social-slot>Watch on Instagram ↗</b></div></a>' +
       [businesses[0], businesses[2], businesses[1]]
         .map(
           (b) =>
@@ -535,16 +535,11 @@
       '<div class="contact-actions">' +
       externalButton("Message GRL on Instagram", contact.instagramMessage) +
       externalButton("Message GRL on Facebook", contact.facebookMessage, "light") +
-      '</div><p class="contact-sources">Other ways to reach GRL: ' +
+      '</div><nav class="contact-sources" aria-label="More ways to reach GRL">' +
       external("Follow GRL on Instagram", profileUrl("Instagram")) +
-      " · " +
       external("Visit the GRL Facebook page", profileUrl("Facebook")) +
-      " · " +
-      external(
-        'Grapevine Chamber member page with “Send Email”',
-        contact.chamber,
-      ) +
-      ".</p>"
+      external("Email GRL via Grapevine Chamber ↗", contact.chamber) +
+      "</nav>"
     );
   }
   function inquiry(id) {
@@ -597,7 +592,7 @@
       '</button>' + (directIntake ? '<button type="button" class="grl-text-button" id="show-message-fallback">Prepare a direct message instead</button><p id="show-intake-status" role="status" aria-live="polite"></p>' : '') +
       '</form></div><aside class="contact-panel" aria-labelledby="show-contact-title"><h2 class="box-title" id="show-contact-title">Contact GRL</h2><p>Already have a show poster or complete listing? Send it directly to GRL.</p>' +
       contactDestinations() +
-      '<section class="composer-output" aria-labelledby="show-draft-title" hidden><h2 class="box-title" id="show-draft-title">Your submission message</h2><p>Copy the event outline, then open Instagram or Facebook to send it to GRL.</p><textarea id="show-draft" readonly rows="12" aria-label="Prepared show submission"></textarea><div class="contact-actions"><button class="btn ink copy-message" id="copy-show" type="button">Copy show details</button></div><p class="composer-status" id="show-status" role="status" aria-live="polite"></p></section></aside></div></div>'
+      '<section class="composer-output" aria-labelledby="show-draft-title" hidden><h2 class="box-title" id="show-draft-title">Your submission message</h2><p>Copy the event outline, then choose a messaging link to send it to GRL.</p><textarea id="show-draft" readonly rows="12" aria-label="Prepared show submission"></textarea><div class="contact-actions"><button class="btn ink copy-message" id="copy-show" type="button">Copy show details</button></div><p class="composer-status" id="show-status" role="status" aria-live="polite"></p></section></aside></div></div>'
     );
   }
   function bandSubmission(id) {
@@ -856,7 +851,7 @@
         if (!navigator.clipboard || !window.isSecureContext)
           throw new Error("Clipboard access unavailable");
         await navigator.clipboard.writeText(draft.value);
-        status.textContent = "Message copied. Open Instagram or Facebook to send it to GRL.";
+        status.textContent = "Message copied. Choose a messaging link to send it to GRL.";
       } catch (_error) {
         draft.focus();
         draft.select();
