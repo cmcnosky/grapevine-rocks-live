@@ -58,7 +58,7 @@
     const note = el("div","sc-note");
     const submissions = button("Band & venue submissions",()=>document.getElementById("owner-submission-inbox-trigger").click());
     submissions.setAttribute("aria-haspopup","dialog");
-    note.append(el("p","","Review shows from Instagram and venue calendars. Approve them for your draft, then select Publish changes to go live."),submissions);
+    note.append(el("p","","Instagram and venue checks are scheduled every 15 minutes. Approve shows for your draft, then select Publish changes to go live."),submissions);
     const status = el("p","sc-status");
     status.setAttribute("role","status");
     const checks = el("details","sc-checks");
@@ -93,7 +93,7 @@
       return catalog.shows.find(s=>s.date===item.date && s.venueId===item.venueId && s.time===item.time &&
         equalAct(s,item) && (!item.endTime || item.endTime===s.endTime));
     };
-    const overdue = () => !box?.scannedAt || Date.now()/1000-box.scannedAt>10*3600;
+    const overdue = () => !box?.scannedAt || Date.now()/1000-box.scannedAt>45*60;
     function classify(item,catalog,live) {
       const venue = catalog.venues.find(v=>v.id===item.venueId);
       const found = matches(item,catalog);
@@ -121,7 +121,9 @@
         return {item, venue:catalog.venues.find(v=>v.id===found.venueId), kind:"saved", found,
           reason:(changed?"In draft":"Published")+(cancelled?" · Canceled":"")};
       }
-      const kind = item.hidden ? "hidden" : item.misses>=2 ? "stale" : complete && !concerns.length ? "ready" : "check";
+      // A few missed reads should not hide a show during a short calendar outage.
+      const lapsed = item.misses>=2 && box.scannedAt-item.seen>=12*3600;
+      const kind = item.hidden ? "hidden" : lapsed ? "stale" : complete && !concerns.length ? "ready" : "check";
       return {item, venue, kind, reason:concerns.join(" · "), others, otherReports};
     }
     function draw() {
@@ -155,7 +157,7 @@
       checks.classList.toggle("sc-warning",!!(stale||warnings));
       const summary=el("summary","",warnings?"Check "+warnings+" source"+(warnings===1?"":"s")+" by hand":"Source checks ("+box.checks.length+")");
       checks.replaceChildren(summary);
-      if (stale) checks.append(el("p","","The last scan is over ten hours old. Open the source links to check for changes."));
+      if (stale) checks.append(el("p","","The last scan is over 45 minutes old. Open the source links to check for changes."));
       for (const check of [...box.checks].sort((a,b)=>(a.status==="ok")-(b.status==="ok"))) {
         const line=el("div","sc-checkline");
         line.append(el("strong","",({error:"Unavailable",review:"Check",ok:"Checked"})[check.status]),

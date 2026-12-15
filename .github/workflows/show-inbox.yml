@@ -2,7 +2,8 @@ name: Collect shows for private review
 
 on:
   schedule:
-    - cron: "23 0,6,12,18 * * *"
+    # Offset from the catalog mirror so the two jobs do not start together.
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:

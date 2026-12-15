@@ -11,7 +11,7 @@ async function main(){
     redirect:"error",signal:AbortSignal.timeout(20000)});
   if(!status.ok)throw Error("Status unavailable");
   const {instagramAt,scannedAt}=await status.json();
-  if(Math.min(instagramAt,scannedAt)>Date.now()/1000-5*3600) {
+  if(Math.min(instagramAt,scannedAt)>Date.now()/1000-15*60) {
     console.log("Recent scan includes Instagram. No retry needed.");return;
   }
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),"grl-retry-"));
