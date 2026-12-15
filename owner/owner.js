@@ -1878,6 +1878,16 @@
       for (const [name,label] of [["coverageUrl","Instagram post, photo, or video URL"],["coverageTitle","Caption"],["coverageCredit","GRL contributor"]]) {
         addField({name,label,value:record[name] || "",type:name==="coverageUrl"?"url":"text",maxLength:name==="coverageUrl"?2000:120,full:true,parent:coverage.grid});
       }
+      window.GRLCoveragePicker?.mount({
+        container: coverage.grid,
+        archive: window.GRLPostIndex,
+        venues: venues(),
+        titleInput: elements.editorFields.querySelector("#edit-title"),
+        artistInput: elements.editorFields.querySelector("#edit-artist"),
+        venueInput: elements.editorFields.querySelector("#edit-venueId"),
+        coverageUrlInput: elements.editorFields.querySelector("#edit-coverageUrl"),
+        coverageCreditInput: elements.editorFields.querySelector("#edit-coverageCredit"),
+      });
 
       const verification = editorSection(
         "show-sources",

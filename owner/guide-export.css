@@ -95,6 +95,61 @@
   overflow-wrap: anywhere;
 }
 
+.grl-guide-readiness {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .45rem 1rem;
+  align-items: center;
+  margin-top: .8rem;
+  padding: .75rem .85rem;
+  border: 2px solid var(--guide-ink);
+  border-left: 10px solid var(--guide-orange);
+  background: #fff;
+}
+
+.grl-guide-readiness.is-ready { border-left-color: #1a942e; background: #efffed; }
+.grl-guide-readiness.is-warning { border-left-color: #d54b18; background: #fff0dc; }
+
+.grl-guide-readiness-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .7rem;
+}
+
+.grl-guide-readiness-head h3 {
+  margin: 0;
+  font: 900 1.4rem/1 "GRL Guide Condensed", Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+.grl-guide-readiness-state {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: .2rem .55rem;
+  border: 2px solid var(--guide-ink);
+  background: var(--guide-paper);
+  font-size: .88rem;
+  line-height: 1;
+}
+
+.grl-guide-readiness.is-ready .grl-guide-readiness-state { background: #9bff91; }
+.grl-guide-readiness.is-warning .grl-guide-readiness-state { background: var(--guide-orange); }
+
+.grl-guide-readiness-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .85rem;
+  grid-column: 1;
+  color: #51444c;
+  font-size: .9rem;
+  font-weight: 780;
+}
+
+.grl-guide-readiness-copy { grid-column: 1; margin: 0; font-weight: 720; }
+.grl-guide-readiness > button { grid-column: 2; grid-row: 1 / span 3; min-height: 44px; white-space: nowrap; }
+
 .grl-guide-summary {
   display: flex;
   flex-wrap: wrap;
@@ -242,6 +297,11 @@
   .grl-guide-controls { grid-template-columns: 1fr; }
   .grl-guide-controls > :last-child { grid-column: auto; }
   .grl-guide-controls > *, .grl-guide-controls input, .grl-guide-controls select { min-width: 0; max-width: 100%; }
+  .grl-guide-readiness { grid-template-columns: 1fr; }
+  .grl-guide-readiness-meta,
+  .grl-guide-readiness-copy,
+  .grl-guide-readiness > button { grid-column: 1; }
+  .grl-guide-readiness > button { grid-row: auto; width: 100%; white-space: normal; }
   .grl-guide-tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 0; }
   .grl-guide-tabs button { border: 2px solid var(--guide-ink); font-size: .98rem; padding-inline: .45rem; }
   .grl-guide-caption-grid { grid-template-columns: 1fr; }

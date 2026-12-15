@@ -1502,7 +1502,7 @@
     };
     const listen = artistWebURL(event.listenUrl || event.artistListenUrl || profile?.listenUrl);
     if (listen) links[/instagram\.com\/.+reel\/|instagram\.com\/reel\//i.test(listen) ? "Live clip" : "Listen"] = listen;
-    return { photo, caption: photo === local ? entry?.caption : "", links };
+    return { photo, venuePhoto: Boolean(entry?.venuePhoto && photo === local), caption: photo === local ? entry?.caption : "", links };
   }
 
   function performerLinks(links) {
@@ -2530,7 +2530,8 @@
     const venue = getVenue(event.venueId);
     const sources = eventSources(event);
     const media = showMedia(event);
-    const artistPhoto = media.photo;
+    // A room-only photo belongs with the address below, never in the performer slot.
+    const artistPhoto = media.venuePhoto ? null : media.photo;
     const profile = getBandProfile(event.artist);
     const local = chicagoTimeKey();
     const showTime = formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");

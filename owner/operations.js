@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const PLAN_IDS = ["community", "featured", "premier"];
   const SERVICE_IDS = ["production", "sponsorship"];
   const TIERS = ["community", "featured", "premier", "custom"];
   const PARTNER_STATES = ["active", "pending", "expired", "paused"];
@@ -141,14 +140,14 @@
     headingCopy.append(
       make("p", "operations-eyebrow", "Daily work, publishing and sales"),
       make("h2", "", "Operations"),
-      make("p", "", "Review incoming information, update the calendar, manage public offers and recover earlier publications from one workspace."),
+      make("p", "", "Review requests, update the calendar, manage partner records, and recover earlier publications."),
     );
     const refresh = button("Refresh workspace");
     heading.append(headingCopy, refresh);
     const kpis = make("div", "operations-kpis");
     const kpiInbox = make("div", "operations-kpi"), kpiCancelled = make("div", "operations-kpi");
     const kpiPartners = make("div", "operations-kpi"), kpiProducts = make("div", "operations-kpi");
-    for (const [box, label] of [[kpiInbox, "Open inbox items"], [kpiCancelled, "Cancelled shows"], [kpiPartners, "Active partners"], [kpiProducts, "Active products"]]) {
+    for (const [box, label] of [[kpiInbox, "Open inbox items"], [kpiCancelled, "Cancelled shows"], [kpiPartners, "Partner venues"], [kpiProducts, "Product links"]]) {
       box.append(make("strong", "", "0"), make("span", "", label));
       kpis.append(box);
     }
@@ -192,14 +191,14 @@
 
     const partnerCard = make("details", "operations-card operations-card--wide operations-card--green");
     const partnerHead = make("div", "operations-card-head"), partnerTitle = make("div"), partnerActions = make("div", "operations-actions");
-    partnerTitle.append(make("p", "operations-card-copy", "Edit public plans, prices, checkout links, partner status, benefits and renewals."));
-    const planButton = button("Add plan", "primary-button"), serviceButton = button("Add service");
+    partnerTitle.append(make("p", "operations-card-copy", "The public page invites inquiries without listing packages or prices. Choose the topics visitors can ask about. Partner records keep track of agreements and renewals. Edit the venue itself to change its public badge."));
+    const serviceButton = button("Add inquiry topic");
     const agreementButton = button("Add partner"), quoteButton = button("Custom quote: Off");
-    partnerActions.append(planButton, serviceButton, agreementButton, quoteButton);
+    partnerActions.append(agreementButton, quoteButton, serviceButton);
     partnerHead.append(partnerTitle, partnerActions);
-    const planList = make("ul", "operations-list"), agreementTitle = make("div", "operations-subhead"), agreementList = make("ul", "operations-list");
+    const topicList = make("ul", "operations-list"), agreementTitle = make("div", "operations-subhead"), agreementList = make("ul", "operations-list");
     agreementTitle.append(make("h3", "", "Partner records"));
-    partnerCard.append(cardSummary("Partnerships & services", "Plans, partner records and renewals"), partnerHead, planList, agreementTitle, agreementList);
+    partnerCard.append(cardSummary("Partnerships & services", "Inquiries, partner records, and renewals"), partnerHead, topicList, agreementTitle, agreementList);
 
     const merchCard = make("details", "operations-card operations-card--wide operations-card--orange");
     const merchHead = make("div", "operations-card-head"), merchTitle = make("div"), productButton = button("Add product", "primary-button");
@@ -214,7 +213,7 @@
       const form = make("form", "operations-form");
       const url = field("storeUrl", "Public store address", "url", state.storefront.merch.storeUrl, {
         full: true, maxLength: 500, placeholder: "https://",
-        help: "Use your public shop link. Visitors who choose Merch will go there directly. Clear the address and save to return to the GRL catalog."
+        help: "Use the public address customers visit. Merch will open your store directly. Clearing the link restores GRL’s merch page."
       });
       const note = make("p", "operations-status operations-full");
       note.setAttribute("role", "status");
@@ -246,7 +245,7 @@
         next.merch.storeUrl = url.input.value.trim();
         save.disabled = cancel.disabled = true;
         ui.dialog.dataset.busy = "true";
-        const saved = await persistStorefront(next, next.merch.storeUrl ? "Store link is live." : "Merch now opens the GRL catalog.");
+        const saved = await persistStorefront(next, next.merch.storeUrl ? "Store link saved." : "Merch now opens GRL’s merch page.");
         save.disabled = cancel.disabled = false;
         ui.dialog.dataset.busy = "false";
         if (saved) ui.dialog.close();
@@ -285,13 +284,18 @@
       const name = api.normalizeName(item.artist), date = cleanText(item.date), time = cleanText(item.time);
       const possible = (catalog?.events || catalog?.shows || []).filter((show) =>
         show.date === date && api.normalizeName(show.artist) === name && (!venue || show.venueId === venue.id));
-      const exact = possible.find((show) => !time || show.time === time || api.formatTime(show.time) === time);
-      return { exact, possible, venue };
+      const note = cleanText(item.notes);
+      const change = note.startsWith("Show change requested. ");
+      const tag = /^Show change requested\. \[(edit|cancel) ([\w-]+)\] /.exec(note);
+      const matches = possible.filter(show => venue && time && (show.time === time || api.formatTime(show.time) === time) &&
+        (!tag || (show.id === tag[2] && (show.endTime || "") === (item.endTime || ""))));
+      const exact = matches.length === 1 ? matches[0] : null;
+      return { exact, possible, venue, change, cancel: tag?.[1] === "cancel", note: tag ? note.slice(tag[0].length) : note };
     }
     function updateKpis() {
       const cancelled = catalogShows().filter((show) => show.status === "cancelled").length;
-      const activePartners = state.storefront.agreements.filter((item) => item.status === "active").length;
-      const activeProducts = state.storefront.merch.products.filter((item) => item.active === true).length;
+      const activePartners = (api.getPublishedCatalog()?.venues || []).filter(item => item.partner === true).length;
+      const activeProducts = state.storefront.merch.products.filter(item => item.active && (item.purchaseUrl || item.checkoutUrl)).length;
       kpiInbox.querySelector("strong").textContent = submissionsOpen().length + inquiriesOpen().length;
       kpiCancelled.querySelector("strong").textContent = cancelled;
       kpiPartners.querySelector("strong").textContent = activePartners;
@@ -485,7 +489,7 @@
         let chipText = type === "band" ? "Band profile" : type === "inquiry" ? "Business inquiry" : "Show submission";
         let chipClass = "operations-chip";
         const match = type === "show" ? showMatch(item) : null;
-        if (type === "show" && item.notes?.startsWith("Show change requested. ")) { chipText = "Change requested"; chipClass += " operations-chip--orange"; row.classList.add("operations-row--attention"); }
+        if (match?.change) { chipText = match.cancel ? "Cancellation reported" : "Change requested"; chipClass += " operations-chip--orange"; row.classList.add("operations-row--attention"); }
         else if (match?.exact) { chipText = "Exact match in guide"; chipClass += " operations-chip--green"; row.classList.add("operations-row--ready"); }
         else if (match?.possible?.length) { chipText = "Possible duplicate"; chipClass += " operations-chip--orange"; row.classList.add("operations-row--attention"); }
         else if (type === "band" && publishedBandMatches(item)) { chipText = "Published profile matches"; chipClass += " operations-chip--green"; }
@@ -499,16 +503,28 @@
           row.append(make("p", "operations-meta", [cleanText(item.place), cleanText(item.email), cleanText(item.style)].filter(Boolean).join(" · ")));
           if (item.details) row.append(make("p", "", cleanText(item.details)));
         }
-        if (item.notes) row.append(make("p", "operations-meta", "Private note: " + cleanText(item.notes)));
+        if (item.notes) row.append(make("p", "operations-meta", "Private note: " + (match?.note || cleanText(item.notes))));
         appendLink(row, type === "band" ? "Open submitted profile" : "Open submitted source", item.sourceURL || item.sourceUrl || item.link);
         const actions = make("div", "operations-actions");
         if (type === "show") {
-          const review = button(match.exact ? "Edit matching show" : match.possible.length ? "Review possible duplicate" : "Review and import", "primary-button");
+          const ambiguous = !match.exact && (match.change || match.possible.length > 1);
+          const review = button(ambiguous ? "Find in Shows" : match.exact ? "Edit matching show" : match.possible.length ? "Review possible duplicate" : "Review and import", "primary-button");
+          if (ambiguous) row.append(make("p", "operations-meta", "No unique match. Check the current schedule before editing a listing."));
           review.addEventListener("click", () => {
-            if (match.exact) api.openShow(match.exact.id);
+            if (ambiguous) document.getElementById("shows-tab").click();
+            else if (match.exact) api.openShow(match.exact.id);
             else if (match.possible.length === 1) api.openShow(match.possible[0].id);
             else api.openShow("", buildShowSeed(item, match.venue));
           });
+          if (match.cancel && match.exact && match.exact.status !== "cancelled") {
+            const cancel = button("Review cancellation", "secondary-button operations-danger");
+            cancel.addEventListener("click", () => {
+              const current = showMatch(item);
+              if (current.exact?.id === match.exact.id && current.exact.status !== "cancelled") api.cancelShow(current.exact.id, true);
+              else setStatus("The listing changed. Check the current schedule before cancelling.", true);
+            });
+            actions.append(cancel);
+          }
           const done = button("Mark processed"); done.addEventListener("click", () => updateSubmission(item, "processed"));
           actions.append(review, done);
         } else if (type === "band") {
@@ -644,8 +660,7 @@
     function saveCollection(kind, record, oldId = "") {
       const next = clone(state.storefront);
       let list;
-      if (kind === "plan") list = next.partnerships.plans;
-      else if (kind === "service") list = next.services;
+      if (kind === "service") list = next.services;
       else if (kind === "agreement") list = next.agreements;
       else list = next.merch.products;
       const idKey = kind === "agreement" ? "venueId" : "id";
@@ -654,77 +669,37 @@
       return next;
     }
     async function removeCollection(kind, id, label) {
-      if (!(await api.confirm({ title: "Remove " + label + "?", message: "This removes it from the public storefront settings. Existing external payment records are not changed.", label: "Remove", danger: true }))) return;
+      if (!(await api.confirm({ title: "Remove " + label + "?", message: "This removes the agreement record. The venue’s public badge and existing payments will stay the same.", label: "Remove", danger: true }))) return;
       const next = clone(state.storefront);
-      if (kind === "plan") next.partnerships.plans = next.partnerships.plans.filter((item) => item.id !== id);
       if (kind === "service") next.services = next.services.filter((item) => item.id !== id);
       if (kind === "agreement") next.agreements = next.agreements.filter((item) => item.venueId !== id);
       if (kind === "product") next.merch.products = next.merch.products.filter((item) => item.id !== id);
       await persistStorefront(next, label + " removed.");
     }
 
-    function openPlanEditor(existing = null) {
-      const ui = createDialog(existing ? "Edit partnership plan" : "Add partnership plan");
-      const form = make("form", "operations-form"); form.noValidate = true;
-      const available = PLAN_IDS.filter((id) => !state.storefront.partnerships.plans.some((plan) => plan.id === id) || existing?.id === id);
-      const id = field("id", "Plan ID", "select", existing?.id || available[0] || "", { required: true, choices: available });
-      id.input.disabled = Boolean(existing);
-      const name = field("name", "Public plan name", "text", existing?.name || "", { required: true, maxLength: 80 });
-      const summary = field("summary", "Short summary", "textarea", existing?.summary || "", { required: true, maxLength: 240, full: true });
-      const benefits = field("benefits", "Benefits, one per line", "textarea", (existing?.benefits || []).join("\n"), { required: true, maxLength: 3600, full: true, help: "Up to 12 benefits, one per line." });
-      const price = field("price", "Price", "text", dollars(existing?.priceCents), { placeholder: "Leave blank for a private quote" });
-      const interval = field("interval", "Billing interval", "select", existing?.interval || "month", { choices: [["month", "Monthly"], ["year", "Yearly"]] });
-      const checkout = field("checkoutUrl", "Stripe checkout link", "url", existing?.checkoutUrl || "", { maxLength: 500, full: true, help: "Use the buy.stripe.com link created for this plan." });
-      const active = checkField("active", "Show this plan publicly", existing?.active === true, true);
-      const note = make("p", "operations-status operations-full");
-      const cancel = button("Cancel"), save = button("Save plan", "primary-button"); save.type = "submit";
-      const actions = make("div", "operations-form-actions"); actions.append(note, cancel, save);
-      form.append(id.wrap, name.wrap, summary.wrap, benefits.wrap, price.wrap, interval.wrap, checkout.wrap, active.wrap, actions); ui.body.append(form);
-      cancel.addEventListener("click", () => ui.dialog.close());
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault(); if (!form.reportValidity()) return;
-        try {
-          const record = {
-            id: existing?.id || id.input.value, name: cleanText(name.input.value), summary: cleanText(summary.input.value),
-            benefits: benefits.input.value.split(/\r?\n/).map(cleanText).filter(Boolean),
-            interval: interval.input.value, checkoutUrl: cleanText(checkout.input.value), active: active.input.checked,
-          };
-          const priceCents = centsFrom(price.input.value);
-          if (priceCents !== undefined) record.priceCents = priceCents;
-          if (!record.benefits.length || record.benefits.length > 12 || record.benefits.some((benefit) => benefit.length > 300))
-            throw new Error("Use 1 to 12 benefits, each no longer than 300 characters.");
-          if (!checkoutValid(record.checkoutUrl)) throw new Error("Use a complete buy.stripe.com checkout link.");
-          const saved = await persistStorefront(saveCollection("plan", record, existing?.id), "Partnership plan saved.");
-          if (saved) ui.dialog.close(); else throw new Error("The plan was not saved.");
-        } catch (error) { note.textContent = error.message; note.dataset.error = "true"; }
-      });
-      ui.dialog.addEventListener("close", () => ui.dialog.remove(), { once: true }); ui.dialog.showModal(); name.input.focus();
-    }
-
     function openServiceEditor(existing = null) {
-      const ui = createDialog(existing ? "Edit service" : "Add service");
+      const ui = createDialog(existing ? "Edit inquiry topic" : "Add inquiry topic");
       const form = make("form", "operations-form"); form.noValidate = true;
       const available = SERVICE_IDS.filter((id) => !state.storefront.services.some((service) => service.id === id) || existing?.id === id);
       const id = field("id", "Service ID", "select", existing?.id || available[0] || "", { required: true, choices: available }); id.input.disabled = Boolean(existing);
-      const name = field("name", "Public service name", "text", existing?.name || "", { required: true, maxLength: 90 });
+      const name = field("name", "Name in inquiry form", "text", existing?.name || "", { required: true, maxLength: 90 });
       const summary = field("summary", "Description", "textarea", existing?.summary || "", { required: true, maxLength: 500, full: true });
       const exampleLabel = field("exampleLabel", "Example link label", "text", existing?.exampleLabel || "", { maxLength: 100 });
       const exampleUrl = field("exampleUrl", "Example link", "url", existing?.exampleUrl || "", { maxLength: 500 });
-      const checkout = field("checkoutUrl", "Stripe checkout link", "url", existing?.checkoutUrl || "", { maxLength: 500, full: true });
-      const active = checkField("active", "Show this service publicly", existing?.active === true, true);
-      const note = make("p", "operations-status operations-full"), cancel = button("Cancel"), save = button("Save service", "primary-button"); save.type = "submit";
+      const active = checkField("active", "Include this topic in the inquiry form", existing?.active === true, true);
+      const note = make("p", "operations-status operations-full"), cancel = button("Cancel"), save = button("Save topic", "primary-button"); save.type = "submit";
       const actions = make("div", "operations-form-actions"); actions.append(note, cancel, save);
-      form.append(id.wrap, name.wrap, summary.wrap, exampleLabel.wrap, exampleUrl.wrap, checkout.wrap, active.wrap, actions); ui.body.append(form);
+      form.append(id.wrap, name.wrap, summary.wrap, exampleLabel.wrap, exampleUrl.wrap, active.wrap, actions); ui.body.append(form);
       cancel.addEventListener("click", () => ui.dialog.close());
       form.addEventListener("submit", async (event) => {
         event.preventDefault(); if (!form.reportValidity()) return;
         try {
           const record = { id: existing?.id || id.input.value, name: cleanText(name.input.value), summary: cleanText(summary.input.value),
-            exampleLabel: cleanText(exampleLabel.input.value), exampleUrl: cleanText(exampleUrl.input.value), checkoutUrl: cleanText(checkout.input.value), active: active.input.checked };
+            exampleLabel: cleanText(exampleLabel.input.value), exampleUrl: cleanText(exampleUrl.input.value), checkoutUrl: existing?.checkoutUrl || "", active: active.input.checked };
           if (record.exampleUrl && !httpsValid(record.exampleUrl)) throw new Error("Use a complete HTTPS example link.");
           if (record.exampleUrl && !record.exampleLabel) throw new Error("Add a label for the example link.");
           if (!checkoutValid(record.checkoutUrl)) throw new Error("Use a complete buy.stripe.com checkout link.");
-          const saved = await persistStorefront(saveCollection("service", record, existing?.id), "Service saved.");
+          const saved = await persistStorefront(saveCollection("service", record, existing?.id), "Inquiry topic saved.");
           if (saved) ui.dialog.close(); else throw new Error("The service was not saved.");
         } catch (error) { note.textContent = error.message; note.dataset.error = "true"; }
       });
@@ -787,7 +762,7 @@
       const venues = [...catalog.venues].sort((a, b) => a.name.localeCompare(b.name)).map((item) => [item.id, item.name]);
       const venue = field("venueId", "Venue", "select", existing?.venueId || "", { required: true, choices: [["", "Choose a venue"], ...venues] });
       venue.input.disabled = Boolean(existing);
-      const tier = field("tier", "Tier", "select", existing?.tier || "community", { choices: TIERS });
+      const tier = field("tier", "Tier", "select", existing?.tier || "custom", { choices: TIERS });
       const statusField = field("status", "Status", "select", existing?.status || "pending", { choices: PARTNER_STATES });
       const renewal = field("renewalDate", "Renewal date", "date", existing?.renewalDate || "");
       const email = field("contactEmail", "Contact email", "email", existing?.contactEmail || "", { maxLength: 254 });
@@ -829,7 +804,7 @@
       const imageFile = field("imageFile", "Or upload a product image", "file", "", { full: true, help: "JPEG, PNG or WebP. The file is optimized before upload." });
       imageFile.input.accept = "image/jpeg,image/png,image/webp";
       const alt = field("alt", "Image description", "text", existing?.alt || "", { maxLength: 240, full: true });
-      const active = checkField("active", "Show this product publicly", existing?.active === true, true);
+      const active = checkField("active", "List this item when it has a purchase link and no external store is connected", existing?.active === true, true);
       const note = make("p", "operations-status operations-full"), cancel = button("Cancel"), save = button("Save product", "primary-button"); save.type = "submit";
       const actions = make("div", "operations-form-actions"); actions.append(note, cancel, save);
       form.append(title.wrap, subtitle.wrap, category.wrap, stock.wrap, price.wrap, compare.wrap, sale.wrap, purchase.wrap, checkout.wrap, imageUrl.wrap, imageFile.wrap, alt.wrap, active.wrap, actions); ui.body.append(form);
@@ -986,18 +961,12 @@
     }
     function renderStorefront() {
       const destination = state.storefront.merch.storeUrl;
-      storeStatus.textContent = destination ? "Merch opens " + new URL(destination).hostname + ". Your GRL catalog is saved below." : "Merch opens the GRL catalog. Use Store link to connect an external shop.";
-      planList.replaceChildren(); agreementList.replaceChildren(); productList.replaceChildren();
-      const planHeading = make("li", "operations-subhead"); planHeading.append(make("h3", "", "Venue plans")); planList.append(planHeading);
-      for (const plan of state.storefront.partnerships.plans) {
-        const price = Number.isInteger(plan.priceCents) ? money(plan.priceCents) + (plan.interval === "year" ? " / year" : " / month") : "Private quote";
-        const row = rowBase(plan.name || plan.id, price + " · " + (plan.benefits?.length || 0) + " benefits", [{ label: plan.active ? "Public" : "Hidden", className: plan.active ? "operations-chip--green" : "" }]);
-        const actions = make("div", "operations-actions"), edit = button("Edit plan"); edit.addEventListener("click", () => openPlanEditor(plan)); actions.append(edit); row.append(actions); planList.append(row);
-      }
-      const serviceHeading = make("li", "operations-subhead"); serviceHeading.append(make("h3", "", "Projects & sponsorships")); planList.append(serviceHeading);
+      storeStatus.textContent = destination ? "Merch opens " + new URL(destination).hostname + ". Manage products and prices there. Your GRL catalog is saved below." : "Use Store link to open your shop directly from GRL. Until then, visitors see GRL shirt photos and updates, or active items with purchase links.";
+      topicList.replaceChildren(); agreementList.replaceChildren(); productList.replaceChildren();
+      const serviceHeading = make("li", "operations-subhead"); serviceHeading.append(make("h3", "", "Projects & sponsorships")); topicList.append(serviceHeading);
       for (const service of state.storefront.services) {
-        const row = rowBase(service.name || service.id, cleanText(service.summary), [{ label: service.active ? "Public" : "Hidden", className: service.active ? "operations-chip--green" : "" }]);
-        const actions = make("div", "operations-actions"), edit = button("Edit service"); edit.addEventListener("click", () => openServiceEditor(service)); actions.append(edit); row.append(actions); planList.append(row);
+        const row = rowBase(service.name || service.id, cleanText(service.summary), [{ label: service.active ? "In inquiry form" : "Off", className: service.active ? "operations-chip--green" : "" }]);
+        const actions = make("div", "operations-actions"), edit = button("Edit inquiry topic"); edit.addEventListener("click", () => openServiceEditor(service)); actions.append(edit); row.append(actions); topicList.append(row);
       }
       const catalog = api.getCatalog() || {};
       for (const agreement of state.storefront.agreements) {
@@ -1009,13 +978,13 @@
       }
       if (!state.storefront.agreements.length) agreementList.append(make("li", "operations-empty", "No partner records yet."));
       for (const product of state.storefront.merch.products) {
-        const row = rowBase(product.title || product.id, [product.category, money(product.priceCents), product.stockStatus || "available"].join(" · "), [{ label: product.active ? "Public" : "Hidden", className: product.active ? "operations-chip--green" : "" }]);
+        const listed = !destination && product.active && Boolean(product.purchaseUrl || product.checkoutUrl);
+        const row = rowBase(product.title || product.id, [product.category, money(product.priceCents), listed && product.stockStatus].filter(Boolean).join(" · "), [{ label: listed ? "In catalog" : destination ? "Saved catalog" : product.active ? "Needs link" : "Hidden", className: listed ? "operations-chip--green" : "" }]);
         const actions = make("div", "operations-actions"), edit = button("Edit product"); edit.addEventListener("click", () => openProductEditor(product)); actions.append(edit); row.append(actions); productList.append(row);
       }
       if (!state.storefront.merch.products.length) productList.append(make("li", "operations-empty", "No products have been added."));
       quoteButton.textContent = "Custom quote: " + (state.storefront.partnerships.customQuote ? "On" : "Off");
       quoteButton.setAttribute("aria-pressed", String(state.storefront.partnerships.customQuote));
-      planButton.disabled = !PLAN_IDS.some((id) => !state.storefront.partnerships.plans.some((plan) => plan.id === id));
       serviceButton.disabled = !SERVICE_IDS.some((id) => !state.storefront.services.some((service) => service.id === id));
     }
     function renderMedia() {
@@ -1038,7 +1007,6 @@
     historyButton.addEventListener("click", () => document.getElementById("owner-history-trigger")?.click());
     publishButton.addEventListener("click", api.publish);
     mediaButton.addEventListener("click", () => openPhotoStudio());
-    planButton.addEventListener("click", () => openPlanEditor());
     serviceButton.addEventListener("click", () => openServiceEditor());
     agreementButton.addEventListener("click", () => openAgreementEditor());
     productButton.addEventListener("click", () => openProductEditor());

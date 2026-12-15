@@ -300,10 +300,13 @@
       ${["Gary","Melissa","Kelly","Lauren","Jaime","Chris"].map(crew=>window.GRLScene.rail({crew,shows,title:"From "+crew})).join("")}</div>`;
   }
   function partnerPage(){
+    const offers = new Set(availableTracks().map(([id]) => id));
+    const topic = (id, label) => offers.has(id) ? `<a href="#inquiry/${id}">${label}</a>` : "";
+    const rooms = window.GRLGuide.getCatalog().venues.length;
     return `<div class="transmission work-intro"><div class="wrap"><h1>Work with GRL</h1>
       <p>Someone picking a band for Friday night is also picking a place to eat, a patio to meet on, and a spot for one more song. Help them find yours.</p>
       <a href="#inquiry/custom">Become a GRL Partner Venue →</a>
-      <div class="shop-steps"><a href="#inquiry/production">Plan a feature →</a><a href="#inquiry/sponsorship">Sponsor a guide →</a></div></div></div>
+      <div class="shop-steps">${topic("production","Plan a feature →")}${topic("sponsorship","Ask about sponsorship →")}</div></div></div>
       ${window.GRLScene.partnerStrip(false)}
       <section class="wrap work-examples"><h2>What we make in Grapevine</h2>
       <div class="channels">
@@ -311,9 +314,9 @@
         ${channel("real-bartenders")}
         <a class="channel" href="https://www.instagram.com/reel/DfxKCfYNUvn/"><div class="screen">${shot("DfxKCfYNUvn","Mission 5 playing at Willhoite’s")}</div><div class="channel-info"><h3>From the floor</h3><p>Melissa caught Mission 5 bringing the crowd back for an encore at Willhoite’s. See what a night in the room looks like through GRL’s lens.</p><b data-social-slot>Watch the reel ↗</b></div></a>
       </div>
-      <p class="work-archive"><a href="#archive">Explore GRL’s Instagram archive →</a> ${window.GRLPostIndex.length} posts</p>
-      <div class="business-outro"><h2>What’s coming up at your place?</h2><p>Tell us the date, who you want to reach, and what you’re planning. We can talk through an interview, a live feature, or a guide sponsorship and put together a quote.</p>
-      <div class="show-tools"><a href="#inquiry/production">Plan a feature</a><a href="#inquiry/sponsorship">Ask about sponsorship</a><a href="#local">Around town</a></div></div></section>`;
+      <p class="work-archive">${rooms ? '<a href="#venues">' + rooms + ' venues in the guide →</a> · ' : ''}<a href="#archive">${window.GRLPostIndex.length} posts in GRL’s Instagram archive →</a></p>
+      <div class="business-outro"><h2>What’s coming up at your place?</h2><p>Opening a patio, hosting a band, or planning a festival? Tell us the date and who you want to reach. Ask us about audience numbers for the kind of coverage you have in mind.</p>
+      <div class="show-tools">${topic("production","Plan a feature")}${topic("sponsorship","Ask about sponsorship")}<a href="#local">Around town</a></div></div></section>`;
   }
 
   const tvPosts = new Map(window.GRLPostIndex.map(row => [row[0],row]));
@@ -521,7 +524,7 @@
       ["production", "One-time production project"],
       ["sponsorship", "Advertising or sponsorship"],
     ];
-    const records = [...(settings?.partnerships?.plans || []), ...(settings?.services || [])];
+    const records = Array.isArray(settings?.services) ? settings.services : [];
     return choices.flatMap(([id, label]) => {
       const match = records.find(item => item.id === id);
       if (match?.active === false || (id === "custom" && settings?.partnerships?.customQuote === false)) return [];
@@ -544,11 +547,13 @@
   }
   function inquiry(id) {
     const tracks = availableTracks();
+    const requested = ["custom", "sponsorship", "production"].includes(id);
+    const accepting = !requested || tracks.some(([key]) => key === id);
     return `<div class="grl-connect"><div class="wrap">
       <a href="#partners" class="trail">← Work with GRL</a>
       <h1>Start a conversation</h1>
       <div class="grl-connect-layout">
-        ${tracks.length ? `<form id="inquiry-form">
+        ${tracks.length && accepting ? `<form id="inquiry-form">
           <label>What are you interested in?
             <select id="service" name="service">${tracks.map(([key,label]) => `<option value="${key}" ${id===key ? "selected" : ""}>${esc(label)}</option>`).join("")}</select>
           </label>
@@ -562,7 +567,7 @@
           <label class="grl-consent"><input type="checkbox" name="permission" required> GRL can email me about this request.</label>
           <button class="btn" type="submit">Send inquiry →</button>
           <div id="inquiry-status" role="status" tabindex="-1"></div>
-        </form>` : ""}
+        </form>` : '<p>For this request, please contact GRL directly using the links here.</p>'}
         <aside><h2>Prefer a message?</h2><p>Reach GRL directly on social media. You can also send photos or a media kit there.</p>${contactDestinations()}</aside>
       </div></div></div>`;
   }
@@ -918,7 +923,8 @@
     const endpoint = showSubmissionURL();
     const form = document.getElementById("show-submit-form");
     const place = form.elements.venue;
-    const prefix = "Show change requested. ";
+    // Keep the reference in the private submission note, separate from public show data.
+    const changeTag = type => "Show change requested. [" + (type === "cancel" ? "cancel" : "edit") + " " + showId + "] ";
     let correcting = false;
     const notice = form.previousElementSibling;
     if (showId) {
@@ -943,11 +949,22 @@
         }
         const notes = form.elements.notes;
         notes.required = true;
-        notes.maxLength = 800 - prefix.length;
-        notes.labels[0].textContent = "What changed?";
-        notes.placeholder = "Tell us about a cancellation, new time, or other correction.";
+        notes.maxLength = 800 - changeTag("cancel").length;
+        const kind = document.createElement("select");
+        kind.name = "requestType";
+        kind.id = "show-request-type";
+        kind.append(new Option("Time or other details", "edit"), new Option("Show cancelled", "cancel"));
+        const label = document.createElement("label");
+        label.htmlFor = kind.id;
+        label.textContent = "What changed?";
+        const describe = () => {
+          notes.labels[0].textContent = kind.value === "cancel" ? "How can GRL verify the cancellation?" : "Corrected details";
+          notes.placeholder = kind.value === "cancel" ? "Who confirmed it? Add an official link below if available." : "Enter the new time, lineup, or other correction.";
+        };
+        kind.addEventListener("change", describe);
+        describe();
         form.classList.add("report-change");
-        form.prepend(form.querySelector('[for="show-notes"]'), notes);
+        form.prepend(label, kind, form.querySelector('[for="show-notes"]'), notes);
         const when = displayDate(show.date, {weekday:"short", month:"short", day:"numeric"}) + " · " + eventTime(show.time) + " Central";
         link.href = "#show/" + encodeURIComponent(showId);
         link.textContent = show.title || show.artist;
@@ -984,7 +1001,10 @@
       link.textContent=match.title || match.artist;
       link.target="_blank";
       link.rel="noopener";
-      possibleMatch.append("Already listed here on this date — ",link,". If you’re sending a correction, include the change in the details below.");
+      const correction = document.createElement("a");
+      correction.href = "#submit/" + encodeURIComponent(match.id);
+      correction.textContent = "Report a change or cancellation";
+      possibleMatch.append("Already listed on this date — ",link,". ",correction);
     }
     function populateVenues() {
       if (!form.isConnected) return;
@@ -1018,7 +1038,7 @@
         return [
           "Hi Grapevine Rocks Live,",
           "",
-          correcting ? "I’d like to report a change to this show." : "I’d like to submit this show for the music guide.",
+          correcting ? (value(data, "requestType") === "cancel" ? "I’d like to report a cancellation." : "I’d like to report a change to this show.") : "I’d like to submit this show for the music guide.",
           "Artist or event: " + value(data, "artist"),
           "Venue: " + value(data, "venue"),
           "Date: " + date,
@@ -1053,7 +1073,7 @@
               time: value(data, "time"),
               endTime: value(data, "endTime"),
               sourceURL: value(data, "source"),
-              notes: (correcting ? prefix : "") + value(data, "notes"),
+              notes: (correcting ? changeTag(value(data, "requestType")) : "") + value(data, "notes"),
             }),
             ...(typeof AbortSignal.timeout === "function" ? { signal: AbortSignal.timeout(12000) } : {}),
           });

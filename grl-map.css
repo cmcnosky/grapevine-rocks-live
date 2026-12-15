@@ -613,7 +613,7 @@
     background: none;
     border: 0;
     gap: 5px;
-    min-height: 41px;
+    min-height: 44px;
   }
   .am-jump span {
     display: inline;
@@ -626,7 +626,7 @@
     height: 44px;
   }
   .atlas #grl-map-search {
-    height: 39px;
+    height: 44px;
     font-size: 1rem;
   }
   .am-search > svg {
@@ -638,7 +638,7 @@
     border-radius: 5px;
   }
   .am-areas button {
-    min-height: 39px;
+    min-height: 44px;
     flex: 1;
     font-size: 0.97rem;
   }
@@ -716,8 +716,8 @@
     right: 7px;
   }
   .atlas .am-zoom button {
-    width: 38px;
-    height: 39px;
+    width: 44px;
+    height: 44px;
   }
   .am-tag span {
     font-size: 13px;

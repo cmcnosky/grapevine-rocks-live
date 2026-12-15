@@ -173,14 +173,13 @@ let rawGallery = [];
 let productIds = new Map();
 function renderGallery() {
   const configuredProducts = storefront?.list() || [];
-  const authoritative = configuredProducts.length > 0;
   const matched = new Set();
   const entries = rawGallery.filter(p => p && clean(p.title) && clean(p.category) && localArt(p.detail))
     .map(p => {
       const productId = productIds.get(p.title) || "";
       const commerce = storefront?.get(productId, p.title);
       if (commerce) matched.add(commerce.id);
-      if ((authoritative && !commerce) || commerce?.active === false) return null;
+      if (!commerce?.active || !storefront.purchaseUrl(commerce)) return null;
       const title = storefront?.displayTitle?.(productId, p.title, commerce) || p.title;
       const configuredImage = remoteArt(commerce?.imageUrl);
       const views = configuredImage ? [{
@@ -204,7 +203,7 @@ function renderGallery() {
       };
     }).filter(Boolean);
   for (const commerce of configuredProducts) {
-    if (matched.has(commerce.id) || commerce.active === false || !clean(commerce.title)) continue;
+    if (matched.has(commerce.id) || !commerce.active || !storefront.purchaseUrl(commerce) || !clean(commerce.title)) continue;
     const configuredImage = remoteArt(commerce.imageUrl);
     entries.push({
       id: commerce.id,
@@ -240,12 +239,18 @@ function renderGallery() {
     section.querySelector(".merch-grid").replaceChildren(...group.map((product, i) => card(product, id === "shirts" && i < 2)));
   }
   const purchasable = entries.filter(product => storefront?.purchaseUrl(product.commerce) && product.commerce.stockStatus !== "sold-out").length;
-  if (purchasable) byId("merch-ordering").textContent = "Use the purchase links to order online, or ask GRL about your selections from the cart.";
+  if (entries.length) {
+    byId("merch-feature").hidden = true;
+    document.querySelector(".rack-head").hidden = false;
+    document.querySelector(".rack-body").hidden = false;
+  }
   status.textContent = entries.length ? entries.length + " products in the collection" + (purchasable ? " · " + purchasable + " available to purchase online" : "") : "No products are currently available.";
   status.classList.remove("sr");
 }
 async function mount() {
   try {
+    if (!await storefront?.ready || window.GRLStorefront?.merch?.storeUrl ||
+        !storefront.list().some(product => product.active && storefront.purchaseUrl(product))) return;
     const [response, variantResponse] = await Promise.all([
       fetch("gallery.json?v=basic-merch-01", { cache: "no-cache", credentials: "same-origin" }),
       fetch("variants.json?v=options-2", { cache: "no-cache", credentials: "same-origin" }),
@@ -256,7 +261,6 @@ async function mount() {
     const variants = variantResponse.ok ? await variantResponse.json() : [];
     productIds = new Map(Array.isArray(variants) ? variants.filter(row => clean(row?.id) && clean(row?.title)).map(row => [row.title, row.id]) : []);
     renderGallery();
-    storefront?.ready.then(changed => { if (changed) renderGallery(); });
   } catch {
     status.textContent = "The collection couldn’t load. Try refreshing the page.";
   }

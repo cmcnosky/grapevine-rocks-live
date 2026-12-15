@@ -229,3 +229,20 @@
 @media(max-width:24rem){
   .rack-section .merch-card-copy h3{font-size:1.18rem}
 }
+.merch-feature.wrap{max-width:66rem;margin:clamp(1rem,4vw,3rem) auto;display:grid;grid-template-columns:minmax(0,1fr) 39%;align-items:center;background:radial-gradient(ellipse at 30% 5%,#421655,#100b17 80%);color:white;border:3px solid #170c21;border-radius:1rem;box-shadow:0 .35rem #ff347e;overflow:hidden}
+.merch-feature>div{padding:clamp(1.1rem,4.5vw,3rem)}
+.merch-feature p{font-size:clamp(1.07rem,1.8vw,1.27rem);line-height:1.4;max-width:39ch;margin:0 0 1rem}
+.merch-feature .merch-place{font-size:1rem;font-weight:800;color:#ffb6d4;letter-spacing:.085em;text-transform:uppercase;margin:0}
+.merch-feature h1{font:900 clamp(3.9rem,8.7vw,7rem)/.95 var(--display);text-transform:uppercase;letter-spacing:-.015em;margin:.15em 0;text-shadow:3px 3px #762174}
+.merch-feature h1 em{color:#ff5298}
+.merch-feature .merch-sightings{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin-top:1.1rem;border-top:1px solid #a172af;padding-top:.45rem}
+.merch-feature .merch-sightings a,.merch-feature figcaption a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:750;text-underline-offset:.2em}
+.merch-feature a.merch-button{max-width:100%;padding:.7rem .95rem;display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:800 1.08rem/1.2 var(--body);border:4px solid #39d829;border-radius:.75rem;background:#ff8b38;color:#150c1c;text-align:center;text-transform:none;text-decoration:none}
+.merch-feature figure{position:relative;align-self:stretch;min-height:22rem;margin:0}
+.merch-feature figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%}
+.merch-feature figcaption{position:absolute;right:0;bottom:0;background:#130a20;color:#fff;padding-inline:.8rem;border-radius:.6rem 0 0}
+@media(max-width:46rem){
+  .merch-feature.wrap{grid-template-columns:1fr}
+  .merch-feature figure{min-height:0;aspect-ratio:1.17}
+  .merch-feature .merch-sightings{margin-top:.75rem}
+}

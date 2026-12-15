@@ -426,7 +426,8 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   }
 }
 .grl-map-plot{width:100%}
-.portrait .crew-mark{object-fit:contain;border-radius:0;object-position:center}
+.crew-grid .portrait:has(.crew-mark){display:grid;place-items:center;background:#09080b}
+.portrait .crew-mark{width:72%;max-width:225px;height:auto;aspect-ratio:1;object-fit:contain;object-position:center}
 .dispatch{margin-top:2rem;padding-block:1.5rem;border-top:2px solid #26102f}
 .dispatch .scene-line h2{font-size:clamp(2rem,3vw,2.6rem)}
 .dispatch-grid{gap:.8rem}

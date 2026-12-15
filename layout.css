@@ -17,7 +17,7 @@ body .mast #primary a[aria-current="page"]:not(.grl-music-guide-button) {
   text-decoration: underline; text-underline-offset: .33em;
   text-decoration-color: #ff3888; text-decoration-thickness: .18em;
 }
-body .mast .mast-inner { padding-block: .25rem }
+body .mast .mast-inner { padding-block: .45rem }
 body .mast .official-mark { width: clamp(4rem, 17.5vw, 5rem) }
 body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 @media (max-height: 32rem) and (orientation: landscape) {
@@ -520,6 +520,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .contact-composer { max-width: none; container: composer / inline-size }
 #main .contact-composer form { container: submission / inline-size }
 #main .contact-composer form.report-change :is(.field-pair,.composer-fields) { display: none }
+#show-request-type { width:100%; min-width:0; min-height:46px; padding:.5rem; font:inherit; color:var(--ink); background:var(--grl-panel); border:2px solid var(--ink); border-radius:.5rem }
 #main .contact-composer form input[type=checkbox] { min-height: 0 }
 #main .contact-composer .field-pair > div { min-width: 0 }
 @container submission (width >= 33rem) {
@@ -600,7 +601,8 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   .footer .foot-inner { grid-template-columns: 1fr }
   .footer .foot-inner > div { display: flex; align-items: center; gap: .9rem }
   .footer .foot-inner > div > p { margin: 0 }
-  .footer .foot-name img { width: 4.15rem; height: 4.15rem }
+  .footer .foot-name { flex: none }
+  .footer .foot-name img { --mark-band: 3px; width: 4.15rem; height: 4.15rem }
 }
 @media (max-width: 38rem) {
   .footer .foot-inner nav { grid-template-columns: repeat(2,minmax(0,1fr)) }

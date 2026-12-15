@@ -236,13 +236,12 @@
       context.clip();
       coverImage(context, logo, 58, 42, 118, 118);
       context.restore();
-      context.strokeStyle = COLORS.orange;
       context.lineWidth = 6;
-      roundedRect(context, 52, 36, 130, 130, 22);
-      context.stroke();
-      context.strokeStyle = "#39d829";
-      roundedRect(context, 58, 42, 118, 118, 16);
-      context.stroke();
+      for (const [offset, color] of [[12, "#ff347e"], [6, "#39d829"], [0, "#ff8b38"]]) {
+        context.strokeStyle = color;
+        roundedRect(context, 58 - offset, 42 - offset, 118 + 2 * offset, 118 + 2 * offset, 16 + offset);
+        context.stroke();
+      }
     } else {
       context.fillStyle = COLORS.pink;
       context.font = '900 88px "GRL Guide Condensed", Impact, sans-serif';
@@ -461,6 +460,27 @@
     const range = element("p", "grl-guide-range");
     range.setAttribute("aria-live", "polite");
     controls.append(batchLabel, startLabel, range);
+
+    const readiness = element("section", "grl-guide-readiness is-checking");
+    readiness.setAttribute("aria-label", "Guide sharing check");
+    const readinessHead = element("div", "grl-guide-readiness-head");
+    const readinessTitle = element("h3", "", "Before you share");
+    const readinessState = element("strong", "grl-guide-readiness-state", "Checking sources…");
+    readinessHead.append(readinessTitle, readinessState);
+    const readinessMeta = element("div", "grl-guide-readiness-meta");
+    const readinessScan = element("span", "", "Latest scan · Checking…");
+    const readinessSources = element("span", "", "Source checks · Checking…");
+    const readinessRevision = element("span", "", "Published revision · Checking…");
+    readinessMeta.append(readinessScan, readinessSources, readinessRevision);
+    const readinessCopy = element("p", "grl-guide-readiness-copy", "Loading the latest Show inbox status. Downloads stay available after you manually verify the lineup.");
+    readinessCopy.setAttribute("aria-live", "polite");
+    const reviewSources = element("button", "secondary-button", "Review in Show inbox");
+    reviewSources.type = "button";
+    reviewSources.addEventListener("click", () => {
+      dialog.close();
+      options.selectTab?.("scout", true);
+    });
+    readiness.append(readinessHead, readinessMeta, readinessCopy, reviewSources);
     const summary = element("p", "grl-guide-summary");
 
     const tabs = element("div", "grl-guide-tabs");
@@ -542,7 +562,7 @@
     }
     panels.get("help").append(help);
 
-    body.append(controls, summary, tabs, ...panels.values());
+    body.append(controls, readiness, summary, tabs, ...panels.values());
     dialog.append(head, body);
     document.body.append(dialog);
 
@@ -568,6 +588,72 @@
     };
 
     for (const [key, button] of tabButtons) button.addEventListener("click", () => activateTab(key));
+
+    const scanStamp = value => {
+      const date = new Date(Number(value) * 1000);
+      if (!Number.isFinite(date.getTime())) return "Not available";
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Chicago",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+        timeZoneName: "short",
+      }).format(date);
+    };
+
+    const scanAge = seconds => {
+      if (!Number.isFinite(seconds)) return "not available";
+      const minutes = Math.max(0, Math.floor((Date.now() / 1000 - seconds) / 60));
+      if (minutes < 60) return `${minutes} ${minutes === 1 ? "minute" : "minutes"} ago`;
+      const hours = Math.floor(minutes / 60);
+      const remainder = minutes % 60;
+      return remainder ? `${hours}h ${remainder}m ago` : `${hours} ${hours === 1 ? "hour" : "hours"} ago`;
+    };
+
+    const renderReadiness = async version => {
+      const revision = options.getState?.()?.revision;
+      readiness.className = "grl-guide-readiness is-checking";
+      readinessState.textContent = "Checking sources…";
+      readinessScan.textContent = "Latest scan · Checking…";
+      readinessSources.textContent = "Source checks · Checking…";
+      readinessRevision.textContent = Number.isInteger(revision)
+        ? `Published revision · ${revision}`
+        : "Published revision · Not available";
+      readinessCopy.textContent = "Loading the latest Show inbox status. Downloads stay available after you manually verify the lineup.";
+
+      try {
+        if (typeof options.request !== "function") throw new Error("Source status is unavailable");
+        const result = await options.request("/scout");
+        if (version !== renderVersion || !dialog.open) return;
+        const scannedAt = Number(result?.scannedAt);
+        const hasScan = Number.isFinite(scannedAt) && scannedAt > 0;
+        const checks = Array.isArray(result?.checks) ? result.checks : [];
+        const manualChecks = checks.filter(check => check?.status !== "ok");
+        const stale = !hasScan || Date.now() / 1000 - scannedAt > 45 * 60;
+        const partial = !checks.length || manualChecks.length > 0;
+        const needsReview = stale || partial;
+
+        readiness.className = `grl-guide-readiness ${needsReview ? "is-warning" : "is-ready"}`;
+        readinessState.textContent = needsReview ? "Manual check before sharing" : "Sources checked";
+        readinessScan.textContent = hasScan
+          ? `Latest scan · ${scanStamp(scannedAt)} · ${scanAge(scannedAt)}`
+          : "Latest scan · Not available";
+        readinessSources.textContent = checks.length
+          ? `Source checks · ${checks.length - manualChecks.length} checked · ${manualChecks.length} need review`
+          : "Source checks · No current status";
+        readinessCopy.textContent = needsReview
+          ? `${stale ? "The latest scan is missing or more than 45 minutes old. " : ""}${partial ? `${manualChecks.length || "Some"} source ${manualChecks.length === 1 ? "check needs" : "checks need"} review. ` : ""}Open Show inbox and manually verify the lineup before sharing. Downloads remain available after verification.`
+          : `The scan is within 45 minutes and all ${checks.length} source ${checks.length === 1 ? "check is" : "checks are"} complete. Verify the final lineup before sharing.`;
+      } catch (_error) {
+        if (version !== renderVersion || !dialog.open) return;
+        readiness.className = "grl-guide-readiness is-warning";
+        readinessState.textContent = "Manual check before sharing";
+        readinessScan.textContent = "Latest scan · Couldn’t load";
+        readinessSources.textContent = "Source checks · Couldn’t load";
+        readinessCopy.textContent = "Current source status could not be loaded. Open Show inbox and manually verify the lineup before sharing. Downloads remain available after verification.";
+      }
+    };
 
     const renderCoverage = (catalog, dates) => {
       coverageList.replaceChildren();
@@ -650,6 +736,7 @@
       start.value = normalizedStart(start.value || options.localDate?.(), batch.value);
       activeDates = dateRange(start.value, batch.value);
       range.textContent = `${longDate(activeDates[0])} through ${longDate(activeDates.at(-1))}`;
+      renderReadiness(version);
       const selected = publishedInRange(activeCatalog, activeDates);
       summary.replaceChildren();
       summary.append(element("span", "", `${selected.length} published ${selected.length === 1 ? "listing" : "listings"}`));

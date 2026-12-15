@@ -75,17 +75,20 @@ a.grl-music-guide-button:focus-visible {
   .mast .menu-toggle { outline: 2px solid ButtonText; outline-offset: -2px; }
 }
 
-/* Keep the two bands on the official artwork, separate from adjacent text. */
+/* Orange touches the pick, green frames it, pink sits outside the layout.
+   The outer ring leaves the original image area intact at small sizes. */
 img[src$="/grl-official.jpg"] {
   --mark-band: 5px;
   box-sizing: border-box;
   display: block;
   padding: var(--mark-band);
-  border: var(--mark-band) solid #ff8b38;
+  border: var(--mark-band) solid var(--grl-bright-green);
   border-radius: calc(2 * var(--mark-band) + 2px);
-  background: linear-gradient(#000 0 0) content-box, #39d829;
+  background: linear-gradient(#000 0 0) content-box, #ff8b38;
+  box-shadow: 0 0 0 var(--mark-band) #ff347e;
   object-fit: contain;
 }
+.error-brand img[src$="/grl-official.jpg"] { --mark-band: 3px; }
 .booking-brand img[src$="/grl-official.jpg"], .desk-brand img[src$="/grl-official.jpg"] {
   --mark-band: 3px;
   width: 58px;

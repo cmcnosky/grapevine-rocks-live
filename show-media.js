@@ -914,7 +914,7 @@ window.GRLShowMedia = {
     },
     "hop-and-sting/hop and strings bluegrass jam": {
       "venuePhoto": true,
-      "caption": "Beer garden",
+      "caption": "Venue · Hop & Sting Brewing Co.",
       "links": {
         "Venue website": "https://hopandsting.com/",
         "Venue Instagram": "https://www.instagram.com/hopandsting/"
