@@ -238,13 +238,48 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 .channel:hover b,.crew-grid article a:hover{color:#a40746}
 .show-tools{margin-top:.98rem}
 .show-tools a:hover,.scene-line a:hover,.venue-invite:hover{text-decoration-thickness:3px}
-.scene-trio a{display:block;text-decoration:none;background:#160f1c;color:white}
-.scene-trio a:nth-child(2){background:#56248c}
-.scene-trio a:nth-child(3){background:#b2074b}
-.scene-trio img{display:block;aspect-ratio:2/1;object-fit:cover;width:100%}
-.scene-trio strong{display:flex;align-items:center;justify-content:space-between;padding:.72rem 1rem;font:900 clamp(1.6rem,2.6vw,2.75rem)/1 var(--display)}
-.scene-trio a:hover strong{text-decoration:underline}
-.scene-trio strong span{color:#ffb777}
+.scene-trio a{
+  --sign-bg:#281632;--sign-trim:#ffb777;
+  display:flex;flex-direction:column;container-type:inline-size;
+  background:var(--sign-bg);color:white;text-decoration:none;
+}
+.scene-trio [data-venue="tolberts"]{--sign-bg:#511719;--sign-trim:#ffc779}
+.scene-trio [data-venue="ajs-on-main"]{--sign-bg:#10223b;--sign-trim:#faebce}
+.scene-trio [data-venue="willhoites"]{--sign-bg:#0b332c;--sign-trim:#ffd074}
+.scene-trio a>img{display:block;aspect-ratio:2/1;object-fit:cover;width:100%}
+.scene-trio strong{
+  --cap:clamp(1.65rem,9.75cqi,2.65rem);
+  --mark-height:clamp(3.55rem,21.5cqi,6rem);
+  position:relative;display:grid;grid-template-columns:var(--cap) minmax(0,1fr) var(--cap);
+  align-items:center;gap:.35rem;flex:1;min-height:calc(var(--mark-height) + 1.2rem);
+  padding:.6rem 5%;text-align:center;
+  background:radial-gradient(ellipse at 50% 0,#ffffff0c,transparent 75%);
+  box-shadow:inset 0 2px var(--sign-trim);
+}
+.scene-trio .venue-star{grid-area:1/1;color:var(--sign-trim);font:normal calc(var(--cap)*.62)/1 var(--body)}
+.scene-trio .venue-mark{grid-area:1/2;display:block;width:100%;height:var(--mark-height);object-fit:contain;visibility:hidden}
+.scene-trio .venue-mark.ready{visibility:visible}
+.scene-trio [data-venue="tolberts"] .venue-mark{filter:sepia(.3)}
+.scene-trio [data-venue="ajs-on-main"] .venue-mark{height:calc(var(--mark-height) + .55rem);margin-block:-.275rem}
+/* Tint the venue’s white artwork to match its gold stage sign. */
+.scene-trio [data-venue="willhoites"] .venue-mark{filter:brightness(0) invert(83%) sepia(38%) saturate(802%) hue-rotate(335deg) brightness(105%)}
+.scene-trio .venue-label{grid-area:1/2;font:900 clamp(1.45rem,8.3cqi,2.5rem)/1 var(--display);overflow-wrap:anywhere}
+.scene-trio .venue-mark.ready+.venue-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.scene-trio .venue-arrow{
+  grid-area:1/3;display:grid;place-items:center;width:var(--cap);height:var(--cap);
+  border-radius:50%;border:1.5px solid;color:var(--sign-trim);
+  font:700 calc(var(--cap)*.7)/1 var(--body);
+}
+.scene-trio a:is(:hover,:focus-visible) .venue-arrow{background:var(--grl-bright-green);color:#151018;border-color:transparent}
+.scene-trio a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+@container (max-width:13.75rem){
+  .scene-trio .venue-star{display:none}
+  .scene-trio :is(.venue-mark,.venue-label){grid-column:1 / 3}
+}
+@media(forced-colors:active){
+  .scene-trio .venue-mark{display:none}
+  .scene-trio .venue-mark.ready+.venue-label{position:static;width:auto;height:auto;clip-path:none}
+}
 .venue-invite{margin-top:.75rem}
 .night-out{background:var(--orange);padding:1.1rem 0}
 .night-out .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.75rem,2vw,1.7rem)}
@@ -374,7 +409,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   .spread a+a{box-shadow:4px 4px var(--orange)}
   .handbill-links a{padding:calc(.55rem - 4px) calc(.75rem - 4px)}
   body .night-opening .grl-tonight-inner{padding:.45rem 0}
-  .channels,.scene-trio,.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .channels,.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .scene-line{margin-bottom:.8rem}
 }
 @media(max-width:38rem){

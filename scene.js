@@ -17,13 +17,33 @@
     return rank(a)-rank(b) || a.name.localeCompare(b.name);
   }
   const partners = () => window.GRLGuide.getCatalog().venues.filter(v=>v.partner===true).sort(compareVenues);
+  // Match the venue itself, even if the partner list changes order.
+  const venueMarks = new Map([
+    ["tolberts", "tolberts.png"],
+    ["ajs-on-main", "ajs-on-main.webp"],
+    ["willhoites", "willhoites.png"]
+  ]);
+  // Keep a readable name until the local mark loads, including on failed requests.
+  document.addEventListener("load", event => {
+    if (event.target.matches?.(".scene-trio .venue-mark")) event.target.classList.add("ready");
+  }, true);
   function partnerStrip(invite=true) {
     const list=partners();
     if(!list.length) return "";
     return `<section class="scene-partners wrap"><div class="scene-line"><h2>GRL Partner Venues</h2><a href="#venues">All venues →</a></div>
       <div class="scene-trio">${list.map(v=>{
         const image = window.GRLManagedPhoto?.("venues",v) || window.GRLPhotos.venues[v.id];
-        return `<a href="#venue/${encodeURIComponent(v.id)}">${image ? `<img loading="lazy" alt="" src="${esc(image.src)}">` : ""}<strong>${esc(locations[v.id] || v.name)} <span aria-hidden="true">↗</span></strong></a>`;
+        const mark = venueMarks.get(v.id);
+        const name = esc(locations[v.id] || v.name);
+        return `<a href="#venue/${encodeURIComponent(v.id)}" data-venue="${esc(v.id)}">
+          ${image ? `<img loading="lazy" alt="" src="${esc(image.src)}">` : ""}
+          <strong>
+            <span class="venue-star" aria-hidden="true">★</span>
+            ${mark ? `<img class="venue-mark" loading="lazy" alt="" src="assets/venue-marks/${mark}">` : ""}
+            <span class="venue-label">${name}</span>
+            <span class="venue-arrow" aria-hidden="true">↗</span>
+          </strong>
+        </a>`;
       }).join("")}</div>${invite?'<a class="venue-invite" href="#inquiry/custom">Become a GRL Partner Venue →</a>':""}</section>`;
   }
   const ig = (code,type) => "https://www.instagram.com/"+(type==="Video"?"reel":"p")+"/"+code+"/";
