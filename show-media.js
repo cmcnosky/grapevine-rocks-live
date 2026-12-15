@@ -1,0 +1,928 @@
+// Artist keys use the same normalization as the guide. A room and title identify recurring programs.
+window.GRLShowMedia = {
+  "artists": {
+    "chad stockslager": {
+      "photo": {
+        "alt": "Chad Stockslager playing keyboard onstage beside guitarist John Pedigo.",
+        "source": "https://www.dallasobserver.com/music/john-pedigo-allgood-cafe-40626991/",
+        "credit": "Destin LaGrone / Dallas Observer",
+        "grade": "original",
+        "src": "assets/photos/shows/chad-stockslager-e8ca0253.webp",
+        "width": 1600,
+        "height": 1067
+      },
+      "links": {
+        "Listen to Chad’s interview": "https://podcasts.apple.com/us/podcast/ep-26-smoochin-and-such-chad-stockslager/id1564106334?i=1000666009761"
+      }
+    },
+    "jackie don loe": {
+      "photo": {
+        "alt": "Jackie Don Loe playing electric guitar during a live outdoor performance.",
+        "source": "https://www.reverbnation.com/jackiedonloe",
+        "credit": "Jackie Don Loe / ReverbNation",
+        "grade": "original",
+        "src": "assets/photos/shows/jackie-don-loe-ceb95311.webp",
+        "width": 753,
+        "height": 1125
+      },
+      "links": {
+        "Instagram": "https://www.instagram.com/jackiedonloe/",
+        "ReverbNation": "https://www.reverbnation.com/jackiedonloe",
+        "Apple Music": "https://music.apple.com/us/artist/jackie-don-loe/350793624"
+      }
+    },
+    "big city outlaws": {
+      "photo": {
+        "alt": "Big City Outlaws performing together on a large concert stage.",
+        "source": "https://bookwitheva.com/entertainment/623a407531e90",
+        "credit": "Big City Outlaws / EVA",
+        "grade": "original",
+        "src": "assets/photos/shows/big-city-outlaws-82ef3d99.webp",
+        "width": 1000,
+        "height": 1000
+      },
+      "links": {
+        "Website": "https://www.bigcityprobands.com/bands/big-city-outlaws/",
+        "Linktree": "https://linktr.ee/bigcityoutlaws",
+        "Instagram": "https://www.instagram.com/bigcityoutlaws/",
+        "Facebook": "https://www.facebook.com/BigCityOutlaws/",
+        "YouTube": "https://www.youtube.com/channel/UCR6i9LNX_C-qIL-qOJxddEw",
+        "Spotify": "https://open.spotify.com/track/4es6UPXfQlzNGr1EOivKef"
+      }
+    },
+    "empiires": {
+      "photo": {
+        "alt": "The members of Empiires posed together in an official band portrait.",
+        "source": "https://metalshockfinland.com/2023/06/16/empiires-release-video-cover-song-wrapped-around-your-finger/",
+        "credit": "Empiires / Metal Shock Finland",
+        "grade": "original",
+        "src": "assets/photos/shows/empiires-98279f27.webp",
+        "width": 700,
+        "height": 554
+      },
+      "links": {
+        "Instagram": "https://www.instagram.com/empiiresofficial/",
+        "Facebook": "https://www.facebook.com/empiiresofficial",
+        "X": "https://twitter.com/empiiresofcl",
+        "Spotify": "https://open.spotify.com/album/6U9njcT7AvSLNeUFUyKXxw",
+        "Apple Music": "https://music.apple.com/us/artist/empiires/1543960592",
+        "Live clip": "https://www.instagram.com/p/Ddu7EU7Dagf/"
+      }
+    },
+    "the songs remain": {
+      "photo": {
+        "alt": "The Songs Remain performing Led Zeppelin songs onstage at Tolbert's in Grapevine.",
+        "source": "https://www.instagram.com/p/DfY65JnxmSU/",
+        "credit": "Grapevine Rocks Live / Melissa and Shawn",
+        "grade": "original",
+        "src": "assets/photos/shows/the-songs-remain-ec0c7c7a.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/DfY65JnxmSU/"
+      }
+    },
+    "jimmy cole duo with steve gentry": {
+      "photo": {
+        "alt": "Jimmy Cole holding an acoustic guitar and a white guitar pick under blue stage lights.",
+        "source": "https://stayhappening.com/e/jimmy-cole-duo-with-special-guest-steve-gentry-willhoites-grapevine-tx-E2IT042MCOA",
+        "credit": "Jimmy Cole Unplugged event listing",
+        "grade": "original",
+        "src": "assets/photos/shows/jimmy-cole-duo-with-steve-gentry-3b19c96a.webp",
+        "width": 1200,
+        "height": 1572
+      },
+      "caption": "Jimmy Cole",
+      "links": {
+        "Facebook": "https://www.facebook.com/jimmycoleunplugged/",
+        "Live clip": "https://www.instagram.com/p/DfEHbcENvAZ/"
+      }
+    },
+    "the hit squad": {
+      "photo": {
+        "alt": "The Hit Squad's silver, black, and red lightning-bolt band logo.",
+        "source": "https://happeningnext.com/event/the-hit-squad-live-at-willhoites-eid3a0edlwjc4",
+        "credit": "KenRan Productions event listing",
+        "grade": "original",
+        "src": "assets/photos/shows/the-hit-squad-2ae0a48e.webp",
+        "width": 960,
+        "height": 640
+      },
+      "caption": "Show artwork",
+      "links": {
+        "Show info": "https://happeningnext.com/event/the-hit-squad-live-at-willhoites-eid3a0edlwjc4"
+      }
+    },
+    "silent rumor": {
+      "photo": {
+        "alt": "Silent Rumor performing live as a three-piece rock band onstage.",
+        "source": "https://silentrumorband.com/photos",
+        "credit": "Silent Rumor official website",
+        "grade": "original",
+        "src": "assets/photos/shows/silent-rumor-c05836b3.webp",
+        "width": 1100,
+        "height": 733
+      },
+      "links": {
+        "Website": "https://silentrumorband.com/",
+        "Facebook": "https://www.facebook.com/silentrumorband",
+        "Instagram": "https://www.instagram.com/SilentRumor",
+        "YouTube": "https://www.youtube.com/channel/UCmAAUnrY70Oh6dcy_TizdRg",
+        "ReverbNation": "https://www.reverbnation.com/SilentRumorBand",
+        "Live clip": "https://www.instagram.com/p/DellEqlNZa4/"
+      }
+    },
+    "darron williams": {
+      "photo": {
+        "alt": "Darron Williams playing acoustic guitar at AJ's on Main in Grapevine.",
+        "source": "https://www.instagram.com/p/DgjwGGSNy-N/",
+        "credit": "Grapevine Rocks Live / Shots From Gary",
+        "grade": "stage",
+        "src": "assets/photos/shows/darron-williams-5641ce36.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Instagram": "https://www.instagram.com/darronwilliams771/",
+        "Live clip": "https://www.instagram.com/p/DgjwGGSNy-N/"
+      }
+    },
+    "the gaberdine saints": {
+      "photo": {
+        "alt": "The three members of The Gaberdine Saints posed together in a promotional band photo.",
+        "source": "https://www.grapevinetexasusa.com/event/live-music-at-the-bull-the-gaberdine-saints/42562/",
+        "credit": "Bohemian Bull Grapevine event promotion",
+        "grade": "original",
+        "src": "assets/photos/shows/the-gaberdine-saints-6379df88.webp",
+        "width": 1200,
+        "height": 675
+      },
+      "eventId": "bohemian-bull-the-gaberdine-saints-2026-12-19",
+      "links": {
+        "Venue Facebook": "https://www.facebook.com/BohemianBullGrapevineTX3"
+      }
+    },
+    "rich lloyd": {
+      "photo": {
+        "alt": "Rich Lloyd seated with an acoustic guitar in a clear promotional portrait.",
+        "source": "https://www.encoreproductions.ws/entertainer/310/Rich%2BLloyd/d",
+        "credit": "Encore Productions Rich Lloyd booking profile",
+        "grade": "original",
+        "src": "assets/photos/shows/rich-lloyd-c1631eb0.webp",
+        "width": 360,
+        "height": 450
+      },
+      "links": {
+        "Booking profile": "https://www.encoreproductions.ws/entertainer/310/Rich%2BLloyd/d"
+      }
+    },
+    "the texas tenors": {
+      "photo": {
+        "alt": "The three members of The Texas Tenors singing together onstage under warm concert lights.",
+        "source": "https://www.discoverruidoso.com/calendar-of-events/the-texas-tenors-at-spencer-theater",
+        "credit": "Spencer Theater via Discover Ruidoso",
+        "grade": "original",
+        "src": "assets/photos/shows/the-texas-tenors-35af71ff.webp",
+        "width": 1600,
+        "height": 1440
+      },
+      "links": {
+        "Website": "https://thetexastenors.com/",
+        "Instagram": "https://instagram.com/thetexastenors",
+        "Facebook": "https://www.facebook.com/thetexastenors",
+        "YouTube": "https://www.youtube.com/user/thetexastenors"
+      }
+    },
+    "jacob furr": {
+      "photo": {
+        "alt": "Jacob Furr standing with an electric guitar beside a small amplifier in a studio portrait.",
+        "source": "https://www.southsidepreservation.com/calendar/10p9lz9iys6p4pjq6fxsij9bzrvei8",
+        "credit": "Jacob Furr / Southside Preservation Hall",
+        "grade": "original",
+        "src": "assets/photos/shows/jacob-furr-f292de18.webp",
+        "width": 800,
+        "height": 1200
+      },
+      "links": {
+        "Website": "https://jacobfurr.com/",
+        "Instagram": "https://www.instagram.com/jacobfurrmusic/",
+        "Facebook": "https://www.facebook.com/profile.php?id=100024731532646",
+        "YouTube": "https://youtube.com/@jacobfurrmusic",
+        "Spotify": "https://open.spotify.com/artist/4pcchfkOqYN7McAFXW3X8t"
+      }
+    },
+    "reanimate 1988": {
+      "photo": {
+        "alt": "Reanimate 1988 performing as a full band onstage beneath their illuminated logo.",
+        "source": "https://reanimate1988.com/",
+        "credit": "Reanimate 1988",
+        "grade": "original",
+        "src": "assets/photos/shows/reanimate-1988-57c6abc8.webp",
+        "width": 1600,
+        "height": 1067
+      },
+      "links": {
+        "Website": "https://reanimate1988.com/",
+        "YouTube": "https://www.youtube.com/@REANIMATE1988"
+      }
+    },
+    "justin ross and deadwood revival": {
+      "photo": {
+        "alt": "Justin Ross and a Deadwood Revival bandmate performing guitar and upright bass in a crowded live-music venue.",
+        "source": "https://justinrossmusic.com/photos",
+        "credit": "Western Soul Photography / Justin Ross & Deadwood Revival",
+        "grade": "original",
+        "src": "assets/photos/shows/justin-ross-and-deadwood-revival-68c63f0a.webp",
+        "width": 1100,
+        "height": 733
+      },
+      "links": {
+        "Website": "https://justinrossmusic.com/",
+        "Instagram": "https://www.instagram.com/justinrossanddeadwoodrevival",
+        "Facebook": "https://www.facebook.com/Justinrossdwr/",
+        "TikTok": "https://www.tiktok.com/@justinrossdwr",
+        "Spotify": "https://open.spotify.com/artist/1J8GXBrFbnaaQlLG2bbJiK"
+      }
+    },
+    "live band karaoke": {
+      "photo": {
+        "alt": "Official Live Band Karaoke: Sing for the Win event artwork for Third Rail.",
+        "source": "https://www.harvesthall.com/events/tarrant-county/grapevine-live-band-karaoke-at-third-rail-prizes-for-best-singers",
+        "credit": "Harvest Hall / Third Rail",
+        "grade": "original",
+        "src": "assets/photos/shows/live-band-karaoke-1bddd99e.webp",
+        "width": 1600,
+        "height": 800
+      },
+      "links": {
+        "Official event": "https://www.harvesthall.com/events/tarrant-county/grapevine-live-band-karaoke-at-third-rail-prizes-for-best-singers",
+        "Venue Instagram": "https://www.instagram.com/harvesthalltx/",
+        "Venue Facebook": "https://www.facebook.com/HarvestHallTX"
+      }
+    },
+    "willie lain": {
+      "photo": {
+        "alt": "Willie Lain seated with an acoustic guitar and singing into a microphone beside a large window.",
+        "source": "https://willielain.com/",
+        "credit": "Town of Sunnyvale / Willie Lain",
+        "grade": "original",
+        "src": "assets/photos/shows/willie-lain-4cdb55c0.webp",
+        "width": 1600,
+        "height": 1374
+      },
+      "links": {
+        "Website": "https://willielain.com/",
+        "Facebook": "https://www.facebook.com/willielainmusic4u",
+        "Bandsintown": "https://www.bandsintown.com/a/willielain",
+        "Live clip": "https://www.instagram.com/p/De6BpFxxIuU/"
+      }
+    },
+    "avery bell": {
+      "photo": {
+        "alt": "Close portrait of North Texas singer-songwriter Avery Bell outdoors.",
+        "source": "https://www.cadillacpizzapub.com/live-music/2024/11/16/avery-mitchell-bell-esrsp",
+        "credit": "Avery Bell / Cadillac Pizza Pub",
+        "grade": "original",
+        "src": "assets/photos/shows/avery-bell-0ea61010.webp",
+        "width": 1600,
+        "height": 1600
+      },
+      "links": {
+        "Website": "https://www.averymitchellbell.com/",
+        "Instagram": "https://instagram.com/theaverybell",
+        "Facebook": "https://www.facebook.com/theaverybell"
+      }
+    },
+    "zoe cimino band": {
+      "photo": {
+        "alt": "Zoe Cimino singing into a handheld microphone during a live performance",
+        "source": "https://www.gigsalad.com/zoe_cimino_dallas",
+        "credit": "Zoe Cimino / GigSalad",
+        "grade": "original",
+        "src": "assets/photos/shows/zoe-cimino-band-89677b77.webp",
+        "width": 1000,
+        "height": 1000
+      },
+      "links": {
+        "Booking Profile": "https://www.gigsalad.com/zoe_cimino_dallas"
+      }
+    },
+    "michael mazey": {
+      "photo": {
+        "alt": "Michael Mazey leaning into the microphone.",
+        "source": "https://www.american.edu/cas/news/songwriters-hub-student-musicians-recording.cfm",
+        "credit": "American University",
+        "grade": "original",
+        "src": "assets/photos/shows/michael-mazey-01250eff.webp",
+        "width": 900,
+        "height": 1350
+      },
+      "links": {
+        "Instagram": "https://www.instagram.com/michaelmazey/",
+        "TikTok": "https://www.tiktok.com/@michael.mazey",
+        "Spotify": "https://open.spotify.com/track/3V3jRvd35NGQ1ntlIzMtmG"
+      }
+    },
+    "the monkey love band": {
+      "photo": {
+        "alt": "The Monkey Love Band with the Dallas skyline behind them.",
+        "source": "https://www.monkeylovebanddfw.com/",
+        "credit": "The Monkey Love Band",
+        "grade": "original",
+        "src": "assets/photos/shows/the-monkey-love-band-2d6eda86.webp",
+        "width": 1548,
+        "height": 1065
+      },
+      "links": {
+        "Website": "https://www.monkeylovebanddfw.com/",
+        "Instagram": "https://www.instagram.com/monkeyloveband/",
+        "Facebook": "https://www.facebook.com/MonkeyLoveBand/"
+      }
+    },
+    "devin leigh": {
+      "photo": {
+        "alt": "Devin Leigh standing outdoors with a blue acoustic guitar",
+        "source": "https://www.grapevinespringswinery.com/events/2026/12/12/devin-leigh",
+        "credit": "Grape Vine Springs Winery",
+        "grade": "original",
+        "src": "assets/photos/shows/devin-leigh-115715d0.webp",
+        "width": 785,
+        "height": 640
+      },
+      "links": {
+        "Website": "https://www.devinleighmusic.com/"
+      }
+    },
+    "matt brooks": {
+      "photo": {
+        "alt": "Matt Brooks singing and playing acoustic guitar with an electric guitarist behind him",
+        "source": "https://www.gigsalad.com/matt_brooks_dallas",
+        "credit": "Matt Brooks / GigSalad",
+        "grade": "original",
+        "src": "assets/photos/shows/matt-brooks-cd33c495.webp",
+        "width": 344,
+        "height": 516
+      },
+      "links": {
+        "Instagram": "https://www.instagram.com/mattbrooks151/",
+        "Booking Profile": "https://farwesttalenttx.com/artist-profile.php?slug=matt-brooks"
+      }
+    },
+    "george miadis": {
+      "photo": {
+        "alt": "Musician George Miadis wearing sunglasses in a close portrait",
+        "source": "https://shoutoutdfw.com/meet-george-miadis-musician-singer-songwriter-music-producer/",
+        "credit": "Simone Nicole, via Shoutout DFW",
+        "grade": "original",
+        "src": "assets/photos/shows/george-miadis-8dbdb348.webp",
+        "width": 932,
+        "height": 1080
+      },
+      "links": {
+        "Website": "https://www.sonarlights.com/",
+        "Instagram — Sonar Lights": "https://www.instagram.com/sonarlights/",
+        "Instagram — Sons of Faust": "https://www.instagram.com/sonsoffaust/",
+        "YouTube — Sonar Lights": "https://www.youtube.com/sonarlights",
+        "Facebook — Sonar Lights": "https://www.facebook.com/SonarLights/",
+        "Facebook — Sons of Faust": "https://www.facebook.com/SonsOfFaust/",
+        "Bandcamp — Sonar Lights": "https://sonarlights.bandcamp.com/",
+        "Bandcamp — Sons of Faust": "https://sonsoffaust.bandcamp.com/"
+      }
+    },
+    "ashmore": {
+      "photo": {
+        "alt": "Ashmore’s guitarists and drummer performing on the stage at Tolbert’s.",
+        "source": "https://www.instagram.com/reel/DdsxU9IFg9N/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "original",
+        "src": "assets/photos/shows/ashmore-3d47c254.webp",
+        "width": 720,
+        "height": 960
+      },
+      "links": {
+        "Website": "https://ashmorerocks.com/",
+        "Instagram": "https://www.instagram.com/ashmorerocks/",
+        "Facebook": "https://www.facebook.com/ashmorerocks",
+        "Booking": "https://bookwitheva.com/entertainment/6887b5c5beb6c",
+        "Live clip": "https://www.instagram.com/p/DdsxU9IFg9N/"
+      }
+    },
+    "sleigher": {
+      "photo": {
+        "alt": "Sleigher onstage in red and green light at the Airport Cities VFW.",
+        "source": "https://www.instagram.com/reel/DgnwvFqNOib/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/sleigher-502552da.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Instagram": "https://www.instagram.com/sleigher.music/",
+        "Live clip": "https://www.instagram.com/p/DgnwvFqNOib/"
+      }
+    },
+    "marisela": {
+      "photo": {
+        "alt": "Marisela singing with her guitar at PIAF alongside a saxophonist.",
+        "source": "https://www.instagram.com/reel/Dfta9aKtko9/",
+        "credit": "Grapevine Rocks Live / Gary",
+        "grade": "dim-stage",
+        "src": "assets/photos/shows/marisela-96cb1626.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dfta9aKtko9/"
+      }
+    },
+    "tijuana yacht club": {
+      "photo": {
+        "alt": "Tijuana Yacht Club performing with acoustic guitar and percussion at the Airport Cities VFW.",
+        "source": "https://www.instagram.com/reel/DdLLndNDQTL/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/tijuana-yacht-club-fc248ee7.webp",
+        "width": 720,
+        "height": 960
+      },
+      "links": {
+        "Website": "https://tijuanayc.com/",
+        "Facebook": "https://www.facebook.com/tijuanayc/",
+        "Bandsintown": "https://www.bandsintown.com/a/15666349-tijuana-yacht-club",
+        "Live clip": "https://www.instagram.com/p/DdLLndNDQTL/"
+      }
+    },
+    "blues at the bull": {
+      "archive": "Open blues jam hosted by Mister Fantastic Blues Band",
+      "links": {
+        "Instagram": "https://www.instagram.com/misterfantastic.band/",
+        "Live clip": "https://www.instagram.com/reel/Da_op2otmys/"
+      }
+    },
+    "sing with shag, hosted by shannon cobb": {
+      "links": {
+        "Facebook": "https://www.facebook.com/shannoncobb"
+      }
+    },
+    "the country dead": {
+      "photo": {
+        "alt": "A guitarist with The Country Dead playing at Tolbert’s.",
+        "source": "https://www.instagram.com/reel/DgFcsuVx9_7/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/the-country-dead-91869c4b.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/DgFcsuVx9_7/"
+      }
+    },
+    "the miller jam": {
+      "photo": {
+        "alt": "The Miller Jam with a singer and band onstage at Tolbert’s.",
+        "source": "https://www.instagram.com/reel/DgMTFRTt14i/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/the-miller-jam-57f1907a.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/DgMTFRTt14i/"
+      }
+    },
+    "shaken not stirred": {
+      "photo": {
+        "alt": "Shaken Not Stirred’s vocalist singing under the purple lights at Tolbert’s.",
+        "source": "https://www.instagram.com/reel/DgwhMzNtXDR/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/shaken-not-stirred-bd23c43d.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/DgwhMzNtXDR/"
+      }
+    },
+    "hudsy": {
+      "photo": {
+        "alt": "Hudsy playing guitar at Willhoite’s.",
+        "source": "https://www.instagram.com/reel/Dgwj_qVNBI0/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/hudsy-fa52f0bb.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dgwj_qVNBI0/",
+        "Instagram": "https://www.instagram.com/hudsymusic/"
+      }
+    },
+    "rumble kings": {
+      "photo": {
+        "alt": "The Rumble Kings onstage at Tolbert’s.",
+        "source": "https://www.instagram.com/reel/DgzRe2aNMG5/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/rumble-kings-d875d362.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/DgzRe2aNMG5/"
+      }
+    },
+    "green lincoln": {
+      "photo": {
+        "alt": "Green Lincoln playing bluegrass at Hop & Sting.",
+        "source": "https://www.instagram.com/reel/Dg1Uftptr8f/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/green-lincoln-e6871c2b.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg1Uftptr8f/"
+      }
+    },
+    "gen x blossoms": {
+      "photo": {
+        "alt": "Gen X Blossoms performing at Third Rail.",
+        "source": "https://www.instagram.com/reel/Dg1W336NRIq/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/gen-x-blossoms-0b18a50d.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg1W336NRIq/"
+      }
+    },
+    "fossil rock": {
+      "photo": {
+        "alt": "Fossil Rock’s guitarists sharing the Tolbert’s stage.",
+        "source": "https://www.instagram.com/reel/Dg2eLuItqnd/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/fossil-rock-9d673811.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg2eLuItqnd/"
+      }
+    },
+    "triple lindy": {
+      "photo": {
+        "alt": "Triple Lindy on the Willhoite’s stage.",
+        "source": "https://www.instagram.com/reel/Dg2qhGJNQej/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/triple-lindy-2238d7f7.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg2qhGJNQej/"
+      }
+    },
+    "graceland ninjaz": {
+      "photo": {
+        "alt": "Graceland Ninjaz performing at Third Rail.",
+        "source": "https://www.instagram.com/reel/Dg4CDT4tPpG/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/graceland-ninjaz-5b1195c7.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg4CDT4tPpG/"
+      }
+    },
+    "red solo cup tx.": {
+      "photo": {
+        "alt": "Red Solo Cup Texas at Grapevine Elks Lodge.",
+        "source": "https://www.instagram.com/reel/Dg5pIB1NNqy/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/red-solo-cup-tx-36da2a5f.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg5pIB1NNqy/",
+        "Instagram": "https://www.instagram.com/redsolocuptx/"
+      }
+    },
+    "incognito": {
+      "photo": {
+        "alt": "Incognito guitarist playing at Tolbert’s.",
+        "source": "https://www.instagram.com/reel/Dg4OYoKNBLS/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/incognito-44643529.webp",
+        "width": 716,
+        "height": 1272
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg4OYoKNBLS/"
+      }
+    },
+    "one last remedy": {
+      "photo": {
+        "alt": "One Last Remedy performing at Willhoite’s.",
+        "source": "https://www.instagram.com/reel/Dg4eKPfNcqV/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "stage",
+        "src": "assets/photos/shows/one-last-remedy-ac220282.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "links": {
+        "Live clip": "https://www.instagram.com/p/Dg4eKPfNcqV/"
+      }
+    },
+    "aautumn": {
+      "links": {
+        "Website": "https://www.aautumn.com/",
+        "Instagram": "https://www.instagram.com/aautumnmusic/",
+        "Facebook": "https://www.facebook.com/Aautumnmusic",
+        "YouTube": "https://www.youtube.com/c/AautumnMusic",
+        "Spotify": "https://open.spotify.com/artist/2xiDKQGR4i3e78j56mRQWu",
+        "Live clip": "https://www.instagram.com/p/DeDuTx6thfW/"
+      }
+    },
+    "sylvester jones": {
+      "links": {
+        "Website": "https://vintageperspectiveentertainment.com/about-us/",
+        "Instagram": "https://www.instagram.com/sylvestersax/",
+        "YouTube": "https://www.youtube.com/channel/UC5oDsULVK-l8e_3E-6kp-kQ",
+        "Facebook": "https://www.facebook.com/vintageperspectiveentertainment",
+        "Live clip": "https://www.instagram.com/p/Dd-uM5hNE98/"
+      }
+    },
+    "dusty moats": {
+      "links": {
+        "Website": "https://dustymoatsmusic.com/",
+        "Instagram": "https://www.instagram.com/dustymoatsmusic/",
+        "TikTok": "https://www.tiktok.com/@dustymoatsmusic1",
+        "Facebook": "https://www.facebook.com/102718525676350",
+        "X": "https://x.com/dustymoatsmusic",
+        "YouTube": "https://www.youtube.com/@dustymoatsmusic3044",
+        "Apple Music": "https://music.apple.com/us/artist/dusty-moats/1576536148",
+        "Spotify": "https://open.spotify.com/artist/2TWaaFTlCEeqST2dLKrAZu"
+      }
+    },
+    "chasing angels": {
+      "links": {
+        "GigSalad": "https://www.gigsalad.com/chasing_angels_band_plano",
+        "Live clip": "https://www.instagram.com/p/DduwS30jRO4/"
+      }
+    },
+    "guy patrick": {
+      "links": {
+        "Instagram": "https://www.instagram.com/guypatrickmusic/",
+        "Spotify": "https://open.spotify.com/album/5I0P76VeSZ3MBobDSVhDYG",
+        "Apple Music": "https://music.apple.com/us/artist/guy-patrick/1878906306",
+        "GRL interview": "https://www.instagram.com/p/Dfs2mTtNn01/",
+        "Live clip": "https://www.instagram.com/p/DeSkAD9tusk/"
+      }
+    },
+    "cherry bomb": {
+      "links": {
+        "Website": "https://cherrybombtexas.com/",
+        "Facebook": "https://www.facebook.com/cherrybombtexas",
+        "Instagram": "https://www.instagram.com/cherrybombtexas/",
+        "YouTube": "https://www.youtube.com/@cherrybombtexas7757",
+        "X": "https://x.com/cherrybombtexas",
+        "Live clip": "https://www.instagram.com/reel/Dc5eMZAljoj/"
+      }
+    },
+    "dj mike wilson": {
+      "links": {
+        "Instagram": "https://www.instagram.com/tx.djmike817/"
+      }
+    }
+  },
+  "programs": {
+    "chill/karaoke with dan castiel": {
+      "links": {
+        "Host agency": "https://www.jlgentertainment.com/",
+        "Karaoke video": "https://www.instagram.com/p/DciFRsbNQFA/"
+      },
+      "photo": {
+        "alt": "Dan Castiel in sunglasses and a black jacket.",
+        "source": "https://www.jlgentertainment.com/",
+        "credit": "JLG Entertainment",
+        "grade": "original",
+        "src": "assets/photos/shows/karaoke-with-dan-castiel-92ab66f9.webp",
+        "width": 1434,
+        "height": 1600
+      }
+    },
+    "chill/sing with shag karaoke": {
+      "archive": "Sing with Shag, hosted by Shannon Cobb",
+      "links": {
+        "Facebook": "https://www.facebook.com/shannoncobb"
+      }
+    },
+    "chill/dj junior in the mix": {
+      "archive": "DJ Junior in the Mix",
+      "links": {
+        "DJ profile": "https://radiodjs.com/portfolio_item/junior/",
+        "Instagram": "https://www.instagram.com/juniorinthemix/"
+      }
+    },
+    "chill/live music on the patio": {
+      "photo": {
+        "alt": "Guitarist singing under the lights on Chill’s patio.",
+        "source": "https://chilldfw.com/",
+        "credit": "Chill Bar & Grill",
+        "grade": "original",
+        "src": "assets/photos/shows/live-music-on-the-patio-e3c30ed4.webp",
+        "width": 1086,
+        "height": 1448
+      },
+      "caption": "Patio stage",
+      "links": {
+        "Venue website": "https://chilldfw.com/",
+        "Venue Instagram": "https://www.instagram.com/chillbargrapevine/"
+      }
+    },
+    "chill/dj night": {
+      "photo": {
+        "alt": "Crowd dancing under blue lights at Chill.",
+        "source": "https://www.instagram.com/reel/DgCePcKN5Nk/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "original",
+        "src": "assets/photos/shows/dj-night-6bb49976.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "caption": "Chill dance floor",
+      "links": {
+        "Venue website": "https://chilldfw.com/",
+        "Venue Instagram": "https://www.instagram.com/chillbargrapevine/"
+      }
+    },
+    "chill/taco tuesday karaoke with dj t strict": {
+      "photo": {
+        "alt": "Guests during karaoke at Chill Bar & Grill.",
+        "source": "https://www.instagram.com/reel/DciFRsbNQFA/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "original",
+        "src": "assets/photos/shows/taco-tuesday-karaoke-with-dj-t-strict-abef3475.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "caption": "Karaoke at Chill",
+      "links": {
+        "Venue website": "https://chilldfw.com/",
+        "Venue Instagram": "https://www.instagram.com/chillbargrapevine/"
+      }
+    },
+    "chill/karaoke": {
+      "photo": {
+        "alt": "Guests during karaoke at Chill Bar & Grill.",
+        "source": "https://www.instagram.com/reel/DciFRsbNQFA/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "original",
+        "src": "assets/photos/shows/taco-tuesday-karaoke-with-dj-t-strict-abef3475.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "caption": "Karaoke at Chill",
+      "links": {
+        "Venue website": "https://chilldfw.com/",
+        "Venue Instagram": "https://www.instagram.com/chillbargrapevine/"
+      }
+    },
+    "grapevine-elks/karaoke with scott moore": {
+      "links": {
+        "Karaoke video": "https://www.instagram.com/reel/DcZJLTxNmtH/"
+      },
+      "photo": {
+        "alt": "Two guests singing at an earlier karaoke night at the Airport Cities VFW.",
+        "source": "https://www.instagram.com/reel/DcZJLTxNmtH/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "original",
+        "src": "assets/photos/shows/karaoke-with-scott-moore-68dde522.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "caption": "Guests at an earlier Scott Moore karaoke night"
+    },
+    "willhoites/tuesday night karaoke with dj mike wilson": {
+      "links": {
+        "Instagram": "https://www.instagram.com/tx.djmike817/",
+        "Karaoke video": "https://www.instagram.com/reel/Ddn02eqtU4m/"
+      },
+      "photo": {
+        "alt": "Two singers at the microphones under the Willhoite’s sign.",
+        "source": "https://www.instagram.com/reel/Ddn02eqtU4m/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "original",
+        "src": "assets/photos/shows/tuesday-night-karaoke-with-dj-mike-wilson-ce09a505.webp",
+        "width": 720,
+        "height": 1279
+      },
+      "caption": "DJ Mike Wilson’s karaoke"
+    },
+    "ajs-on-main/thursday night karaoke with dj mike wilson": {
+      "links": {
+        "Instagram": "https://www.instagram.com/tx.djmike817/",
+        "Karaoke video": "https://www.instagram.com/reel/DgzQb3Stxmn/"
+      },
+      "photo": {
+        "alt": "Guest singing at karaoke at AJ’s on Main.",
+        "source": "https://www.instagram.com/reel/DgzQb3Stxmn/",
+        "credit": "Grapevine Rocks Live",
+        "grade": "original",
+        "src": "assets/photos/shows/thursday-night-karaoke-with-dj-mike-wilson-f59e3dce.webp",
+        "width": 720,
+        "height": 1280
+      },
+      "caption": "DJ Mike Wilson’s karaoke"
+    },
+    "third-rail/name that tune: music trivia": {
+      "photo": {
+        "alt": "Name That Tune music trivia at Third Rail.",
+        "source": "https://www.harvesthall.com/events",
+        "credit": "Harvest Hall",
+        "grade": "original",
+        "src": "assets/photos/shows/name-that-tune-music-trivia-13ff24fd.webp",
+        "width": 1600,
+        "height": 800
+      },
+      "links": {
+        "Venue Instagram": "https://www.instagram.com/harvesthalltx/",
+        "Venue Facebook": "https://www.facebook.com/HarvestHallTX"
+      }
+    },
+    "third-rail/music bingo": {
+      "photo": {
+        "alt": "Music Bingo at Third Rail.",
+        "source": "https://www.harvesthall.com/events",
+        "credit": "Harvest Hall",
+        "grade": "original",
+        "src": "assets/photos/shows/music-bingo-524ae58e.webp",
+        "width": 1600,
+        "height": 800
+      },
+      "links": {
+        "Venue Instagram": "https://www.instagram.com/harvesthalltx/",
+        "Venue Facebook": "https://www.facebook.com/HarvestHallTX"
+      }
+    },
+    "hop-and-sting/music bingo": {
+      "photo": {
+        "alt": "Music Bingo Night at Hop & Sting.",
+        "source": "https://hopandsting.myshopify.com/pages/weekly-events",
+        "credit": "Hop & Sting Brewing Co.",
+        "grade": "original",
+        "src": "assets/photos/shows/music-bingo-fa648ebe.webp",
+        "width": 1420,
+        "height": 799
+      },
+      "links": {
+        "Venue website": "https://hopandsting.com/",
+        "Venue Instagram": "https://www.instagram.com/hopandsting/"
+      }
+    },
+    "randjs-bar-and-grill/music bingo": {
+      "photo": {
+        "alt": "Wednesday music bingo at R&J’s.",
+        "source": "https://randjsbargrill.com/events",
+        "credit": "R&J’s Bar and Grill",
+        "grade": "original",
+        "src": "assets/photos/shows/music-bingo-9891786f.webp",
+        "width": 926,
+        "height": 1311
+      },
+      "links": {
+        "Venue website": "https://randjsbargrill.com/",
+        "Venue Facebook": "https://www.facebook.com/100127342336838"
+      }
+    },
+    "hop-and-sting/hop and strings bluegrass jam": {
+      "venuePhoto": true,
+      "caption": "Beer garden",
+      "links": {
+        "Venue website": "https://hopandsting.com/",
+        "Venue Instagram": "https://www.instagram.com/hopandsting/"
+      }
+    }
+  },
+  "aliases": {
+    "sylvester jones jr.": "sylvester jones",
+    "open blues jam hosted by mister fantastic blues band": "blues at the bull"
+  }
+};

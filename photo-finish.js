@@ -59,6 +59,10 @@
         0, 0, 0, 1, 0
       ], clarity: .08, detail: .46
     },
+    "dim-stage": {
+      curve: [0, .29, .49, .64, .75, .83, .9, .96, 1],
+      clarity: .09, detail: .35
+    },
     "stage-clear": {
       curve: [0, .118, .263, .405, .535, .660, .780, .891, 1],
       clarity: .14, detail: .58

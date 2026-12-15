@@ -165,8 +165,9 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .spread{position:relative;width:100%;aspect-ratio:1.62;isolation:isolate;container-type:inline-size}
 .spread a{position:absolute;left:0;top:-1%;width:49.5%;height:100%;transform:rotate(-4deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
 .spread a+a{left:auto;right:0;top:1%;transform:rotate(4deg);z-index:0;box-shadow:7px 7px var(--orange)}
-.spread img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.spread a+a img{object-position:50% 14%}
+.spread-frame{width:100%;height:100%;overflow:hidden}
+.spread img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.16);transform-origin:52% 43%}
+.spread a+a img{object-position:50% 15%;transform:scale(1.12);transform-origin:52% 20%}
 .spread a span{position:absolute;bottom:2%;left:-3%;font:800 clamp(.75rem,2.85cqi,1.05rem)/1.15 var(--body);color:#ffad68;background:#09080b;padding:.32em .65em .38em}
 .spread a+a span{left:auto;right:-3%;text-align:right}
 .spread a span b{display:block;color:#fff;font:900 clamp(.95rem,4.55cqi,1.8rem)/1.08 var(--display);text-transform:uppercase;letter-spacing:.02em;margin-bottom:.08em}

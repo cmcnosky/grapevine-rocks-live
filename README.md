@@ -18,6 +18,7 @@ Saving a form saves a private account draft. Sign in on another device to contin
 - `media.js`, `archive-data.js` and `archive.js` supply the featured stories, social links and searchable Instagram archive.
 - `app.js` contains visitor routes and the contact-message forms. The visitor chooses where to send a prepared message.
 - `listing-photos.js` associates the standard performer and venue photographs with their public source, credit, description and local files under `assets/photos/`.
+- `show-media.js` maps credited photos and public links to performers. Use a venue ID and exact show title for rotating hosts, and an event ID for dated posters. The guide loads the full photo when a visitor opens a listing. Approved photo overrides take priority. Run `node scripts/test-show-media.cjs` to check local files, credits, link formats, and aliases.
 - `assets/` also contains artwork, fonts and their license files.
 
 ### Weekly workflow

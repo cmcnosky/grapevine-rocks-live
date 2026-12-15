@@ -14,6 +14,7 @@
 .photo-finish-ready [data-photo-grade="host-stage-neutral"] { filter: url("#photo-finish-host-stage-neutral"); }
 .photo-finish-ready [data-photo-grade="portrait-neutral"] { filter: url("#photo-finish-portrait-neutral"); }
 .photo-finish-ready [data-photo-grade="portrait-stage-neutral"] { filter: url("#photo-finish-portrait-stage-neutral"); }
+.photo-finish-ready [data-photo-grade="dim-stage"] { filter: url("#photo-finish-dim-stage"); }
 .photo-finish-ready [data-photo-grade="stage-clear"] { filter: url("#photo-finish-stage-clear"); }
 .photo-finish-ready [data-photo-grade="night-clear"] { filter: url("#photo-finish-night-clear"); }
 

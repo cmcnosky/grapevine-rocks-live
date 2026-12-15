@@ -249,24 +249,19 @@
           </div>
           <div class="spread">
             <a href="https://www.instagram.com/reel/DgA-wErNvYo/" target="_blank" rel="noreferrer" aria-label="Watch The Alternatives at Tolbert’s on Instagram (opens in a new tab)">
-              <img src="assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp"
+              <div class="spread-frame"><img src="assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp"
                    srcset="assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-240.webp 240w,
                            assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-480.webp 480w,
                            assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-680.webp 680w,
                            assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp 941w"
                    sizes="(max-width: 49rem) min(43vw, 14rem), min(23vw, 340px)"
-                   width="941" height="1672" fetchpriority="high" alt="The Alternatives’ guitarists lean into a riff in front of the drum kit at Tolbert’s">
+                   width="941" height="1672" fetchpriority="high" alt="The Alternatives’ guitarists lean into a riff in front of the drum kit at Tolbert’s"></div>
               <span><b>The Alternatives</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
-            <a href="https://www.instagram.com/reel/Dg4eKPfNcqV/" target="_blank" rel="noreferrer" aria-label="Watch One Last Remedy at Willhoite’s on Instagram (opens in a new tab)">
-              <img src="assets/dispatch/one-last-remedy-willhoites-41s55-restored-v1.webp"
-                   srcset="assets/dispatch/one-last-remedy-willhoites-41s55-restored-v1-240.webp 240w,
-                           assets/dispatch/one-last-remedy-willhoites-41s55-restored-v1-480.webp 480w,
-                           assets/dispatch/one-last-remedy-willhoites-41s55-restored-v1-680.webp 680w,
-                           assets/dispatch/one-last-remedy-willhoites-41s55-restored-v1.webp 941w"
-                   sizes="(max-width: 49rem) min(43vw, 14rem), min(23vw, 340px)"
-                   width="941" height="1672" fetchpriority="high" alt="One Last Remedy’s singer raises his fist at the mic as the bassist smiles under the Willhoite’s sign">
-              <span><b>One Last Remedy</b><i aria-hidden="true"></i>Willhoite’s ↗</span>
+            <a href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch Cherry Bomb at Tolbert’s on Instagram (opens in a new tab)">
+              <div class="spread-frame"><img src="assets/dispatch/cherry-bomb-tolberts-Dc5eMZAljoj.webp"
+                   width="720" height="960" fetchpriority="high" data-photo-grade="stage-clear" alt="Cherry Bomb’s lead singer at the microphone with the drummer behind her at Tolbert’s"></div>
+              <span><b>Cherry Bomb</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
           </div>
         </div>
