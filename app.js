@@ -248,13 +248,13 @@
             <div class="handbill-links"><a href="#guide">Live Music Guide →</a><a href="#tv">Watch GRL TV</a></div>
           </div>
           <div class="spread">
-            <a href="https://www.instagram.com/reel/Dg4OYoKNBLS/" target="_blank" rel="noreferrer">
-              <img src="assets/dispatch/incognito-tolberts-Dg4OYoKNBLS.webp" width="716" height="1272" fetchpriority="high" data-photo-grade="stage-clear" alt="Incognito’s guitarist playing under pink and blue lights at Tolbert’s">
-              <span><b>Incognito • </b>Tolbert’s ↗</span>
+            <a href="https://www.instagram.com/reel/DgA-wErNvYo/" target="_blank" rel="noreferrer" aria-label="Watch The Alternatives at Tolbert’s on Instagram (opens in a new tab)">
+              <img src="assets/dispatch/the-alternatives-tolberts-poster-v1.webp" width="1122" height="1402" fetchpriority="high" alt="Concert artwork of The Alternatives’ two guitarists playing in front of their drummer at Tolbert’s">
+              <span><b>The Alternatives</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
-            <a href="https://www.instagram.com/reel/DgSvs5WOftL/" target="_blank" rel="noreferrer">
-              <img src="assets/dispatch/fable-willhoites-DgSvs5WOftL.webp" width="720" height="1280" fetchpriority="high" data-photo-grade="night-clear" alt="Kelly laughing with Fable’s bass player in the crowd at Willhoite’s">
-              <span><b>Fable • </b>Willhoite’s ↗</span>
+            <a href="https://www.instagram.com/reel/Dg4eKPfNcqV/" target="_blank" rel="noreferrer" aria-label="Watch One Last Remedy at Willhoite’s on Instagram (opens in a new tab)">
+              <img src="assets/dispatch/one-last-remedy-willhoites-poster-v1.webp" width="1122" height="1402" fetchpriority="high" alt="Concert artwork of One Last Remedy’s singer raising his fist between the guitarist and bassist at Willhoite’s">
+              <span><b>One Last Remedy</b><i aria-hidden="true"></i>Willhoite’s ↗</span>
             </a>
           </div>
         </div>
