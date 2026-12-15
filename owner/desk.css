@@ -49,7 +49,7 @@ body:has(#workspace:not([hidden])) { background: var(--grl-canvas); }
 .workspace .status-bar, .workspace .alert-bar { border-radius:0; font-size:1.05rem; }
 .workspace .status-bar:not(:empty) { background:#e6f1e8; border-left:4px solid #366d46; padding:.65rem .85rem; }
 .workspace.has-unpublished .publish-controls { position:fixed; z-index:50; inset-inline:50% auto; bottom:max(.75rem,env(safe-area-inset-bottom)); translate:-50% 0; width:min(35rem,calc(100% - 1rem)); justify-content:space-between; padding:.65rem .75rem; border:2px solid var(--ink); background:#fff5e8; box-shadow:6px 6px 0 #b32359; }
-.workspace.has-unpublished { padding-bottom:var(--desk-dock-height,7rem); }
+#workspace.has-unpublished { padding-bottom:var(--desk-dock-height,7rem); }
 html:has(.workspace:not([hidden])) { scroll-padding-top: var(--desk-head-height, 9rem); }
 html:has(.workspace.has-unpublished:not([hidden])) { scroll-padding-bottom: var(--desk-dock-height, 7rem); }
 #workspace #scout-panel { scroll-margin-top: 0 }
