@@ -610,14 +610,6 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 }
 @media (pointer: coarse) { .footer .foot-inner nav a { min-height: 44px } }
 
-/* Carry the lineup's print marks into the rest of the guide. */
-#main:not(:has(.night-opening))::before {
-  content: ""; position: absolute; top: 0; left: calc((100% - var(--rail)) / 2);
-  width: clamp(4rem,10vw,10rem); height: 5px; transform: skewX(-30deg);
-  background: linear-gradient(90deg,var(--pink) 0 calc(100% - 26px),transparent 0),
-    repeating-linear-gradient(90deg,var(--pink) 0 5px,transparent 5px 9px) right/22px 100% no-repeat;
-  pointer-events: none;
-}
 #main { position: relative }
 #main .pagehead .big-title, #main .am-title h1 {
   color: var(--ink); text-shadow: .04em .045em var(--pink);

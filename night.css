@@ -6,7 +6,7 @@
   --pick-line:#b79bb8; --pick-dust:#f7e5fd;
   --grl-guide-button-orange:#ff873a; --grl-guide-button-ink:#151018;
 }
-body .mast {background:#000;color:white;border-bottom:2px solid var(--pink)}
+body .mast {background:#000;color:white;border-bottom:4px solid var(--grl-bright-green)}
 .mast .official-mark{
   width:clamp(4rem,19vw,6.25rem);height:auto;aspect-ratio:1;--mark-band:4px
 }
@@ -54,17 +54,10 @@ body .mast .menu-toggle{color:#100c11;background-color:var(--pink);border:4px so
 .footer .foot-inner>div>p{font-size:1.25rem;max-width:16rem;font-weight:800;color:#ff659c}
 body .home-opening.night-opening {display:block;justify-items:stretch;padding:0;width:100%;min-height:0;height:auto;background:#0c0a10;overflow:visible}
 .night-opening::after {display:none}
-/* The masthead supplies the top rule. The angled tabs line up with the title. */
+/* The masthead supplies the top rule. */
 body .night-opening .grl-tonight {
   position:relative;width:100%;margin:0;padding:.5rem 0;
   background:#26123a;color:white;border:0;border-bottom:3px solid var(--pink)
-}
-.night-opening .grl-tonight::before {
-  content:"";position:absolute;top:0;left:calc((100% - var(--rail)) / 2);
-  width:clamp(4rem,10vw,10rem);height:6px;transform:skewX(-30deg);
-  background:linear-gradient(90deg,var(--pink) 0 calc(100% - 26px),transparent 0),
-    repeating-linear-gradient(90deg,var(--pink) 0 5px,transparent 5px 9px) right/22px 100% no-repeat;
-  pointer-events:none
 }
 .grl-tonight-bill{display:contents}
 .night-opening .grl-tonight-list li{isolation:isolate}
