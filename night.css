@@ -54,45 +54,36 @@ body .mast .menu-toggle{color:#100c11;background-color:var(--pink);border:4px so
 .footer .foot-inner>div>p{font-size:1.25rem;max-width:16rem;font-weight:800;color:#ff659c}
 body .home-opening.night-opening {display:block;justify-items:stretch;padding:0;width:100%;min-height:0;height:auto;background:#0c0a10;overflow:visible}
 .night-opening::after {display:none}
-/* The frame sits inside the existing gutters, independent of the text and links. */
-body .night-opening .grl-tonight{
-  --rim:clamp(5px,.68vw,9px);
-  position:relative;width:100%;margin:0;padding:var(--rim) 0;
-  background:#26123a;color:white;border:0;border-top:2px solid #100c16
+/* The masthead supplies the top rule. The angled tabs line up with the title. */
+body .night-opening .grl-tonight {
+  position:relative;width:100%;margin:0;padding:.5rem 0;
+  background:#26123a;color:white;border:0;border-bottom:3px solid var(--pink)
 }
-.night-opening .grl-tonight::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  border:var(--rim) solid var(--grl-bright-green)
+.night-opening .grl-tonight::before {
+  content:"";position:absolute;top:0;left:calc((100% - var(--rail)) / 2);
+  width:clamp(4rem,10vw,10rem);height:6px;transform:skewX(-30deg);
+  background:linear-gradient(90deg,var(--pink) 0 calc(100% - 26px),transparent 0),
+    repeating-linear-gradient(90deg,var(--pink) 0 5px,transparent 5px 9px) right/22px 100% no-repeat;
+  pointer-events:none
 }
-.grl-tonight-rim{display:none}
-/* Clip both soft lights to the frame. Keep the solid green edge without masking or motion. */
-@supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
-  @media(prefers-reduced-motion:no-preference) and (forced-colors:none){
-    .night-opening .grl-tonight-rim{
-      display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden;
-      padding:var(--rim);
-      -webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
-      -webkit-mask-composite:xor;
-      mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
-      mask-composite:exclude
-    }
-    .grl-tonight-rim i{
-      position:absolute;left:0;top:-74%;width:100%;height:148%;
-      background:radial-gradient(ellipse closest-side,
-        var(--pink) 0 41%,#ff5589 54%,#ff9e74 66%,#edeb72 74%,#86fb55 83%,#39d82900 100%);
-      animation:tonight-pulse 3.5s ease-in-out infinite alternate
-    }
-    .grl-tonight-rim i+i{top:26%;--from:27%;--to:-27%;animation-duration:4.35s}
-    .grl-tonight:focus-within .grl-tonight-rim i{animation-play-state:paused}
+.grl-tonight-bill{display:contents}
+.night-opening .grl-tonight-list li{isolation:isolate}
+.night-opening .grl-tonight-list li.is-playing::before {
+  content:"";position:absolute;inset:3px -.4rem 3px -.55rem;z-index:-1;
+  border-left:3px solid #70f485;border-radius:.18rem;
+  background:linear-gradient(100deg,#70f4851c,transparent 85%);pointer-events:none
+}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+  .grl-tonight-time .grl-live-now:not([hidden]) .grl-live-dot {
+    animation:live-signal 2.3s ease-out 2
   }
 }
-@keyframes tonight-pulse{
-  from{translate:var(--from,-27%);transform:scaleX(.73);filter:brightness(1)}
-  45%{transform:scaleX(var(--spread,1));filter:brightness(1.2)}
-  to{translate:var(--to,27%);transform:scaleX(.73);filter:brightness(1)}
+@keyframes live-signal{
+  0%,15%{box-shadow:0 0 0 0 #09774080}
+  75%,100%{box-shadow:0 0 0 5px #09774000}
 }
 @media(forced-colors:active){
-  .night-opening .grl-tonight::before{border-color:CanvasText}
+  .night-opening .grl-tonight-list li.is-playing::before{border-color:Highlight}
 }
 body .night-opening .grl-tonight-inner{background:none;color:white;border-radius:0;border:0;padding:0;width:min(1380px,92%)}
 body .night-opening .grl-tonight-heading{background:none;border:none;color:white;padding-inline:0}
@@ -147,11 +138,31 @@ body .night-opening .grl-tonight-empty a{color:#ffb179}
 }
 @media(max-width:49rem),(orientation:landscape) and (max-height:32rem){
   .night-opening .grl-tonight-inner{grid-template-columns:minmax(0,1fr)}
+  .night-opening .grl-tonight-bill{display:block;grid-area:show;min-width:0;padding-block:.12rem}
+  .night-opening .grl-tonight-bill .grl-tonight-show{min-height:1.65rem;padding:0}
+  .night-opening .grl-tonight-mobile-venue{margin:0;line-height:1.22}
+  .night-opening .grl-tonight-mobile-venue a{
+    text-wrap:pretty;
+    display:inline-flex;align-items:center;min-height:1.65rem;max-width:100%;
+    gap:.25rem;color:inherit;overflow-wrap:anywhere;text-underline-offset:.16em;
+    text-decoration-color:#ffb17994
+  }
+  .night-opening .grl-tonight-mobile-venue svg{
+    flex:none;width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2
+  }
+  .night-opening .grl-tonight-mobile-venue a:is(:hover,:focus-visible){color:white}
+  .night-opening .grl-tonight-heading:not(:has(.grl-tonight-overflow))>div{
+    grid-column:1/-1;display:flex;flex-flow:row-reverse wrap;align-items:center;justify-content:space-between;gap:.15rem
+  }
+  .night-opening .grl-tonight-heading:not(:has(.grl-tonight-overflow)) .grl-tonight-date{
+    display:block;font:700 .9rem/1.25 var(--body);margin:0
+  }
+  .night-opening .grl-tonight-date span{display:none}
   .night-opening .grl-tonight-heading{
     display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 .25rem;
     align-items:center;min-height:0
   }
-  .night-opening .grl-tonight-heading h2{min-height:1.9rem;display:flex;align-items:center;gap:.2em}
+  .night-opening .grl-tonight-heading h2{flex:1 0 auto;min-height:1.9rem;display:flex;align-items:center;gap:.2em}
   .night-opening .grl-tonight-links{grid-area:1/2;justify-self:end}
   .night-opening .grl-next-set{grid-area:2/1;font-size:clamp(.82rem,3.8vw,.96rem)}
   .night-opening .grl-tonight-shortcuts{grid-area:2/2;justify-self:end}
@@ -476,7 +487,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 
 body .footer .foot-name{padding:0;box-shadow:none;background:none;border:0}
 @media(max-width:49rem){
-  body .night-opening .grl-tonight-heading h2 span{font-size:1.42rem}
+  body .night-opening .grl-tonight .grl-tonight-heading h2 span{font-size:clamp(1.12rem,5.86vw,1.64rem)}
   body .night-opening .grl-tonight-show strong{font-size:1.1rem}
   body .night-opening .grl-tonight-list .grl-tonight-mobile-venue{font-size:.96rem}
   body .night-opening .grl-tonight-list .grl-tonight-time{font-size:1rem}

@@ -398,6 +398,24 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .grl-filters { gap: .58rem }
 #main .grl-filter-toggle:not([hidden]) { min-height: 44px }
 #main .grl-results-summary { margin: .38rem 0 }
+.grl-active-filters { display: none }
+.grl-filter-panel[hidden] + .grl-active-filters:not(:empty) {
+  display: flex; flex-wrap: wrap; gap: .38rem; margin: .38rem 0;
+}
+.grl-active-filters button {
+  display: flex; gap: .48rem; align-items: center; text-align: left; max-width: 100%;
+  min-height: 2.5rem; overflow-wrap: anywhere; padding: .35rem .65rem;
+  background: var(--plum); color: white; border: 2px solid var(--plum);
+  border-radius: var(--curve); font: 650 .96rem/1.25 var(--body);
+}
+.grl-active-filters button::after { content: "×"; font-size: 1.3rem; line-height: 1; margin-left: auto }
+.grl-active-filters button:is(:hover,:focus-visible) { background: var(--grl-bright-green); color: var(--grl-page-ink) }
+#main .grl-show-page > .grl-back-link::after { content: none }
+#main .grl-show-page > .grl-back-link::before {
+  content: ""; width: .45rem; height: .45rem; transform: rotate(45deg);
+  border: solid currentColor; border-width: 0 0 2px 2px; flex: none;
+}
+#main .grl-show-page > .grl-back-link { gap: .5rem }
 #main .grl-filter-help { margin: 0; font-size: 1rem }
 #main .grl-venue-grid, #main .grl-artist-grid { gap: var(--gap); grid-template-columns: 1fr }
 #main .venue-break { margin: .5rem 0 0 }

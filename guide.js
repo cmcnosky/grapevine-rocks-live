@@ -1705,6 +1705,10 @@
     if (link.getAttribute("href") !== target.href) link.setAttribute("href", target.href);
   }
 
+  function compactVenueName(name) {
+    return name.replace(/^(Tolbert’s|Willhoite’s) Restaurant(?: & Chili Parlor)?$/, "$1");
+  }
+
   function tonightView(schedule = getHomeSchedule()) {
     const upcoming = nextSetLink(schedule);
     const { local, tonight, dateCovered } = schedule;
@@ -1713,7 +1717,13 @@
       const venue = getVenue(event.venueId);
       const venueName = venue?.name || "Venue TBA";
       const badge = partnerBadge(venue);
-      const mobileVenue = badge ? venueName.replace(/^(Tolbert’s|Willhoite’s) Restaurant(?: & Chili Parlor)?$/, "$1") : venueName;
+      const mobileVenue = compactVenueName(venueName);
+      const mobilePlace = venue?.address
+        ? '<a href="' + escapeHTML(directionsURL(venue.address)) + '" target="_blank" rel="noreferrer" ' +
+          'aria-label="Get directions to ' + escapeHTML(venueName + ', ' + venue.address) + '">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>' +
+          escapeHTML(mobileVenue) + '</a>'
+        : escapeHTML(mobileVenue);
       const playing = isPlayingNow(event, local);
       const continuingOvernight = event.date < local.date;
       const start = continuingOvernight ? event.endTime : event.time;
@@ -1735,22 +1745,22 @@
       return '<li' + (playing ? ' class="is-playing"' : '') + '><p class="grl-tonight-time">' +
         (cancelled(event) ? '<span class="grl-cancelled-label">Cancelled</span> ' : '') +
         startMarkup + endMarkup + liveNowMarkup(event, local) + '</p>' +
-        '<a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
+        '<div class="grl-tonight-bill"><a class="grl-tonight-show' + (photo ? ' with-photo' : '') + '" href="#show/' +
         encodeURIComponent(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title + " at " + venueName) +
         (badge ? ', GRL partner' : '') + '">' +
         (photo ? '<span class="grl-tonight-photo' + (artistPhoto ? '' : ' grl-tonight-photo--venue') + '" aria-hidden="true">' +
           photoImage(photo, true, "listing", "") + '</span>' : '') +
         '<span class="grl-tonight-show-copy"><strong>' + escapeHTML(event.title) +
-        '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span><span class="grl-tonight-mobile-venue">' +
-        escapeHTML(mobileVenue) + badge + '</span></span></a>' +
+        '</strong><span class="grl-tonight-detail-cue" aria-hidden="true">→</span></span></a>' +
+        '<span class="grl-tonight-mobile-venue">' + mobilePlace + badge + '</span></div>' +
         '<div class="grl-tonight-place">' +
         (venue ? '<a class="grl-venue-name" href="#venue/' + encodeURIComponent(venue.id) + '">' + escapeHTML(venue.name) +
           '</a>' + badge + mapAddress(venue, "grl-tonight-address", true) : 'Venue TBA') + '</div>' + ticketAction(event) + '</li>';
     }).join("");
     return '<section class="grl-tonight" aria-labelledby="grl-tonight-title">' +
-      '<span class="grl-tonight-rim" aria-hidden="true"><i></i><i></i></span><div class="wrap grl-tonight-inner">' +
+      '<div class="wrap grl-tonight-inner">' +
       '<header class="grl-tonight-heading"><div><p class="grl-tonight-date"><time datetime="' + local.date + '">' + date +
-      '</time> · Grapevine, TX</p><h2 id="grl-tonight-title"><span class="grl-tonight-lead">Tonight’s</span> ' +
+      '</time><span> · Grapevine, TX</span></p><h2 id="grl-tonight-title"><span class="grl-tonight-lead">Tonight’s</span> ' +
       '<span class="grl-tonight-title-main">Live Music</span></h2></div>' +
       '<a class="grl-next-set" href="' + escapeHTML(upcoming?.href || "#guide") + '"' + (upcoming ? '' : ' hidden') + '>' +
       '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>' +
@@ -1806,14 +1816,14 @@
         mode === "tomorrow" ? 'tomorrow’s shows' : mode === "weekend" ? 'weekend shows' :
           mode === "now" ? 'shows playing now' : 'live music guide',
       '" aria-describedby="grl-filter-help">',
-      '<label><span>Artist or show</span><input id="grl-filter-query" type="search" placeholder="Artist or show" autocomplete="off"></label>',
+      '<label><span>Artist or show</span><input id="grl-filter-query" type="search" enterkeyhint="search" placeholder="Artist or show" autocomplete="off"></label>',
       '<label><span>Date</span><select id="grl-filter-date"><option value="">All dates</option>',
       dates.map(date => '<option value="' + escapeHTML(date) + '">' + escapeHTML(formatDate(date, true)) + '</option>').join(""),
       '</select></label><label><span>Venue</span><select id="grl-filter-venue"><option value="">All venues</option>',
       venues.map(venue => '<option value="' + escapeHTML(venue.id) + '">' + escapeHTML(venue.name) + '</option>').join(""),
       '</select></label><button type="reset" class="grl-text-button">Clear filters</button></form>',
       '<p class="grl-filter-help" id="grl-filter-help">Search by artist, date or venue.</p>',
-      '</div></div>',
+      '</div><div class="grl-active-filters" role="group" aria-label="Applied filters"></div></div>',
       '<p class="grl-results-summary" id="grl-results-summary" aria-live="polite"></p>',
       '<div class="grl-event-list" id="grl-guide-results"></div>',
     ].join("");
@@ -1979,7 +1989,8 @@
     const queryInput = form.querySelector("#grl-filter-query");
     const dateInput = form.querySelector("#grl-filter-date");
     const venueInput = form.querySelector("#grl-filter-venue");
-    const previous = filtersByMode[mode];
+    const chips = document.querySelector(".grl-active-filters");
+    const previous = preservedState?.filters || filtersByMode[mode];
     queryInput.value = previous.query;
     dateInput.value = Array.from(dateInput.options).some(option => option.value === previous.date) ? previous.date : "";
     venueInput.value = Array.from(venueInput.options).some(option => option.value === previous.venue) ? previous.venue : "";
@@ -2006,7 +2017,25 @@
       const date = form.querySelector("#grl-filter-date").value;
       const venueId = form.querySelector("#grl-filter-venue").value;
       filtersByMode[mode] = { query: queryInput.value, date, venue: venueId };
-      const activeFilterCount = [queryInput.value.trim(), date, venueId].filter(Boolean).length;
+      const activeFilters = [
+        [queryInput, "search", queryInput.value.trim()],
+        [dateInput, "date", date && formatDate(date, true)],
+        [venueInput, "venue", venueId && venueInput.selectedOptions[0]?.textContent],
+      ].filter(([, , label]) => label);
+      const activeFilterCount = activeFilters.length;
+      // Make hidden filters visible and removable without reopening the mobile form.
+      chips.replaceChildren(...activeFilters.map(([field, kind, label]) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.setAttribute("aria-label", "Remove " + kind + " filter " + label);
+        chip.textContent = field === venueInput ? compactVenueName(label) : label;
+        chip.addEventListener("click", () => {
+          field.value = "";
+          draw();
+          (chips.firstElementChild || disclosureButton).focus({ preventScroll: true });
+        });
+        return chip;
+      }));
       disclosureStatus.textContent = activeFilterCount
         ? activeFilterCount + (activeFilterCount === 1 ? " filter active" : " filters active")
         : "No filters active";
@@ -2039,6 +2068,14 @@
             2,
           );
     };
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (mobileFilterMedia?.matches && activeFilterDisclosure?.button === disclosureButton) {
+        activeFilterDisclosure.mobileExpanded = false;
+        applyFilterDisclosureViewport();
+        disclosureButton.focus();
+      }
+    });
     queryInput.addEventListener("input", draw);
     dateInput.addEventListener("change", draw);
     venueInput.addEventListener("change", draw);
@@ -2807,13 +2844,14 @@
       decodedId = "";
     }
     const routeKey = route + "/" + decodedId;
-    const preservedState = options?.focus === false && routeKey === lastRenderedRouteKey
+    const refreshing = options?.focus === false && routeKey === lastRenderedRouteKey;
+    const preservedState = options?.listing || (refreshing
       ? {
           expandedEventIds: openShows(main),
           filterExpanded: activeFilterDisclosure?.button.isConnected === true &&
             activeFilterDisclosure.mobileExpanded === true,
         }
-      : null;
+      : null);
     const guideMode = route === "guide" && ["now", "tonight", "tomorrow", "weekend"].includes(decodedId)
       ? decodedId : "upcoming";
     if (route === "guide") main.innerHTML = guideView(guideMode);

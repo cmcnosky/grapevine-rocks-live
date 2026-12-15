@@ -235,25 +235,6 @@
     let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
     return `<a class="channel ${id}" href="#series/${id}"><div class="screen">${art}</div><div class="channel-info"><h3>${s.name}</h3><p>${lineup[id]}</p><b>${id==="band-of-the-month"?"Suggest a band":"See coverage"} <span aria-hidden="true">→</span></b></div></a>`;
   };
-  // Each band moves on its own beat. Begin the next pass exactly where the last one ended.
-  function moveTonightLight(event) {
-    if (event.animationName !== "tonight-pulse") return;
-    const light = event.target;
-    const pulse = light.getAnimations?.().find(a => a.animationName === event.animationName);
-    const reverse = pulse?.effect?.getComputedTiming().currentIteration % 2 === 1;
-    const origin = reverse ? "--to" : "--from";
-    const destination = reverse ? "--from" : "--to";
-    const last = parseFloat(light.style.getPropertyValue(origin) ||
-      (light.previousElementSibling ? "27" : "-27"));
-    const next = last + (last > 0 ? -1 : 1) * (18 + Math.random() * 42);
-    light.style.setProperty(origin, last + "%");
-    light.style.setProperty(destination, Math.max(-48, Math.min(48, next)) + "%");
-    light.style.setProperty("--spread", 0.84 + Math.random() * 0.38);
-    pulse?.updatePlaybackRate?.(0.8 + Math.random() * 0.52);
-  }
-  main.addEventListener("animationstart", moveTonightLight);
-  main.addEventListener("animationiteration", moveTonightLight);
-
   function home() {
     const schedule=window.GRLGuide.homeSchedule();
     homeClockKey=homeClockSignature(schedule);
@@ -1060,6 +1041,56 @@
   nav.addEventListener("click", (e) => {
     if (e.target.closest("a")) closeMenu();
   });
+  // Keep the visitor's place on the originating history entry. Show URLs stay shareable.
+  const returnNames = new Map([
+    ["home", "home"], ["guide", "the music guide"], ["guide/now", "live shows"],
+    ["guide/tonight", "tonight’s lineup"], ["guide/tomorrow", "tomorrow’s lineup"],
+    ["guide/weekend", "the weekend guide"], ["shows-archive", "past shows"],
+    ["artist", "artist profile"], ["venue", "venue schedule"], ["saved", "saved music"],
+  ]);
+  let openingShow = null;
+  main.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey) return;
+    const link = event.target.closest("a");
+    if (!link || link.target || link.hasAttribute("download")) return;
+    if (link.matches("[data-return-to-list]") && history.state?.grlOrigin && history.length > 1) {
+      event.preventDefault();
+      history.back();
+      return;
+    }
+    if (!link.matches('a[href^="#show/"]')) return;
+    const path = location.hash.slice(1) || "home";
+    const name = link.closest(".grl-tonight") ? "tonight’s lineup" :
+      returnNames.get(path) || returnNames.get(path.split("/")[0]);
+    if (!name) return;
+    const listing = {
+      from: location.hash, to: link.hash,
+      linkClass: link.className, offset: link.getBoundingClientRect().top,
+      expandedEventIds: window.GRLGuide.openShows(main),
+      filterExpanded: main.querySelector("#grl-filter-toggle:not([hidden])")?.getAttribute("aria-expanded") === "true",
+    };
+    const filters = main.querySelector("#grl-guide-filters");
+    if (filters) listing.filters = {
+      query: filters.querySelector("#grl-filter-query").value,
+      date: filters.querySelector("#grl-filter-date").value,
+      venue: filters.querySelector("#grl-filter-venue").value,
+    };
+    history.replaceState({ ...history.state, grlListing: listing }, "");
+    openingShow = { from: listing.from, to: listing.to, name };
+  });
+
+  function restoreListingPosition(listing) {
+    const links = Array.from(main.querySelectorAll('a[href^="#show/"]'))
+      .filter(link => link.hash === listing.to && link.getClientRects().length);
+    const link = links.find(a => a.className === listing.linkClass) || links[0];
+    if (!link) return;
+    const rect = link.getBoundingClientRect();
+    const offset = Math.max(12, Math.min(listing.offset, innerHeight - rect.height - 12));
+    window.scrollBy(0, rect.top - offset);
+    link.focus({ preventScroll: true });
+  }
+
   function render(options = {}) {
     closeMenu();
     let [route, id = ""] = location.hash.slice(1).split("/");
@@ -1101,14 +1132,21 @@
       main.innerHTML = Object.hasOwn(routes, route)
         ? routes[route](id)
         : missing();
-      window.GRLGuide.restoreOpenShows(openRows);
+      window.GRLGuide.restoreOpenShows(options.listing?.expandedEventIds || openRows);
       bindInquiry();
       bindShowSubmission(id);
       bindBandSubmission();
       bindReaders();
       window.GRLArchive.bind();
     } else {
-      window.GRLGuide.render(route, id, { focus: !options.preserveFocus });
+      window.GRLGuide.render(route, id, { focus: !options.preserveFocus, listing: options.listing });
+      const origin = history.state?.grlOrigin;
+      const back = route === "show" && main.querySelector(".grl-show-page > .grl-back-link");
+      if (back && origin?.to === location.hash) {
+        back.href = origin.from || "#home";
+        back.textContent = "Back to " + origin.name;
+        back.dataset.returnToList = "";
+      }
     }
     window.GRLShop?.connect();
     const heading = main.querySelector("h1"),
@@ -1206,9 +1244,17 @@
   window.GRLGuide.ready.then(showCatalogStatus);
   document.addEventListener("visibilitychange", () => { scheduleGuideClock(); if (!document.hidden) updateOpenGuide(true); });
   window.addEventListener("online", () => updateOpenGuide(true));
-  window.addEventListener("hashchange", () => {
-    render();
+  window.addEventListener("hashchange", event => {
+    const previous = new URL(event.oldURL).hash;
+    if (openingShow?.to === location.hash && openingShow.from === previous) {
+      history.replaceState({ ...history.state, grlOrigin: openingShow }, "");
+    }
+    openingShow = null;
+    const saved = history.state?.grlListing;
+    const listing = saved?.to === previous && saved.from === location.hash ? saved : null;
+    render({ listing });
     main.focus({ preventScroll: true });
+    if (listing) restoreListingPosition(listing);
     updateOpenGuide();
   });
   window.addEventListener("pageshow", (e) => {
