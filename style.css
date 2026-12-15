@@ -1,10 +1,4 @@
 @font-face {
-  font-family: Barlow Condensed;
-  src: url(assets/barlow-condensed-black.woff2) format("woff2");
-  font-display: swap;
-  font-weight: 900;
-}
-@font-face {
   font-family: DM Sans;
   src: url(assets/dm-sans.woff2) format("woff2");
   font-display: swap;
@@ -21,7 +15,6 @@
   --pink: #ff4387;
   --orange: #ff7541;
   --lilac: #c6abff;
-  --display: "Barlow Condensed", Impact, sans-serif;
   --body: "DM Sans", Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   color: var(--ink);
@@ -133,8 +126,8 @@ main:focus {
   text-decoration: none;
 }
 .brand-icon {
-  font: italic 900 46px/0.86 var(--display);
-  letter-spacing: -0.09em;
+  font: italic 700 46px/0.86 var(--display);
+  letter-spacing: var(--display-spacing);
   transform: rotate(-5deg);
   display: inline-block;
   border-bottom: 4px solid var(--pink);
@@ -149,8 +142,8 @@ main:focus {
   top: -0.24em;
 }
 .wordmark {
-  font: 900 1.3rem/0.96 var(--display);
-  letter-spacing: 0.01em;
+  font: 700 1.3rem/0.96 var(--display);
+  letter-spacing: var(--display-spacing);
 }
 .mast nav {
   display: flex;
@@ -245,9 +238,9 @@ main:focus {
   width: 30px;
 }
 .hero h1 {
-  font: 900 clamp(4.5rem, 8.05vw, 8.9rem)/0.835 var(--display);
+  font: 700 clamp(4.5rem, 8.05vw, 8.9rem)/0.835 var(--display);
   text-transform: uppercase;
-  letter-spacing: -0.038em;
+  letter-spacing: var(--display-spacing);
   margin: 0.24em 0 0.18em;
   display: inline-block;
   transform: rotate(-1.5deg);
@@ -318,7 +311,7 @@ main:focus {
   list-style: none;
   padding: 0;
   gap: .25rem .85rem;
-  font: 900 clamp(1.25rem, 1rem + 1vw, 1.875rem)/1.2 var(--display);
+  font: 700 clamp(1.25rem, 1rem + 1vw, 1.875rem)/1.2 var(--display);
   letter-spacing: .045em;
   text-transform: uppercase;
 }
@@ -353,8 +346,8 @@ main:focus {
 }
 .display,
 .big-title {
-  font: 900 clamp(3.1rem, 6.2vw, 6rem)/0.93 var(--display);
-  letter-spacing: -0.035em;
+  font: 700 clamp(3.1rem, 6.2vw, 6rem)/0.93 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 .big-title {
@@ -401,8 +394,8 @@ main:focus {
 .story h2,
 .plan h3,
 .box-title {
-  font: 900 clamp(1.7rem, 2.6vw, 2.6rem)/1 var(--display);
-  letter-spacing: -0.015em;
+  font: 700 clamp(1.7rem, 2.6vw, 2.6rem)/1 var(--display);
+  letter-spacing: var(--display-spacing);
 }
 .series-card .tag,
 .meta {
@@ -451,7 +444,8 @@ main:focus {
 }
 .foot-name {
   display: inline-block;
-  font: 900 2.1rem/0.88 var(--display);
+  font: 700 2.1rem/0.88 var(--display);
+  letter-spacing: var(--display-spacing);
   text-decoration: none;
 }
 .foot-name span {
@@ -616,7 +610,8 @@ main:focus {
   margin-top: 1.7rem;
 }
 .section-title {
-  font: 900 2.6rem/1 var(--display);
+  font: 700 2.6rem/1 var(--display);
+  letter-spacing: var(--display-spacing);
   margin: 0 0 1.4rem;
 }
 .trail {
@@ -794,9 +789,6 @@ main:focus {
 .home-original a {
   font-weight: 720;
 }
-.brand-icon {
-  letter-spacing: -0.055em;
-}
 .hero::before {
   opacity: 0.1;
 }
@@ -843,7 +835,8 @@ main:focus {
   padding: clamp(1rem, 1.7vw, 1.5rem);
 }
 .tv-feature h2 {
-  font: 900 clamp(2rem, 3.7vw, 3.8rem)/0.98 var(--display);
+  font: 700 clamp(2rem, 3.7vw, 3.8rem)/0.98 var(--display);
+  letter-spacing: var(--display-spacing);
   margin: 0.45rem 0;
 }
 .tv-feature p {
@@ -990,7 +983,8 @@ main:focus {
   gap: 1rem;
 }
 .archive-item h2 {
-  font: 900 1.75rem/1.1 var(--display);
+  font: 700 1.75rem/1.1 var(--display);
+  letter-spacing: var(--display-spacing);
 }
 .archive-item > div > p {
   font-size: var(--control-size);

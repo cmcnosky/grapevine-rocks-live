@@ -44,8 +44,8 @@
 
 .operations-heading h2 {
   margin: 0;
-  font: 900 clamp(3.3rem, 7vw, 6.2rem)/.86 var(--brand-display);
-  letter-spacing: -.025em;
+  font: 700 clamp(3.3rem, 7vw, 6.2rem)/.86 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 
@@ -70,7 +70,8 @@
 }
 
 .operations-kpi strong {
-  font: 900 2rem/.95 var(--brand-display);
+  font: 700 2rem/.95 var(--display);
+  letter-spacing: var(--display-spacing);
 }
 
 .operations-kpi span {
@@ -123,8 +124,8 @@
 
 .operations-card-summary-copy { display: grid; gap: .15rem; min-width: 0; }
 .operations-card-summary-copy strong {
-  font: 900 clamp(1.65rem, 3vw, 2.35rem)/.98 var(--brand-display);
-  letter-spacing: -.015em;
+  font: 700 clamp(1.65rem, 3vw, 2.35rem)/.98 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 .operations-card-summary-copy span { color: var(--muted); font-size: .98rem; font-weight: 700; }
@@ -159,10 +160,10 @@
 .operations-dialog h2,
 .operations-dialog h3 {
   margin: 0;
-  font-family: var(--brand-display);
-  font-weight: 900;
+  font-family: var(--display);
+  font-weight: 700;
   line-height: .98;
-  letter-spacing: -.015em;
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 

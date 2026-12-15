@@ -18,7 +18,7 @@
 }
 .atlas :where(a, button, input) {
   font: inherit;
-  letter-spacing: 0;
+  letter-spacing: inherit;
   color: inherit;
 }
 .atlas a {
@@ -60,11 +60,12 @@
   gap: 0.18em;
   align-items: center;
   text-transform: uppercase;
-  font: 900 clamp(2.65rem, 4.7vw, 4.4rem)/0.98 var(--display);
-  letter-spacing: -0.012em;
+  font: 700 clamp(2.65rem, 4.7vw, 4.4rem)/0.98 var(--display);
+  letter-spacing: var(--display-spacing);
   margin: 0;
   white-space: nowrap;
 }
+.am-title h1 { padding-right: .1em; }
 .am-title h1 span {
   color: var(--map-pink);
   font: 700 0.57em/1 var(--body);
@@ -368,9 +369,9 @@
   min-width: 0;
 }
 #main .am-info h2 {
-  font: 900 clamp(2.05rem, 2.7vw, 2.55rem)/1.03 var(--display);
+  font: 700 clamp(2.05rem, 2.7vw, 2.55rem)/1.03 var(--display);
   text-transform: uppercase;
-  letter-spacing: 0;
+  letter-spacing: var(--display-spacing);
   color: #fff;
   margin: 0;
   text-wrap: balance;
@@ -602,7 +603,7 @@
     margin-bottom: 12px;
   }
   #main .atlas .am-title h1 {
-    font-size: 2.15rem;
+    font-size: min(9.5vw, 2.15rem);
   }
   .am-title .am-jump {
     grid-row: 1;

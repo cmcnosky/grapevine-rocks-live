@@ -1,11 +1,4 @@
 @font-face {
-  font-family: "Barlow Condensed";
-  src: url("../assets/barlow-condensed-black.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 900;
-}
-
-@font-face {
   font-family: "DM Sans";
   src: url("../assets/dm-sans.woff2") format("woff2");
   font-display: swap;
@@ -31,7 +24,6 @@
   --brand-paper: #fcf6e8;
   --brand-pink: #ff4387;
   --brand-orange: #ff7541;
-  --brand-display: "Barlow Condensed", Impact, sans-serif;
   font-family: "DM Sans", Arial, sans-serif;
   font-synthesis: none;
 }
@@ -175,8 +167,8 @@ button:disabled {
 }
 
 .wordmark {
-  font: 900 20px/0.92 var(--brand-display);
-  letter-spacing: 0.01em;
+  font: 700 20px/0.92 var(--display);
+  letter-spacing: var(--display-spacing);
 }
 
 h1,
@@ -187,8 +179,8 @@ p {
 
 .login-card h1 {
   margin-bottom: 1rem;
-  font: 900 clamp(2.8rem, 7vw, 4rem) / 0.92 var(--brand-display);
-  letter-spacing: -0.015em;
+  font: 700 clamp(2.8rem, 7vw, 4rem) / 0.92 var(--display);
+  letter-spacing: var(--display-spacing);
 }
 
 label,

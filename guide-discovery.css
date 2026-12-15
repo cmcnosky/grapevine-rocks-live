@@ -256,7 +256,8 @@
 
 .grl-artist-card-photo--empty span {
   color: var(--discovery-green);
-  font: 900 2.4rem/1 var(--display, sans-serif);
+  font: 700 2.4rem/1 var(--display);
+  letter-spacing: var(--display-spacing);
   transform: rotate(-6deg);
 }
 

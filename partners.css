@@ -10,7 +10,7 @@
 .partners-page .wrap { width: min(76rem, 92%); }
 .partners-page h1,
 .partners-page h2,
-.partners-page h3 { margin: 0; font: 900 1em/.98 var(--display); }
+.partners-page h3 { margin: 0; font: 700 1em/.98 var(--display); letter-spacing: var(--display-spacing); }
 .partners-page h2 { font-size: clamp(2.35rem, 4vw, 3.7rem); }
 .partners-page p { margin-block: 0; }
 .partners-page a { color: inherit; text-underline-offset: .18em; }
@@ -104,7 +104,7 @@
   min-width: 0;
   padding: 1rem;
 }
-.partner-ticket-title > strong { font: 900 clamp(2rem, 3.2vw, 3.1rem)/.98 var(--display); }
+.partner-ticket-title > strong { font: 700 clamp(2rem, 3.2vw, 3.1rem)/.98 var(--display); letter-spacing: var(--display-spacing); }
 .partner-ticket-title > small { font: 700 1rem/1.25 var(--body); text-wrap: balance; }
 .partner-ticket-stub {
   position: relative;
@@ -220,7 +220,7 @@
   box-shadow: .28rem .28rem 0 var(--partner-ink);
 }
 .partner-demo-date { padding: .35rem; color: var(--partner-paper); background: #b12f31; font: 800 .82rem/1.05 var(--mono); text-align: center; }
-.partner-demo-date strong { display: block; font: 900 2rem/1 var(--display); }
+.partner-demo-date strong { display: block; font: 700 2rem/1 var(--display); letter-spacing: var(--display-spacing); }
 .partner-demo-card > span:last-child { display: grid; gap: .18rem; }
 .partner-demo-card small { font: 760 .78rem/1.2 var(--mono); text-transform: uppercase; }
 .partner-demo-card strong { font-size: 1.08rem; line-height: 1.2; }
@@ -301,7 +301,8 @@
     border: 0;
   }
   .partner-compare th {
-    font: 900 1.65rem/1 var(--display);
+    font: 700 1.65rem/1 var(--display);
+    letter-spacing: var(--display-spacing);
   }
   .partner-compare td::before {
     content: attr(data-label);

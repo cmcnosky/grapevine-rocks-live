@@ -20,6 +20,8 @@
 .edition-explainer h3 {
   margin: 0.25rem 0 0.75rem;
   font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
   font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 0.95;
   text-transform: uppercase;
@@ -114,6 +116,8 @@
   margin: 0.2rem 0 0;
   color: inherit;
   font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
   font-size: clamp(2.25rem, 5vw, 4.25rem);
   line-height: 0.9;
   text-transform: uppercase;
@@ -214,6 +218,8 @@ details.editor-section {
   padding: 0 0.35rem 0 0;
   color: var(--brand-ink);
   font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
   font-size: clamp(1.55rem, 3vw, 2.25rem);
   line-height: 1;
   text-transform: uppercase;
@@ -338,6 +344,8 @@ details.editor-section:not([open]) > .editor-section-copy {
 
 .coverage-picker-heading h3 {
   font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   line-height: 1;
   text-transform: uppercase;
@@ -611,7 +619,8 @@ details.editor-section:not([open]) > .editor-section-copy {
 
 .owner-import-head h2 {
   margin: 0;
-  font: 900 clamp(1.9rem, 5vw, 2.85rem)/1 var(--brand-display);
+  font: 700 clamp(1.9rem, 5vw, 2.85rem)/1 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 

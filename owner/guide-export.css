@@ -1,10 +1,3 @@
-@font-face {
-  font-family: "GRL Guide Condensed";
-  src: url("../assets/barlow-condensed-black.woff2") format("woff2");
-  font-display: swap;
-  font-weight: 900;
-}
-
 .grl-guide-studio {
   --guide-ink: #171318;
   --guide-paper: #fff6e8;
@@ -39,8 +32,8 @@
 .grl-guide-studio-head h2 {
   min-width: 0;
   margin: 0;
-  font: 900 clamp(2rem, 4vw, 3.3rem)/.9 "GRL Guide Condensed", Impact, sans-serif;
-  letter-spacing: .01em;
+  font: 700 clamp(2rem, 4vw, 3.3rem)/.9 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 
@@ -119,7 +112,8 @@
 
 .grl-guide-readiness-head h3 {
   margin: 0;
-  font: 900 1.4rem/1 "GRL Guide Condensed", Impact, sans-serif;
+  font: 700 1.4rem/1 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 
@@ -249,7 +243,7 @@
 }
 
 .grl-guide-coverage-intro h3,
-.grl-guide-help h3 { margin: 0; font: 900 2rem/1 "GRL Guide Condensed", Impact, sans-serif; text-transform: uppercase; }
+.grl-guide-help h3 { margin: 0; font: 700 2rem/1 var(--display); letter-spacing: var(--display-spacing); text-transform: uppercase; }
 .grl-guide-coverage-intro p { margin: .35rem 0 0; }
 
 .grl-guide-day-alerts { display: grid; gap: .4rem; margin: 0 0 .8rem; padding: 0; list-style: none; }

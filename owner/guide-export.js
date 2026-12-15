@@ -146,6 +146,14 @@
     return value.trimEnd() + "…";
   };
 
+  const displayFamily = '"Barlow Condensed", Impact, sans-serif';
+  const sans = '"DM Sans", Arial, sans-serif';
+  // Canvas needs the same spacing as display.css during measurement and drawing.
+  const setType = (context, size, weight = 700, family = displayFamily) => {
+    context.font = `${weight} ${size}px ${family}`;
+    context.letterSpacing = family === displayFamily ? size * .032 + "px" : "0px";
+  };
+
   const drawFittedText = (context, text, x, y, {
     maxWidth,
     maxSize,
@@ -155,11 +163,11 @@
   }) => {
     const value = String(text || "");
     let size = maxSize;
-    for (; size > minSize; size--) {
-      context.font = `${weight} ${size}px ${family}`;
-      if (context.measureText(value).width <= maxWidth) break;
+    setType(context, size, weight, family);
+    while (size > minSize && context.measureText(value).width > maxWidth) {
+      size--;
+      setType(context, size, weight, family);
     }
-    context.font = `${weight} ${size}px ${family}`;
     context.fillText(truncate(context, value, maxWidth), x, y);
   };
 
@@ -244,26 +252,26 @@
       }
     } else {
       context.fillStyle = COLORS.pink;
-      context.font = '900 88px "GRL Guide Condensed", Impact, sans-serif';
+      setType(context, 88);
       context.fillText("GRL", 58, 128);
     }
 
     context.fillStyle = COLORS.paper;
-    context.font = '900 45px "GRL Guide Condensed", Impact, sans-serif';
+    setType(context, 45);
     context.fillText("GRAPEVINE ROCKS LIVE", 195, 87);
     context.fillStyle = COLORS.orange;
-    context.font = '800 21px "DM Sans", Arial, sans-serif';
+    setType(context, 21, 800, sans);
     context.fillText("YOUR ULTIMATE GUIDE FOR LIVE MUSIC IN GRAPEVINE, TEXAS", 198, 126);
 
     context.fillStyle = COLORS.pink;
-    context.font = '900 81px "GRL Guide Condensed", Impact, sans-serif';
-    context.fillText(batch === "weekend" ? "WEEKEND LIVE MUSIC GUIDE" : "WEEKDAY LIVE MUSIC GUIDE", 56, 248);
+    setType(context, 81);
+    context.fillText(batch === "weekend" ? "WEEKEND LIVE MUSIC GUIDE" : "WEEKDAY LIVE MUSIC GUIDE", 56, 248, 968);
     context.fillStyle = COLORS.paper;
-    context.font = '900 52px "GRL Guide Condensed", Impact, sans-serif';
+    setType(context, 52);
     context.fillText(longDate(page.date).toUpperCase(), 58, 304);
     if (page.parts > 1) {
       context.fillStyle = COLORS.orange;
-      context.font = '900 31px "DM Sans", Arial, sans-serif';
+      setType(context, 31, 900, sans);
       context.textAlign = "right";
       context.fillText("PART " + page.part + " OF " + page.parts, 1020, 300);
       context.textAlign = "left";
@@ -282,13 +290,11 @@
 
       const mid = y + (rowHeight - 7) / 2;
       const size = Math.min(1.7, rowHeight / 100);
-      const family = '"GRL Guide Condensed", Impact, sans-serif';
-      const sans = '"DM Sans", Arial, sans-serif';
       context.fillStyle = COLORS.ink;
       if (partner) {
         star(context, 86, mid - (show.endTime ? 29 : 18)*size, 13, 6);
         context.fill();
-        context.font = '900 17px "DM Sans", Arial, sans-serif';
+        setType(context, 17, 900, sans);
         context.fillText("PARTNER", 104, mid - (show.endTime ? 29 : 18)*size + 6);
       }
       drawFittedText(context, displayTime(show.time), 75, mid + (partner ? (show.endTime ? 9 : 21) : (show.endTime ? 0 : 11))*size, {
@@ -302,7 +308,7 @@
         .replace(/^Monday Night Open Jam hosted by /i, "Open Jam with ")
         .replace(/^(?:Tuesday|Thursday) Night Karaoke with /i, "Karaoke with ");
       drawFittedText(context, billing.toUpperCase(), 310, mid + size*2, {
-        maxWidth:690, maxSize:Math.floor(44*size), minSize:24, weight:900, family,
+        maxWidth:690, maxSize:Math.floor(44*size), minSize:24, family:displayFamily,
       });
       const price = /^(?:free|no cover|\$\d+(?:\.\d{2})?)$/i.test(show.cover) ? " · " + show.cover : "";
       drawFittedText(context, (venue?.name || "Venue TBA") + price, 310, mid + size*32, {
@@ -321,7 +327,7 @@
       context.fillStyle = COLORS.white;
       const venueName = venues.get(room.venueId)?.name;
       const label = room.credit && (room.credit === venueName || room.credit.endsWith(": " + venueName) || room.credit.replaceAll("'", "’").endsWith(venueName?.replaceAll("'", "’"))) ? room.credit : [venueName,room.credit].filter(Boolean).join("  •  ");
-      drawFittedText(context,label,78,y+height-20,{maxWidth:920,maxSize:24,minSize:18,weight:850,family:'"DM Sans", Arial, sans-serif'});
+      drawFittedText(context,label,78,y+height-20,{maxWidth:920,maxSize:24,minSize:18,weight:850,family:sans});
       context.restore();
     }
 
@@ -330,10 +336,10 @@
     roundedRect(context, 54, footerTop, 972, 95, 14);
     context.fill();
     context.fillStyle = COLORS.white;
-    context.font = '900 38px "GRL Guide Condensed", Impact, sans-serif';
+    setType(context, 38);
     context.fillText("LIKE, SHARE, FOLLOW & ROCK ON!", 82, footerTop + 45);
     context.fillStyle = COLORS.orange;
-    context.font = '800 19px "DM Sans", Arial, sans-serif';
+    setType(context, 19, 800, sans);
     context.fillText("@GRAPEVINEROCKSLIVE", 82, footerTop + 74);
     context.textAlign = "right";
     context.fillStyle = COLORS.paper;

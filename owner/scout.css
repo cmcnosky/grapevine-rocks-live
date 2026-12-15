@@ -14,7 +14,7 @@
 #scout-panel :focus-visible {outline:3px solid #942660;outline-offset:2px}
 #scout-panel a {font-weight:730;color:#502161;text-underline-offset:.18em}
 #scout-panel .sc-intro {display:flex;gap:.8rem;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#211327;color:#fff3fb;padding:1.05rem 1.25rem;border-bottom:5px solid #f52376}
-#scout-panel .sc-intro h2 {font:900 clamp(2.15rem,4vw,3.35rem)/1 var(--brand-display);letter-spacing:0}
+#scout-panel .sc-intro h2 {font:700 clamp(2.15rem,4vw,3.35rem)/1 var(--display);letter-spacing:var(--display-spacing)}
 #scout-panel .sc-intro p {margin-top:.45rem;color:#f4cff5}
 #scout-panel .sc-intro button {color:#291732;background:#ffa36e;border:0}
 #scout-panel .sc-note {display:flex;gap:.6rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600;margin:.8rem 0}
@@ -36,7 +36,7 @@
 .sc-card.sc-ready {border-left-color:#00745a}
 .sc-card.sc-check {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;border-left-color:#ea6a27}
 #scout-panel .sc-time {color:#642281;font-weight:780}
-#scout-panel .sc-info h3 {font:900 clamp(1.55rem,3vw,2.05rem)/1.04 var(--brand-display);letter-spacing:.005em;margin:.27rem 0}
+#scout-panel .sc-info h3 {font:700 clamp(1.55rem,3vw,2.05rem)/1.04 var(--display);letter-spacing:var(--display-spacing);margin:.27rem 0}
 #scout-panel .sc-place {font-weight:650;font-size:1.06rem}
 .sc-flag {display:block;color:#893512;margin-top:.42rem}
 .sc-saved .sc-flag {color:#00604a}

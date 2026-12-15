@@ -57,8 +57,9 @@
 .grl-page h1,
 .grl-page h2,
 .grl-page h3 {
-  font-family: var(--display, "Archivo Black", Impact, sans-serif);
-  letter-spacing: -0.035em;
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
   line-height: 0.95;
 }
 
@@ -258,7 +259,9 @@
 }
 
 .grl-event-date strong {
-  font-family: var(--display, "Archivo Black", Impact, sans-serif);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
   font-size: 2rem;
 }
 
@@ -614,7 +617,9 @@
 }
 
 .grl-show-date-block strong {
-  font-family: var(--display, "Archivo Black", Impact, sans-serif);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: var(--display-spacing);
   font-size: 4.5rem;
   line-height: 0.9;
 }
@@ -887,7 +892,7 @@
 .grl-event-row:hover { padding-inline: 0; background: transparent; }
 .grl-event-row:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
 .grl-event-copy { min-width: 0; }
-.grl-event-copy h3 { font: 900 clamp(2rem, 4vw, 3.4rem)/.98 var(--display); letter-spacing: -.025em; overflow-wrap: anywhere; }
+.grl-event-copy h3 { font: 700 clamp(2rem, 4vw, 3.4rem)/.98 var(--display); letter-spacing: var(--display-spacing); overflow-wrap: anywhere; }
 .grl-listing-time { font: 800 1.125rem/1.45 var(--body); }
 .grl-performer { font-size: 1.125rem; }
 .grl-listing-images {
@@ -933,12 +938,13 @@
   justify-content: flex-start;
 }
 .home-guide .grl-event-copy { padding: .8rem 0 .45rem; }
-.home-guide .grl-event-copy h3 { font-family: var(--display); font-size: clamp(2.15rem, 3.7vw, 3.7rem); line-height: .96; margin: .3rem 0 .55rem; }
+.home-guide .grl-event-copy h3 { font-family: var(--display); font-weight: 700; letter-spacing: var(--display-spacing); font-size: clamp(2.15rem, 3.7vw, 3.7rem); line-height: .96; margin: .3rem 0 .55rem; }
 .home-guide .grl-listing-images { align-self: stretch; aspect-ratio: 1.82; }
 .home-guide .grl-row-link { margin-top: .25rem; align-self: start; }
 .grl-day { margin: 1.25rem 0 2.2rem; }
 .grl-day h2 {
-  font: 900 clamp(1.65rem, 3.4vw, 2.6rem)/1 var(--display);
+  font: 700 clamp(1.65rem, 3.4vw, 2.6rem)/1 var(--display);
+  letter-spacing: var(--display-spacing);
   margin: 0; padding: .65rem 0; border-bottom: 3px solid var(--ink);
 }
 #grl-guide-results { border: 0; }
@@ -1012,7 +1018,7 @@
 .grl-venue-search input { box-sizing: border-box; width: 100%; min-width: 0; border: 1px solid var(--ink); padding: .7rem; background: var(--paper); color: var(--ink); font: inherit; }
 .grl-venue-search [role=status] { font-size: 1rem; }
 @media print { .grl-venue-search { display: none; } }
-.grl-show-grid h2 { font: 900 clamp(1.8rem,3vw,2.8rem)/1.03 var(--display); margin: 0 0 .8rem; }
+.grl-show-grid h2 { font: 700 clamp(1.8rem,3vw,2.8rem)/1.03 var(--display); letter-spacing: var(--display-spacing); margin: 0 0 .8rem; }
 .grl-show-grid .grl-show-facts { margin: 0 0 1rem; }
 .grl-location-address { margin: 0 0 .6rem; font-weight: 600; }
 .grl-show-location .grl-card-actions { padding: 0; margin: 0; }
@@ -1082,8 +1088,8 @@
 }
 .grl-tonight-title-main {
   color: var(--tonight-lime);
-  font: 900 clamp(2.85rem, 4.3vw, 4.1rem)/.97 var(--display);
-  letter-spacing: -.025em;
+  font: 700 clamp(2.85rem, 4.3vw, 4.1rem)/.97 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 .grl-tonight-links {
@@ -1169,7 +1175,7 @@
 .grl-tonight-photo--venue img { height: auto; aspect-ratio: 1; }
 .grl-tonight-show strong {
   font: 750 clamp(1.25rem, 1.9vw, 1.7rem)/1.07 var(--body);
-  letter-spacing: -.035em;
+  letter-spacing: 0;
 }
 .grl-tonight-show-copy { min-width: 0; }
 .grl-tonight-detail-cue {

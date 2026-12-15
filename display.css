@@ -1,0 +1,13 @@
+/* Use the actual Bold face so small openings in condensed capitals stay visible. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("assets/barlow-condensed-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+  --display-spacing: .032em;
+}

@@ -19,11 +19,11 @@
   max-width: 11ch;
   margin: .1em 0 .2em;
   color: var(--grl-email-white);
-  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-family: var(--display);
   font-size: clamp(2.35rem, 6vw, 5rem);
-  font-weight: 900;
+  font-weight: 700;
   line-height: .9;
-  letter-spacing: .01em;
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 

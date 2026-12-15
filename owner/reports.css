@@ -1,7 +1,7 @@
 .grl-report{box-sizing:border-box;width:min(96vw,66rem);max-width:none;max-height:92dvh;margin:auto;padding:0;border-radius:1rem;border:2px solid #281b34;color:#261832;background:#fff7ea;font:500 1rem/1.43 "DM Sans",sans-serif;overflow:auto;overscroll-behavior:contain}
 .grl-report::backdrop{background:#180f25bb}
 .grl-report header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:#3a2056;color:#fff7ea;padding:.74rem 1rem;gap:.6rem}
-.grl-report header h2{font:900 clamp(1.8rem,5vw,2.45rem)/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:0;color:inherit;margin:0}
+.grl-report header h2{font:700 clamp(1.8rem,5vw,2.45rem)/1 var(--display);letter-spacing:var(--display-spacing);color:inherit;margin:0}
 .grl-report .report-inside{padding:clamp(.75rem,2.2vw,1.45rem)}
 .grl-report h3{font-size:1.25rem;margin:1rem 0 .45rem;letter-spacing:0}
 .grl-report p{font-size:1rem;margin:.55rem 0;line-height:1.45}

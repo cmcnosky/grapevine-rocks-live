@@ -21,8 +21,8 @@
 
 .library-heading h2 {
   margin: 0;
-  font: 900 clamp(3.5rem, 7vw, 6.5rem) / 0.85 var(--brand-display);
-  letter-spacing: -0.025em;
+  font: 700 clamp(3.5rem, 7vw, 6.5rem) / 0.85 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 
@@ -151,7 +151,8 @@
 }
 
 .library-card-monogram {
-  font: 900 clamp(5rem, 9vw, 8rem) / 0.8 var(--brand-display);
+  font: 700 clamp(5rem, 9vw, 8rem) / 0.8 var(--display);
+  letter-spacing: var(--display-spacing);
   transform: rotate(-5deg);
   text-shadow: 3px 3px 0 var(--brand-paper);
 }
@@ -202,8 +203,8 @@
 
 .library-card h3 {
   margin: 0.15rem 0 0.3rem;
-  font: 900 clamp(2rem, 3.4vw, 3rem) / 0.95 var(--brand-display);
-  letter-spacing: -0.015em;
+  font: 700 clamp(2rem, 3.4vw, 3rem) / 0.95 var(--display);
+  letter-spacing: var(--display-spacing);
   overflow-wrap: anywhere;
   text-transform: uppercase;
 }
@@ -318,7 +319,8 @@
 
 .library-empty h3 {
   margin: 0;
-  font: 900 clamp(2.5rem, 6vw, 4rem) / 0.95 var(--brand-display);
+  font: 700 clamp(2.5rem, 6vw, 4rem) / 0.95 var(--display);
+  letter-spacing: var(--display-spacing);
   text-transform: uppercase;
 }
 
