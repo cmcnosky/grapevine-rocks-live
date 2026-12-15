@@ -159,13 +159,13 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .handbill-links a,.work-intro .wrap>a{color:#100818;background:var(--orange);padding:.8rem 1rem;text-decoration:none;box-shadow:4px 4px var(--purple)}
 .handbill-links a:first-child:hover,.work-intro .wrap>a:hover{background:var(--pink)}
 .handbill-links a{
-  --outer:var(--pink);--trim-green:inset 0 0 0 var(--inner-width,3px) var(--grl-guide-button-green);
+  --outer:#91d9ff;--trim-green:inset 0 0 0 var(--inner-width,3px) var(--grl-guide-button-green);
   justify-content:center;border:3px solid var(--outer);border-radius:.55rem;
   box-shadow:var(--trim-green),3px 4px 0 var(--outer);
   padding:calc(.8rem - 3px) calc(1rem - 3px)
 }
 .handbill-links a:active{transform:translate(2px,2px);box-shadow:var(--trim-green),1px 2px 0 var(--outer)}
-.handbill-links a[href="#tv"]{--outer:var(--orange);background:var(--pink)}
+.handbill-links a[href="#tv"]{background:var(--pink)}
 .handbill-links a[href="#tv"]:hover{background:#ff71a6}
 .spread{position:relative;width:100%;aspect-ratio:1.64;isolation:isolate}
 .spread a{position:absolute;left:0;top:-4%;width:57%;height:106%;transform:rotate(-5deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
