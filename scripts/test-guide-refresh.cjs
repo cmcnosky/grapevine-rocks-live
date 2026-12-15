@@ -19,11 +19,19 @@ const window = {
     return available ? Response.json(live) : new Response("", {status:503});
   },
 };
-vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../guide.js"),"utf8"), {
-  window, URL, Date, Intl, structuredClone, TextEncoder, AbortController, console: {warn() {}}
-});
+const tab = new Map();
+window.sessionStorage = {
+  getItem: key => tab.get(key) ?? null,
+  setItem: (key,value) => tab.set(key,value),
+};
+const boot = () => {
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../guide.js"),"utf8"), {
+    window, URL, Date, Intl, structuredClone, TextEncoder, AbortController, console: {warn() {}}
+  });
+  return window.GRLGuide;
+};
 (async () => {
-  const guide = window.GRLGuide;
+  const guide = boot();
   const first = await guide.ready;
   assert.equal(first.source, "packaged");
   assert.equal(first.stale, true);
@@ -49,5 +57,21 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname,"../guide.js"),"utf8"), {
   assert.equal(guide.getCatalog().shows.find(s => s.id === changed.id).status, "cancelled");
   assert.equal(events.filter(e => e.type === "grl:catalog-ready").length, 2);
   assert.deepEqual(events.filter(e => e.type === "grl:catalog-status").map(e => e.detail.stale), [true,false,true]);
-  console.log("Guide fallback, reconnect, coalescing, cancellation, and rollback checks passed.");
+  const restored = boot();
+  const fallback = await restored.ready;
+  assert.equal(fallback.stale,true);
+  assert.equal(fallback.revision,accepted,"A reload during an outage must retain the last cancellation");
+  assert.equal(restored.getCatalog().shows.find(s=>s.id===changed.id).status,"cancelled");
+  available=true;
+  live.revision=accepted+1;
+  assert.equal((await restored.refresh(true)).source,"live");
+  assert.equal(restored.getCatalog().shows.find(s=>s.id===changed.id).status,undefined);
+  available=false;
+  for (const key of tab.keys()) tab.set(key,"{bad-data");
+  assert.equal((await boot().ready).source,"packaged");
+  Object.defineProperty(window,"sessionStorage",{get(){throw new Error("Storage disabled");}});
+  assert.equal((await boot().ready).source,"packaged");
+  available=true;
+  assert.equal((await boot().ready).source,"live");
+  console.log("Guide refresh, cancellation, outage reload, recovery, and unavailable storage passed.");
 })().catch(error => { console.error(error); process.exitCode = 1; });

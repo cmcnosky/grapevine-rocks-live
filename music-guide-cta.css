@@ -9,7 +9,8 @@
 /* One Music Guide call to action, including the chevron, on every GRL surface. */
 :root {
   --grl-guide-button-orange: #ff9848;
-  --grl-guide-button-green: #39d829;
+  --grl-bright-green: #39d829;
+  --grl-guide-button-green: var(--grl-bright-green);
   --grl-guide-button-ink: #291a38;
 }
 :is(a.grl-music-guide-button, .grl-page .grl-card-actions a.grl-music-guide-button,
@@ -35,7 +36,7 @@
   text-decoration: none;
   box-shadow: none;
 }
-:is(a.grl-music-guide-button, .mast #primary a.grl-music-guide-button):is(:hover, [aria-current="page"]) {
+:is(a.grl-music-guide-button, .mast #primary a.grl-music-guide-button)[aria-current="page"] {
   background: #ffad68;
   color: var(--grl-guide-button-ink);
   text-decoration: none;
@@ -95,4 +96,48 @@ img[src$="/grl-official.jpg"] {
 .footer .foot-name img { width: 130px; height: 130px; }
 @media (forced-colors: active) {
   img[src$="/grl-official.jpg"] { border-color: LinkText; }
+}
+
+/* Keep one hover treatment across public pages and the editor. The layer
+   lets these two properties win over older per-page !important rules. */
+@layer grl-button-feedback {
+  @media (any-hover: hover) and (forced-colors: none) {
+    :where(
+      button:not(.am-tag), input:is([type="submit"], [type="button"], [type="reset"]),
+      [role="button"],
+      a:is(.btn, .nav-cta, .grl-music-guide-button, .grl-button, .grl-row-link,
+        .grl-social-icon, .grl-ticket-action, .partner-action, .am-dir, .merch-button),
+      .handbill-links a, .night-out a, .work-intro .wrap > a, .grl-tonight-links a.primary,
+      .grl-discovery-nav a, .grl-saved-calendar a, .grl-sponsor a, .grl-venue-extra a,
+      .rack-nav a, .editor-shortcuts a, a.primary-button, a.secondary-button
+    ):not(:disabled, [aria-disabled="true"]):hover,
+    /* Fill the visible control inside larger clickable areas. */
+    .partner-ticket summary:hover .partner-ticket-toggle,
+    .am-tag:enabled:hover > span,
+    .product-media:hover .product-enlarge {
+      background: var(--grl-bright-green) !important;
+      color: var(--grl-page-ink) !important;
+    }
+    .am-row:enabled:hover small,
+    .edition-numbers button:enabled:hover strong {
+      color: inherit !important;
+    }
+    .grl-save-button:enabled:hover {
+      box-shadow: inset 0 0 0 2px currentColor;
+    }
+    /* Preserve a warning cue on destructive actions while the fill changes. */
+    button:is(.danger, .danger-button, .library-action--danger, .operations-danger, #desk-discard):enabled:hover {
+      box-shadow: inset 0 0 0 2px #8f1630;
+    }
+    input[type="file"]:enabled::file-selector-button:hover {
+      background: var(--grl-bright-green);
+      color: var(--grl-page-ink);
+    }
+  }
+  @media (any-hover: hover) and (forced-colors: none) and (max-width: 42rem) {
+    .grl-guide-page > .grl-page-head .grl-card-actions a:hover {
+      background: var(--grl-bright-green) !important;
+      color: var(--grl-page-ink) !important;
+    }
+  }
 }

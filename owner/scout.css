@@ -17,7 +17,9 @@
 #scout-panel .sc-intro h2 {font:900 clamp(2.15rem,4vw,3.35rem)/1 var(--brand-display);letter-spacing:0}
 #scout-panel .sc-intro p {margin-top:.45rem;color:#f4cff5}
 #scout-panel .sc-intro button {color:#291732;background:#ffa36e;border:0}
-#scout-panel .sc-note {font-weight:600;margin:1rem 0 .7rem}
+#scout-panel .sc-note {display:flex;gap:.6rem 1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;font-weight:600;margin:.8rem 0}
+#scout-panel .sc-note p {flex:1 1 25rem}
+#scout-panel .sc-note button {color:#421860;border-color:#532777}
 #scout-panel .sc-checks {padding:0 1rem;background:#e9e0fa;border:1px solid #a793b6;border-radius:6px}
 #scout-panel .sc-checks.sc-warning {background:#ffdfbe;border-color:#cf8043}
 #scout-panel summary {font-weight:760;cursor:pointer;line-height:1.45;padding:.7rem 0}
@@ -26,7 +28,8 @@
 .sc-groups,.sc-filters,.sc-refs,.sc-compare {display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .sc-groups {margin:1.2rem 0 .7rem}
 #scout-panel .sc-groups button[aria-pressed=true] {background:#4c2067;color:#fff}
-.sc-filters {display:grid;grid-template-columns:minmax(14rem,30%) minmax(0,1fr);margin:0 0 1rem}
+#scout-panel .sc-filters[hidden] {display:none}
+.sc-filters {display:grid;grid-template-columns:minmax(12rem,26%) minmax(11rem,22%) minmax(0,1fr);margin:0 0 1rem}
 #scout-panel .sc-filters > * {width:100%}
 .sc-list {display:grid;gap:.75rem}
 .sc-card {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1rem 1.2rem;background:#fff9ee;border:1px solid #b99fb8;border-left:6px solid #70448c;border-radius:7px;overflow-wrap:anywhere}
@@ -66,7 +69,9 @@
   .sc-menu {display:block}
   #scout-panel .sc-filters {grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:.7rem 0}
   #scout-panel .sc-filters select {text-overflow:ellipsis;padding:.4rem .35rem}
-  #scout-panel .sc-filters input {grid-column:1/-1}
+  #scout-panel .sc-note button {width:100%}
+  #scout-panel .sc-filters input {padding:.52rem .45rem}
+  #scout-panel .sc-filters .sc-period, #scout-panel .sc-filters input {grid-column:1/-1}
   #scout-panel .sc-intro {gap:.5rem}
   #scout-panel .sc-intro h2 {font-size:1.9rem}
   #scout-panel .sc-intro p {font-size:.94rem;margin:0}

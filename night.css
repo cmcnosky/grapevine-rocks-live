@@ -157,13 +157,11 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .handbill-links a,.show-tools a,.scene-line>a,.venue-invite,.venue-break a,.work-intro .wrap>a,.crew-page article a{font-weight:800;display:inline-flex;align-items:center;min-height:44px;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.2;text-underline-offset:.2em}
 .handbill-links a,.work-intro .wrap>a{color:#100818;background:var(--orange);padding:.8rem 1rem;text-decoration:none}
 .work-intro .wrap>a{box-shadow:4px 4px var(--purple)}
-.handbill-links a:first-child:hover,.work-intro .wrap>a:hover{background:var(--pink)}
 .handbill-links a{
   justify-content:center;border:4px solid var(--grl-guide-button-green);border-radius:.5rem;
   padding:calc(.8rem - 4px) calc(1rem - 4px)
 }
 .handbill-links a[href="#tv"]{background:var(--pink)}
-.handbill-links a[href="#tv"]:hover{background:#ff71a6}
 .spread{position:relative;width:100%;aspect-ratio:1.64;isolation:isolate}
 .spread a{position:absolute;left:0;top:-4%;width:57%;height:106%;transform:rotate(-5deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
 .spread a+a{left:52%;top:6%;width:46%;height:92%;transform:rotate(6deg);z-index:0;box-shadow:7px 7px var(--orange)}
@@ -252,7 +250,6 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   box-shadow:0 0 0 1px var(--shadow-pink),0 4px 0 1px var(--shadow-pink)
 }
 @media(min-width:43rem){.night-out a{font-size:clamp(1.38rem,2.5vw,2.4rem)}}
-.night-out a:hover{background:var(--grl-guide-button-green);color:var(--ink)}
 .night-out a:active{transform:translateY(2px);box-shadow:0 0 0 1px var(--shadow-pink)}
 .night-out a:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
 @media(max-width:36rem){

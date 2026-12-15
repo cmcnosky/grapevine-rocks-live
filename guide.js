@@ -873,6 +873,22 @@
     }
   }
 
+  // Save only a validated public revision, never the editor's working draft.
+  // A same-tab reload during an outage must not undo a recent cancellation.
+  const tabCatalogKey = "grl-public-schedule-v1";
+  function rememberSchedule() {
+    try {
+      window.sessionStorage?.setItem(tabCatalogKey, JSON.stringify(publicCatalog()));
+    } catch { /* Storage may be full or unavailable. The site copy still works. */ }
+  }
+
+  function lastTabSchedule() {
+    try {
+      const saved = window.sessionStorage?.getItem(tabCatalogKey);
+      return saved ? normalizeCatalog(JSON.parse(saved)) : null;
+    } catch { return null; }
+  }
+
   async function loadOwnerCatalog() {
     if (
       typeof window.fetch !== "function" ||
@@ -888,14 +904,19 @@
       new URL("owner-content.json", window.location.href).href,
       "packaged",
     ]);
+    let saved = null;
     for (const request of requests) {
+      if (request[1] === "packaged" && liveURL) saved = lastTabSchedule();
       try {
         const result = await fetchCatalog(request[0], request[1]);
+        if (saved && saved.revision > result.catalog.revision) continue;
         if (result.catalog.revision < catalog.revision) continue;
         if (catalogSource === "embedded" || result.catalog.revision > catalog.revision) {
           activateCatalog(result.catalog, result.source);
-        } else if (result.source === "live") {
+          if (result.source === "live") rememberSchedule();
+        } else if (result.source === "live" && catalogSource !== "live") {
           catalogSource = "live";
+          rememberSchedule();
         }
         return { source: catalogSource, revision: catalog.revision, stale: Boolean(liveURL && result.source !== "live") };
       } catch (error) {
@@ -904,6 +925,7 @@
         }
       }
     }
+    if (saved && saved.revision > catalog.revision) activateCatalog(saved, "session");
     return { source: catalogSource, revision: catalog.revision, stale: true };
   }
 

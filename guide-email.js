@@ -51,9 +51,9 @@
     return `
       <section class="grl-email" aria-labelledby="${id}-title">
         <div class="grl-email-copy">
-          <p class="grl-email-kicker">The guide in your inbox</p>
-          <h2 id="${id}-title">Get the Live Music Guide</h2>
-          <p>Join the email list for the weekday and weekend editions.</p>
+          <p class="grl-email-kicker">GRL by email</p>
+          <h2 id="${id}-title">Live Music Guide</h2>
+          <p>Sign up for the weekday and weekend editions.</p>
         </div>
         ${record ? management : `<form class="grl-email-form" data-grl-email-signup data-source="${escape(source)}" novalidate>
           <div class="grl-email-fields">
@@ -64,7 +64,7 @@
               <input type="email" name="confirmEmail" autocomplete="off" inputmode="email" maxlength="254" required>
             </label>
             <label class="grl-email-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-            <button type="submit">Get the guide</button>
+            <button type="submit">Join the list</button>
           </div>
           <label class="grl-email-consent"><input type="checkbox" name="permission" required> Email me the GRL Live Music Guide and related GRL updates. I can withdraw at any time.</label>
           <p class="grl-email-status" role="status" aria-live="polite"></p>
