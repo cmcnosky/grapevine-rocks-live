@@ -68,12 +68,14 @@
     }finally{ action.disabled=false; }
   });
   async function start(){
+    const closed=$("booking-closed");
     try{
       const res=await fetch(window.GRLCommerceURL,{mode:"cors",credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(12000)});
       if(!res.ok)throw new Error();
       const settings=await res.json();
       const open=Object.keys(types).filter(kind=>settings.intake?.[kind]===true);
-      if(!open.length){text("booking-status","GRL isn’t taking booking or fill-in requests online right now.");return;}
+      if(!open.length){text("booking-status","GRL isn’t taking booking or fill-in requests online right now.");closed.hidden=false;return;}
+      closed.hidden=true;
       text("booking-status","For private events, venue openings, and local bands.");
       for(const kind of open){
         const button=tx("button",types[kind].short);button.type="button";button.dataset.kind=kind;
@@ -87,7 +89,7 @@
       opts.hidden=open.length<2;
       $("booking-panel").hidden=false;
       const preferred=qs.get("kind");select(open.includes(preferred)?preferred:open[0]);
-    }catch{ text("booking-status","Request availability could not be checked. Try reloading later."); }
+    }catch{ text("booking-status","Request availability could not be checked. Try reloading later.");closed.hidden=false; }
   }
   start();
 })();

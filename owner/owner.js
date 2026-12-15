@@ -622,6 +622,9 @@
   function updateChangeState() {
     saveWorkingDraft();
     const dirty = hasChanges();
+    const dockChanged = elements.workspace.classList.contains("has-unpublished") !== dirty;
+    elements.workspace.classList.toggle("has-unpublished", dirty);
+    if (dockChanged) requestAnimationFrame(revealEditingField);
     elements.changeState.textContent = dirty
       ? "Unpublished changes"
       : "Up to date";
@@ -938,7 +941,9 @@
     const places = [...venues()]
       .sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")))
       .map((venue) => [venue.id, venue.name || "Unnamed venue"]);
-    reconcileFilterOptions(elements.showDateFilter, dates, "All dates");
+    reconcileFilterOptions(elements.showDateFilter, [
+      ["today", "Today"], ["week", "Next 7 days"], ["cancelled", "Cancelled · all dates"], ...dates,
+    ], "All dates");
     reconcileFilterOptions(elements.showVenueFilter, places, "All venues");
   }
 
@@ -1029,16 +1034,33 @@
     elements.showsList.append(card);
   }
 
+  const showOptions = desk("show-options");
+  showOptions.addEventListener("click", () => {
+    showOptions.setAttribute("aria-expanded", String(showOptions.getAttribute("aria-expanded") !== "true"));
+  });
+
   function renderShows() {
     const query = elements.showSearch.value.trim().toLocaleLowerCase();
     const date = elements.showDateFilter.value;
     const venueId = elements.showVenueFilter.value;
     const mode = elements.showSort.value;
     const today = localDate();
+    const nextWeek = new Date(today + "T00:00:00Z");
+    nextWeek.setUTCDate(nextWeek.getUTCDate() + 7);
+    const cutoff = nextWeek.toISOString().slice(0, 10);
+    for (const control of elements.showsPanel.querySelectorAll("[data-show-range]")) {
+      control.setAttribute("aria-pressed", String(date === control.dataset.showRange));
+    }
+    const matchesDate = show => {
+      if (date === "today") return show.date === today;
+      if (date === "week") return show.date >= today && show.date < cutoff;
+      if (date === "cancelled") return show.status === "cancelled";
+      return !date || show.date === date;
+    };
     const sorted = [...shows()].sort((a, b) => compareShowRecords(a, b, mode, today));
     const filtered = sorted.filter(
       (show) =>
-        (!date || show.date === date) &&
+        matchesDate(show) &&
         (!venueId || show.venueId === venueId) &&
         [
           show.title,
@@ -1053,6 +1075,9 @@
           .includes(query),
     );
     const filtering = Boolean(query || date || venueId);
+    const hasExtraFilters = venueId || mode !== "upcoming" || isDate(date);
+    showOptions.textContent = hasExtraFilters ? "Filters •" : "Filters";
+    if (hasExtraFilters && document.activeElement !== showOptions) showOptions.setAttribute("aria-expanded", "true");
     elements.showsCount.textContent = filtering
       ? "Showing " + filtered.length + " of " + sorted.length + " shows"
       : sorted.length + (sorted.length === 1 ? " show" : " shows") + " in the guide";
@@ -1311,7 +1336,7 @@
         else cancellation.dataset.deskCancel = record.id;
         cancellation.setAttribute(
           "aria-label",
-          (record.status === "cancelled" ? "Restore " : "Mark cancelled ") + record.title,
+          (record.status === "cancelled" ? "Restore " : "Cancel ") + record.title,
         );
         actions.append(cancellation);
       }
@@ -1347,6 +1372,36 @@
     desk("desk-export").focus();
   }
 
+  // The mast and tabs wrap at different zoom levels. Reserve the actual visible height.
+  const mast = document.querySelector(".desk-mast");
+  const tabList = document.querySelector(".desk-tabs");
+  const publishBar = document.querySelector(".publish-controls");
+  function revealEditingField() {
+    const field = document.activeElement;
+    if (!field?.matches("input, textarea, select") || !elements.workspace.contains(field) ||
+        field.closest("dialog") || !field.getClientRects().length) return;
+    const visibleTop = Math.max(0, tabList.getBoundingClientRect().bottom);
+    const fixed = getComputedStyle(publishBar).position === "fixed";
+    const visibleBottom = Math.min(window.innerHeight, fixed ? publishBar.getBoundingClientRect().top : Infinity);
+    const rect = field.getBoundingClientRect();
+    if (visibleBottom - visibleTop < rect.height + 20) return;
+    if (rect.bottom > visibleBottom - 12 || rect.top < visibleTop + 12) {
+      window.scrollBy(0, (rect.top + rect.bottom - visibleTop - visibleBottom) / 2);
+    }
+  }
+  elements.workspace.addEventListener("focusin", () => requestAnimationFrame(revealEditingField));
+  if (window.ResizeObserver && mast && tabList && publishBar) {
+    const watchChrome = new ResizeObserver(() => {
+      const mastHeight = mast.offsetHeight;
+      const root = document.documentElement.style;
+      root.setProperty("--desk-mast-height", mastHeight + "px");
+      root.setProperty("--desk-head-height", (mastHeight + tabList.offsetHeight + 8) + "px");
+      root.setProperty("--desk-dock-height", (publishBar.offsetHeight + 30) + "px");
+      requestAnimationFrame(revealEditingField);
+    });
+    [mast, tabList, publishBar].forEach(el => watchChrome.observe(el));
+  }
+
   function selectTab(tab, focus = false) {
     state.activeTab = tab;
     const items = [
@@ -1363,8 +1418,13 @@
       button.tabIndex = selected ? 0 : -1;
       panel.hidden = !selected;
     }
-    if (focus) items.find(([name]) => name === tab)?.[1].focus();
-    if (tab === "scout" && window.innerWidth <= 700) desk("scout-panel").scrollIntoView({block:"start"});
+    const current = items.find(([name]) => name === tab);
+    if (!current || elements.workspace.hidden) return;
+    if (focus) current[1].focus({ preventScroll: true });
+    if (current[2].getBoundingClientRect().top < tabList.getBoundingClientRect().bottom ||
+        (tab === "scout" && window.innerWidth <= 700)) {
+      current[2].scrollIntoView({ block: "start" });
+    }
   }
 
   function localDate() {
@@ -2389,6 +2449,7 @@
   function clearShowFilters({ focus = false } = {}) {
     elements.showSearch.value = "";
     elements.showDateFilter.value = "";
+    showOptions.setAttribute("aria-expanded", "false");
     elements.showVenueFilter.value = "";
     elements.showSort.value = "upcoming";
     renderShows();
@@ -3510,6 +3571,12 @@
   elements.showsTab.parentElement.addEventListener("keydown", handleTabKeys);
   elements.showSearch.addEventListener("input", renderShows);
   elements.showDateFilter.addEventListener("change", renderShows);
+  for (const control of elements.showsPanel.querySelectorAll("[data-show-range]")) {
+    control.addEventListener("click", () => {
+      elements.showDateFilter.value = control.dataset.showRange;
+      renderShows();
+    });
+  }
   elements.showVenueFilter.addEventListener("change", renderShows);
   elements.showSort.addEventListener("change", renderShows);
   elements.showFiltersClear.addEventListener("click", () =>

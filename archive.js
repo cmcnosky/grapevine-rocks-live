@@ -122,7 +122,7 @@
     posts.length +
     " posts from Grapevine Rocks Live, from " +
     archiveRange +
-    '.</p></div></section><div class="wrap compact"><a class="trail" href="#tv">Back to GRL TV</a><form id="archive-filter" class="archive-controls"><label>Search archive<input type="search" name="q" placeholder="Try Tolbert’s, Ashmore or Melissa"></label><label>Month<select name="month"><option value="">All months</option>' +
+    '.</p></div></section><div class="wrap compact"><a class="trail" href="#tv">Back to GRL TV</a><form id="archive-filter" class="archive-controls"><label>Search archive<input type="search" name="q" enterkeyhint="search" placeholder="Try Tolbert’s, Ashmore, or Melissa"></label><label>Month<select name="month"><option value="">All months</option>' +
     months
       .map(
         (m) =>
@@ -133,8 +133,13 @@
           "</option>",
       )
       .join("") +
-    '</select></label><label>Format<select name="format"><option value="">All formats</option><option>Video</option><option>Photo</option><option>Carousel</option></select></label><button class="btn light" type="reset">Clear filters</button></form><p class="archive-help">Search by performer, venue, series or month. Every result opens the original Instagram post.</p><p class="meta" id="archive-count" aria-live="polite"></p><div id="archive-rows"></div><div class="pages"><button type="button" class="btn light" id="prev-posts">Previous</button><span id="page-of" aria-live="polite"></span><button type="button" class="btn light" id="next-posts">Next</button></div></div>';
-  function bind() {
+    '</select></label><label>Format<select name="format"><option value="">All formats</option><option>Video</option><option>Photo</option><option>Carousel</option></select></label><button class="btn light" type="reset">Clear filters</button></form><p class="archive-help">Search by performer, venue, or series. Each result opens the original Instagram post.</p><p class="meta" id="archive-count" aria-live="polite"></p><div id="archive-rows"></div><div class="pages"><button type="button" class="btn light" id="prev-posts">Previous</button><span id="page-of" aria-live="polite"></span><button type="button" class="btn light" id="next-posts">Next</button></div></div>';
+  const seriesTerms = new Map([
+    ["party-like-kelly", "Kelly Wheeler"], ["garys-rock-run", "Gary’s Rock Run"],
+    ["melissa-on-main", "Melissa On Main"], ["late-night-lauren", "Late Night Lauren"],
+    ["live-music-guide", "Live music guide"], ["real-bartenders", "The Real Bartenders of Grapevine"],
+  ]);
+  function bind(series) {
     const f = document.querySelector("#archive-filter");
     if (!f) return;
     const count = document.querySelector("#archive-count"),
@@ -142,6 +147,13 @@
       prev = document.querySelector("#prev-posts"),
       next = document.querySelector("#next-posts"),
       position = document.querySelector("#page-of");
+    if (seriesTerms.has(series)) {
+      f.elements.q.value = seriesTerms.get(series);
+      const trail = f.previousElementSibling;
+      trail.href = "#series/" + series;
+      trail.textContent = "Back to " + (series === "party-like-kelly" ? "Party Like Kelly" : seriesTerms.get(series));
+    }
+    count.tabIndex = -1;
     let page = 0;
     function draw() {
       const q = textKey(f.elements.q.value),
@@ -186,7 +198,7 @@
               encodeURIComponent(code) +
               '/" rel="external noopener">' +
               esc(title) +
-              "</a></h2><p>" +
+              '<span aria-hidden="true"> ↗</span></a></h2><p>' +
               [kind, ...(place ? [displayPlace(place)] : []), ...tags.slice(0, 4)]
                 .map(esc)
                 .join(" · ") +
@@ -201,14 +213,27 @@
         ? "Page " + (page + 1) + " of " + pages
         : "0 pages";
     }
-    f.addEventListener("submit", (e) => e.preventDefault());
+    const focusResults = () => {
+      count.focus({preventScroll:true});
+      count.scrollIntoView({block:"start"});
+    };
+    f.addEventListener("submit", (e) => { e.preventDefault(); focusResults(); });
+    function releaseSearch() {
+      if (seriesTerms.has(series) && f.elements.q.value !== seriesTerms.get(series)) {
+        history.replaceState(history.state, "", "#archive");
+      }
+    }
     for (const evt of ["input", "change"])
       f.addEventListener(evt, () => {
+        releaseSearch();
         page = 0;
         draw();
       });
     f.addEventListener("reset", () => {
       setTimeout(() => {
+        if (!f.isConnected) return;
+        releaseSearch();
+        f.elements.q.focus({preventScroll:true});
         page = 0;
         draw();
       }, 0);
@@ -216,7 +241,7 @@
     const turn = (n) => {
       page += n;
       draw();
-      count.scrollIntoView({ block: "start" });
+      focusResults();
     };
     prev.addEventListener("click", () => turn(-1));
     next.addEventListener("click", () => turn(1));

@@ -79,7 +79,7 @@
       name: "Grapevine Guitar Loft",
       kind: "Music shop",
       address: "1641 W. Northwest Hwy",
-      text: "Head upstairs at the Grapevine Antique Market for acoustic and electric guitars, ukuleles and accessories.",
+      text: "Head upstairs at the Grapevine Antique Market for acoustic and electric guitars, ukuleles, and accessories.",
       url: "https://www.guitarasaur.com/",
       video: [
         "Shop video on YouTube",
@@ -99,7 +99,7 @@
       name: "Grapevine Antique Market",
       kind: "Records & antiques",
       address: "1641 W. Northwest Hwy",
-      text: "Record bins, antiques and collectibles share a roof with a guitar shop and Coco’s Tea Room.",
+      text: "Record bins, antiques, and collectibles share a roof with a guitar shop and Coco’s Tea Room.",
       url: "https://www.grapevineantiquemarket.com/",
     },
   ];
@@ -259,8 +259,8 @@
               <span><b>The Alternatives</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
             <a href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch Cherry Bomb at Tolbert’s on Grapevine Rocks Live’s Instagram (opens in a new tab)">
-              <div class="spread-frame"><img src="assets/dispatch/cherry-bomb-tolberts-Dc5eMZAljoj-1283.webp"
-                   width="720" height="960" fetchpriority="high" data-photo-grade="stage-clear" alt="Cherry Bomb’s lead singer holding the microphone under blue stage lights at Tolbert’s"></div>
+              <div class="spread-frame"><img src="assets/dispatch/cherry-bomb-tolberts-Dc5eMZAljoj-1018.webp"
+                   width="720" height="960" fetchpriority="high" data-photo-grade="stage-clear" alt="Jennifer Bangs of Cherry Bomb with the microphone lowered under violet lights at Tolbert’s"></div>
               <span><b>Cherry Bomb</b><i aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
           </div>
@@ -280,11 +280,20 @@
   function television(){
     return `<div class="transmission tv-page"><div class="wrap">
       <div class="scene-line"><h1>GRL TV</h1><a href="#crew">Meet the GRL Crew →</a></div>
-      <section><h2>GRL Originals</h2><div class="channels four">${["party-like-kelly","real-bartenders","band-of-the-month","late-night-lauren"].map(id=>channel(id)).join("")}</div></section>
-      <section><h2>Live From Grapevine</h2><div class="channels duo">${["garys-rock-run","melissa-on-main"].map(id=>channel(id,"tv")).join("")}</div></section>
+      <div class="jump-links"><button type="button" data-jump="tv-originals">GRL Originals ↓</button><button type="button" data-jump="tv-live">Live From Grapevine ↓</button><a href="#archive">Post archive →</a></div>
+      <section><h2 id="tv-originals" tabindex="-1">GRL Originals</h2><div class="channels four">${["party-like-kelly","real-bartenders","band-of-the-month","late-night-lauren"].map(id=>channel(id)).join("")}</div></section>
+      <section><h2 id="tv-live" tabindex="-1">Live From Grapevine</h2><div class="channels duo">${["garys-rock-run","melissa-on-main"].map(id=>channel(id,"tv")).join("")}</div></section>
       <nav class="show-tools" aria-label="More from GRL"><a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
     </div></div>`;
   }
+  main.addEventListener("click", event => {
+    const target = event.target.closest("[data-jump]")?.dataset.jump;
+    if (!target) return;
+    const heading = document.getElementById(target);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start" });
+  });
+
   function crew(){
     const people=[
       ["Jaime Paxton","Founder","Jaime started GRL to give Grapevine’s musicians a little more noise. She pulls the week’s shows together and puts the guide in your hands.",shot("DcsJi0btzxQ","Jaime Paxton"),"https://www.instagram.com/reel/DcsJi0btzxQ/","Meet Jaime"],
@@ -295,13 +304,15 @@
       ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<img class="crew-mark" loading="lazy" src="assets/grl-official.jpg" alt="Grapevine Rocks Live">',"#guide","Explore the guide"]
     ];
     const shows=window.GRLGuide.getCatalog().shows;
-    return `<div class="wrap crew-page"><h1>Meet the GRL Crew</h1><div class="crew-grid">${people.map(([name,role,bio,image,href,link],i)=>`<article><div class="portrait portrait-${i}">${image}</div><div><span class="scene-label">${role}</span><h2>${name}</h2><p>${bio}</p><a href="${href}">${link} →</a></div></article>`).join("")}</div>
+    return `<div class="wrap crew-page"><div class="scene-line"><h1>Meet the GRL Crew</h1><a href="#tv">Watch GRL TV →</a></div>
+      <div class="jump-links crew-index">${people.map(([name], i) => `<button type="button" data-jump="crew-${i}">${name.split(" ")[0]} ↓</button>`).join("")}</div><div class="crew-grid">${people.map(([name,role,bio,image,href,link],i)=>`<article id="crew-${i}" tabindex="-1"><div class="portrait portrait-${i}">${image}</div><div><span class="scene-label">${role}</span><h2>${name}</h2><p>${bio}</p><a href="${href}">${link} →</a></div></article>`).join("")}</div>
       ${["Gary","Melissa","Kelly","Lauren","Jaime","Chris"].map(crew=>window.GRLScene.rail({crew,shows,title:"From "+crew})).join("")}</div>`;
   }
   function partnerPage(){
     return `<div class="transmission work-intro"><div class="wrap"><h1>Work with GRL</h1>
       <p>Someone picking a band for Friday night is also picking a place to eat, a patio to meet on, and a spot for one more song. Help them find yours.</p>
-      <a href="#inquiry/custom">Become a GRL Partner Venue →</a></div></div>
+      <a href="#inquiry/custom">Become a GRL Partner Venue →</a>
+      <div class="shop-steps"><a href="#inquiry/production">Plan a feature →</a><a href="#inquiry/sponsorship">Sponsor a guide →</a></div></div></div>
       ${window.GRLScene.partnerStrip(false)}
       <section class="wrap work-examples"><h2>What we make in Grapevine</h2>
       <div class="channels">
@@ -319,7 +330,7 @@
     if (!s) return missing();
     const eps = social.episodes.filter((e) => e.series === id);
     if (id === "band-of-the-month") return header("GRL Originals",s.name,lineup[id],"lav")+
-      '<div class="wrap compact"><div class="show-tools"><a href="#submit-band">Send a band profile →</a><a href="#artists">Explore local artists</a><a href="#tv">All GRL TV</a></div></div>';
+      '<div class="wrap compact"><a class="trail" href="#tv">All GRL TV series</a><section class="band-invite"><div class="band-of-the-month"><div class="screen" aria-hidden="true"><span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span></div></div><div><h2>Put a band on our radar</h2><p>Start with the band’s name and official link. Add a song, a short bio, or a photo you have permission to share.</p><div class="shop-steps"><a href="#submit-band">Send a band profile →</a><a href="#artists">Explore local artists →</a></div></div></section></div>';
     if (!eps.length && id !== "live-music-guide") return missing();
     const description = {
       "garys-rock-run": "Follow Gary and his camera between Grapevine shows.",
@@ -332,7 +343,8 @@
     };
     return (
       header(["garys-rock-run","melissa-on-main"].includes(id)?"Live From Grapevine":id==="live-music-guide"?"GRL TV":"GRL Originals", s.name, lineup[id]||description[id], "lav") +
-      '<div class="wrap compact"><a class="trail" href="#tv">All GRL TV series</a><div class="' +
+      '<div class="wrap compact"><div class="shop-steps"><a class="trail" href="#tv">All GRL TV series</a>' +
+      '<a href="#archive/' + esc(id) + '">More in the archive →</a></div><div class="' +
       (s.art ? "series-layout" : "") +
       '">' +
       (s.art ? seriesImage(s) : "") +
@@ -351,6 +363,8 @@
       "</section></div></div>"
     );
   }
+  const businessMap = b => external("Directions ↗",
+    "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(b.address + ", Grapevine, TX"));
   function local() {
     return (
       header(
@@ -374,7 +388,7 @@
             b.name +
             "</a></h2><p>" +
             b.text +
-            "</p></article>",
+            '</p><div class="shop-steps"><a href="#business/' + b.id + '">Visit details →</a>' + businessMap(b) + '</div></article>',
         )
         .join("") +
       '<a class="text-link" href="#partners">Tell us about your business →</a></div>'
@@ -383,6 +397,7 @@
   function business(id) {
     const b = businesses.find((b) => b.id === id);
     if (!b) return missing();
+    const neighbor = businesses.find(item => item.address === b.address && item !== b);
     return (
       header(
         "Local business · " + b.kind,
@@ -390,10 +405,10 @@
         b.address + ", Grapevine, TX",
         "org",
       ) +
-      '<div class="wrap compact stack"><a class="trail" href="#local">All local businesses</a><p class="sub">' +
+      '<div class="wrap compact stack"><a class="trail" href="#local">All local businesses</a><article class="story shop-stop"><p class="sub">' +
       b.text +
       '</p><p class="inline-links">' +
-      external("Official business website", b.url) +
+      businessMap(b) + external("Official business website", b.url) +
       (b.video ? external(b.video[0], b.video[1]) : "") +
       (b.id === "guitar-loft"
         ? external(
@@ -401,12 +416,14 @@
             "https://www.instagram.com/p/Dd7zZY7NKOb/",
           )
         : "") +
-      "</p></div>"
+      '</p></article><nav class="shop-steps" aria-label="Plan your visit">' +
+      (neighbor ? '<a href="#business/' + neighbor.id + '">Same address · ' + neighbor.name + ' →</a>' : "") +
+      '<a href="#guide/tonight">Tonight’s shows →</a><a href="#map">Venue map →</a></nav></div>'
     );
   }
   function events() {
-    return header("Community calendar", "Around town", "Plan a Grapevine night out, from the first stop to the last set.", "org") +
-      '<div class="wrap compact"><article class="story"><h2>What’s happening in Grapevine?</h2><p>Find festivals, family events, and seasonal celebrations on the city’s calendar. Check with the organizer for hours and tickets.</p>' +
+    return header("Around town", "Community events", "Plan a Grapevine night out, from the first stop to the last set.", "org") +
+      '<div class="wrap compact updates-grid"><article class="story"><h2>What’s happening in Grapevine?</h2><p>Find festivals, family events, and seasonal celebrations on the city’s calendar. Check with the organizer for hours and tickets.</p>' +
       external("Grapevine events calendar ↗", "https://www.grapevinetexasusa.com/events/") +
       '</article><article class="story"><h2>Make a night of it</h2><p>Find a set near your plans, then see which venues are within walking distance.</p><div class="actions"><a href="#guide/tonight">Tonight’s shows</a> · <a href="#guide/weekend">This weekend</a> · <a href="#map">Venue map</a></div></article></div>';
   }
@@ -651,6 +668,7 @@
         const confirmation = await response.json();
         if (typeof confirmation?.id !== "string" || !confirmation.id.trim()) throw new Error("Missing confirmation");
         sent = true;
+        form.removeAttribute("data-draft");
         status.textContent = "Received for review. Jaime must approve your update before anything appears on GRL.";
       } catch (_) {
         status.textContent = "Couldn’t confirm receipt. Your details are still here. Try again or contact GRL directly.";
@@ -717,18 +735,22 @@
         event.preventDefault();
         if (pending || !valid() || state() === submittedState) return;
         const snapshot = state();
+        const data = new FormData(form);
+        const unlock = lockFields(form);
         pending = true;
         submit.disabled = true;
         form.setAttribute("aria-busy", "true");
         intakeStatus.textContent = "Sending your show for review…";
         try {
-          await options.submit(new FormData(form));
+          await options.submit(data);
+          form.removeAttribute("data-draft");
           submittedState = snapshot;
           intakeStatus.textContent = "Received. GRL will review the details before making any changes.";
         } catch (_) {
           intakeStatus.textContent = "Couldn’t confirm receipt. Try again or prepare a direct message instead.";
         } finally {
           pending = false;
+          unlock();
           submit.disabled = Boolean(submittedState && state() === submittedState);
           form.removeAttribute("aria-busy");
         }
@@ -759,19 +781,30 @@
       }
     });
   }
+  // Keep the confirmation tied to the exact answers that were sent.
+  function lockFields(form) {
+    const fields = Array.from(form.querySelectorAll("input:enabled, select:enabled, textarea:enabled, button[type=button]:enabled"));
+    fields.forEach(field => { field.disabled = true; });
+    return () => fields.forEach(field => { field.disabled = false; });
+  }
+
   function bindInquiry() {
     const form = document.getElementById("inquiry-form");
     if (!form) return;
     const button = form.querySelector("button");
     form.addEventListener("input",()=>{form.dataset.touched = "true";});
     const status = form.querySelector("#inquiry-status");
-    const requestId = crypto.randomUUID();
+    let requestId = crypto.randomUUID();
+    // Reuse the key on a retry, but never associate new answers with the old receipt.
+    form.addEventListener("input", () => { requestId = crypto.randomUUID(); });
     form.addEventListener("input", () => window.GRLTrack?.("inquiryStart", "inquiry"), {once:true});
     form.addEventListener("submit", async event => {
       event.preventDefault();
       if (button.disabled) return;
       const data = Object.fromEntries(new FormData(form));
       data.permission = Boolean(data.permission);
+      const unlock = lockFields(form);
+      form.setAttribute("aria-busy", "true");
       button.disabled = true;
       status.textContent = "Sending…";
       try {
@@ -787,13 +820,17 @@
           return;
         }
         window.GRLTrack?.("inquirySent", "inquiry");
+        form.removeAttribute("data-draft");
         form.reset();
         form.replaceChildren(status);
         status.innerHTML = '<h2>Inquiry received</h2><p>GRL has your message and email address.</p><a href="#partners">Back to partnerships</a>';
-        status.focus();
+        if (status.isConnected) status.focus();
       } catch {
         status.textContent = "We couldn’t confirm delivery. Your answers are still here. Please retry or message GRL directly.";
         button.disabled = false;
+      } finally {
+        unlock();
+        form.removeAttribute("aria-busy");
       }
     });
   }
@@ -953,7 +990,7 @@
       header(
         "Stay close to the music",
         "Follow the guide",
-        "Add the public music calendar, download a copy or follow GRL for new guides and local stories.",
+        "Get the weekday and weekend guides by email, add shows to your calendar, or follow GRL on social.",
         "org",
       ) +
       '<div class="wrap email-slot">' + window.GRLEmail.form("updates") + '</div>'+
@@ -977,7 +1014,7 @@
         "About Grapevine Rocks Live",
         "Your ultimate guide for live music in Grapevine, Texas",
       ) +
-      '<div class="wrap compact about-copy"><section><h2 class="box-title">Meet Jaime</h2><p><a href="#crew">Meet the GRL Crew →</a></p><p>Jaime Paxton launched Grapevine Rocks Live in 2026 to help people find live music and discover the venues, musicians and local businesses behind it. <a href="https://www.instagram.com/reel/DcsJi0btzxQ/" rel="external noopener">Watch Jaime introduce GRL</a>.</p></section><section><h2 class="box-title">Find a show</h2><p>Browse the <a href="#guide">music guide</a> by date, artist or venue, then open a listing for its published source. Times and lineups can change, so check with the venue before heading out.</p></section><section><h2 class="box-title">Corrections and submissions</h2><p>If a listing needs a correction, message GRL on <a href="https://ig.me/m/grapevinerockslive" rel="external noopener">Instagram</a> or <a href="https://m.me/GrapevineRocksLive" rel="external noopener">Facebook</a>. Musicians and venues can also <a href="#submit">submit a show</a> for the guide.</p></section><section><h2 class="box-title">About GRL</h2><p>Grapevine Rocks Live covers local music and entertainment. The Grapevine Chamber lists the organization under Event and Entertainment Productions.</p><p>' +
+      '<div class="wrap compact about-copy"><section class="founder"><img src="assets/dispatch/DcsJi0btzxQ.jpg" alt="Jaime Paxton" loading="lazy"><h2 class="box-title">Meet Jaime</h2><p>Jaime Paxton launched Grapevine Rocks Live in 2026 to help people find live music and discover the venues, musicians, and local businesses behind it. <a href="https://www.instagram.com/reel/DcsJi0btzxQ/" rel="external noopener">Watch Jaime introduce GRL</a>.</p><a href="#crew">Meet the GRL Crew →</a></section><section><h2 class="box-title">Find a show</h2><p>Browse the <a href="#guide">music guide</a> by date, artist, or venue, then open a listing for its published source. Times and lineups can change, so check with the venue before heading out.</p><a href="#updates">Get the guide by email →</a></section><section><h2 class="box-title">Corrections and submissions</h2><p>If a listing needs a correction, message GRL on <a href="https://ig.me/m/grapevinerockslive" rel="external noopener">Instagram</a> or <a href="https://m.me/GrapevineRocksLive" rel="external noopener">Facebook</a>. Musicians and venues can also <a href="#submit">submit a show</a> for the guide.</p></section><section><h2 class="box-title">About GRL</h2><p>Grapevine Rocks Live covers local music and entertainment. The Grapevine Chamber lists the organization under Event and Entertainment Productions.</p><p>' +
       external(
         "Grapevine Chamber listing",
         "https://business.grapevinechamber.org/list/member/grapevine-rocks-live-15383",
@@ -1019,6 +1056,21 @@
     updates,
     about,
   };
+  function syncSavedCount() {
+    const { shows, venues, artists } = window.GRLGuide.favorites();
+    const total = shows.length + venues.length + artists.length;
+    document.querySelectorAll(".saved-total").forEach(counter => {
+      counter.textContent = " " + total;
+      counter.hidden = !total;
+    });
+  }
+  syncSavedCount();
+  window.addEventListener("grl:favorites-change", syncSavedCount);
+  window.addEventListener("storage", syncSavedCount);
+  document.querySelector(".return-top").addEventListener("click", () => {
+    document.querySelector(".mast .brand").focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  });
   function closeMenu() {
     nav.classList.remove("open");
     menu.setAttribute("aria-expanded", "false");
@@ -1033,6 +1085,11 @@
       menu.focus();
     }
   });
+  function dismissMenu(event) {
+    if (nav.classList.contains("open") && !nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  }
+  document.addEventListener("pointerdown", dismissMenu);
+  document.addEventListener("focusin", dismissMenu);
   document.querySelector(".skip").addEventListener("click", (e) => {
     e.preventDefault();
     main.focus();
@@ -1046,8 +1103,12 @@
     ["home", "home"], ["guide", "the music guide"], ["guide/now", "live shows"],
     ["guide/tonight", "tonight’s lineup"], ["guide/tomorrow", "tomorrow’s lineup"],
     ["guide/weekend", "the weekend guide"], ["shows-archive", "past shows"],
+    ["artists", "artists"], ["venues", "venues"], ["map", "the venue map"],
+    ["tv", "GRL TV"], ["local", "local businesses"], ["crew", "the crew"],
+    ["partners", "partnerships"], ["show", "show details"],
     ["artist", "artist profile"], ["venue", "venue schedule"], ["saved", "saved music"],
   ]);
+  const detailLinks = 'a[href^="#show/"], a[href^="#artist/"], a[href^="#venue/"], a[href^="#business/"], a[href^="#series/"]';
   let openingShow = null;
   main.addEventListener("click", event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
@@ -1059,7 +1120,7 @@
       history.back();
       return;
     }
-    if (!link.matches('a[href^="#show/"]')) return;
+    if (!link.matches(detailLinks) || link.hash === location.hash) return;
     const path = location.hash.slice(1) || "home";
     const name = link.closest(".grl-tonight") ? "tonight’s lineup" :
       returnNames.get(path) || returnNames.get(path.split("/")[0]);
@@ -1081,7 +1142,7 @@
   });
 
   function restoreListingPosition(listing) {
-    const links = Array.from(main.querySelectorAll('a[href^="#show/"]'))
+    const links = Array.from(main.querySelectorAll(detailLinks))
       .filter(link => link.hash === listing.to && link.getClientRects().length);
     const link = links.find(a => a.className === listing.linkClass) || links[0];
     if (!link) return;
@@ -1091,8 +1152,21 @@
     link.focus({ preventScroll: true });
   }
 
+  // Keep at most one unsent form per type during in-tab navigation. No storage or URL fields.
+  const drafts = new Map();
+  const formRoutes = new Set(["inquiry", "submit", "submit-band"]);
+  let mountedForm = "";
+  main.addEventListener("input", event => {
+    if (mountedForm && event.target.form) event.target.form.dataset.draft = "true";
+  });
   function render(options = {}) {
     closeMenu();
+    if (mountedForm && main.querySelector("form[data-draft], form[aria-busy=true]")) {
+      const fragment = document.createDocumentFragment();
+      fragment.append(...main.childNodes);
+      drafts.set(mountedForm.split("/")[0], { key: mountedForm, fragment });
+    }
+    mountedForm = "";
     let [route, id = ""] = location.hash.slice(1).split("/");
     route = route || "home";
     const legacyRoutes = { newsletter: "updates", desk: "guide" },
@@ -1123,30 +1197,36 @@
         inquiry: "partners",
       },
       family = Object.hasOwn(families, route) ? families[route] : route;
-    nav.querySelectorAll("a").forEach((a) => {
+    document.querySelectorAll(".mast nav a").forEach((a) => {
       if (a.hash === "#" + family) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     if (!window.GRLGuide.handles(route)) {
       const openRows = route === "home" && options.preserveFocus ? window.GRLGuide.openShows(main) : [];
-      main.innerHTML = Object.hasOwn(routes, route)
-        ? routes[route](id)
-        : missing();
-      window.GRLGuide.restoreOpenShows(options.listing?.expandedEventIds || openRows);
-      bindInquiry();
-      bindShowSubmission(id);
-      bindBandSubmission();
-      bindReaders();
-      window.GRLArchive.bind();
+      if (formRoutes.has(route)) mountedForm = route + "/" + id;
+      const draft = drafts.get(route);
+      if (draft && draft.key === mountedForm && draft.fragment.querySelector("form[data-draft], form[aria-busy=true]")) {
+        main.replaceChildren(draft.fragment);
+        drafts.delete(route);
+      } else {
+        main.innerHTML = Object.hasOwn(routes, route) ? routes[route](id) : missing();
+        window.GRLGuide.restoreOpenShows(options.listing?.expandedEventIds || openRows);
+        bindInquiry();
+        bindShowSubmission(id);
+        bindBandSubmission();
+        bindReaders();
+        window.GRLArchive.bind(id);
+      }
     } else {
       window.GRLGuide.render(route, id, { focus: !options.preserveFocus, listing: options.listing });
-      const origin = history.state?.grlOrigin;
-      const back = route === "show" && main.querySelector(".grl-show-page > .grl-back-link");
-      if (back && origin?.to === location.hash) {
-        back.href = origin.from || "#home";
-        back.textContent = "Back to " + origin.name;
-        back.dataset.returnToList = "";
-      }
+    }
+    const origin = history.state?.grlOrigin;
+    const back = ["show", "artist", "venue", "business", "series"].includes(route) &&
+      main.querySelector(".grl-page > .grl-back-link, .compact a.trail");
+    if (back && origin?.to === location.hash && (!origin.from || origin.from.startsWith("#"))) {
+      back.href = origin.from || "#home";
+      back.textContent = "Back to " + origin.name;
+      back.dataset.returnToList = "";
     }
     window.GRLShop?.connect();
     const heading = main.querySelector("h1"),
@@ -1229,7 +1309,7 @@
     refreshHomeClock();
     const route = location.hash.slice(1).split("/")[0];
     if (route === "map") window.GRLCityMap.refreshSchedule();
-    if (["guide","saved","show","venue","artist","artists","shows-archive"].includes(route)) {
+    if (["guide","saved","show","venue","venues","artist","artists","shows-archive"].includes(route)) {
       const key = homeClockSignature(window.GRLGuide.homeSchedule());
       if (guideClockKey && guideClockKey !== key) refreshPublicGuide();
       guideClockKey = key;

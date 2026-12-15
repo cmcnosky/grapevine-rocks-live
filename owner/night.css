@@ -228,3 +228,50 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 @media(forced-colors:active){
   #workspace .library-card,#workspace .operations-card{box-shadow:none}
 }
+
+#workspace .desk-quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin: .3rem 0 .85rem;
+}
+#workspace .desk-quick-filters button {
+  padding: .42rem .8rem;
+  min-height: 44px;
+  border: 2px solid var(--grl-purple-dark);
+  border-radius: .55rem;
+  background: var(--grl-panel);
+  color: var(--grl-page-ink);
+  font: 760 1rem/1.2 var(--brand-body,system-ui);
+}
+#workspace .desk-quick-filters [aria-pressed="true"] {
+  color: white;
+  background: #35194e;
+  box-shadow: inset 0 -4px #ff3888;
+}
+@media (width < 32rem) {
+  #workspace .desk-quick-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #workspace .desk-quick-filters button { padding-inline: .2rem }
+}
+
+#workspace #show-options { display: none }
+@media (max-width: 42rem) {
+  #workspace .library-heading { gap: .4rem; align-items: center }
+  #workspace .library-heading .library-eyebrow { display: none }
+  #workspace .library-heading .record-count { line-height: 1.16 }
+  #workspace #shows-panel .library-tools {
+    grid-template-columns: minmax(0,1fr) auto;
+    padding: .48rem; gap: .4rem; align-items: end;
+    border-radius: .58rem; margin-bottom: .55rem;
+  }
+  #workspace #shows-panel .library-tools .library-search { grid-column: 1 }
+  #workspace #shows-panel .library-search > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #workspace #show-options { display: block; min-height: 44px; align-self: stretch; padding-inline: .65rem }
+  #workspace #show-options[aria-expanded=false] ~ :is(label,button) { display:none }
+  #workspace #shows-panel .library-tools:has(#show-options[aria-expanded=true]) { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  #workspace #shows-panel .library-tools:has(#show-options[aria-expanded=true]) .library-search { grid-column: 1/-1 }
+  #workspace #shows-panel .library-tools :is(label,button) { min-width:0 }
+  #workspace #shows-panel .library-tools input { padding-inline:.45rem }
+  #workspace .desk-quick-filters { gap:.3rem; margin: .4rem 0 .65rem }
+  #workspace .owner-import-buttons { gap: .32rem }
+}

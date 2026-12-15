@@ -2017,6 +2017,13 @@
       const date = form.querySelector("#grl-filter-date").value;
       const venueId = form.querySelector("#grl-filter-venue").value;
       filtersByMode[mode] = { query: queryInput.value, date, venue: venueId };
+      if (archive) {
+        const hash = "#shows-archive" + (venueId ? "/" + encodeURIComponent(venueId) : "");
+        if (location.hash !== hash) {
+          history.replaceState(history.state, "", hash);
+          lastRenderedRouteKey = "shows-archive/" + venueId;
+        }
+      }
       const activeFilters = [
         [queryInput, "search", queryInput.value.trim()],
         [dateInput, "date", date && formatDate(date, true)],
@@ -2085,10 +2092,11 @@
     draw();
   }
 
-  function venueCard(venue) {
+  function venueCard(venue, showsByVenue) {
     const local = chicagoTimeKey();
-    const count = publicEvents().filter(event =>
-      event.venueId === venue.id && !hasEnded(event, local) && !cancelled(event)).length;
+    const upcoming = showsByVenue.get(venue.id) || [];
+    const count = upcoming.length;
+    const next = upcoming.find(event => isPlayingNow(event, local)) || upcoming[0];
     return [
       '<article class="grl-venue-card" data-venue-id="', escapeHTML(venue.id), '">',
       listingPhoto("venues", venue) ? '<a class="grl-directory-image" href="#venue/' + encodeURIComponent(venue.id) + '" aria-label="View ' + escapeHTML(venue.name) + '">' + photoImage(listingPhoto("venues", venue), true, "directory") + '</a>' : "",
@@ -2100,8 +2108,11 @@
       '">',
       escapeHTML(venue.name),
       '</a></h2><p class="grl-address">',
-      escapeHTML(venue.address),
-      "</p><p>",
+      escapeHTML(venue.address), "</p>",
+      next ? '<a class="room-next" href="#show/' + encodeURIComponent(next.id) + '"><span>' +
+        escapeHTML(isPlayingNow(next, local) ? "Live now" : "Next · " + formatDate(next.date) + " · " + formatTime(next.time)) +
+        '</span>' + escapeHTML(next.title || next.artist) + ' →</a>' : '',
+      "<p>",
       escapeHTML(venue.description),
       '</p><ul class="grl-chip-list" aria-label="Venue features">',
       venue.features
@@ -2122,6 +2133,39 @@
   }
 
   let venueQuery = "";
+  const directoryModes = { venues: "all", artists: "all" };
+
+  function directoryTabs(kind) {
+    return '<div class="directory-modes" role="group" aria-label="Filter ' + kind + '">' +
+      [["all", "All"], ["tonight", "Tonight"], ["upcoming", "Upcoming"]].map(([key, label]) =>
+        '<button type="button" data-mode="' + key + '" aria-pressed="' + (directoryModes[kind] === key) + '">' + label + '</button>'
+      ).join("") + '<button type="button" data-reset>Reset</button></div>';
+  }
+
+  function bindDirectory(kind, input, draw) {
+    const tabs = document.querySelector(".directory-modes");
+    const reset = tabs.querySelector("[data-reset]");
+    function update() {
+      const current = directoryModes[kind];
+      for (const button of tabs.querySelectorAll("[data-mode]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.mode === current));
+      }
+      reset.hidden = !input.value && current === "all";
+      draw(current);
+    }
+    tabs.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button === reset) {
+        input.value = "";
+        input.focus({preventScroll:true});
+      }
+      directoryModes[kind] = button.dataset.mode || "all";
+      update();
+    });
+    input.addEventListener("input", update);
+    update();
+  }
 
   function directoryVenues(query = "") {
     const words = searchableText(query).split(/\s+/);
@@ -2134,9 +2178,17 @@
   function bindVenues() {
     const input = document.querySelector("#venue-search");
     input.value = venueQuery;
-    const draw = () => {
+    bindDirectory("venues", input, mode => {
       venueQuery = input.value;
-      const venues = directoryVenues(venueQuery);
+      const showsByVenue = new Map();
+      for (const show of discoveryEvents("upcoming")) {
+        if (!showsByVenue.has(show.venueId)) showsByVenue.set(show.venueId, []);
+        showsByVenue.get(show.venueId).push(show);
+      }
+      const tonight = new Set(discoveryEvents("tonight").map(show => show.venueId));
+      const venues = directoryVenues(venueQuery).filter(venue =>
+        mode === "all" || (mode === "tonight" ? tonight : showsByVenue).has(venue.id)
+      );
       document.querySelector("#venue-search-count").textContent =
         venues.length + (venues.length === 1 ? " venue" : " venues");
       document.querySelector("#venue-search-results").innerHTML = venues.length
@@ -2144,12 +2196,10 @@
           const boundary = !venueQuery.trim() && i && !venue.partner && venues[i-1].partner;
           const heading = boundary ? '<div class="venue-break"><h2>More venues</h2><a href="#inquiry/custom">Become a GRL Partner Venue →</a></div>' :
             (!i && venue.partner && !venueQuery.trim() ? '<div class="venue-break"><h2>GRL Partner Venues</h2></div>' : '');
-          return heading + venueCard(venue);
+          return heading + venueCard(venue, showsByVenue);
         }).join("")
-        : emptyState("No matching venues", "Try another venue name, street or feature.", 2);
-    };
-    input.addEventListener("input", draw);
-    draw();
+        : emptyState("No matching venues", "Reset the filters to browse every venue.", 2);
+    });
   }
 
   function venuesView() {
@@ -2162,7 +2212,7 @@
       '<p class="grl-page-intro">Find a stage, get directions and see who’s playing.</p>',
       '</header><div class="grl-venue-search"><label for="venue-search">Search venues</label>',
       '<input id="venue-search" type="search" placeholder="Name, street or feature" autocomplete="off">',
-      '<span id="venue-search-count" role="status"></span></div><div class="grl-venue-grid" id="venue-search-results">',
+      '<span id="venue-search-count" role="status"></span></div>', directoryTabs("venues"), '<div class="grl-venue-grid" id="venue-search-results">',
       "</div></section>",
     ].join("");
   }
@@ -2198,7 +2248,7 @@
   function artistListingLink(event, label) {
     if (!event) return "";
     const venue = getVenue(event.venueId);
-    const summary = [formatDate(event.date, true), venue?.name].filter(Boolean).join(" · ");
+    const summary = [formatDate(event.date, true), formatTime(event.time), venue?.name].filter(Boolean).join(" · ");
     return '<a href="#show/' + encodeURIComponent(event.id) + '">' +
       escapeHTML(label + " · " + summary) + '</a>';
   }
@@ -2234,20 +2284,20 @@
     const count = document.querySelector("#grl-artist-count");
     if (!input || !results || !count) return;
     input.value = artistDirectoryQuery;
-    const draw = function () {
+    bindDirectory("artists", input, mode => {
       artistDirectoryQuery = input.value;
+      const scheduled = mode === "all" ? null : new Set(discoveryEvents(mode).map(show => artistFavoriteId(show.artist)));
       const words = searchableText(input.value).split(/\s+/).filter(Boolean);
       const records = artistDirectoryRecords().filter(function (record) {
+        if (scheduled && !scheduled.has(record.id)) return false;
         const upcomingVenues = record.upcoming.map(event => getVenue(event.venueId)?.name || "").join(" ");
         const text = searchableText([record.artist, record.profile?.bio || "", upcomingVenues].join(" "));
         return words.every(word => text.includes(word));
       });
       count.textContent = records.length + (records.length === 1 ? " artist" : " artists");
       results.innerHTML = records.length ? records.map(artistDirectoryCard).join("") :
-        emptyState("No matching artists", "Try another artist or venue name.", 2);
-    };
-    input.addEventListener("input", draw);
-    draw();
+        emptyState("No matching artists", "Reset the filters to browse every artist.", 2);
+    });
   }
 
   function artistsView() {
@@ -2258,7 +2308,7 @@
       '<div class="grl-card-actions"><a class="grl-music-guide-button" href="#guide">Music guide</a><a href="#saved">Saved music</a></div></header>' +
       '<div class="grl-directory-search"><label for="grl-artist-search">Search artists</label>' +
       '<input id="grl-artist-search" type="search" placeholder="Artist or upcoming venue" autocomplete="off">' +
-      '<span id="grl-artist-count" role="status"></span></div><div class="grl-artist-grid" id="grl-artist-results"></div></section>';
+      '<span id="grl-artist-count" role="status"></span></div>' + directoryTabs("artists") + '<div class="grl-artist-grid" id="grl-artist-results"></div></section>';
   }
 
   function favoriteEvents(favorites = readFavorites(), subset = "all") {
@@ -2314,12 +2364,15 @@
     const shows = publicEvents().filter(event => favorites.shows.includes(event.id));
     const events = favoriteEvents(favorites);
     const total = favorites.artists.length + favorites.venues.length + favorites.shows.length;
+    const picks = !total ? discoveryEvents("upcoming").slice(0, 3) : [];
     const feed = personalizedFeedURL(favorites, "all", true);
     return '<section class="grl-page grl-saved-page" aria-labelledby="grl-saved-title" data-grl-discovery>' +
       '<header class="grl-page-head"><p class="grl-eyebrow">' + (tabFavorites ? "Saved until this tab reloads" : "Saved on this device") + '</p><h1 id="grl-saved-title">Your music.</h1>' +
       '<p class="grl-page-intro">Save artists, venues, and individual shows. Upcoming matches collect here automatically.</p>' +
       '<div class="grl-card-actions"><a href="#artists">Find artists</a><a href="#venues">Find venues</a><a class="grl-music-guide-button" href="#guide">Music guide</a></div></header>' +
-      (!total ? emptyState("Nothing saved yet", "Use the star on any artist, venue, or show to build this page.", 2) :
+      (!total ? emptyState("Nothing saved yet", "Use the star on any artist, venue, or show to build this page.", 2) +
+        (picks.length ? '<section class="grl-section"><div class="grl-section-heading"><h2>Next shows</h2></div><div class="grl-event-list">' +
+          picks.map(event => eventRow(event)).join("") + '</div></section>' : "") :
         '<section class="grl-saved-overview" aria-labelledby="grl-saved-items"><div class="grl-section-heading"><h2 id="grl-saved-items">Saved items</h2><span>' +
         total + '</span></div>' + (artists.length ? '<div><h3>Artists</h3><ul class="grl-saved-chips">' + artists.map(record =>
           savedChip("artist", record.id, record.artist)).join("") + '</ul></div>' : '') +
@@ -2327,16 +2380,16 @@
           savedChip("venue", venue.id, venue.name)).join("") + '</ul></div>' : '') +
         (shows.length ? '<div><h3>Shows</h3><ul class="grl-saved-chips">' + shows.map(event =>
           savedChip("show", event.id, event.title)).join("") + '</ul></div>' : '') + '</section>' +
+        '<section class="grl-section" aria-labelledby="grl-saved-shows-title"><div class="grl-section-heading"><h2 id="grl-saved-shows-title">Upcoming matches</h2><span>' +
+        events.length + '</span></div><div class="grl-event-list">' + (events.length ? daySections(events) :
+          emptyState("No upcoming matches", "Your saved artists and venues will appear here when new shows are listed.")) + '</div></section>' +
         '<section class="grl-saved-calendars" aria-labelledby="grl-saved-calendar-title"><div class="grl-section-heading"><div><p class="grl-eyebrow">Personal calendar</p>' +
         '<h2 id="grl-saved-calendar-title">Add to your calendar</h2></div></div>' +
         savedCalendarCard("all", "Everything saved", "Shows you saved or matched through an artist or venue.", events.length, favorites) +
         savedCalendarCard("artists", "Saved artists", "Upcoming shows by artists you follow.", favoriteEvents(favorites, "artists").length, favorites) +
         savedCalendarCard("venues", "Saved venues", "Upcoming shows at venues you follow.", favoriteEvents(favorites, "venues").length, favorites) +
         (feed ? '<p class="grl-calendar-note">Subscriptions update when shows change. If you change your saved list, replace the subscription. Export downloads a one-time copy.</p>' :
-          '<p class="grl-calendar-note">Calendar export is ready. Live subscription becomes available when the public feed is connected.</p>') + '</section>' +
-        '<section class="grl-section" aria-labelledby="grl-saved-shows-title"><div class="grl-section-heading"><h2 id="grl-saved-shows-title">Upcoming matches</h2><span>' +
-        events.length + '</span></div><div class="grl-event-list">' + (events.length ? daySections(events) :
-          emptyState("No upcoming matches", "Your saved artists and venues will appear here when new shows are listed.")) + '</div></section>') +
+          '<p class="grl-calendar-note">Calendar export is ready. Live subscription becomes available when the public feed is connected.</p>') + '</section>') +
       '</section>';
   }
 
@@ -2395,7 +2448,7 @@
       creditedPhoto(venuePhoto, "grl-venue-photo"),
       '</header>', venueUpgrade(venue),
       '<section class="grl-section" aria-labelledby="venue-shows-title"><div class="grl-section-heading">',
-      '<h2 id="venue-shows-title">Upcoming shows</h2><a href="#shows-archive">Past shows</a></div>',
+      '<h2 id="venue-shows-title">Upcoming shows</h2><a href="#shows-archive/' + encodeURIComponent(venue.id) + '">Past shows</a></div>',
       '<div class="grl-event-list">',
       events.length
         ? events
@@ -2864,7 +2917,11 @@
     if (route === "saved") main.innerHTML = savedView();
     if (route === "map") main.innerHTML = mapView(decodedId);
     if (route === "guide") bindGuide(guideMode, preservedState);
-    if (route === "shows-archive") bindGuide("archive", preservedState);
+    if (route === "shows-archive") {
+      const room = decodedId && getVenue(decodedId);
+      const filters = { query: "", date: "", venue: room ? room.id : "" };
+      bindGuide("archive", refreshing || preservedState?.filters ? preservedState : { filters });
+    }
     if (route === "venues") bindVenues();
     if (route === "show") bindShow(decodedId);
     if (route === "artists") bindArtists();

@@ -573,6 +573,11 @@
       setMode(downtown(v) ? "main" : "city");
       setView(pointOf(v), Math.max(downtown(v) ? 17.1 : 15.55, map?.getZoom() || 0));
     }
+    // Keep the selected pin shareable without adding a history step for every tap.
+    function rememberPin(v) {
+      const hash = v ? "#map/" + encodeURIComponent(v.id) : "#map";
+      if (location.hash !== hash) history.replaceState(history.state, "", hash);
+    }
     function select(v, center = false) {
       active = v;
       activeId = v?.id || "";
@@ -608,6 +613,7 @@
       updateMatches();
       const v = matches.includes(active) ? active : matches[0];
       select(v);
+      rememberPin(v);
       if (matches.length === 1) focusVenue(v);
       else if (matches.length) {
         setMode(input.value && matches.some((v) => !downtown(v)) ? "city" : "main");
@@ -621,12 +627,14 @@
       setMode(area);
       if (area === "main" && !downtown(active || {})) select(venues.find(downtown));
       else if (!active) select(venues[0]);
+      rememberPin(active);
       fit();
     }
     input.addEventListener("input", filter);
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && matches.length) {
         select(matches[0], true);
+        rememberPin(matches[0]);
         input.blur();
       }
       if (e.key === "Escape" && input.value) {
@@ -645,6 +653,7 @@
           updateMatches();
         }
         select(v, fromIndex);
+        rememberPin(v);
         if (fromIndex) {
           frame.scrollIntoView({ block: "start" });
           if (map) surface.focus({ preventScroll: true });

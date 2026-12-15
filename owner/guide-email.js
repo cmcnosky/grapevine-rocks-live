@@ -40,9 +40,16 @@
     const grid = api.root?.querySelector(".operations-grid");
     if (!grid || grid.querySelector("[data-guide-email-card]")) return;
 
-    const card = make("section", "operations-card operations-card--pink");
+    const card = make("details", "operations-card operations-card--pink");
     card.dataset.guideEmailCard = "";
-    const title = make("h3", "", "Guide email list");
+    const summary = make("summary", "operations-card-summary");
+    const summaryCopy = make("span", "operations-card-summary-copy");
+    summaryCopy.append(make("strong", "", "Guide email list"), make("span", "", "Unlock, review and export subscribers"));
+    const toggle = make("span", "operations-card-summary-toggle");
+    toggle.setAttribute("aria-hidden", "true");
+    const heading = make("h3", "operations-card-title");
+    heading.append(summaryCopy, toggle);
+    summary.append(heading);
     const copy = make("p", "operations-card-copy", "Use the separate subscriber key to review private guide requests, export a CSV, or remove an address.");
     const status = make("p", "operations-status", "Subscriber list locked");
     status.setAttribute("role", "status");
@@ -70,7 +77,7 @@
     exportButton.disabled = true;
     unlockForm.append(keyLabel, view);
     const list = make("ul", "operations-compact-list");
-    card.append(title, copy, unlockForm, exportButton, status, list);
+    card.append(summary, copy, unlockForm, exportButton, status, list);
     grid.insertBefore(card, grid.children[3] || null);
     let records = [];
     let accessKey = "";

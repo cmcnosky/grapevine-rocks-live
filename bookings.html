@@ -9,9 +9,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Bookings &amp; openings | Grapevine Rocks Live</title>
   <link rel="icon" href="assets/grl-official.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="bookings.css?v=45d9fba01c">
+  <link rel="stylesheet" href="bookings.css?v=bf181582e4">
   <script defer src="owner-source.js?v=commerce-1"></script>
-  <script defer src="bookings.js?v=1"></script>
+  <script defer src="bookings.js?v=b6f33be537"></script>
   <link rel="stylesheet" href="music-guide-cta.css?v=4c622cd833">
 </head>
 <body>
@@ -38,7 +38,20 @@
         <p id="booking-result" role="status" aria-live="polite"></p>
       </form>
     </section>
+    <aside id="booking-closed" class="booking-closed" hidden>
+      <div>
+        <p class="booking-kicker">Keep planning</p>
+        <h2>Find the right next step.</h2>
+        <p>Browse local artists and venues now, or tell GRL what you want to create.</p>
+      </div>
+      <nav class="booking-closed-actions" aria-label="Other ways to connect">
+        <a href="./#artists">Explore artists</a>
+        <a href="./#venues">Explore venues</a>
+        <a href="./#inquiry/custom">Work with GRL</a>
+      </nav>
+    </aside>
     <noscript><p>JavaScript is required to check request availability.</p></noscript>
   </main>
+  <footer class="booking-footer"><a href="./">GRL home</a><span aria-hidden="true">•</span><a href="./#guide">Live music guide</a><span aria-hidden="true">•</span><a href="./#about">About GRL</a></footer>
 </body>
 </html>

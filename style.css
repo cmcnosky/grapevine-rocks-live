@@ -1178,27 +1178,27 @@ html:not(.site-ready) #primary, html:not(.site-ready) .menu-toggle, html:not(.si
   vertical-align: middle;
 }
 .foot-social.grl-social-icons { display: flex; gap: .5rem; }
-.grl-social-icons .grl-social-icon {
+.grl-social-icons a.grl-social-icon {
   display: inline-grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
   padding: 0;
-  border: 1.5px solid var(--ink);
+  border: 2px solid #170d24;
   border-radius: 50%;
-  color: var(--ink);
-  background: var(--cream);
-  box-shadow: 2px 2px 0 var(--ink);
+  color: #170d24;
+  background: #4beaff;
+  box-shadow: 0 3px #170d24;
 }
-.grl-social-icon svg { width: 22px; height: 22px; fill: currentColor; }
-.grl-social-icons .grl-social-instagram { color: #a21c58; }
-.grl-social-icons .grl-social-facebook { color: #174da6; }
-.grl-social-icons .grl-social-youtube { color: #be061b; }
-.grl-social-icons .grl-social-icon:hover { background: var(--lilac); color: var(--ink); }
-
+.grl-social-icon svg { width: 24px; height: 24px; fill: currentColor; }
+.grl-social-icons a.grl-social-icon:focus-visible {
+  outline: 3px solid #170d24;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 6px #fff;
+}
 /* A collection poster below the show listings; music remains the main event. */
 .hero-merch-link { display: inline-flex; align-items: center; min-height: 44px; }
 .home-merch { background: var(--lilac); color: var(--ink); border-block: 2px solid var(--ink); }

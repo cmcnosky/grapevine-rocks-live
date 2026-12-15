@@ -20,10 +20,10 @@
       crossorigin
     />
     <link rel="stylesheet" href="../owner/owner.css?v=access-dec10" />
-    <link rel="stylesheet" href="../owner/desk.css?v=612c1299fe">
+    <link rel="stylesheet" href="../owner/desk.css?v=0cc944ff2d">
     <link rel="stylesheet" href="../owner/library.css?v=b23a874040">
     <link rel="stylesheet" href="../owner/forms.css?v=access-dec10">
-    <link rel="stylesheet" href="../owner/operations.css?v=5112ea107c">
+    <link rel="stylesheet" href="../owner/operations.css?v=47a6577820">
     <link rel="stylesheet" href="../owner/reports.css?v=13-stats2">
     <link rel="stylesheet" href="../photo-finish.css?v=bab04f80b7">
     <script defer src="../photo-finish.js?v=70b20a9ca6"></script>
@@ -33,16 +33,16 @@
     <script defer src="../owner/draft-sync.js?v=drafts-1"></script>
     <link rel="stylesheet" href="../owner/monetize.css?v=2" />
     <script defer src="../owner/monetize.js?v=2"></script>
-    <script defer src="../owner/operations.js?v=cc95b5a4b8"></script>
-    <script defer src="../owner/guide-email.js?v=14b"></script>
+    <script defer src="../owner/operations.js?v=2d6111a4c7"></script>
+    <script defer src="../owner/guide-email.js?v=e2fcccb168"></script>
     <script defer src="../owner/reports.js?v=13-stats2"></script>
     <link rel="stylesheet" href="../owner/guide-export.css?v=90ab0cfb78">
     <script defer src="../owner/guide-export.js?v=e8c92c2fa9"></script>
     <link rel="stylesheet" href="../owner/scout.css?v=a42be3bce2">
     <script defer src="../owner/scout.js?v=aa8894b340"></script>
-    <script defer src="../owner/owner.js?v=31a6d5bbb1"></script>
+    <script defer src="../owner/owner.js?v=ea0328ebd6"></script>
     <link rel="stylesheet" href="../music-guide-cta.css?v=4c622cd833">
-  <link rel="stylesheet" href="../owner/night.css?v=b2a74c9880">
+  <link rel="stylesheet" href="../owner/night.css?v=1d15ab2bea">
     <link rel="stylesheet" href="../partner-badge.css?v=1">
   </head>
   <body>
@@ -265,10 +265,11 @@
               <input
                 id="show-search"
                 type="search"
-                placeholder="Artist, show or venue"
+                placeholder="Artist, show, or venue"
                 autocomplete="off"
               />
             </label>
+            <button type="button" class="secondary-button" id="show-options" aria-controls="show-date-filter show-venue-filter show-sort" aria-expanded="false">Filters</button>
             <label for="show-date-filter">
               <span>Date</span>
               <select id="show-date-filter">
@@ -299,6 +300,12 @@
             >
               Clear filters
             </button>
+          </div>
+          <div class="desk-quick-filters" role="group" aria-label="Show shortcuts">
+            <button type="button" data-show-range="" aria-pressed="true">All dates</button>
+            <button type="button" data-show-range="today" aria-pressed="false">Today</button>
+            <button type="button" data-show-range="week" aria-pressed="false">Next 7 days</button>
+            <button type="button" data-show-range="cancelled" aria-pressed="false">Cancelled</button>
           </div>
           <div id="shows-list" class="library-grid" aria-live="polite"></div>
         </section>
@@ -422,7 +429,7 @@
                 hidden
               ></div>
               <div class="edition-actions full-field">
-                <span>Save this section, then publish from the top of the page.</span>
+                <span>Select Save edition, then Publish changes to update the live guide.</span>
                 <button class="primary-button" type="submit">Save edition</button>
               </div>
             </form>

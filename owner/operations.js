@@ -21,6 +21,17 @@
     node.type = "button";
     return node;
   };
+  const cardSummary = (title, purpose) => {
+    const summary = make("summary", "operations-card-summary");
+    const copy = make("span", "operations-card-summary-copy");
+    copy.append(make("strong", "", title), make("span", "", purpose));
+    const toggle = make("span", "operations-card-summary-toggle");
+    toggle.setAttribute("aria-hidden", "true");
+    const heading = make("h3", "operations-card-title");
+    heading.append(copy, toggle);
+    summary.append(heading);
+    return summary;
+  };
   const cleanText = (value) => typeof value === "string" ? value.trim() : "";
   const clone = (value) => typeof structuredClone === "function" ? structuredClone(value) : JSON.parse(JSON.stringify(value));
   const money = (value) => Number.isInteger(value)
@@ -147,56 +158,55 @@
     status.setAttribute("aria-live", "polite");
     const grid = make("div", "operations-grid");
 
-    const inboxCard = make("section", "operations-card operations-card--wide operations-card--pink");
+    const inboxCard = make("details", "operations-card operations-card--wide operations-card--pink");
+    inboxCard.open = true;
     const inboxHead = make("div", "operations-card-head"), inboxTitle = make("div");
-    inboxTitle.append(make("h3", "", "Direct inbox"), make("p", "operations-card-copy", "Shows, band updates and business inquiries arrive here. Nothing is published automatically."));
+    inboxTitle.append(make("p", "operations-card-copy", "Shows, band updates and business inquiries arrive here. Nothing is published automatically."));
     const legacyInbox = button("Open full band inbox");
     inboxHead.append(inboxTitle, legacyInbox);
     const inboxFilters = make("div", "operations-filter-bar"), inboxList = make("ul", "operations-list");
-    inboxCard.append(inboxHead, inboxFilters, inboxList);
+    inboxCard.append(cardSummary("Direct inbox", "Review incoming shows and requests"), inboxHead, inboxFilters, inboxList);
 
-    const scheduleCard = make("section", "operations-card operations-card--green");
+    const scheduleCard = make("details", "operations-card operations-card--green");
     const scheduleTitle = make("div", "operations-card-head");
-    scheduleTitle.append(make("h3", "", "Calendar controls"));
     const scheduleActions = make("div", "operations-actions");
     const recurringButton = button("Create recurring shows", "primary-button"), allShowsButton = button("Open all shows");
     scheduleActions.append(recurringButton, allShowsButton);
     const cancellationList = make("ul", "operations-compact-list");
-    scheduleCard.append(scheduleTitle, make("p", "operations-card-copy", "Create a repeating run from a verified show, or cancel and restore listings without deleting them."), scheduleActions, cancellationList);
+    scheduleCard.append(cardSummary("Calendar controls", "Recurring shows, cancellations and restores"), scheduleTitle, make("p", "operations-card-copy", "Create a repeating run from a verified show, or cancel and restore listings without deleting them."), scheduleActions, cancellationList);
 
-    const publishingCard = make("section", "operations-card operations-card--orange");
+    const publishingCard = make("details", "operations-card operations-card--orange");
     const publishingHead = make("div", "operations-card-head");
-    publishingHead.append(make("h3", "", "Publication & recovery"));
     const publishingCopy = make("p", "operations-card-copy"), publishingActions = make("div", "operations-actions");
     const reviewButton = button("Review draft"), historyButton = button("Publication history");
     const publishButton = button("Publish changes", "primary-button"), reportButton = button("Reports");
     reportButton.id = "owner-reports-trigger";
     publishingActions.append(reviewButton, historyButton, publishButton, reportButton);
-    publishingCard.append(publishingHead, publishingCopy, publishingActions);
+    publishingCard.append(cardSummary("Publication & recovery", "Preview, publish, restore and report"), publishingHead, publishingCopy, publishingActions);
 
-    const mediaCard = make("section", "operations-card operations-card--pink");
+    const mediaCard = make("details", "operations-card operations-card--pink");
     const mediaActions = make("div", "operations-actions"), mediaButton = button("Upload or replace photo", "primary-button");
     mediaActions.append(mediaButton);
     const mediaList = make("ul", "operations-compact-list");
-    mediaCard.append(make("h3", "", "Photo studio"), make("p", "operations-card-copy", "Upload an approved artist or venue photo, crop it and reposition the subject before saving."), mediaActions, mediaList);
+    mediaCard.append(cardSummary("Photo studio", "Crop and replace approved photos"), make("p", "operations-card-copy", "Upload an approved artist or venue photo, crop it and reposition the subject before saving."), mediaActions, mediaList);
 
-    const partnerCard = make("section", "operations-card operations-card--wide operations-card--green");
+    const partnerCard = make("details", "operations-card operations-card--wide operations-card--green");
     const partnerHead = make("div", "operations-card-head"), partnerTitle = make("div"), partnerActions = make("div", "operations-actions");
-    partnerTitle.append(make("h3", "", "Partnerships & services"), make("p", "operations-card-copy", "Edit public plans, prices, checkout links, partner status, benefits and renewals."));
+    partnerTitle.append(make("p", "operations-card-copy", "Edit public plans, prices, checkout links, partner status, benefits and renewals."));
     const planButton = button("Add plan", "primary-button"), serviceButton = button("Add service");
     const agreementButton = button("Add partner"), quoteButton = button("Custom quote: Off");
     partnerActions.append(planButton, serviceButton, agreementButton, quoteButton);
     partnerHead.append(partnerTitle, partnerActions);
     const planList = make("ul", "operations-list"), agreementTitle = make("div", "operations-subhead"), agreementList = make("ul", "operations-list");
     agreementTitle.append(make("h3", "", "Partner records"));
-    partnerCard.append(partnerHead, planList, agreementTitle, agreementList);
+    partnerCard.append(cardSummary("Partnerships & services", "Plans, partner records and renewals"), partnerHead, planList, agreementTitle, agreementList);
 
-    const merchCard = make("section", "operations-card operations-card--wide operations-card--orange");
+    const merchCard = make("details", "operations-card operations-card--wide operations-card--orange");
     const merchHead = make("div", "operations-card-head"), merchTitle = make("div"), productButton = button("Add product", "primary-button");
     const storeButton = button("Store link", "primary-button");
     const storeStatus = make("p", "operations-card-copy");
     const merchActions = make("div", "operations-actions");
-    merchTitle.append(make("h3", "", "Merchandise"), storeStatus);
+    merchTitle.append(storeStatus);
     merchActions.append(storeButton, productButton);
     merchHead.append(merchTitle, merchActions);
     storeButton.addEventListener("click", () => {
@@ -247,7 +257,7 @@
       url.input.focus();
     });
     const productList = make("ul", "operations-list");
-    merchCard.append(merchHead, productList);
+    merchCard.append(cardSummary("Merchandise", "Store link, products and availability"), merchHead, productList);
 
     grid.append(inboxCard, scheduleCard, publishingCard, mediaCard, partnerCard, merchCard);
     shell.append(heading, status, grid);

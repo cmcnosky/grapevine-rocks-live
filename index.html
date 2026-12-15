@@ -26,14 +26,14 @@
     <link rel="icon" href="assets/grl-official.jpg" type="image/jpeg">
     <link rel="alternate" type="text/calendar" title="Grapevine Rocks Live music calendar" href="calendar.ics">
     <link rel="preload" href="assets/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=6fa928cff1">
+    <link rel="stylesheet" href="style.css?v=8b6b557018">
     <link rel="stylesheet" href="guide.css?v=1cdbdfd3a8">
     <link rel="stylesheet" href="photo-finish.css?v=bab04f80b7">
     <script defer src="photo-finish.js?v=70b20a9ca6"></script>
     <script defer src="media.js?v=hosts-1"></script>
     <script defer src="social-icons.js"></script>
     <script defer src="archive-data.js?v=45dba20a6f"></script>
-    <script defer src="archive.js?v=f16bb54304"></script>
+    <script defer src="archive.js?v=00ab1fa29a"></script>
     <script defer src="owner-source.js?v=publishing-dec08-02"></script>
     <script defer src="listing-photos.js?v=631d92e8fc"></script>
     <script defer src="show-media.js?v=333e11c54c"></script>
@@ -44,9 +44,9 @@
     <link rel="stylesheet" href="guide-email.css?v=14a">
     <script defer src="guide-email.js?v=3fef60f91c"></script>
     <script defer src="scene.js?v=eb766ae935"></script>
-    <script defer src="venue-map.js?v=8706cfd0c3"></script>
-    <script defer src="guide.js?v=385a85923c"></script>
-    <script defer src="app.js?v=db2562ae33"></script>
+    <script defer src="venue-map.js?v=50882b51e3"></script>
+    <script defer src="guide.js?v=11e891b275"></script>
+    <script defer src="app.js?v=ac93b67465"></script>
     <link rel="stylesheet" href="pick.css?v=mobile-art-1">
     <link rel="stylesheet" href="guide-board.css?v=d615681cc7">
     <link rel="stylesheet" href="partners.css?v=0ee379b080">
@@ -54,11 +54,11 @@
     <link rel="stylesheet" href="connect.css?v=110e6cfdf4">
     <link rel="stylesheet" href="home-opening.css?v=6b3ee858f9">
     <link rel="stylesheet" href="music-guide-cta.css?v=4c622cd833">
-    <link rel="stylesheet" href="night.css?v=9a2059dcc0">
+    <link rel="stylesheet" href="night.css?v=22f1c104bd">
     <link rel="stylesheet" href="grl-map.css?v=bda10f56dd">
     <script defer src="shop-link.js?v=5ad1513ab4"></script>
     <link rel="stylesheet" href="partner-badge.css?v=1">
-    <link rel="stylesheet" href="layout.css?v=793fea9e07" media="screen">
+    <link rel="stylesheet" href="layout.css?v=db4583d790" media="screen">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -68,6 +68,12 @@
           <img class="official-mark" width="78" height="78" src="assets/grl-official.jpg" alt="">
           <span class="mast-title" aria-hidden="true"><span>Grapevine</span> <span>Rocks <span class="brand-live">Live</span><span class="cover-star" aria-hidden="true">★</span></span></span>
         </a>
+        <nav class="mast-shortcuts" aria-label="Music shortcuts">
+          <a href="#guide">Music Guide</a>
+          <a href="#venues">Venues</a>
+          <a href="#map">Map</a>
+          <a href="#saved">Saved<span class="saved-total" hidden></span></a>
+        </nav>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary">Menu <span aria-hidden="true">☰</span></button>
         <nav id="primary" aria-label="Primary">
           <a class="grl-music-guide-button" href="#guide">Music Guide</a>
@@ -111,7 +117,7 @@
           <a href="#artists">Artists</a>
           <a href="#venues">Venues</a>
           <a href="#map">Venue map</a>
-          <a href="#saved">Saved music</a>
+          <a href="#saved">Saved music<span class="saved-total" hidden></span></a>
           <a href="#shows-archive">Past shows</a>
           <a href="#tv">GRL TV</a>
           <a href="#crew">Meet the crew</a>
@@ -128,6 +134,7 @@
         </nav>
       </div>
       <div class="foot-meta">
+      <button type="button" class="return-top">Back to top ↑</button>
       <nav class="foot-social" id="social-links" aria-label="GRL social accounts">
         <a href="https://www.instagram.com/grapevinerockslive/">Instagram</a>
         <a href="https://www.facebook.com/GrapevineRocksLive/">Facebook</a>
