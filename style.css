@@ -11,7 +11,7 @@
   font-weight: 100 1000;
 }
 :root {
-  --grl-page-background: #ff902f;
+  --grl-page-background: var(--grl-canvas);
   --ink: #191719;
   --reading-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
   --control-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);

@@ -1,3 +1,11 @@
+/* Shared by the main site, shop, and standalone pages. */
+:root {
+  --grl-canvas: #e5d2fa;
+  --grl-panel: #f1e3ff;
+  --grl-page-ink: #151018;
+  --grl-media-background: #100c16;
+}
+
 /* One Music Guide call to action, including the chevron, on every GRL surface. */
 :root {
   --grl-guide-button-orange: #ff9848;

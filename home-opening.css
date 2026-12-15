@@ -1,6 +1,5 @@
 /* Bright saffron and raspberry live in the print. Reading surfaces stay quiet. */
 :root{
-  --grl-page-background:#f2e3d8;
   --grl-ember-stage:radial-gradient(ellipse at 84% 0%,#683d2f 0%,#542539 39%,#39212c 71%,#291a23 100%);
 }
 @media (forced-colors: active){:root{--grl-page-background:Canvas}}

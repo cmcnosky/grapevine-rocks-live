@@ -17,7 +17,7 @@
 .grl-privacy{max-width:45rem;margin:1rem auto;padding-inline:5%;font-size:1rem;line-height:1.5}
 .grl-privacy summary{cursor:pointer;text-align:center;font-weight:700;padding:.45rem}
 .grl-privacy p{margin:.6rem auto}
-.grl-connect{background:#ff902f;padding:clamp(1rem,3vw,3rem) 0;color:#29193a}
+.grl-connect{background:var(--grl-page-background);padding:clamp(1rem,3vw,3rem) 0;color:#29193a}
 .grl-connect .trail{display:inline-block;margin:0 0 1rem}
 .grl-connect h1{font:900 clamp(2.6rem,7vw,6rem)/.98 var(--display);letter-spacing:0;text-transform:uppercase;margin:0 0 1.25rem}
 .grl-connect-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:1.35rem;align-items:start}
@@ -62,8 +62,7 @@
 
 .grl-submission-match:not(:empty){padding:.8rem;background:#c9eec2;border-left:.32rem solid #583576;line-height:1.4;margin:.25rem 0;font-size:1rem}
 .grl-submission-match a{font-weight:800;text-decoration:underline}
-#main:has(.contact-composer) .pagehead{padding-block:clamp(1.4rem,3vw,2.6rem);background:#44255e;color:#fff6df}
-#main:has(.contact-composer) .pagehead .kicker{color:#bcff83}
+#main:has(.contact-composer) .pagehead{padding-block:clamp(1.4rem,3vw,2.6rem)}
 #main:has(.contact-composer) .pagehead .sub{color:inherit;font-size:clamp(1.1rem,2vw,1.4rem);line-height:1.36}
 #main:has(.contact-composer) .pagehead h1{line-height:1;letter-spacing:0;font-size:clamp(2.65rem,6vw,5rem)}
 #main:has(.contact-composer) .wrap.compact{padding-block:1.3rem 2rem}

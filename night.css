@@ -1,10 +1,9 @@
 /* Main Street after dark */
 :root {
-  --paper:#e5d2fa; --cream:#f1e3ff; --ink:#151018;
+  --paper:var(--grl-canvas); --cream:var(--grl-panel); --ink:var(--grl-page-ink);
   --pink:#ff347e; --orange:#ff8b38; --lilac:#eadcfb; --purple:#56248c; --red:#af0646;
   --pick-night:#09080b; --pick-red:var(--pink); --pick-gold:#ff9853;
   --pick-line:#b79bb8; --pick-dust:#f7e5fd;
-  --grl-page-background:var(--paper);
   --grl-guide-button-orange:#ff873a; --grl-guide-button-ink:#151018;
 }
 body .mast {background:#000;color:white;border-bottom:2px solid var(--pink)}
@@ -156,15 +155,13 @@ body .night-opening .grl-tonight-links .primary{background:var(--orange);border:
 .handbill-copy p{font-size:clamp(1.15rem,1.75vw,1.7rem);line-height:1.25;font-weight:670;max-width:30ch;margin:1.65rem 0 1.4rem}
 .handbill-links,.show-tools,.scene-line,.night-out .wrap,.venue-break{display:flex;align-items:center;gap:.85rem 1.45rem;flex-wrap:wrap}
 .handbill-links a,.show-tools a,.scene-line>a,.venue-invite,.venue-break a,.work-intro .wrap>a,.crew-page article a{font-weight:800;display:inline-flex;align-items:center;min-height:44px;font-size:clamp(1rem,1.3vw,1.2rem);line-height:1.2;text-underline-offset:.2em}
-.handbill-links a,.work-intro .wrap>a{color:#100818;background:var(--orange);padding:.8rem 1rem;text-decoration:none;box-shadow:4px 4px var(--purple)}
+.handbill-links a,.work-intro .wrap>a{color:#100818;background:var(--orange);padding:.8rem 1rem;text-decoration:none}
+.work-intro .wrap>a{box-shadow:4px 4px var(--purple)}
 .handbill-links a:first-child:hover,.work-intro .wrap>a:hover{background:var(--pink)}
 .handbill-links a{
-  --outer:#91d9ff;--trim-green:inset 0 0 0 var(--inner-width,3px) var(--grl-guide-button-green);
-  justify-content:center;border:3px solid var(--outer);border-radius:.55rem;
-  box-shadow:var(--trim-green),3px 4px 0 var(--outer);
-  padding:calc(.8rem - 3px) calc(1rem - 3px)
+  justify-content:center;border:4px solid var(--grl-guide-button-green);border-radius:.5rem;
+  padding:calc(.8rem - 4px) calc(1rem - 4px)
 }
-.handbill-links a:active{transform:translate(2px,2px);box-shadow:var(--trim-green),1px 2px 0 var(--outer)}
 .handbill-links a[href="#tv"]{background:var(--pink)}
 .handbill-links a[href="#tv"]:hover{background:#ff71a6}
 .spread{position:relative;width:100%;aspect-ratio:1.64;isolation:isolate}
@@ -193,7 +190,7 @@ body .band.setlist{background:var(--orange);color:var(--ink)}
 .setlist .home-guide .grl-event-copy{padding-inline:clamp(.75rem,1.25vw,1.15rem)}
 .setlist .home-guide .grl-row-link{margin-inline-start:clamp(.75rem,1.25vw,1.15rem);margin-top:auto}
 .setlist .show-tools{margin-top:1.35rem}
-.transmission{color:white;background:#100c16;isolation:isolate;position:relative;--ink-on-dark:#fff}
+.transmission{color:white;background:var(--grl-media-background);isolation:isolate;position:relative;--ink-on-dark:#fff}
 .transmission .scene-line>a,.transmission .show-tools a{color:#ffad70}
 .transmission section>h2{color:#ff5894;font-size:clamp(2.05rem,3.65vw,3.6rem);margin:1.6rem 0 .9rem}
 .transmission section+section>h2{color:#ff9345}
@@ -360,7 +357,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 @media(max-width:62rem){
   .channels.four,.crew-grid,.dispatch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .handbill-links{gap:1rem}
-  .handbill-links a{font-size:1rem;padding-inline:.7rem}
+  .handbill-links a{font-size:1rem;padding-inline:.625rem}
   .handbill-copy p{margin:.95rem 0}
 }
 @media(max-width:49rem){
@@ -371,7 +368,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   .spread a{border-width:3px;box-shadow:4px 4px var(--pink)}
   .spread a+a{box-shadow:4px 4px var(--orange)}
   .spread a span{font-size:clamp(.72rem,2.96vw,.83rem);line-height:1.2;white-space:nowrap}
-  .handbill-links a{padding:calc(.55rem - 3px) calc(.75rem - 3px)}
+  .handbill-links a{padding:calc(.55rem - 4px) calc(.75rem - 4px)}
   body .night-opening .grl-tonight-inner{padding:.45rem 0}
   .channels,.scene-trio,.crew-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .scene-line{margin-bottom:.8rem}
@@ -381,12 +378,11 @@ section.transmission .channels .screen{aspect-ratio:1.42}
   .handbill-links{gap:.5rem clamp(.375rem,calc(20vw - 3.625rem),.9rem)}
   .handbill-links a{
     font-size:clamp(.93rem,4.5vw,.98rem);
-    padding-inline:clamp(.3125rem,calc(10vw - 1.6875rem),.5625rem)
+    padding-inline:clamp(.25rem,calc(10vw - 1.75rem),.5rem)
   }
   .electric-type{font-size:2.4rem}
   .transmission .scene-line h1{width:100%}
 }
-@media(max-width:22rem){.handbill-links{--inner-width:2px}}
 @media(forced-colors:active){body .mast,.night-opening .grl-tonight,.transmission,.handbill,.channel{background:Canvas;color:CanvasText}}
 
 
