@@ -767,7 +767,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
     grid-column: span 3;
   }
 }
-@media (max-width: 25rem) {
+@media (max-width: 26.5rem) {
   #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a {
     --grl-button-text: clamp(.875rem, 4vw, .95rem);
   }
