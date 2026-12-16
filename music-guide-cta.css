@@ -159,7 +159,6 @@ picture.grl-pick > img {
 
 /* Keep one hover treatment across public pages and the editor. The layer
    lets these two properties win over older per-page !important rules. */
-@layer grl-button-skin, grl-button-feedback;
 @layer grl-button-feedback {
   @media (any-hover: hover) and (forced-colors: none) {
     :where(
@@ -199,102 +198,5 @@ picture.grl-pick > img {
       background: var(--grl-bright-green) !important;
       color: var(--grl-page-ink) !important;
     }
-  }
-}
-
-/* Shared button family. Keep page-specific layout and functional affordances
-   (photo hit areas, map pins, swatches, quantities, and list rows) intact. */
-@layer grl-button-skin {
-  :where(
-    button:not(.am-tag, .am-row, .grl-map-marker, .product-media, .swatch, .color-swatch, [data-color], .leaflet-popup-close-button),
-    input:is([type="submit"], [type="button"], [type="reset"]),
-    a:is(.btn, .nav-cta, .grl-music-guide-button, .grl-button, .grl-row-link, .grl-ticket-action,
-         .partner-action, .am-dir, .merch-button, .primary-button, .secondary-button, .grl-inline-primary,
-         .grl-band-update, .grl-report-change, .grl-tonight-overflow, .grl-tonight-past, .grl-gig-room, .grl-next-set),
-    .booking-types button, .partner-ticket-toggle, .work-intro .wrap > a,
-    .grl-card-actions a:not(.grl-social-icon), .grl-discovery-nav a, .grl-saved-calendar a,
-    .handbill-links a, .night-out a, .booking-closed-actions a, .rack-nav a, .editor-shortcuts a, .home-opening .hero-actions a
-  ) {
-    --grl-control-fill: #d8f1ff;
-    --grl-control-ring: #236079;
-    --grl-control-ink: #181321;
-    box-sizing: border-box;
-    border: 2px solid var(--grl-control-ring) !important;
-    border-radius: .48rem !important;
-    background: var(--grl-control-fill) !important;
-    color: var(--grl-control-ink) !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-    text-decoration: none;
-  }
-
-  :is(a.grl-music-guide-button, a.nav-cta, .btn.ink, .primary-button, button[type="submit"],
-      input[type="submit"], .grl-button:not(.grl-button--outline), .merch-button, .grl-ticket-action,
-      .grl-inline-primary, .grl-tonight-overflow) {
-    --grl-control-fill: var(--grl-guide-button-orange);
-    --grl-control-ring: var(--grl-bright-green);
-    border-width: 4px !important;
-  }
-
-  :is(.cart-secondary, .grl-button--outline) {
-    --grl-control-fill: #d8f1ff;
-    --grl-control-ring: #236079;
-    border-width: 2px !important;
-  }
-
-  :is(.grl-save-button, .return-top) {
-    --grl-control-fill: #c7f8bc;
-    --grl-control-ring: #21841a;
-  }
-
-  .mast .menu-toggle {
-    --grl-control-fill: #ff94bd;
-    --grl-control-ring: var(--grl-bright-green);
-    border-width: 4px !important;
-  }
-
-  :is(button, a):is([aria-pressed="true"], [aria-expanded="true"], [aria-current="page"], .is-active) {
-    --grl-control-fill: #90ed81;
-    --grl-control-ring: #215d23;
-  }
-
-  .grl-music-guide-button[aria-current="page"] {
-    --grl-control-fill: #ffad68;
-    --grl-control-ring: #21841a;
-  }
-
-  button:is(.danger, .danger-button, .library-action--danger, .operations-danger, #desk-discard) {
-    --grl-control-fill: #ffe0e9;
-    --grl-control-ring: #9f2142;
-  }
-
-  :where(button, input, a):is(:disabled, [aria-disabled="true"]) {
-    --grl-control-fill: #e6dfea !important;
-    --grl-control-ring: #776982 !important;
-    --grl-control-ink: #51465a !important;
-  }
-
-  :where(button, input, [role="button"], a):focus-visible {
-    outline: 2px solid #fff !important;
-    outline-offset: 2px;
-    box-shadow: 0 0 0 5px #291a38 !important;
-  }
-
-  input[type="file"]::file-selector-button {
-    background: #d8f1ff;
-    color: #181321;
-    border: 2px solid #236079;
-    border-radius: .48rem;
-  }
-
-  @media (any-hover: hover) and (forced-colors: none) {
-    :where(button, input, a):not(:disabled, [aria-disabled="true"]):hover {
-      --grl-control-fill: var(--grl-bright-green) !important;
-      --grl-control-ring: #215d23;
-    }
-  }
-
-  @media (forced-colors: active) {
-    :where(button, input, [role="button"], a):focus-visible { outline-color: Highlight !important; }
   }
 }
