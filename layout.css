@@ -756,6 +756,9 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   outline: 2px solid var(--discovery-ink);
   outline-offset: 2px;
 }
+@media (max-width: 60rem) {
+  #main .grl-guide-page[aria-labelledby="guide-title"] .grl-time-prefix { display: none; }
+}
 @media (max-width: 54rem) {
   #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -767,7 +770,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
     grid-column: span 3;
   }
 }
-@media (max-width: 26.5rem) {
+@media (max-width: 27rem) {
   #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a {
     --grl-button-text: clamp(.875rem, 4vw, .95rem);
   }
