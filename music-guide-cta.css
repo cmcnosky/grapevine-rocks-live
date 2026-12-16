@@ -200,3 +200,61 @@ picture.grl-pick > img {
     }
   }
 }
+
+/* Match the handbill buttons' geometry without overriding each control's
+   color, border treatment, action states, or destination. */
+:root {
+  --grl-button-radius: .5rem;
+  --grl-button-height: 44px;
+  --grl-button-inset: .5rem .75rem;
+  --grl-button-text: .95rem;
+  --grl-button-spacing: .875rem;
+}
+@media (max-width: 38rem) {
+  :root {
+    --grl-button-inset: .375rem .5rem;
+    --grl-button-spacing: .5rem;
+  }
+}
+@layer grl-button-layout {
+  :where(
+    button:not([role="tab"], .am-tag, .am-row, .maplibregl-ctrl-icon, .am-pointer,
+      .leaflet-control-zoom-in, .leaflet-control-zoom-out, .product-media, .product-enlarge, [aria-label]:empty),
+    input:is([type="submit"],[type="button"],[type="reset"]),
+    [role="button"]:not(.product-media),
+    a:is(.btn,.nav-cta,.grl-music-guide-button,.grl-button,.grl-row-link,.grl-ticket-action,
+      .partner-action,.am-dir,.merch-button,.primary-button,.secondary-button),
+    .handbill-links a,.work-intro .wrap > a,.grl-tonight-links a.primary,
+    .grl-calendar-actions a,.grl-show-actions a,.grl-card-actions a,.grl-discovery-nav a,
+    .grl-saved-calendar a, .grl-venue-extra a:not(.grl-report-change), .grl-inline-primary
+  ) {
+    box-sizing: border-box !important;
+    border-radius: var(--grl-button-radius) !important;
+    min-height: var(--grl-button-height) !important;
+    padding: var(--grl-button-inset) !important;
+    font-size: var(--grl-button-text) !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-align: center !important;
+    align-items: center !important;
+    justify-content: center !important;
+    column-gap: .4em !important;
+  }
+  :where(.handbill-links,.hero-actions,.grl-tonight-links,.grl-card-actions,
+    .grl-calendar-actions,.grl-show-actions,.grl-band-actions,.grl-guide-quicklinks,
+    .cart-form-actions,.cart-line-controls,.error-actions) {
+    gap: var(--grl-button-spacing) !important;
+  }
+  :where(.handbill-links a, .grl-calendar-actions a, .grl-show-actions a, .grl-card-actions a) {
+    display: inline-flex !important;
+  }
+  /* Keep label and menu compact on the smallest masthead, and let action
+     rows wrap rather than clipping or making the type unreadable. */
+  @media (max-width: 25rem) {
+    :where(.mast .menu-toggle, .mast .grl-music-guide-button) {
+      padding-inline: .375rem !important;
+    }
+  }
+}
