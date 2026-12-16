@@ -722,3 +722,58 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   #main .band-invite { grid-template-columns: minmax(0,1fr) }
   #main .series-layout > img { max-height: 21rem; width: 100%; object-fit: contain; background: #1a0e21 }
 }
+
+/* Music Guide: reading links above a separate row/grid of time filters. */
+#main .grl-guide-page[aria-labelledby="guide-title"] > .grl-page-head .grl-card-actions {
+  gap: .375rem .875rem !important;
+}
+#main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  gap: .5rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  overflow: visible;
+  padding: 0;
+  margin-block: .125rem .75rem;
+}
+#main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a {
+  border: 2px solid var(--discovery-ink);
+  column-gap: .32rem !important;
+  justify-content: center;
+  min-width: 0;
+  grid-column: auto;
+  flex-wrap: nowrap;
+  padding-inline: .3rem !important;
+}
+#main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav strong {
+  flex: 0 0 auto;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  padding-inline: .15rem;
+}
+#main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a:focus-visible {
+  outline: 2px solid var(--discovery-ink);
+  outline-offset: 2px;
+}
+@media (max-width: 54rem) {
+  #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a {
+    grid-column: span 2;
+  }
+  #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a:nth-last-child(-n+2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 25rem) {
+  #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a {
+    --grl-button-text: clamp(.875rem, 4vw, .95rem);
+  }
+  #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a:nth-child(-n+3) {
+    flex-direction: column;
+    align-content: center;
+    gap: .16rem !important;
+  }
+}
