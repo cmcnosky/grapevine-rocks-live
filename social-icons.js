@@ -32,7 +32,7 @@
       const href = esc(profile.url);
       const label = esc(profile.label);
       if (!Object.hasOwn(marks, platform)) return '<a href="' + href + '" rel="external noopener">' + label + '</a>';
-      return '<a class="grl-social-icon grl-social-' + platform + '" href="' + href + '" aria-label="' + label + '" title="' + label + '" rel="external noopener"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="24" height="24"><path d="' + marks[platform] + '"/></svg></a>';
+      return '<a class="grl-social-icon grl-social-' + platform + '" href="' + href + '" aria-label="' + label + '" title="' + label + '" rel="external noopener">' + logo(platform).outerHTML + '</a>';
     }).join("");
   }
   window.GRLProfileIcons = profileIcons;

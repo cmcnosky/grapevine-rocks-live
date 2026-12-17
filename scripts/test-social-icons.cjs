@@ -49,7 +49,26 @@ const { chromium } = require("playwright-core");
       document.body.append(panel);
     }, Object.keys(cases));
     assert.deepEqual(await icons(), Object.values(cases).map(name => name ? [name] : []));
-    console.log("Social marks passed for archive links, changed destinations, dynamic panels, and lookalike domains.");
+
+    const labels = ["Instagram", "Facebook", "TikTok", "Threads", "YouTube"];
+    await page.evaluate(labels => {
+      const profiles = labels.map(label => ({ label, url: "https://" + label.toLowerCase() + ".com/" }));
+      document.body.innerHTML = window.GRLProfileIcons(profiles);
+    }, labels);
+    assert.deepEqual(await icons(), labels.map(label => [label.toLowerCase()]));
+    const buttons = await page.locator(".grl-social-icon").evaluateAll(links => links.map(link => {
+      const mark = link.querySelector("svg");
+      const css = getComputedStyle(mark);
+      return [link.getAttribute("aria-label"), link.querySelectorAll("svg").length, css.marginInlineEnd,
+        css.fill, css.backgroundImage, css.backgroundColor];
+    }));
+    assert.deepEqual(buttons.map(b => b.slice(0, 3)), labels.map(label => [label, 1, "0px"]));
+    assert.match(buttons[0][4], /gradient/);
+    assert.equal(buttons[1][3], "rgb(8, 102, 255)");
+    assert.equal(buttons[2][5], "rgb(8, 8, 8)");
+    assert.equal(buttons[3][5], "rgb(0, 0, 0)");
+    assert.equal(buttons[4][3], "rgb(255, 0, 51)");
+    console.log("Social marks passed for archive links, changed destinations, dynamic panels, lookalike domains and profile buttons.");
   } finally {
     await browser.close();
   }

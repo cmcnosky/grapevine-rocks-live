@@ -22,7 +22,7 @@ svg.grl-social-mark[data-platform="instagram"] {
 svg.grl-social-mark[data-platform="facebook"] { background: #fff; fill: #0866ff; border-radius: 50%; padding: 1px }
 svg.grl-social-mark[data-platform="tiktok"] { background: #080808; fill: #fff; padding: 3px }
 svg.grl-social-mark[data-platform="tiktok"] path { filter: drop-shadow(-1px -1px #25f4ee) drop-shadow(1px 1px #fe2c55) }
-svg.grl-social-mark[data-platform="youtube"] { fill: #f00 }
+svg.grl-social-mark[data-platform="youtube"] { fill: #ff0033 }
 svg.grl-social-mark[data-platform="linkedin"] { fill: #0a66c2 }
 svg.grl-social-mark[data-platform="spotify"] { background:#1ed760; border-radius:50%; padding:0 }
 svg.grl-social-mark[data-platform="bandcamp"] { fill: #14758d }
@@ -35,6 +35,24 @@ svg.grl-social-mark[data-platform="bluesky"] { fill: #087bff }
 svg.grl-social-mark[data-platform="whatsapp"] { background:#137b42; fill:#fff }
 svg.grl-social-mark[data-platform="pinterest"] { fill:#cf001c }
 svg.grl-social-mark[data-platform="snapchat"] { background:#fffc00 }
+
+/* The standalone buttons have no adjacent label. Keep the logo centered,
+   with the platform colors independent of the button's hover color. */
+.grl-social-icon > svg.grl-social-mark {
+  --mark-size: 28px;
+  margin: 0;
+  box-shadow: none;
+}
+.grl-social-icon > svg[data-platform="instagram"] { padding: 4px }
+.grl-social-icon > svg[data-platform="facebook"] { padding: 0 }
+.grl-social-icon > svg[data-platform="tiktok"] { padding: 4px }
+.grl-social-icon > svg[data-platform="threads"] { background: #000; fill: #fff; padding: 4px }
+.grl-social-icon > svg[data-platform="youtube"] {
+  --mark-size: 30px;
+  padding: 0;
+  /* White shows only through the play symbol. */
+  background: linear-gradient(white, white) center / 44% 42% no-repeat;
+}
 
 /* Reuse each component’s spacing when the link already has a flex gap. */
 #main :is(.grl-artist-links a, .tv-original, .tv-actions a) > .grl-social-mark { margin: 0 }

@@ -1184,10 +1184,9 @@ html:not(.site-ready) #primary, html:not(.site-ready) .menu-toggle, html:not(.si
   border: 2px solid #170d24;
   border-radius: 50%;
   color: #170d24;
-  background: #4beaff;
+  background: #ffe642;
   box-shadow: 0 3px #170d24;
 }
-.grl-social-icon svg { width: 24px; height: 24px; fill: currentColor; }
 .grl-social-icons a.grl-social-icon:focus-visible {
   outline: 3px solid #170d24;
   outline-offset: 1px;
