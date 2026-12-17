@@ -6,19 +6,21 @@
   <style>
     /* The base is the fully lit sign. Only the peak adds the wider halo. */
     #bright:target {
-      --script: #aeff9c;
-      --star: #fff677;
-      --star-edge: #ffffff;
-      --hand: #c0ffff;
-      --rim: #ff8ab9;
-      --rim-core: #fff7ff;
-      --bloom: 1;
-      --orange-top: #ffe287;
-      --orange-base: #ffb442;
-      --orange-foot: #ff902b;
-      --aura: .78;
-      --edge: #00000052;
-      --core-width: 10;
+      --script: #9aff15;
+      --star: #ffff00;
+      --star-edge: #ff9712;
+      --hand: #2effff;
+      --rim: #fff100;
+      --rim-core: #fff848;
+      --bloom: .93;
+      --orange-top: #fff10a;
+      --orange-base: #ffbf00;
+      --orange-foot: #ff6c00;
+      --aura: 1;
+      --edge: #270118b5;
+      --core-width: 11;
+      --script-width: 16;
+      --hand-width: 19;
     }
     .script { stroke: var(--script, #86ff73) }
     .star { fill: var(--star, #ffec14); stroke: var(--star-edge, #fff98f) }
@@ -31,9 +33,24 @@
       <feGaussianBlur stdDeviation="12"/>
     </filter>
     <filter id="halo" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="36"/>
-      <feColorMatrix type="saturate" values="3.8"/>
+      <feGaussianBlur stdDeviation="26"/>
+      <feColorMatrix type="saturate" values="3"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".64"/></feComponentTransfer>
     </filter>
+    <filter id="rim-light" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="26"/>
+      <feComponentTransfer><feFuncA type="linear" slope="1.8"/></feComponentTransfer>
+    </filter>
+    <!-- A narrow shadow separates the tubes from the bright inner rim. -->
+    <filter id="keyline" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".58"/></feComponentTransfer>
+    </filter>
+    <linearGradient id="flare" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff0778"/>
+      <stop offset=".32" stop-color="#ff9a00"/>
+      <stop offset=".63" stop-color="#ff0a6c"/>
+      <stop offset="1" stop-color="#ff8921"/>
+    </linearGradient>
     <linearGradient id="orange" x1="0" x2="0" y1="0" y2="1">
       <stop stop-color="var(--orange-top, #ffbe52)"/>
       <stop offset=".68" stop-color="var(--orange-base, #ff9224)"/>
@@ -48,7 +65,7 @@
       <use xlink:href="#outline" class="rim" stroke-width="20"/>
       <use xlink:href="#outline" stroke="var(--rim-core, #ffacd3)" stroke-width="var(--core-width, 7)"/>
       <!-- Grapevine script and the sweeps underneath. -->
-      <g class="script" transform="matrix(.967 -.003 0 .978 11 14)" stroke-width="14.5">
+      <g class="script" transform="matrix(.967 -.003 0 .978 11 14)" stroke-width="var(--script-width, 14.5)">
         <path d="M282 220 C324 177 305 156 263 186 C216 218 178 313 208 321
           C233 329 273 278 292 249 M247 265 Q273 254 294 248 Q268 307 270 332"/>
         <path d="M319 235 L304 297 C318 263 337 206 343 232 L342 245"/>
@@ -80,7 +97,7 @@
         <path fill="#fff" paint-order="stroke fill" d="M0 0 H15 V49 H37 V62 H0 Z M46 0 H61 V62 H46 Z M70 0 H86 L97 45 L108 0 H124 L106 62 H88 Z
           M132 0 H173 V13 H147 V24 H170 V37 H147 V49 H173 V62 H132 Z"/>
       </g>
-      <g class="hand" stroke-width="14">
+      <g class="hand" stroke-width="var(--hand-width, 14)">
         <path d="M421 785 L421 760 Q381 710 409 693 L401 623 C398 599 426 597 430 617 L436 659
           Q444 628 465 650 Q489 629 498 651 L506 608 C511 586 537 590 534 611
           L521 677 Q526 728 505 750 L505 783"/>
@@ -94,9 +111,14 @@
   <rect x="85" y="78" width="776" height="776" fill="#000"/>
   <!-- Clip the glow to the pick while keeping the full rim and star. -->
   <g clip-path="url(#pick-interior)">
-    <use xlink:href="#outline" stroke="#ff4497" filter="url(#bloom)" stroke-width="42" opacity="var(--aura, 0)"/>
     <use xlink:href="#tubes" opacity="var(--aura, 0)" filter="url(#halo)"/>
+    <g opacity="var(--aura, 0)">
+      <use xlink:href="#outline" stroke="url(#flare)" filter="url(#rim-light)" stroke-width="106"/>
+      <use xlink:href="#outline" stroke="#ffcc00" stroke-width="68"/>
+      <use xlink:href="#outline" stroke="#fff00a" stroke-width="47"/>
+    </g>
     <use xlink:href="#tubes" class="glow" filter="url(#bloom)"/>
+    <use xlink:href="#tubes" filter="url(#keyline)" opacity="var(--aura, 0)"/>
   </g>
   <use xlink:href="#tubes" stroke-width="5" stroke="var(--edge, none)"/>
 </svg>
