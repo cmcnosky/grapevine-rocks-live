@@ -112,7 +112,7 @@ picture.grl-pick > img {
 }
 .grl-pick::before {
   z-index: 1;
-  background-image: url("assets/grl-pick-neon.svg?v=920d8264e4");
+  background-image: url("assets/grl-pick-neon.svg?v=bf8fb43cdb");
   border-radius: 3px;
 }
 :is(.error-brand, .booking-brand, .desk-brand) .grl-pick { --mark-band: 3px; }
@@ -130,7 +130,7 @@ picture.grl-pick > img {
     z-index: 2;
     /* Keep the animated layer clear of the frame's rounded corners. */
     border-radius: 20%;
-    background-image: url("assets/grl-pick-neon.svg?v=920d8264e4#bright");
+    background-image: url("assets/grl-pick-neon.svg?v=bf8fb43cdb#bright");
     opacity: var(--grl-pick-floor, 0);
   }
   .grl-pick:hover,
