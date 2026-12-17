@@ -1,7 +1,7 @@
 /* Main Street after dark */
 :root {
   --paper:var(--grl-canvas); --cream:var(--grl-panel); --ink:var(--grl-page-ink);
-  --pink:#ff347e; --orange:var(--grl-canvas); --lilac:#eadcfb; --purple:#56248c; --red:#af0646;
+  --grl-gold:#ffb51b; --pink:#ff347e; --orange:var(--grl-canvas); --lilac:#eadcfb; --purple:#56248c; --red:#af0646;
   --pick-night:#09080b; --pick-red:var(--pink); --pick-gold:#ff9853;
   --pick-line:#b79bb8; --pick-dust:#f7e5fd;
   --grl-guide-button-orange:#ff873a; --grl-guide-button-ink:#151018;
@@ -15,14 +15,14 @@ body .mast {background:#000;color:white;border-bottom:4px solid var(--grl-bright
   padding:0;flex:none;gap:clamp(.65rem,3.2vw,1rem);border:0;box-shadow:none;background:none
 }
 .mast .mast-title{
-  display:block;color:white;font:700 min(7.65vw,2.75rem)/.9 var(--display);
+  display:block;color:var(--grl-gold);font:700 min(7.65vw,2.75rem)/.9 var(--display);
   letter-spacing:var(--display-spacing);text-transform:uppercase;transform:skew(-5deg) rotate(-2deg);
   text-shadow:.045em .055em 0 #632679
 }
 .mast-title>span,.handbill h1>span{display:block;white-space:nowrap}
 .mast-title>span+span,.handbill h1>span+span{color:#ff397f}
 .brand-live{color:#67f850}
-.cover-star{font:900 .42em/1 var(--body);vertical-align:top;color:var(--orange);margin-left:.1em}
+.cover-star{font:900 .42em/1 var(--body);vertical-align:top;color:#ffca0c;margin-left:.1em}
 .mast .menu-toggle{flex:none}
 @media (max-width:22rem){
   .mast .mast-inner .menu-toggle{padding-inline:.55rem}
@@ -81,7 +81,7 @@ body .night-opening .grl-tonight {
 body .night-opening .grl-tonight-inner{background:none;color:white;border-radius:0;border:0;padding:0;width:min(1380px,92%)}
 body .night-opening .grl-tonight-heading{background:none;border:none;color:white;padding-inline:0}
 body .night-opening .grl-tonight-heading::before{display:none}
-body .night-opening .grl-tonight-heading h2,body .night-opening .grl-tonight-heading h2 span{font-family:var(--display);font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em}
+body .night-opening .grl-tonight-heading h2,body .night-opening .grl-tonight-heading h2 span{font-family:var(--display);font-weight:700;color:var(--grl-gold);text-transform:uppercase;letter-spacing:.06em}
 body .night-opening .grl-tonight-heading .grl-tonight-date{color:#ffc4d9}
 body .night-opening .grl-tonight-list{background:transparent;color:white;border:0;border-radius:0;padding-inline:0}
 body .night-opening .grl-tonight-list li,body .night-opening .grl-tonight-list li:hover{background:transparent;border-color:#55c979}
@@ -214,6 +214,7 @@ body .night-opening .grl-tonight :is(a,button):focus-visible{outline:3px solid v
 .handbill h1,.transmission h1,.crew-page h1,.scene-line h2,.transmission section>h2,.work-examples h2,.venue-break h2{font:700 clamp(2.6rem,5.2vw,5.8rem)/.98 var(--display);text-transform:uppercase;letter-spacing:var(--display-spacing);margin:0}
 .handbill-copy{container-type:inline-size;z-index:1}
 .handbill h1{
+  color:var(--grl-gold);
   font-size:clamp(3.7rem,8.4vw,8.35rem);font-size:19.8cqi;
   line-height:.875;letter-spacing:var(--display-spacing);transform:skew(-5deg) rotate(-2deg);
   padding:0 0 .04em .065em;filter:drop-shadow(.035em .04em #40144c)
@@ -229,7 +230,7 @@ body .night-opening .grl-tonight :is(a,button):focus-visible{outline:3px solid v
 }
 .handbill-links a[href="#tv"]{background:var(--pink)}
 .spread{position:relative;width:100%;aspect-ratio:1.62;isolation:isolate;container-type:inline-size}
-.spread > :is(a,.singer-card){position:absolute;left:0;top:-1%;width:49.5%;height:100%;transform:rotate(-4deg);background:black;border:5px solid #fdf4f8;box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
+.spread > :is(a,.singer-card){position:absolute;left:0;top:-1%;width:49.5%;height:100%;transform:rotate(-4deg);background:black;border:5px solid var(--grl-gold);box-shadow:7px 7px var(--pink),0 2px 18px #0009;z-index:1}
 .spread .singer-card{left:auto;right:0;top:1%;transform:rotate(4deg);z-index:0;box-shadow:7px 7px var(--orange)}
 .spread-frame{display:block;width:100%;height:100%;overflow:hidden}
 .spread img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.16);transform-origin:52% 43%}
@@ -406,15 +407,15 @@ section.transmission .channels .screen{aspect-ratio:1.42}
     content:"";pointer-events:none;position:absolute;
     inset:-7cqi -2cqi auto -8cqi;height:51cqi;
     background:
-      radial-gradient(ellipse 22% 43% at 23% 44%,#5dff5d92,transparent),
-      radial-gradient(ellipse 27% 31% at 66% 30%,#81ff545e,transparent),
-      radial-gradient(ellipse 20% 29% at 53% 69%,#44ff657d,transparent)
+      radial-gradient(ellipse 22% 43% at 23% 44%,#2ced3892,transparent),
+      radial-gradient(ellipse 27% 31% at 66% 30%,#53fc205e,transparent),
+      radial-gradient(ellipse 20% 29% at 53% 69%,#19f3427d,transparent)
   }
   .handbill h1{
     filter:drop-shadow(.027em .03em #2c103d)
-           drop-shadow(-.013em -.009em .002em #c3ff81)
+           drop-shadow(-.013em -.009em .002em #65ff28)
            drop-shadow(.019em .02em .001em #4cec38)
-           drop-shadow(-.021em -.01em .066em #52ff5abf)
+           drop-shadow(-.021em -.01em .066em #26f940ad)
   }
   .handbill .brand-live{-webkit-text-stroke-color:#29123a;paint-order:stroke fill}
   .cover-star{-webkit-text-stroke:0;text-shadow:none}
