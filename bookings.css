@@ -36,7 +36,7 @@ button:disabled{opacity:.65;cursor:wait}
 /* Compact production layout shared with the public guide’s visual rhythm. */
 .booking-wrap{width:min(100% - clamp(1rem,3vw,2rem),58rem);padding-bottom:clamp(1.25rem,3vw,2rem)}
 .booking-header{min-height:4.25rem;padding-block:.35rem;border-bottom:3px solid var(--grl-page-ink)}
-.booking-header .booking-brand .grl-pick{width:58px;height:58px}
+.booking-header .booking-brand .grl-pick{width:74px;height:74px}
 .booking-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,28rem);column-gap:1.25rem;align-items:end;padding:clamp(.8rem,2.4vw,1.4rem) 0 .7rem}
 .booking-hero :is(.booking-kicker,h1){grid-column:1}
 .booking-hero #booking-status{grid-area:1/2/3;margin:0;align-self:end;line-height:1.35}

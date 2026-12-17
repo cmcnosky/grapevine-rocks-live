@@ -37,7 +37,7 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #login-view{min-height:100dvh;grid-template-columns:minmax(20rem,.78fr) minmax(0,1.22fr)}
 #login-view .login-panel{padding:clamp(1rem,3vw,2.25rem)}
 #login-view .login-brand{width:min(100%,28rem);margin-bottom:clamp(.8rem,2vh,1.25rem)}
-#login-view .login-mark{width:5.7rem;height:5.7rem;--mark-band:4px}
+#login-view .login-mark{width:7.25rem;height:7.25rem;--mark-band:4px}
 #login-view .wordmark{font-size:1.36rem}
 #login-view .login-card{width:min(100%,28rem);padding:1.15rem 1.25rem 1.25rem;border-color:var(--grl-purple-dark);border-top-color:#ff3d8b;box-shadow:5px 5px var(--grl-purple-dark)}
 #login-view .login-card h1{margin-bottom:.55rem;font-size:clamp(2.45rem,5vw,3.3rem)}
@@ -54,7 +54,7 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #workspace .desk-body,#workspace .desk-mast-inner{width:min(95%,88rem)}
 #workspace .desk-mast{border-bottom-color:#ff3d8b}
 #workspace .desk-mast-inner{padding-block:.4rem}
-#workspace .desk-brand .grl-pick{width:3.25rem;height:3.25rem}
+#workspace .desk-brand .grl-pick{width:4rem;height:4rem}
 #venues-panel .map-art-kit{margin-block:.2rem .65rem;max-width:68ch;line-height:1.4}
 #venues-panel .map-art-kit summary{width:fit-content;cursor:pointer;font-weight:800;padding:.55rem 0;text-decoration:underline;text-underline-offset:.15em}
 #venues-panel .map-art-kit p{margin:0 0 .45rem}
@@ -204,7 +204,7 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
   #login-view .login-panel{width:min(92%,28rem);min-height:auto;margin:auto;padding:0;background:transparent}
   #login-view .login-art{display:none}
   #login-view .login-brand{margin-bottom:.65rem}
-  #login-view .login-mark{width:4.75rem;height:4.75rem}
+  #login-view .login-mark{width:5.75rem;height:5.75rem}
   #login-view .login-card{padding:.9rem 1rem 1rem}
   #workspace .desk-mast-links{gap:.45rem}
   #workspace .desk-brand span{display:none}

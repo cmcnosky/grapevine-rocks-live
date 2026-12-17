@@ -119,7 +119,7 @@ picture.grl-pick > img {
 .footer .foot-name { display: inline-block; }
 .footer .foot-name .grl-pick { width: 130px; }
 
-/* Lift the low point on hover without restarting the 3.6 s cycle. */
+/* Hover lifts the low point without restarting the beat. */
 @property --grl-pick-floor {
   syntax: "<number>";
   inherits: true;
@@ -140,13 +140,17 @@ picture.grl-pick > img {
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .grl-pick { transition: --grl-pick-floor .24s ease-in-out; }
-  :is(.mast, .booking-header, .error-mast) .grl-pick::before,
-  .grl-pick.login-mark::before {
-    filter: brightness(.48);
+  /* Keep the frame and hit area still. Scale both neon layers in register,
+     with the fallback photo tucked inside their smallest footprint. */
+  picture.grl-pick > img { transform: translate(-2.5%, -2%); }
+  .grl-pick::before, .grl-pick::after {
+    animation: pick-beat 4s ease-in-out infinite;
   }
-  :is(.mast, .booking-header, .error-mast) .grl-pick::after,
-  .grl-pick.login-mark::after {
-    animation: pick-halo 3.6s ease-in-out infinite;
+  .grl-pick::before { filter: brightness(.48); }
+  .grl-pick::after { animation-name: pick-beat, pick-halo; }
+  @keyframes pick-beat {
+    0%, 100% { transform: scale(1) }
+    50% { transform: scale(.94) }
   }
   @keyframes pick-halo {
     0%, 100% { opacity: 1 }
