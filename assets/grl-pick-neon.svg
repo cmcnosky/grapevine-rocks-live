@@ -4,30 +4,40 @@
   <desc>A neon guitar pick with green script, orange block letters, a star and a hand making the rock sign.</desc>
   <!-- Both states use the same paths so the lettering stays in register. -->
   <style>
+    /* The base is the fully lit sign. Only the peak adds the wider halo. */
     #bright:target {
-      --script: #86ff73;
-      --star: #ffec14;
-      --star-edge: #fff98f;
-      --hand: #84fcff;
-      --rim: #ff60a9;
-      --bloom: .92;
-      --orange-top: #ffbe52;
-      --orange-base: #ff9224;
+      --script: #aeff9c;
+      --star: #fff677;
+      --star-edge: #ffffff;
+      --hand: #c0ffff;
+      --rim: #ff8ab9;
+      --rim-core: #fff7ff;
+      --bloom: 1;
+      --orange-top: #ffe287;
+      --orange-base: #ffb442;
+      --orange-foot: #ff902b;
+      --aura: .78;
+      --edge: #00000052;
+      --core-width: 10;
     }
-    .script { stroke: var(--script, #21dc43) }
-    .star { fill: var(--star, #ff2680); stroke: var(--star-edge, #ff8fc3) }
-    .hand { stroke: var(--hand, #34e9ff) }
-    .glow { opacity: var(--bloom, .27) }
-    .rim { stroke: var(--rim, #ff388a) }
+    .script { stroke: var(--script, #86ff73) }
+    .star { fill: var(--star, #ffec14); stroke: var(--star-edge, #fff98f) }
+    .hand { stroke: var(--hand, #84fcff) }
+    .glow { opacity: var(--bloom, .92) }
+    .rim { stroke: var(--rim, #ff60a9) }
   </style>
   <defs>
     <filter id="bloom" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
       <feGaussianBlur stdDeviation="12"/>
     </filter>
+    <filter id="halo" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="36"/>
+      <feColorMatrix type="saturate" values="3.8"/>
+    </filter>
     <linearGradient id="orange" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="var(--orange-top, #ffa32f)"/>
-      <stop offset=".68" stop-color="var(--orange-base, #ff8319)"/>
-      <stop offset="1" stop-color="#ff7210"/>
+      <stop stop-color="var(--orange-top, #ffbe52)"/>
+      <stop offset=".68" stop-color="var(--orange-base, #ff9224)"/>
+      <stop offset="1" stop-color="var(--orange-foot, #ff7210)"/>
     </linearGradient>
     <path id="outline" d="M754 464 C795 350 791 236 718 174 C599 78 354 78 220 166
       C114 236 121 357 177 495 C229 621 392 829 460 829 C518 829 644 660 691 589"/>
@@ -36,7 +46,7 @@
     </clipPath>
     <g id="tubes" stroke-linejoin="round" stroke-linecap="round">
       <use xlink:href="#outline" class="rim" stroke-width="20"/>
-      <use xlink:href="#outline" stroke="#ffacd3" stroke-width="7"/>
+      <use xlink:href="#outline" stroke="var(--rim-core, #ffacd3)" stroke-width="var(--core-width, 7)"/>
       <!-- Grapevine script and the sweeps underneath. -->
       <g class="script" transform="matrix(.967 -.003 0 .978 11 14)" stroke-width="14.5">
         <path d="M282 220 C324 177 305 156 263 186 C216 218 178 313 208 321
@@ -54,7 +64,7 @@
         <path stroke-width="8" d="M186 363 L252 338 M295 323 L379 303 M430 292 Q566 267 724 257"/>
       </g>
       <!-- The five block letters share the same sloping baseline. -->
-      <g transform="matrix(1 -.156 0 1 226 367)" fill="url(#orange)" fill-rule="evenodd">
+      <g transform="matrix(1 -.156 0 1 226 367)" fill="url(#orange)" fill-rule="evenodd" paint-order="stroke fill">
         <path d="M0 0 H64 Q86 0 86 22 V78 Q86 95 69 100 L88 170 H55 L36 105 H31 V170 H0 Z
           M31 28 V76 H54 V28 Z"/>
         <path d="M125 0 H165 Q189 0 189 24 V146 Q189 170 165 170 H125 Q101 170 101 146 V24 Q101 0 125 0
@@ -67,7 +77,7 @@
       <!-- LIVE -->
       <g transform="matrix(1 -.13 0 1 370 528)">
         <path stroke="#ff71ac" stroke-width="9" d="M-108 31 H-22 M194 31 H256"/>
-        <path fill="#fff" d="M0 0 H15 V49 H37 V62 H0 Z M46 0 H61 V62 H46 Z M70 0 H86 L97 45 L108 0 H124 L106 62 H88 Z
+        <path fill="#fff" paint-order="stroke fill" d="M0 0 H15 V49 H37 V62 H0 Z M46 0 H61 V62 H46 Z M70 0 H86 L97 45 L108 0 H124 L106 62 H88 Z
           M132 0 H173 V13 H147 V24 H170 V37 H147 V49 H173 V62 H132 Z"/>
       </g>
       <g class="hand" stroke-width="14">
@@ -84,7 +94,9 @@
   <rect x="85" y="78" width="776" height="776" fill="#000"/>
   <!-- Clip the glow to the pick while keeping the full rim and star. -->
   <g clip-path="url(#pick-interior)">
+    <use xlink:href="#outline" stroke="#ff4497" filter="url(#bloom)" stroke-width="42" opacity="var(--aura, 0)"/>
+    <use xlink:href="#tubes" opacity="var(--aura, 0)" filter="url(#halo)"/>
     <use xlink:href="#tubes" class="glow" filter="url(#bloom)"/>
   </g>
-  <use xlink:href="#tubes"/>
+  <use xlink:href="#tubes" stroke-width="5" stroke="var(--edge, none)"/>
 </svg>

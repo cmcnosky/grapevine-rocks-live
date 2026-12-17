@@ -112,7 +112,7 @@ picture.grl-pick > img {
 }
 .grl-pick::before {
   z-index: 1;
-  background-image: url("assets/grl-pick-neon.svg?v=2c66e14df3");
+  background-image: url("assets/grl-pick-neon.svg?v=e473236090");
   border-radius: 3px;
 }
 :is(.error-brand, .booking-brand, .desk-brand) .grl-pick { --mark-band: 3px; }
@@ -130,7 +130,7 @@ picture.grl-pick > img {
     z-index: 2;
     /* Keep the animated layer clear of the frame's rounded corners. */
     border-radius: 20%;
-    background-image: url("assets/grl-pick-neon.svg?v=2c66e14df3#bright");
+    background-image: url("assets/grl-pick-neon.svg?v=e473236090#bright");
     opacity: var(--grl-pick-floor, 0);
   }
   .grl-pick:hover,
@@ -140,18 +140,9 @@ picture.grl-pick > img {
 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .grl-pick { transition: --grl-pick-floor .24s ease-in-out; }
-  /* Keep the frame and hit area still. Scale both neon layers in register,
-     with the fallback photo tucked inside their smallest footprint. */
-  picture.grl-pick > img { transform: translate(-2.5%, -2%); }
-  .grl-pick::before, .grl-pick::after {
-    animation: pick-beat 4s ease-in-out infinite;
-  }
-  .grl-pick::before { filter: brightness(.48); }
-  .grl-pick::after { animation-name: pick-beat, pick-halo; }
-  @keyframes pick-beat {
-    0%, 100% { transform: scale(1) }
-    50% { transform: scale(.94) }
-  }
+  /* Composite both faces on the same pixel grid, even at fractional widths. */
+  .grl-pick::before, .grl-pick::after { will-change: transform; }
+  .grl-pick::after { animation: pick-halo 4s ease-in-out infinite; }
   @keyframes pick-halo {
     0%, 100% { opacity: 1 }
     50% { opacity: var(--grl-pick-floor, 0) }
