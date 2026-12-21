@@ -236,7 +236,7 @@
 .merch-feature h1 em{color:#ff5298}
 .merch-feature .merch-sightings{display:flex;flex-wrap:wrap;gap:.1rem 1rem;margin-top:1.1rem;border-top:1px solid #a172af;padding-top:.45rem}
 .merch-feature .merch-sightings a,.merch-feature figcaption a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:750;text-underline-offset:.2em}
-.merch-feature a.merch-button{max-width:100%;padding:.7rem .95rem;display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:800 1.08rem/1.2 var(--body);border:4px solid #39d829;border-radius:.75rem;background:#ff8b38;color:#150c1c;text-align:center;text-transform:none;text-decoration:none}
+.merch-feature a.merch-button{max-width:100%;padding:.7rem .95rem;display:inline-flex;align-items:center;justify-content:center;gap:.4em;font:800 1.08rem/1.2 var(--body);border:4px solid var(--grl-hot-pink);border-radius:.75rem;background:var(--grl-hot-pink);color:#150c1c;text-align:center;text-transform:none;text-decoration:none}
 .merch-feature figure{position:relative;align-self:stretch;min-height:22rem;margin:0}
 .merch-feature figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%}
 .merch-feature figcaption{position:absolute;right:0;bottom:0;background:#130a20;color:#fff;padding-inline:.8rem;border-radius:.6rem 0 0}

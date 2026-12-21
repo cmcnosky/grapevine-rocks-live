@@ -1,4 +1,3 @@
-:root{--grl-guide-button-green:#ff8b38}
 body{background:var(--grl-canvas)}
 #login-view{background:var(--grl-canvas);--brand-paper:var(--grl-canvas);--brand-ink:var(--grl-media-background);--brand-pink:#ff458e}
 #login-view .login-panel{align-items:center}
@@ -19,16 +18,12 @@ body{background:var(--grl-canvas)}
 #workspace .desk-brand .grl-pick{width:3.9rem;height:3.9rem}
 
 /* Compact GRL desk
-   The editor carries the same orange, purple, lavender and green system as the
-   public site while keeping every primary touch control at least 44px tall. */
+   Inherit the public paper and ink palette for the desk and login. */
 :root{
-  --grl-canvas:#ff8a38;
-  --grl-panel:#f1e5ff;
   --grl-page-ink:#191119;
   --grl-media-background:#191119;
   --grl-purple:#43205f;
   --grl-purple-dark:#2d123e;
-  --grl-green:#39d829;
   --grl-line:#68407d;
 }
 body{color:var(--grl-page-ink);background:var(--grl-canvas)}
@@ -46,7 +41,7 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #login-view .login-card .password-visibility{margin-top:.15rem}
 #login-view .login-card .primary-button{margin-top:.2rem;color:white;background:var(--grl-purple)}
 #login-view .login-card .primary-button:hover:not(:disabled),
-#login-view .grl-music-guide-button:hover{color:var(--grl-page-ink);background:var(--grl-green)}
+#login-view .grl-music-guide-button:hover{color:var(--grl-page-ink);background:var(--grl-hover)}
 #login-view .guide-link{margin-top:.45rem}
 
 /* Global desk shell */
@@ -62,23 +57,23 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #workspace .desk-brand span{font-size:1.05rem}
 #workspace .desk-mast-links{font-size:1rem;gap:1rem}
 #workspace .desk-mast-links .grl-music-guide-button{
-  min-height:44px;padding:.45rem .75rem;border:2px solid var(--grl-green);
+  min-height:44px;padding:.45rem .75rem;border:2px solid var(--grl-hot-pink);
   border-radius:.45rem;color:var(--grl-page-ink);background:var(--grl-canvas)
 }
-#workspace .desk-mast-links :is(a,button):hover{color:var(--grl-page-ink);background:var(--grl-green);text-decoration:none}
+#workspace .desk-mast-links :is(a,button):hover{color:var(--grl-page-ink);background:var(--grl-hover);text-decoration:none}
 #workspace .desk-title{margin-block:.7rem .45rem;gap:.6rem}
 #workspace .desk-title h1{font-size:clamp(2.25rem,4vw,3.45rem)}
 #workspace .publish-controls{gap:.4rem .65rem}
 #workspace .desk-tabs{margin-bottom:.75rem;border-color:var(--grl-purple-dark)}
 #workspace .desk-tabs button{min-height:44px;padding:.4rem clamp(.55rem,1.45vw,1.1rem);font-size:1rem;font-weight:800}
-#workspace .desk-tabs button[aria-selected=true]{color:var(--grl-page-ink);background:var(--grl-green)}
+#workspace .desk-tabs button[aria-selected=true]{color:var(--grl-page-ink);background:var(--grl-mint)}
 #workspace .desk-tabs button[aria-selected=true]::after{height:4px;background:#ff3d8b}
-#workspace .desk-tabs button:hover{color:var(--grl-page-ink);background:var(--grl-green)}
+#workspace .desk-tabs button:hover{color:var(--grl-page-ink);background:var(--grl-hover)}
 #workspace .primary-button,#workspace .secondary-button,.desk-review-dialog button{min-height:44px;padding:.45rem .72rem;font-size:1rem}
 #workspace .primary-button,.desk-review-dialog .primary-button{color:white;background:var(--grl-purple)}
-#workspace .primary-button:hover:not(:disabled),.desk-review-dialog .primary-button:hover{color:var(--grl-page-ink);background:var(--grl-green)}
+#workspace .primary-button:hover:not(:disabled),.desk-review-dialog .primary-button:hover{color:var(--grl-page-ink);background:var(--grl-hover)}
 #workspace .secondary-button{border-color:var(--grl-purple);background:var(--grl-panel)}
-#workspace .secondary-button:hover:not(:disabled){color:var(--grl-page-ink);background:var(--grl-green)}
+#workspace .secondary-button:hover:not(:disabled){color:var(--grl-page-ink);background:var(--grl-hover)}
 #workspace .status-bar:not(:empty),#workspace .alert-bar{margin-bottom:.5rem;padding:.45rem .7rem}
 
 /* Overview */
@@ -129,7 +124,7 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #workspace .library-feature-list{gap:.2rem;margin:.3rem 0 0}
 #workspace .library-card-actions{gap:.3rem;padding:.4rem;background:#e9daf9;border-color:var(--grl-purple-dark)}
 #workspace .library-action{min-height:44px;padding:.35rem .55rem;font-size:.92rem;border-color:var(--grl-purple)}
-#workspace .library-action:hover{color:var(--grl-page-ink);background:var(--grl-green)}
+#workspace .library-action:hover{color:var(--grl-page-ink);background:var(--grl-hover)}
 #workspace .library-action--danger:hover{color:white;background:#991b35}
 
 /* Operations, edition, and dialogs */

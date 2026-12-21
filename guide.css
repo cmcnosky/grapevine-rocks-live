@@ -1,7 +1,7 @@
 .grl-guide-page, .grl-tonight {
   --grl-show-surface: #c7eac3;
   --grl-photo-mat: #503078;
-  --grl-guide-orange: #ff9848;
+  --grl-guide-orange: #ffba89;
 }
 
 .grl-page,
@@ -926,7 +926,7 @@
 .grl-listing-images .grl-room-label {
   position: absolute; bottom: 0; right: 0;
   padding: .38rem .55rem;
-  background: var(--ink); color: var(--grl-guide-button-green);
+  background: var(--ink); color: var(--grl-blush);
   font: 700 1rem/1.25 var(--body); letter-spacing: .03em;
 }
 .home-guide {
@@ -1037,7 +1037,7 @@
 .grl-tonight {
   --tonight-ink: #291a38;
   --tonight-plum: #462266;
-  --tonight-lime: #b5fb7d;
+  --tonight-highlight: var(--grl-blush);
   background: var(--grl-page-background);
   color: var(--tonight-ink);
   padding-block: clamp(.35rem, .75vw, .65rem);
@@ -1087,7 +1087,7 @@
   letter-spacing: -.045em;
 }
 .grl-tonight-title-main {
-  color: var(--tonight-lime);
+  color: var(--tonight-highlight);
   font: 700 clamp(2.85rem, 4.3vw, 4.1rem)/.97 var(--display);
   letter-spacing: var(--display-spacing);
   text-transform: uppercase;
@@ -1208,7 +1208,7 @@
 .grl-tonight-empty { align-self: center; font-size: 1.1rem; margin: 0; padding: 1.2rem 1.6rem; }
 .grl-tonight-empty a { color: var(--tonight-plum); }
 .grl-tonight a:focus-visible { outline: 3px solid #713aaa; outline-offset: 3px; }
-.grl-tonight-heading a:focus-visible { outline-color: var(--tonight-lime); }
+.grl-tonight-heading a:focus-visible { outline-color: var(--tonight-highlight); }
 
 @media (max-width: 57rem) {
   .grl-tonight-inner { grid-template-columns: minmax(0, 1fr); }

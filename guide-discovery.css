@@ -2,10 +2,7 @@
   --discovery-ink: #241530;
   --discovery-purple: #4d286f;
   --discovery-purple-dark: #351b50;
-  --discovery-orange: #ff8e3c;
-  --discovery-green: #b5fb7d;
-  --discovery-pale-green: #c9edc7;
-  --discovery-cream: #fff4dd;
+  --discovery-cream: var(--grl-panel);
 }
 
 .grl-discovery-nav {
@@ -35,13 +32,13 @@
 
 .grl-discovery-nav a:hover,
 .grl-discovery-nav a.is-active {
-  background: var(--discovery-orange);
+  background: var(--grl-hot-pink);
   color: var(--discovery-ink) !important;
 }
 
 .grl-discovery-nav strong {
   align-items: center;
-  background: var(--discovery-green);
+  background: var(--grl-blush);
   border: 2px solid var(--discovery-ink);
   border-radius: 999px;
   color: var(--discovery-ink);
@@ -55,7 +52,7 @@
 
 .grl-now-panel {
   align-items: center;
-  background: var(--discovery-pale-green);
+  background: var(--grl-blush);
   border: 2px solid var(--discovery-ink);
   border-radius: 1rem;
   display: flex;
@@ -97,22 +94,28 @@
 
 .grl-live-dot,
 .grl-playing-label > span {
-  background: #e72a59;
+  background: #08703f;
   border: 2px solid var(--discovery-ink);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px rgb(231 42 89 / 18%);
+  box-shadow: 0 0 0 4px rgb(8 112 63 / 14%);
   display: inline-block;
   flex: 0 0 auto;
   height: 0.78rem;
   width: 0.78rem;
 }
 
+.grl-now-panel:is(.is-next,.is-quiet) .grl-live-dot {
+  background: var(--orange);
+  box-shadow: none;
+}
+.grl-now-panel.is-quiet .grl-live-dot { background: transparent }
+
 .grl-playing-label {
   align-items: center;
-  background: #ffd2dc;
-  border: 1px solid #8b1937;
+  background: var(--grl-mint);
+  border: 1px solid #076941;
   border-radius: 999px;
-  color: #671229;
+  color: #06482a;
   display: inline-flex;
   font: 800 0.72rem/1 var(--mono, monospace);
   gap: 0.35rem;
@@ -131,8 +134,8 @@
 .grl-save-button {
   align-items: center;
   appearance: none;
-  background: var(--grl-guide-button-green, #39d829);
-  border: 3px solid var(--purple, #56248c);
+  background: var(--grl-panel);
+  border: 2px solid var(--grl-plum);
   border-radius: 999px;
   color: var(--discovery-ink, #241530);
   cursor: pointer;
@@ -143,19 +146,23 @@
   padding: 0.65rem 0.85rem;
 }
 
-@media (hover: hover) { .grl-save-button:hover { background: #64e653; } }
+.grl-save-button[aria-pressed="true"] {
+  background: var(--grl-mint);
+  border-color: #076941;
+  color: #06482a;
+}
 .grl-save-label { min-width: 3em; text-align: left; }
 .grl-save-button .grl-save-star {
   width: 1.35em;
   height: 1.35em;
   flex: none;
-  fill: #087641;
-  stroke: #201129;
+  fill: none;
+  stroke: currentColor;
   stroke-width: 1.65;
   stroke-linejoin: round;
 }
 .grl-save-button[aria-pressed="true"] .grl-save-star {
-  fill: var(--orange, #ff8b38);
+  fill: var(--orange, #ff9853);
 }
 .grl-save-button:focus-visible {
   outline: 3px solid var(--ink, #151018);
@@ -182,7 +189,7 @@
 
 .grl-directory-search {
   align-items: end;
-  background: var(--discovery-orange);
+  background: var(--grl-panel);
   border: 2px solid var(--discovery-ink);
   border-radius: 1rem;
   display: grid;
@@ -213,7 +220,7 @@
 }
 
 .grl-artist-card {
-  background: var(--discovery-pale-green);
+  background: var(--grl-blush);
   border: 2px solid var(--discovery-ink);
   border-radius: 1rem;
   display: grid;
@@ -255,7 +262,7 @@
 }
 
 .grl-artist-card-photo--empty span {
-  color: var(--discovery-green);
+  color: var(--grl-blush);
   font: 700 2.4rem/1 var(--display);
   letter-spacing: var(--display-spacing);
   transform: rotate(-6deg);
@@ -361,7 +368,7 @@
 
 .grl-saved-calendar {
   align-items: center;
-  background: var(--discovery-pale-green);
+  background: var(--grl-blush);
   border: 1px solid var(--discovery-ink);
   display: grid;
   gap: 0.75rem;

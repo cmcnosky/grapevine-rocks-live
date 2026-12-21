@@ -6,7 +6,7 @@
  .mast #primary{display:none;position:absolute;inset:100% 0 auto;background:#201727;border-bottom:3px solid #ff4387;padding:.65rem 4%;max-height:calc(100dvh - 80px);overflow-y:auto;gap:0 1rem}
  .mast #primary.open{display:grid;grid-template-columns:repeat(3,1fr)}
  .mast #primary a{color:var(--cream);font-size:1.1rem;padding:.75rem 0;line-height:1.24;white-space:normal;min-height:46px}
- .mast #primary a[aria-current],.mast #primary a:hover{color:#b8ff72}
+ .mast #primary a[aria-current],.mast #primary a:hover{color:var(--grl-hover)}
  .mast #primary .nav-cta{color:#ffb66b;border:0}
 }
 @media(max-width:600px){
@@ -25,8 +25,8 @@
 .grl-connect-layout aside{background:#402458;color:var(--cream);border-color:#251b29}
 .grl-connect-layout h2{font:700 clamp(2rem,3vw,3rem)/1 var(--display);margin:0 0 .8rem;letter-spacing:var(--display-spacing)}
 .grl-connect-layout aside p{font-size:1.1rem;line-height:1.5;margin:1rem 0}
-.grl-connect-layout aside a:not(.btn){color:#c2ff89}
-.grl-connect-layout aside .btn{background:#b8fb79;color:#261636;box-shadow:none;font-size:1.04rem;text-transform:none;letter-spacing:0}
+.grl-connect-layout aside a:not(.btn){color:var(--grl-blush)}
+.grl-connect-layout aside .btn{background:var(--grl-hot-pink);color:#261636;box-shadow:none;font-size:1.04rem;text-transform:none;letter-spacing:0}
 .grl-connect-layout aside .btn:hover{background:#ffc59a}
 .grl-connect form{display:grid;gap:1rem}
 .grl-contact-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}

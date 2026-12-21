@@ -197,7 +197,7 @@ main:has(.home-opening) > .music-strip{background:#edc393}
   .home-opening .grl-tonight-list li + li{border-top:0;border-left:1px solid #a5b39d}
   .home-opening .grl-tonight-list.is-expanded{grid-auto-flow:row;grid-auto-columns:auto}
   .home-opening .grl-tonight-list.is-expanded li{padding-inline:0}
-  .home-opening .grl-tonight-list.is-expanded li + li{border-top:1px solid #55c979;border-left:0}
+  .home-opening .grl-tonight-list.is-expanded li + li{border-top:1px solid #925078;border-left:0}
   .home-opening .grl-tonight-show strong{font-size:.85rem}
 }
 @media (orientation:landscape) and (max-height:32rem) and (min-width:32rem){

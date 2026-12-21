@@ -1,17 +1,19 @@
 /* Shared by the main site, shop, and standalone pages. */
 :root {
-  --grl-canvas: #ff8b38;
-  --grl-panel: #f1e3ff;
+  --grl-canvas: #f7ebda;
+  --grl-panel: #fff8ec;
+  --grl-hot-pink: #ff4184;
+  --grl-hover: #ff9dbf;
+  --grl-plum: #31153f;
+  --grl-blush: #ffd5e5;
+  --grl-mint: #b6fac8;
   --grl-page-ink: #151018;
   --grl-media-background: #100c16;
 }
 
 /* One Music Guide call to action, including the chevron, on every GRL surface. */
 :root {
-  --grl-guide-button-orange: #ff9848;
-  --grl-bright-green: #39d829;
-  --grl-guide-button-green: var(--grl-bright-green);
-  --grl-guide-button-ink: #291a38;
+  --grl-guide-button-ink: #150b1c;
 }
 :is(a.grl-music-guide-button, .grl-page .grl-card-actions a.grl-music-guide-button,
     .mast #primary a.grl-music-guide-button, .home-opening .hero-actions a.grl-music-guide-button,
@@ -25,9 +27,9 @@
   min-height: 44px;
   gap: .52em;
   padding: .3rem .56rem;
-  border: 4px solid var(--grl-guide-button-green);
+  border: 2px solid var(--grl-hot-pink);
   border-radius: .48rem;
-  background: var(--grl-guide-button-orange);
+  background: var(--grl-hot-pink);
   color: var(--grl-guide-button-ink);
   font: 750 1rem/1.12 var(--body, "DM Sans", system-ui, sans-serif);
   letter-spacing: 0;
@@ -37,7 +39,7 @@
   box-shadow: none;
 }
 :is(a.grl-music-guide-button, .mast #primary a.grl-music-guide-button)[aria-current="page"] {
-  background: #ffad68;
+  background: var(--grl-blush);
   color: var(--grl-guide-button-ink);
   text-decoration: none;
 }
@@ -53,15 +55,15 @@ a.grl-music-guide-button::after,
   transform: rotate(45deg);
 }
 a.grl-music-guide-button:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 3px solid var(--grl-page-ink);
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--grl-panel);
 }
 .mast #primary a.grl-music-guide-button { justify-self: start; }
 .mast .menu-toggle {
-  /* Keep the existing pink treatment and size; the green ring is inset. */
   border-radius: .48rem;
-  border-color: var(--grl-guide-button-green);
-  box-shadow: inset 0 0 0 3px var(--grl-guide-button-green);
+  border-color: var(--grl-hot-pink);
+  box-shadow: none;
 }
 @media (max-width:49rem), (orientation:landscape) and (max-height:32rem) {
   .home-opening .hero-actions a.grl-music-guide-button {
@@ -75,7 +77,7 @@ a.grl-music-guide-button:focus-visible {
   .mast .menu-toggle { outline: 2px solid ButtonText; outline-offset: -2px; }
 }
 
-/* Keep the three frame colors independent of the neon artwork. */
+/* The pick itself forms the neon outline. Leave its margins unlit. */
 .grl-pick {
   min-height: 0;
   --mark-band: 5px;
@@ -85,10 +87,10 @@ a.grl-music-guide-button:focus-visible {
   box-sizing: border-box;
   aspect-ratio: 1;
   padding: var(--mark-band);
-  border: var(--mark-band) solid var(--grl-bright-green);
+  border: var(--mark-band) solid #000;
   border-radius: calc(2 * var(--mark-band) + 3px);
-  background: linear-gradient(#000 0 0) content-box, #ff8b38;
-  box-shadow: 0 0 0 var(--mark-band) #ff347e;
+  background: #000;
+  box-shadow: none;
 }
 /* The artwork is slightly below and right of center in the original square.
    Trim only its black margin and preserve the star and the tip of the pick. */
@@ -112,7 +114,7 @@ picture.grl-pick > img {
 }
 .grl-pick::before {
   z-index: 1;
-  background-image: url("assets/grl-pick-neon.svg?v=3e280bc9b7");
+  background-image: url("assets/grl-pick-neon.svg?v=95226ea7df");
   border-radius: 3px;
 }
 :is(.error-brand, .booking-brand, .desk-brand) .grl-pick { --mark-band: 3px; }
@@ -130,7 +132,7 @@ picture.grl-pick > img {
     z-index: 2;
     /* Keep the animated layer clear of the frame's rounded corners. */
     border-radius: 20%;
-    background-image: url("assets/grl-pick-neon.svg?v=3e280bc9b7#bright");
+    background-image: url("assets/grl-pick-neon.svg?v=95226ea7df#bright");
     opacity: var(--grl-pick-floor, 0);
   }
   .grl-pick:hover,
@@ -169,7 +171,7 @@ picture.grl-pick > img {
     .partner-ticket summary:hover .partner-ticket-toggle,
     .am-tag:enabled:hover > span,
     .product-media:hover .product-enlarge {
-      background: var(--grl-bright-green) !important;
+      background: var(--grl-hover) !important;
       color: var(--grl-page-ink) !important;
     }
     .am-row:enabled:hover small,
@@ -177,6 +179,7 @@ picture.grl-pick > img {
       color: inherit !important;
     }
     .grl-save-button:enabled:hover {
+      background: var(--grl-mint) !important;
       box-shadow: inset 0 0 0 2px currentColor;
     }
     /* Preserve a warning cue on destructive actions while the fill changes. */
@@ -184,13 +187,13 @@ picture.grl-pick > img {
       box-shadow: inset 0 0 0 2px #8f1630;
     }
     input[type="file"]:enabled::file-selector-button:hover {
-      background: var(--grl-bright-green);
+      background: var(--grl-hover);
       color: var(--grl-page-ink);
     }
   }
   @media (any-hover: hover) and (forced-colors: none) and (max-width: 42rem) {
     .grl-guide-page > .grl-page-head .grl-card-actions a:hover {
-      background: var(--grl-bright-green) !important;
+      background: var(--grl-hover) !important;
       color: var(--grl-page-ink) !important;
     }
   }

@@ -105,7 +105,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   display: inline-flex; align-items: center; gap: .42rem; border-radius: .35rem;
   padding: .25rem .48rem; font: 790 1rem/1.2 var(--body);
 }
-.grl-date-today { background: #55eddb; color: var(--ink) }
+.grl-date-today { background: var(--grl-blush); color: var(--ink) }
 .am-next .grl-date-today {
   display: inline-block; padding: .12em .42em; border-radius: .35rem;
   font-size: inherit; font-weight: 790;
@@ -151,7 +151,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .grl-event-row .grl-event-copy a:not(.grl-partner-badge, .grl-ticket-action):is(:hover, :focus-visible) {
   color: #084832; text-decoration: underline; text-decoration-thickness: .11em;
 }
-#main .grl-event-row :is(.grl-inline-facts, .grl-inline-actions, .grl-detail-shot figcaption) a:not(.grl-partner-badge):is(:hover, :focus-visible) { color: var(--grl-bright-green) }
+#main .grl-event-row :is(.grl-inline-facts, .grl-inline-actions, .grl-detail-shot figcaption) a:not(.grl-partner-badge):is(:hover, :focus-visible) { color: var(--grl-hover) }
 #main .grl-inline-facts { font-size: 1rem; gap: .22rem 1rem }
 #main .grl-inline-actions { gap: .12rem 1rem; border-color: var(--show-rule) }
 #main .grl-day { margin: .48rem 0 1.1rem }
@@ -294,7 +294,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   display: grid; place-items: center; background: #190b22eb; color: white;
   border: 1px solid #ffffffb5; padding: .21rem;
 }
-.grl-detail-shot .grl-full-photo:is(:hover,:focus-visible) span { background: var(--grl-bright-green); color: var(--ink) }
+.grl-detail-shot .grl-full-photo:is(:hover,:focus-visible) span { background: var(--grl-hover); color: var(--ink) }
 .grl-detail-shot figcaption { width: 0; min-width: 100%; text-align: center; font: 550 .9rem/1.25 var(--body); margin-top: .43rem; text-wrap: balance }
 .grl-detail-shot figcaption strong { display: block }
 .grl-artist-links { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0 .4rem }
@@ -303,9 +303,9 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   padding: .28rem .58rem; border: 1px solid var(--plum); border-radius: .45rem;
   background: var(--plum); color: #fff; text-decoration: none; font: 720 1rem/1.16 var(--body);
 }
-#main .grl-band-copy .grl-artist-links a { border-color: var(--grl-guide-button-green) }
-#main .grl-artist-links a span { color: var(--grl-guide-button-green) }
-#main .grl-artist-links a:is(:hover,:focus-visible) { color: var(--ink); background: var(--grl-guide-button-green) }
+#main .grl-band-copy .grl-artist-links a { border-color: var(--grl-hover) }
+#main .grl-artist-links a span { color: var(--grl-hover) }
+#main .grl-artist-links a:is(:hover,:focus-visible) { color: var(--ink); background: var(--grl-hover) }
 #main .grl-artist-links a:is(:hover,:focus-visible) span { color: inherit }
 @media (pointer: coarse) { #main .grl-artist-links a { min-height: 44px } }
 @container listing (width < 36rem) {
@@ -341,7 +341,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .grl-event-row :focus-visible, #main .grl-artist-links a:focus-visible {
   outline: 3px solid #42125e; outline-offset: 2px; box-shadow: 0 0 0 2px white;
 }
-#main .grl-event-row .grl-listing-images a:focus-visible { outline: 3px solid var(--grl-bright-green); outline-offset: -4px }
+#main .grl-event-row .grl-listing-images a:focus-visible { outline: 3px solid var(--grl-hover); outline-offset: -4px }
 #main .grl-show-shortcuts {
   display: flex; flex-wrap: wrap; gap: .36rem; margin-top: .55rem;
 }
@@ -353,7 +353,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 }
 #main .grl-show-shortcuts svg { flex: none }
 #main .grl-show-shortcuts [data-show-action="calendar"] { background: #ffac65; border-color: #ffac65; color: var(--ink) }
-#main .grl-show-shortcuts :is(a,button):is(:hover,:focus-visible) { color: var(--ink); background: var(--grl-bright-green) }
+#main .grl-show-shortcuts :is(a,button):is(:hover,:focus-visible) { color: var(--ink); background: var(--grl-hover) }
 #main .grl-inline-details [data-share-feedback]:empty, #main [data-share-manual][hidden] { display: none }
 #main .grl-inline-details [data-share-feedback], #main [data-share-manual] {
   margin: .42rem 0 0; font: 700 1rem/1.28 var(--body); color: var(--plum);
@@ -466,7 +466,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   border-radius: var(--curve); font: 650 .96rem/1.25 var(--body);
 }
 .grl-active-filters button::after { content: "×"; font-size: 1.3rem; line-height: 1; margin-left: auto }
-.grl-active-filters button:is(:hover,:focus-visible) { background: var(--grl-bright-green); color: var(--grl-page-ink) }
+.grl-active-filters button:is(:hover,:focus-visible) { background: var(--grl-hover); color: var(--grl-page-ink) }
 #main .grl-show-page > .grl-back-link::after { content: none }
 #main .grl-show-page > .grl-back-link::before {
   content: ""; width: .45rem; height: .45rem; transform: rotate(45deg);
@@ -708,7 +708,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 @container mast (width < 50rem) {
   .mast .mast-shortcuts a[href="#venues"], .mast .mast-shortcuts a[href="#map"] { display: none }
 }
-.mast .menu-toggle[aria-expanded="true"] { background: var(--grl-bright-green); color: var(--ink) }
+.mast .menu-toggle[aria-expanded="true"] { background: var(--grl-hover); color: var(--ink) }
 .mast #primary.open { overscroll-behavior: contain; padding-bottom: max(.6rem,env(safe-area-inset-bottom)) }
 .mast #primary.open a:focus-visible { outline-offset: -2px }
 .saved-total:not([hidden]) {
@@ -721,8 +721,8 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   border-radius: .55rem; cursor: pointer;
 }
 #main .grl-band-actions a.grl-button {
-  background: var(--orange) !important; color: #190d21 !important;
-  border-color: var(--grl-bright-green) !important;
+  background: var(--grl-hot-pink) !important; color: #190d21 !important;
+  border-color: var(--grl-plum) !important;
 }
 #main .grl-band-actions a.grl-button--outline { background: var(--grl-panel) !important }
 #main .grl-band-actions a.grl-button:focus-visible { outline-color: white }
@@ -741,7 +741,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   color: white; background: var(--plum); box-shadow: inset 0 -4px var(--pink);
 }
 #main .directory-modes [data-reset] { margin-left: auto; text-decoration: underline; background: transparent; border: 0 }
-#main .jump-links a:hover { background: var(--grl-bright-green) }
+#main .jump-links a:hover { background: var(--grl-hover) }
 #main :is(.tv-page h2,.crew-grid article,#archive-count) { scroll-margin-top: .64rem }
 #main .grl-venue-card a.room-next {
   display: grid; gap: .1rem; padding: .45rem .65rem; border-radius: .42rem;
@@ -749,6 +749,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   overflow-wrap: anywhere; text-decoration: none;
 }
 #main .room-next span { font-size: .96rem; color: #ffba8c }
+#main .room-next .room-live { color: var(--grl-mint) }
 #main .grl-venue-card a.room-next:is(:hover,:focus-visible) { text-decoration: underline }
 @media(width < 31rem) {
   #main :is(.directory-modes,.jump-links) { gap: .3rem }
@@ -885,7 +886,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 }
 /* Real covers lead to the GRL archive, separate from the current lineup. */
 #main .grl-email-fields button[type=submit]:not(:disabled):not(:hover):not(:focus-visible) {
-  background: var(--grl-gold); color: var(--bill-ink); border-color: var(--grl-gold);
+  background: var(--grl-hot-pink); color: var(--bill-ink); border-color: var(--grl-hot-pink);
 }
 #main .grl-email-copy { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap }
 #main .grl-email-copy > div { flex: 1 1 8.5rem }
@@ -893,7 +894,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   order: -1; flex: none; color: #ffbf7e; font: 740 .94rem/1.3 var(--body);
   text-align: center; text-underline-offset: .18em;
 }
-#main .grl-editions:is(:hover,:focus-visible) { color: #81ff78 }
+#main .grl-editions:is(:hover,:focus-visible) { color: var(--grl-hover) }
 #main .grl-editions span { display: flex; justify-content: center; padding: .3rem .36rem .48rem }
 #main .grl-editions img {
   width: 4.3rem; height: 5.75rem; object-fit: contain; background: var(--bill-ink);
@@ -925,7 +926,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .grl-page-head:not(.grl-venue-hero) .grl-card-actions a:not(.grl-music-guide-button) {
   color: #ffc479; text-underline-offset: .2em;
 }
-#main .grl-page-head:not(.grl-venue-hero) .grl-card-actions a:not(.grl-music-guide-button):is(:hover,:focus-visible) { color: #86ff80 }
+#main .grl-page-head:not(.grl-venue-hero) .grl-card-actions a:not(.grl-music-guide-button):is(:hover,:focus-visible) { color: var(--grl-hover) }
 @media (width >= 42rem) {
   #main .grl-page > .grl-page-head:not(.grl-venue-hero) {
     background: linear-gradient(90deg, #160e1b 35%, #21102f 76%, #21102fd9 80%, transparent 92%),

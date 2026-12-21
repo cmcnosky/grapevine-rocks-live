@@ -2122,7 +2122,8 @@
     const local = chicagoTimeKey();
     const upcoming = showsByVenue.get(venue.id) || [];
     const count = upcoming.length;
-    const next = upcoming.find(event => isPlayingNow(event, local)) || upcoming[0];
+    const playing = upcoming.find(event => isPlayingNow(event, local));
+    const next = playing || upcoming[0];
     return [
       '<article class="grl-venue-card" data-venue-id="', escapeHTML(venue.id), '">',
       listingPhoto("venues", venue) ? '<a class="grl-directory-image" href="#venue/' + encodeURIComponent(venue.id) + '" aria-label="View ' + escapeHTML(venue.name) + '">' + photoImage(listingPhoto("venues", venue), true, "directory") + '</a>' : "",
@@ -2135,8 +2136,8 @@
       escapeHTML(venue.name),
       '</a></h2><p class="grl-address">',
       escapeHTML(venue.address), "</p>",
-      next ? '<a class="room-next" href="#show/' + encodeURIComponent(next.id) + '"><span>' +
-        escapeHTML(isPlayingNow(next, local) ? "Live now" : "Next · " + formatDate(next.date) + " · " + formatTime(next.time)) +
+      next ? '<a class="room-next" href="#show/' + encodeURIComponent(next.id) + '">' +
+        (playing ? '<span class="room-live">Live now' : '<span>' + escapeHTML("Next · " + formatDate(next.date) + " · " + formatTime(next.time))) +
         '</span>' + escapeHTML(next.title || next.artist) + ' →</a>' : '',
       "<p>",
       escapeHTML(venue.description),

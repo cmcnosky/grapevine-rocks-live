@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      id="bright" viewBox="85 78 776 776" width="776" height="776" fill="none">
   <title>Grapevine Rocks Live</title>
-  <desc>A neon guitar pick with green script, orange block letters, a star and a hand making the rock sign.</desc>
+  <desc>A pink neon guitar pick with rose script, ivory block letters, a star and a hand making the rock sign.</desc>
   <!-- Both states use the same paths so the lettering stays in register. -->
   <style>
     /* The base is the fully lit sign. Only the peak adds the wider halo. */
     #bright:target {
-      --script: #7aff15;
-      --star: #ffde00;
-      --star-edge: #ff9712;
-      --hand: #00edff;
-      --rim: #ff0083;
-      --rim-core: #ff589c;
-      --live: #a4ff00;
-      --bloom: .93;
-      --orange-top: #ffe406;
-      --orange-base: #ffcc02;
-      --orange-foot: #ff6c00;
-      --aura: 1;
+      --script: #ffe3ed;
+      --star: #ffad6c;
+      --star-edge: #ffd2ad;
+      --hand: #ffaeca;
+      --rim: #ff167d;
+      --rim-core: #ffb7d8;
+      --live: #ffd3e1;
+      --bloom: .65;
+      --letters-top: #fff7e8;
+      --letters-base: #ffeedf;
+      --letters-foot: #ffc4d4;
+      --aura: .67;
       --edge: #270118b5;
       --core-width: 11;
       --script-width: 16.8;
       --hand-width: 21;
     }
-    .script { stroke: var(--script, #68ff20) }
-    .star { fill: var(--star, #ffe000); stroke: var(--star-edge, #ff9a00) }
-    .hand { stroke: var(--hand, #00edff) }
-    .glow { opacity: var(--bloom, .92) }
-    .rim { stroke: var(--rim, #ff579f) }
+    .script { stroke: var(--script, #ffa8cb) }
+    .star { fill: var(--star, #ff176f); stroke: var(--star-edge, #ff88bc) }
+    .hand { stroke: var(--hand, #ff4c98) }
+    .glow { opacity: var(--bloom, .35) }
+    .rim { stroke: var(--rim, #fb1e77) }
   </style>
   <defs>
     <filter id="bloom" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -53,10 +53,10 @@
       <stop offset=".63" stop-color="#ff0484"/>
       <stop offset="1" stop-color="#ff31a6"/>
     </linearGradient>
-    <linearGradient id="orange" x1="0" x2="0" y1="0" y2="1">
-      <stop stop-color="var(--orange-top, #ffd51b)"/>
-      <stop offset=".68" stop-color="var(--orange-base, #ffb117)"/>
-      <stop offset="1" stop-color="var(--orange-foot, #ff7210)"/>
+    <linearGradient id="letters" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="var(--letters-top, #ffe5d9)"/>
+      <stop offset=".68" stop-color="var(--letters-base, #ffdacd)"/>
+      <stop offset="1" stop-color="var(--letters-foot, #ff9fba)"/>
     </linearGradient>
     <path id="outline" d="M754 464 C795 350 791 236 718 174 C599 78 354 78 220 166
       C114 236 121 357 177 495 C229 621 392 829 460 829 C518 829 644 660 691 589"/>
@@ -65,7 +65,7 @@
     </clipPath>
     <g id="tubes" stroke-linejoin="round" stroke-linecap="round">
       <use xlink:href="#outline" class="rim" stroke-width="26"/>
-      <use xlink:href="#outline" stroke="var(--rim-core, #ff68a9)" stroke-width="var(--core-width, 8)"/>
+      <use xlink:href="#outline" stroke="var(--rim-core, #ff77ad)" stroke-width="var(--core-width, 8)"/>
       <!-- Grapevine script and the sweeps underneath. -->
       <g id="name" class="script" transform="matrix(.967 -.003 0 .978 11 14)" stroke-width="var(--script-width, 15.6)">
         <path d="M282 220 C324 177 305 156 263 186 C216 218 178 313 208 321
@@ -83,7 +83,7 @@
         <path stroke-width="8" d="M186 363 L252 338 M295 323 L379 303 M430 292 Q566 267 724 257"/>
       </g>
       <!-- The five block letters share the same sloping baseline. -->
-      <g transform="matrix(1 -.156 0 1 226 367)" fill="url(#orange)" fill-rule="evenodd" paint-order="stroke fill">
+      <g transform="matrix(1 -.156 0 1 226 367)" fill="url(#letters)" fill-rule="evenodd" paint-order="stroke fill">
         <path d="M0 0 H64 Q86 0 86 22 V78 Q86 95 69 100 L88 170 H55 L36 105 H31 V170 H0 Z
           M31 28 V76 H54 V28 Z"/>
         <path d="M125 0 H165 Q189 0 189 24 V146 Q189 170 165 170 H125 Q101 170 101 146 V24 Q101 0 125 0
@@ -96,7 +96,7 @@
       <!-- LIVE -->
       <g transform="matrix(1 -.13 0 1 370 528)">
         <path stroke="#ff3993" stroke-width="9" d="M-108 31 H-22 M194 31 H256"/>
-        <path fill="var(--live, #b1ff14)" paint-order="stroke fill" d="M0 0 H15 V49 H37 V62 H0 Z M46 0 H61 V62 H46 Z M70 0 H86 L97 45 L108 0 H124 L106 62 H88 Z
+        <path fill="var(--live, #ff83b9)" paint-order="stroke fill" d="M0 0 H15 V49 H37 V62 H0 Z M46 0 H61 V62 H46 Z M70 0 H86 L97 45 L108 0 H124 L106 62 H88 Z
           M132 0 H173 V13 H147 V24 H170 V37 H147 V49 H173 V62 H132 Z"/>
       </g>
       <g class="hand" stroke-width="var(--hand-width, 17.5)">
@@ -114,14 +114,11 @@
   <!-- Clip the glow to the pick while keeping the full rim and star. -->
   <g clip-path="url(#pick-interior)">
     <use xlink:href="#tubes" opacity="var(--aura, 0)" filter="url(#halo)"/>
-    <!-- Peak only: broad pink light with a fine green reflection inside the rim. -->
+    <!-- The extra halo stays inside the rim at the peak of the pulse. -->
     <g opacity="var(--aura, 0)">
       <use xlink:href="#name" filter="url(#rim-light)" opacity=".41"/>
-      <use xlink:href="#outline" stroke="url(#flare)" filter="url(#rim-light)" stroke-width="150"/>
-      <use xlink:href="#outline" stroke="#ff0094" stroke-width="90"/>
-      <use xlink:href="#outline" stroke="#ff549b" stroke-width="68"/>
-
-      <use xlink:href="#outline" stroke="#81ff09" stroke-width="57"/>
+      <use xlink:href="#outline" stroke="url(#flare)" filter="url(#rim-light)" stroke-width="87"/>
+      <use xlink:href="#outline" stroke="#e71b73" stroke-width="38"/>
     </g>
     <use xlink:href="#tubes" class="glow" filter="url(#bloom)"/>
     <use xlink:href="#tubes" filter="url(#keyline)" opacity="var(--aura, 0)"/>

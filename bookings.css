@@ -31,7 +31,7 @@ button:disabled{opacity:.65;cursor:wait}
 :focus-visible{outline:.16rem solid var(--accent);outline-offset:.15rem}
 @media(max-width:560px){.booking-fields{grid-template-columns:1fr}.booking-panel{padding:1rem}.booking-header > a{min-height:44px;align-content:center}}
 
-:root:root{--grl-guide-button-green:#ff8b38}.booking-header .booking-brand{border:0;box-shadow:none;padding:0}
+.booking-header .booking-brand{border:0;box-shadow:none;padding:0}
 
 /* Compact production layout shared with the public guide’s visual rhythm. */
 .booking-wrap{width:min(100% - clamp(1rem,3vw,2rem),58rem);padding-bottom:clamp(1.25rem,3vw,2rem)}
@@ -50,14 +50,14 @@ button:disabled{opacity:.65;cursor:wait}
 .booking-check{min-height:44px;align-items:center;margin:.65rem 0}
 .booking-check input{margin-top:0}
 .booking-privacy{margin:.45rem 0;font-size:.9rem;line-height:1.4}
-button:is(:hover,:focus-visible){background:#39d829;color:#160f1c;border-color:#421d67}
-.booking-closed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;margin-top:.65rem;padding:clamp(.8rem,2vw,1.15rem);background:#211229;color:#fff;border:3px solid #39d829;border-radius:.7rem;box-shadow:.3rem .3rem 0 #ff2d82}
+button:is(:hover,:focus-visible){background:var(--grl-hover);color:#160f1c;border-color:#421d67}
+.booking-closed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;margin-top:.65rem;padding:clamp(.8rem,2vw,1.15rem);background:#211229;color:#fff;border:3px solid var(--grl-hot-pink);border-radius:.7rem;box-shadow:.3rem .3rem 0 #ff2d82}
 .booking-closed h2{margin:.08rem 0;font:700 clamp(1.8rem,5vw,2.6rem)/.95 var(--display);letter-spacing:var(--display-spacing);text-transform:uppercase}
 .booking-closed p{margin:.3rem 0;max-width:45ch}.booking-closed .booking-kicker{color:#ff9c51}
 .booking-closed-actions{display:grid;grid-template-columns:repeat(2,minmax(8rem,1fr));gap:.4rem}
-.booking-closed-actions a{display:grid;place-items:center;min-height:44px;padding:.55rem .7rem;background:#ff8b38;color:#160f1c;border:2px solid #39d829;border-radius:.5rem;text-decoration:none;font-weight:850;text-align:center}
-.booking-closed-actions a:last-child{grid-column:1/-1;background:#ff2d82}
-.booking-closed-actions a:is(:hover,:focus-visible){background:#39d829}
+.booking-closed-actions a{display:grid;place-items:center;min-height:44px;padding:.55rem .7rem;background:var(--grl-panel);color:#160f1c;border:2px solid var(--grl-blush);border-radius:.5rem;text-decoration:none;font-weight:850;text-align:center}
+.booking-closed-actions a:last-child{grid-column:1/-1;background:var(--grl-hot-pink);border-color:var(--grl-hot-pink)}
+.booking-closed-actions a:is(:hover,:focus-visible){background:var(--grl-hover)}
 .booking-footer{display:flex;justify-content:center;flex-wrap:wrap;gap:.45rem;width:min(100% - 2rem,58rem);margin:0 auto;padding:.75rem 0 1.25rem;border-top:1px solid var(--line);font-weight:750}
 @media(max-width:44rem){
   .booking-hero{display:block}

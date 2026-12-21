@@ -9,7 +9,6 @@
   --board-plum: #3b205c;
   --board-card: #fdfaff;
   --board-line: #bca8ce;
-  --board-lime: #b3ff73;
   --board-serif: Georgia, "Times New Roman", serif;
   color: var(--board-ink);
   padding-inline: max(clamp(.85rem, 3vw, 2.5rem), calc((100% - 76rem) / 2));
@@ -64,7 +63,7 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 }
 .grl-filter-toggle:not([hidden]),
 .grl-guide-page .grl-filters {
-  background: var(--board-lime);
+  background: var(--grl-blush);
   box-shadow: inset 0 0 0 1px var(--board-plum);
 }
 .grl-filter-toggle:not([hidden]) {
@@ -124,7 +123,7 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 .grl-guide-page .grl-day { margin: 1.25rem 0 clamp(2rem, 4vw, 3.2rem); }
 .grl-day-heading {
   align-items: center;
-  background: var(--board-lime);
+  background: var(--grl-blush);
   border-bottom: 4px solid var(--board-plum);
   border-radius: .45rem .45rem 0 0;
   color: var(--board-ink);
@@ -160,7 +159,7 @@ a.grl-venue-name:is(:hover, :focus-visible) { text-decoration-thickness: .13em; 
 }
 .grl-details-toggle:hover, .grl-details-toggle[aria-expanded="true"] { background: #512971; }
 .grl-details-icon {
-  background: var(--board-lime);
+  background: var(--grl-blush);
   border-radius: .43rem;
   color: #25201e;
   display: grid;
