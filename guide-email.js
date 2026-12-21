@@ -51,9 +51,18 @@
     return `
       <section class="grl-email" aria-labelledby="${id}-title">
         <div class="grl-email-copy">
-          <p class="grl-email-kicker">GRL by email</p>
-          <h2 id="${id}-title">Live Music Guide</h2>
-          <p>Sign up for the weekday and weekend editions.</p>
+          <div>
+            <p class="grl-email-kicker">GRL by email</p>
+            <h2 id="${id}-title">Live Music Guide</h2>
+            <p>Sign up for the weekday and weekend editions.</p>
+          </div>
+          <a class="grl-editions" href="#series/live-music-guide">
+            <span aria-hidden="true">
+              <img src="assets/series/DeQ9vHUtQfw.webp" alt="" loading="lazy" width="74" height="96">
+              <img src="assets/series/Df6zjpSFMKI.webp" alt="" loading="lazy" width="74" height="96">
+            </span>
+            Past editions →
+          </a>
         </div>
         ${record ? management : `<form class="grl-email-form" data-grl-email-signup data-source="${escape(source)}" novalidate>
           <div class="grl-email-fields">

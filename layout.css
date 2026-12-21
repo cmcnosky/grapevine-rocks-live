@@ -75,14 +75,13 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   align-items: center; gap: .46rem var(--gap);
   padding: clamp(.55rem, .8vw, .75rem);
   margin: 0; border: 1px solid var(--edge); border-radius: var(--curve);
-  --show-subtle: #d8c6f4;
-  --show-accent: #ffbc80;
-  --show-rule: #8562a6;
-  min-height: 0; background: #301948; color: #fff;
-  border-bottom: 3px solid var(--grl-bright-green);
+  --show-subtle: #493651;
+  --show-accent: #321745;
+  min-height: 0; background: var(--bill-stock); color: var(--bill-ink);
+  border-bottom: 3px solid var(--bill-berry);
 }
 #main .grl-event-row + .grl-event-row { margin-top: .48rem }
-#main .grl-event-row:is(:hover, :focus-within, .is-expanded) { background: #482366 }
+#main .grl-event-row:is(:hover, :focus-within, .is-expanded) { background: #ffe0bf }
 #main .grl-event-row:hover h3 a:not(:hover) { text-decoration: none }
 #main .grl-event-row.with-media { grid-template-columns: auto minmax(0, 1fr) auto }
 #main .grl-event-row .grl-listing-images {
@@ -118,8 +117,11 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 }
 #main .grl-listing-time { font: 760 1.05rem/1.25 var(--body); font-variant-numeric: tabular-nums }
 #main .grl-event-row .grl-listing-time { color: var(--show-accent) }
-#main .grl-event-row :is(.grl-event-venue a, h3 a) { color: #fff }
-#main .grl-event-venue a { font: 750 1.08rem/1.3 var(--body); text-transform: none }
+#main .grl-event-row h3 a { color: var(--bill-ink) }
+#main .grl-event-venue a.grl-venue-name {
+  font: 800 1.05rem/1.27 var(--bill-slab); letter-spacing: normal;
+  color: var(--bill-berry); text-transform: none;
+}
 #main .grl-event-copy :is(.grl-performer, .grl-row-address) { font: 550 1rem/1.35 var(--body); color: var(--show-subtle) }
 #main .grl-event-copy .grl-row-address { margin-top: .12rem }
 .grl-performer a { display: inline-flex; align-items: center; min-height: 1.5rem }
@@ -136,18 +138,57 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   #main .grl-event-row [aria-expanded="true"] > .grl-close-label { display: inline }
 }
 .grl-details-icon { width: 1.86rem; height: 1.86rem; border-radius: .32rem }
-#main .grl-inline-details { border: 1px solid var(--show-rule); background: #1c1231; color: #faf5ff; padding: .6rem .75rem .25rem }
+/* Open panels use reversed ink. Keep their text colors inside the panel. */
+#main .grl-inline-details {
+  --show-subtle: #d8c6f4;
+  --show-accent: #ffbc80;
+  --show-rule: #8562a6;
+  border: 1px solid var(--show-rule); background: #1c1231; color: #faf5ff; padding: .6rem .75rem .25rem }
 #main .grl-inline-details .grl-inline-checked { color: var(--show-subtle) }
 #main .grl-inline-details .grl-inline-note { background: #44283c; border-color: var(--show-accent); color: #ffdfb9 }
 #main .grl-inline-details .grl-artist-links a { border-color: var(--show-rule) }
 #main .grl-event-row :is(.grl-inline-facts, .grl-inline-actions, .grl-detail-shot figcaption) a { color: var(--show-accent) }
-#main .grl-event-row :is(.grl-event-copy, .grl-inline-facts, .grl-inline-actions, .grl-detail-shot figcaption) a:not(.grl-partner-badge):is(:hover, :focus-visible) { color: var(--grl-bright-green) }
+#main .grl-event-row .grl-event-copy a:not(.grl-partner-badge, .grl-ticket-action):is(:hover, :focus-visible) {
+  color: #084832; text-decoration: underline; text-decoration-thickness: .11em;
+}
+#main .grl-event-row :is(.grl-inline-facts, .grl-inline-actions, .grl-detail-shot figcaption) a:not(.grl-partner-badge):is(:hover, :focus-visible) { color: var(--grl-bright-green) }
 #main .grl-inline-facts { font-size: 1rem; gap: .22rem 1rem }
 #main .grl-inline-actions { gap: .12rem 1rem; border-color: var(--show-rule) }
-#main .grl-day { margin: .9rem 0 1.1rem }
-#main .grl-day-heading { padding: .44rem .8rem; margin: 0 0 .5rem; border-radius: var(--curve) var(--curve) 0 0 }
-#main .grl-day-heading h2 { font-size: clamp(1.45rem, 2.5vw, 2.08rem) }
-#main .grl-day-count { flex-shrink: 0 }
+#main .grl-day { margin: .48rem 0 1.1rem }
+/* One sheet per date. Keep the date on each row as well for long lineups. */
+#main .grl-day-heading {
+  padding: .4rem .8rem; margin: 0; border-radius: var(--curve) var(--curve) 0 0;
+  background: var(--bill-ink); color: var(--bill-stock); border-bottom: 4px solid var(--pink);
+}
+#main .grl-day-heading h2 {
+  font: 800 clamp(1.14rem, 2.1vw, 1.85rem)/1.15 var(--bill-slab);
+  letter-spacing: .01em; color: inherit;
+}
+#main .grl-day-count {
+  color: #ffbc70; font: 700 1.2rem/1.2 var(--display);
+  letter-spacing: .04em; text-transform: uppercase;
+}
+#main .grl-day .grl-event-row {
+  margin: 0; border-radius: 0; border: 1px solid var(--bill-ink); border-top: 0;
+  border-bottom-color: var(--bill-berry); box-shadow: none;
+}
+#main .grl-day .grl-event-row:last-child { border-radius: 0 0 var(--curve) var(--curve); border-bottom: 3px solid var(--bill-ink) }
+#main .grl-day .grl-event-row.is-expanded { border-bottom: 3px solid var(--bill-berry) }
+@container listing (min-width: 60rem) {
+  #main :is(.grl-day, .home-guide) .grl-event-copy {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem;
+    align-items: center; background: linear-gradient(#a97070,#a97070) center / 1px 74% no-repeat;
+  }
+  #main :is(.grl-day, .home-guide) .grl-listing-schedule { grid-area: 1/1; align-self: end }
+  #main :is(.grl-day, .home-guide) .grl-listing-heading { grid-area: 2/1; align-self: start }
+  #main :is(.grl-day, .home-guide) .grl-event-venue { grid-area: 1/2; align-self: end }
+  #main :is(.grl-day, .home-guide) .grl-row-address { grid-area: 2/2; align-self: start }
+  #main :is(.grl-day, .home-guide) .grl-ticket-action { grid-column: 1 }
+}
+@media (width < 30rem) {
+  #main .grl-day-heading { padding: .46rem .52rem; column-gap: .4rem }
+  #main .grl-day-count { font-size: 1rem }
+}
 #main .grl-at-venue .grl-listing-images { aspect-ratio: 1.4; width: 6.25rem }
 @container listing (min-width: 41rem) {
   #main .grl-at-venue .grl-event-copy { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; gap: .25rem .8rem }
@@ -162,6 +203,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .home-guide .grl-event-row { margin: 0 }
 @media (min-width: 64rem) {
   #main .home-guide { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch }
+  #main .home-guide > .grl-event-row:last-child:nth-child(odd) { grid-column: 1 / -1 }
   /* Match the edges of each pair, but never stretch a card to its neighbor's open panel. */
   #main .home-guide > .grl-event-row:nth-child(odd):has(+ .is-expanded),
   #main .home-guide > .is-expanded:nth-child(odd) + .grl-event-row,
@@ -288,8 +330,8 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main :is(.grl-event-row, .grl-venue-card, .grl-artist-card, .channel, .crew-grid article) {
   box-shadow: 0 2px 0 #311440b0;
 }
-#main .grl-event-row.is-expanded { box-shadow: 0 2px 0 var(--grl-bright-green) }
-#main .grl-event-row .grl-details-toggle { border-color: #bc8be9; background: #28143e }
+#main .grl-event-row.is-expanded { box-shadow: 0 2px 0 var(--bill-berry) }
+#main .grl-event-row .grl-details-toggle { border-color: #291137; background: #341847 }
 #main .grl-event-row .grl-details-toggle[aria-expanded=true] { background: #6b2665; border-color: #fd9fc5 }
 #main .grl-event-row.is-expanded .grl-details-icon { background: #ff9ec4 }
 #main .grl-event-row .grl-listing-images, #main .grl-artist-card-photo {
@@ -389,7 +431,12 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 }
 
 /* Guide controls, artist and venue directories, personal calendar. */
-#main .grl-guide-page > .grl-page-head { border: 0; margin: 0 0 .62rem; padding: 0 }
+#main .grl-guide-page > .grl-page-head { margin: 0 0 .62rem }
+@media (min-width: 68rem) {
+  #main .grl-guide-page .grl-page-head .grl-card-actions { padding-top: 0 }
+  #main .grl-guide-page .grl-page-head h1 { font-size: clamp(3rem, 4.6vw, 4.2rem) }
+  #main .grl-guide-page .grl-page-head .grl-page-intro { margin-top: .12rem }
+}
 #main .grl-discovery-nav { margin-bottom: .5rem; border-radius: var(--curve) }
 #main .grl-discovery-nav a { font-size: 1rem; min-height: 44px; padding: .3rem .55rem; gap: .18rem; line-height: 1.2 }
 #main .grl-now-panel { margin: 0; padding: .45rem .72rem; border: 1px solid var(--edge); border-radius: var(--curve); background: var(--grl-panel); line-height: 1.26 }
@@ -426,7 +473,12 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   border: solid currentColor; border-width: 0 0 2px 2px; flex: none;
 }
 #main .grl-show-page > .grl-back-link { gap: .5rem }
-#main .grl-filter-help { margin: 0; font-size: 1rem }
+/* Field labels already name all three filters. Retain the form description
+   for assistive technology without an extra line before the results. */
+#main .grl-filter-help {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; margin: 0;
+}
 #main .grl-venue-grid, #main .grl-artist-grid { gap: var(--gap); grid-template-columns: 1fr }
 #main .venue-break { margin: .5rem 0 0 }
 #main :is(.grl-venue-card, .grl-artist-card, .channel, .crew-grid article, .business-outro, .grl-saved-overview, .grl-saved-calendars, .grl-calendar-panel) {
@@ -436,19 +488,26 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .grl-venue-card { padding: var(--pad); gap: .4rem }
 #main .grl-venue-card :is(.grl-directory-image, h2, p, .grl-venue-card-top, .grl-chip-list) { margin: 0 }
 #main .grl-directory-image { border-radius: .36rem; border: none }
-#main .grl-venue-card h2 { font-size: var(--card-title); line-height: 1.06; overflow-wrap: anywhere }
+#main .grl-venue-card h2 {
+  text-transform: none; font: 800 clamp(1.3rem,1.72vw,1.65rem)/1.13 var(--bill-slab);
+  letter-spacing: normal; color: var(--bill-berry); overflow-wrap: anywhere;
+}
 #main .grl-venue-card p { font: 500 1rem/1.35 var(--body) }
 #main .grl-venue-card .grl-address { font-weight: 720; color: var(--plum) }
 #main .grl-venue-card-top { font: 720 .92rem/1.3 var(--body); text-transform: none; gap: .42rem; letter-spacing: 0; flex-flow: row wrap }
 #main .grl-chip-list { gap: .32rem }
 #main .grl-chip-list li { font: 650 .9rem/1.3 var(--body); text-transform: none; padding: .2rem .45rem; background: #e5cff7; border-radius: .34rem; box-shadow: none }
 #main .grl-venue-card .grl-card-actions { gap: .15rem .66rem; padding-top: .46rem; margin-top: auto; border-color: #b99dcf }
-#main .grl-artist-card { grid-template-columns: minmax(0,1fr); min-height: 0; border-left: 4px solid var(--plum); overflow: clip }
-#main .grl-artist-card:has(.grl-artist-card-photo) { grid-template-columns: 26% minmax(0,1fr); border-left-width: 1px }
-#main .grl-artist-card-photo { height: 100%; width: 100%; min-height: 0; aspect-ratio: auto }
-#main .grl-artist-card-copy { padding: .6rem .72rem .27rem; gap: .36rem }
+/* Keep the portrait tied to the text height as names wrap on rotation. */
+#main .grl-artist-card { display: flex; min-height: 0; border-left: 4px solid var(--plum); overflow: clip }
+#main .grl-artist-card:has(.grl-artist-card-photo) { border-left-width: 1px }
+#main .grl-artist-card-photo { flex: 0 0 26%; height: auto; min-height: 0; aspect-ratio: auto }
+#main .grl-artist-card-copy { flex: 1; padding: .6rem .72rem .27rem; gap: .36rem }
 #main .grl-artist-card-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .55rem }
-#main .grl-artist-card h2 { margin: 0; font-size: var(--card-title); line-height: 1.07; flex: 1 1 7rem }
+#main .grl-artist-card h2 {
+  margin: 0; font-size: var(--card-title); line-height: 1.07; flex: 1 1 7rem;
+  font-style: italic; text-wrap: balance;
+}
 #main .grl-artist-card h2 a { text-decoration: none }
 #main .grl-artist-card-copy > p { margin: 0; line-height: 1.28 }
 #main .grl-artist-next { gap: .12rem }
@@ -547,7 +606,15 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 }
 /* The homepage, editorial sections and map use one section rhythm. */
 #main .handbill-inner { padding-block: clamp(1.35rem, 2.85vw, 2.65rem) }
-#main .handbill-copy p { margin-block: 1rem .86rem }
+#main .handbill-copy p {
+  margin: max(1.2rem, 5.3cqi) auto .86rem; max-width: 100%;
+  font-size: clamp(1.08rem, 3.62cqi, 1.55rem);
+  color: var(--bill-stock); text-align: center; text-wrap: pretty;
+}
+#main .handbill-links { justify-content: center }
+@media (width <= 21rem) {
+  #main .handbill-links { --grl-button-inset: .375rem .25rem; --grl-button-spacing: .38rem }
+}
 #main :is(.channels, .scene-trio, .crew-grid, .dispatch-grid, .updates-grid, .about-copy) { gap: var(--gap) }
 #main :is(.channel, .crew-grid article) { overflow: hidden; border-bottom: 4px solid var(--pink); color: var(--ink) }
 #main .crew-page h1 { margin-bottom: var(--gap) }
@@ -779,4 +846,98 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
     align-content: center;
     gap: .16rem !important;
   }
+}
+
+/* The guide's painted labels also mark the sections of the site. */
+#main :is(.grl-page-head, .pagehead, .crew-page, .work-intro, .grl-connect, .am-title) h1,
+#main .pagehead .big-title,
+#main :is(.grl-section-heading, .scene-line, .venue-break, .work-examples) h2,
+#main .tv-page section > h2 {
+  font-style: italic; text-wrap: balance; padding-inline: .055em;
+  --trim: var(--bill-stock); --offset: #af0c4a;
+}
+#main :is(.scene-line, .venue-break)::after {
+  content: ""; flex: 1 1 2rem; min-width: 0; height: .48rem;
+  border-block: 2px solid currentColor; opacity: .74;
+}
+#main :is(.scene-line, .venue-break) > a { order: 1 }
+#main .grl-page-head > .grl-eyebrow {
+  display: block; width: fit-content; max-width: 100%;
+  padding: .23rem 1rem .26rem .74rem; background: #ff578e; color: var(--bill-ink);
+  font: 700 1.05rem/1.1 var(--display); text-transform: uppercase;
+  letter-spacing: .075em; clip-path: polygon(0 0,100% 0,calc(100% - .5rem) 50%,100% 100%,0 100%);
+}
+#main .grl-venue-card h2 a { color: inherit }
+#main .grl-venue-card h2 a:is(:hover,:focus-visible) { color: #084832; text-decoration: underline }
+
+#main :is(.crew-grid article, .channel, .grl-venue-card, .grl-artist-card) {
+  border-color: var(--bill-ink); border-bottom: 4px solid var(--bill-berry);
+}
+#main :is(.crew-grid article h2, .channel h3) { text-transform: uppercase; font-style: italic }
+#main :is(.channel.garys-rock-run, .channel.melissa-on-main) h3 {
+  text-transform: none; font: 400 clamp(1.95rem,3.1vw,2.65rem)/1.08 var(--bill-script);
+  letter-spacing: 0; color: var(--bill-berry);
+}
+#main :is(.channel .screen, .crew-grid .portrait)::after {
+  content: ""; position: absolute; inset: auto 0 0; height: .68rem; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 .34rem, var(--bill-stock) .34rem .72rem, transparent .72rem 1rem)
+    left center / 100% .25rem no-repeat var(--bill-ink);
+}
+/* Real covers lead to the GRL archive, separate from the current lineup. */
+#main .grl-email-fields button[type=submit]:not(:disabled):not(:hover):not(:focus-visible) {
+  background: var(--grl-gold); color: var(--bill-ink); border-color: var(--grl-gold);
+}
+#main .grl-email-copy { display: flex; align-items: center; gap: var(--gap); flex-wrap: wrap }
+#main .grl-email-copy > div { flex: 1 1 8.5rem }
+#main .grl-editions {
+  order: -1; flex: none; color: #ffbf7e; font: 740 .94rem/1.3 var(--body);
+  text-align: center; text-underline-offset: .18em;
+}
+#main .grl-editions:is(:hover,:focus-visible) { color: #81ff78 }
+#main .grl-editions span { display: flex; justify-content: center; padding: .3rem .36rem .48rem }
+#main .grl-editions img {
+  width: 4.3rem; height: 5.75rem; object-fit: contain; background: var(--bill-ink);
+  border: 2px solid var(--bill-stock); transform: rotate(-7deg);
+}
+#main .grl-editions img + img { margin-left: -1.75rem; transform: rotate(6deg); box-shadow: -3px 2px 5px #0009 }
+@media (width < 46rem) {
+  #main :is(.scene-line, .venue-break)::after { display: none }
+}
+@media (width < 23rem), (47.5rem < width < 55rem) {
+  #main .grl-editions { font-size: .88rem }
+  #main .grl-editions img { width: 3.4rem; height: 4.5rem }
+  #main .grl-editions img + img { margin-left: -1.32rem }
+}
+
+/* Printed cover on the directory pages. Never put type over the bright part
+   of the illustration, or apply it to individual venue and artist photos. */
+#main .grl-page > .grl-page-head:not(.grl-venue-hero) {
+  background: var(--bill-ink);
+  color: var(--bill-stock);
+  padding: .58rem 1rem;
+  border: 2px solid var(--bill-ink);
+  border-bottom: .24rem solid var(--pink); border-radius: var(--curve);
+}
+#main .grl-page > .grl-page-head:not(.grl-venue-hero) h1 {
+  color: var(--bill-stock); --trim: var(--bill-ink); --offset: #d00c5b;
+}
+#main .grl-page-head > .grl-eyebrow::before { color: inherit }
+#main .grl-page-head:not(.grl-venue-hero) .grl-card-actions a:not(.grl-music-guide-button) {
+  color: #ffc479; text-underline-offset: .2em;
+}
+#main .grl-page-head:not(.grl-venue-hero) .grl-card-actions a:not(.grl-music-guide-button):is(:hover,:focus-visible) { color: #86ff80 }
+@media (width >= 42rem) {
+  #main .grl-page > .grl-page-head:not(.grl-venue-hero) {
+    background: linear-gradient(90deg, #160e1b 35%, #21102f 76%, #21102fd9 80%, transparent 92%),
+                url("assets/main-street.webp") right 27% / 24% auto no-repeat var(--bill-ink);
+    padding-right: 23%;
+  }
+}
+@media (width < 42rem) {
+  #main .grl-page > .grl-page-head:not(.grl-venue-hero) {
+    padding: .5rem .64rem;
+    background: linear-gradient(98deg, #160e1b 46%, #160e1bed 65%, #160e1bb0),
+                url("assets/main-street.webp") right 32% / 46% auto no-repeat var(--bill-ink);
+  }
+  #main .grl-guide-page > .grl-page-head:not(.grl-venue-hero) { padding-bottom: .08rem }
 }

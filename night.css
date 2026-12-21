@@ -1,5 +1,22 @@
-/* Main Street after dark */
+/* Two voices from GRL's printed guides: script for the name, slab for dates and rooms. */
+@font-face {
+  font-family: "Lobster";
+  src: url("assets/lobster-latin.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bitter";
+  src: url("assets/bitter-latin-bold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
 :root {
+  --bill-script:"Lobster",var(--display);
+  --bill-slab:"Bitter",Georgia,serif;
+  --bill-stock:#fff1d8;
+  --grl-panel:var(--bill-stock);
+  --bill-ink:#160e1b;
+  --bill-berry:#8c103e;
   --paper:var(--grl-canvas); --cream:var(--grl-panel); --ink:var(--grl-page-ink);
   --grl-gold:#ffb51b; --pink:#ff347e; --orange:var(--grl-canvas); --lilac:#eadcfb; --purple:#56248c; --red:#af0646;
   --pick-night:#09080b; --pick-red:var(--pink); --pick-gold:#ff9853;
@@ -14,15 +31,35 @@ body .mast {background:#000;color:white;border-bottom:4px solid var(--grl-bright
 .mast .brand{
   padding:0;flex:none;gap:clamp(.65rem,3.2vw,1rem);border:0;box-shadow:none;background:none
 }
-.mast .mast-title{
-  display:block;color:var(--grl-gold);font:700 min(7.65vw,2.75rem)/.9 var(--display);
-  letter-spacing:var(--display-spacing);text-transform:uppercase;transform:skew(-5deg) rotate(-2deg);
-  text-shadow:.045em .055em 0 #632679
+/* Match the guitar pick's script and the star-flanked stripe on the guide covers.
+   Both marks scale as a unit. Only the paint is clipped, never the lettering. */
+.mast .mast-title,.handbill #cover-title{
+  display:block;color:var(--grl-gold);text-align:center;
+  font:700 min(7.3vw,2.3rem)/1 var(--display);letter-spacing:var(--display-spacing);
+  text-transform:uppercase;transform:rotate(-3deg);
 }
-.mast-title>span,.handbill h1>span{display:block;white-space:nowrap}
-.mast-title>span+span,.handbill h1>span+span{color:#ff397f}
-.brand-live{color:#67f850}
-.cover-star{font:900 .42em/1 var(--body);vertical-align:top;color:#ffca0c;margin-left:.1em}
+.mast .mast-title{width:4.7em}
+:is(.mast-title,#cover-title)>span{display:block;white-space:nowrap;position:relative}
+:is(.mast-title,#cover-title)>span:first-child{
+  z-index:1;text-transform:none;letter-spacing:normal;
+  font:400 1.13em/.98 var(--bill-script);text-shadow:.025em .035em 0 #431333
+}
+:is(.mast-title,#cover-title)>span+span{
+  isolation:isolate;margin-top:.12em;line-height:1.26;
+  font-size:.68em;color:var(--bill-ink);transform:skew(-7deg)
+}
+:is(.mast-title,#cover-title)>span+span::before{
+  content:"";position:absolute;inset:-2% 0 -7%;z-index:-1;
+  background:var(--pink) url("assets/menu-pink-paper.png") center/cover;
+  clip-path:polygon(0 10%,6% 6%,3% 1%,33% 4%,38% 1%,93% 0,100% 5%,97% 19%,100% 26%,97% 49%,99% 58%,96% 80%,100% 90%,92% 90%,96% 96%,54% 94%,34% 99%,4% 98%,7% 93%,0 91%,3% 72%,1% 64%,4% 52%,0 46%,3% 30%);
+}
+:is(.mast-title,#cover-title) .cover-star,
+:is(.mast-title,#cover-title)>span+span::after{
+  position:absolute;top:51%;transform:translateY(-50%);
+  font:900 .57em/1 var(--body);color:var(--bill-ink)
+}
+:is(.mast-title,#cover-title)>span+span::after{content:"";left:6%;width:1em;height:1em;background:currentColor;clip-path:polygon(50% 0,61% 36%,100% 36%,69% 58%,81% 96%,50% 73%,19% 96%,31% 58%,0 36%,39% 36%)}
+:is(.mast-title,#cover-title) .cover-star{right:6%}
 .mast .menu-toggle{flex:none}
 @media (max-width:22rem){
   .mast .mast-inner .menu-toggle{padding-inline:.55rem}
@@ -51,13 +88,13 @@ body .mast .menu-toggle{color:#100c11;background-color:var(--pink);border:4px so
   .mast-inner #primary a{display:flex;justify-content:center;align-items:center;min-height:44px;text-align:center;white-space:normal;padding:.4rem .2rem;line-height:1.25}
 }
 .footer{background:#070608;color:white}
-.footer .foot-inner>div>p{font-size:1.25rem;max-width:16rem;font-weight:800;color:#ff659c}
+.footer .foot-inner>div>p{font:400 1.67rem/1.15 var(--bill-script);max-width:11rem;color:#ff77a6}
 body .home-opening.night-opening {display:block;justify-items:stretch;padding:0;width:100%;min-height:0;height:auto;background:#0c0a10;overflow:visible}
 .night-opening::after {display:none}
 /* The masthead supplies the top rule. */
 body .night-opening .grl-tonight {
   position:relative;width:100%;margin:0;padding:.5rem 0;
-  background:#26123a;color:white;border:0;border-bottom:3px solid var(--pink)
+  background:linear-gradient(112deg,#321344,#170e21 53%);color:var(--bill-stock);border:0;border-bottom:3px solid var(--pink)
 }
 .grl-tonight-bill{display:contents}
 .night-opening .grl-tonight-list li{isolation:isolate}
@@ -81,15 +118,27 @@ body .night-opening .grl-tonight {
 body .night-opening .grl-tonight-inner{background:none;color:white;border-radius:0;border:0;padding:0;width:min(1380px,92%)}
 body .night-opening .grl-tonight-heading{background:none;border:none;color:white;padding-inline:0}
 body .night-opening .grl-tonight-heading::before{display:none}
-body .night-opening .grl-tonight-heading h2,body .night-opening .grl-tonight-heading h2 span{font-family:var(--display);font-weight:700;color:var(--grl-gold);text-transform:uppercase;letter-spacing:.06em}
+body .night-opening .grl-tonight-heading h2,body .night-opening .grl-tonight-heading h2 span{font-family:var(--display);font-weight:700;color:var(--bill-stock);text-transform:uppercase;letter-spacing:.06em}
 body .night-opening .grl-tonight-heading .grl-tonight-date{color:#ffc4d9}
 body .night-opening .grl-tonight-list{background:transparent;color:white;border:0;border-radius:0;padding-inline:0}
-body .night-opening .grl-tonight-list li,body .night-opening .grl-tonight-list li:hover{background:transparent;border-color:#55c979}
+body .night-opening .grl-tonight-list li,body .night-opening .grl-tonight-list li:hover{background:transparent;border-color:#92557d}
 body .night-opening .grl-tonight-list li[hidden]{display:none}
 body .night-opening .grl-tonight-list :is(.grl-tonight-show strong,.grl-tonight-show,.grl-tonight-detail-cue,.grl-venue-name){color:white}
 body .night-opening .grl-tonight-list :is(.grl-tonight-time,.grl-tonight-time time,.grl-tonight-mobile-venue){color:#ffb179}
 body .night-opening .grl-tonight-list :is(.grl-tonight-address,.grl-tonight-end,.grl-tonight-end time),.night-opening .grl-tonight-links .grl-tonight-past{color:#ebd7ff}
 body .night-opening .grl-tonight-empty{color:white;background:none;border:none}
+
+/* A ruled lineup, with performers in condensed type and locations in slab. */
+body .night-opening .grl-tonight-list .grl-tonight-show strong{
+  font:700 clamp(1.32rem,1.78vw,1.65rem)/1.08 var(--display);
+  text-transform:uppercase;letter-spacing:.025em;color:var(--bill-stock)
+}
+body .night-opening .grl-tonight-list :is(.grl-venue-name,.grl-tonight-mobile-venue>a){
+  font-family:var(--bill-slab);font-weight:800;text-underline-offset:.17em
+}
+body .night-opening .grl-tonight-list .grl-tonight-show .grl-tonight-detail-cue{color:#ff70a6}
+body .night-opening .grl-tonight-list :is(.grl-venue-name,.grl-tonight-mobile-venue>a,.grl-tonight-show):is(:hover,:focus-visible),
+body .night-opening .grl-tonight-list .grl-tonight-show:is(:hover,:focus-visible) strong{color:#8cff87}
 
 /* Tonight's clock and local shortcuts share one row on phones. */
 .night-opening .grl-next-set:not([hidden]),.night-opening .grl-tonight-shortcuts a{
@@ -211,13 +260,11 @@ body .night-opening .grl-tonight :is(a,button):focus-visible{outline:3px solid v
 .handbill{background:radial-gradient(ellipse at 80% 20%,#521452,transparent 54%),#0b090d;color:white;position:relative;isolation:isolate;overflow:hidden;border-bottom:7px solid var(--pink)}
 .handbill::before,.transmission::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff6 1px,transparent 1.1px) 0 0/5px 5px;mask-image:linear-gradient(110deg,transparent 3%,#0003 40%,#0009 100%);pointer-events:none}
 .handbill-inner{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding-block:clamp(1.5rem,4vw,4rem);gap:3.5%;position:relative}
-.handbill h1,.transmission h1,.crew-page h1,.scene-line h2,.transmission section>h2,.work-examples h2,.venue-break h2{font:700 clamp(2.6rem,5.2vw,5.8rem)/.98 var(--display);text-transform:uppercase;letter-spacing:var(--display-spacing);margin:0}
+.transmission h1,.crew-page h1,.scene-line h2,.transmission section>h2,.work-examples h2,.venue-break h2{font:700 clamp(2.6rem,5.2vw,5.8rem)/.98 var(--display);text-transform:uppercase;letter-spacing:var(--display-spacing);margin:0}
 .handbill-copy{container-type:inline-size;z-index:1}
-.handbill h1{
-  color:var(--grl-gold);
-  font-size:clamp(3.7rem,8.4vw,8.35rem);font-size:19.8cqi;
-  line-height:.875;letter-spacing:var(--display-spacing);transform:skew(-5deg) rotate(-2deg);
-  padding:0 0 .04em .065em;filter:drop-shadow(.035em .04em #40144c)
+.handbill #cover-title{
+  font-size:20.4cqi;line-height:1;margin:0 auto;padding:0 0 .025em;
+  width:95%;transform:rotate(-4deg)
 }
 .handbill-copy p{font-size:clamp(1.15rem,1.75vw,1.7rem);line-height:1.25;font-weight:670;max-width:30ch;margin:1.65rem 0 1.4rem}
 .handbill-links,.show-tools,.scene-line,.night-out .wrap,.venue-break{display:flex;align-items:center;gap:.85rem 1.45rem;flex-wrap:wrap}
@@ -383,7 +430,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 .grl-email h2{font-family:var(--display);font-weight:700;letter-spacing:var(--display-spacing);font-size:clamp(2.5rem,5.25vw,5.1rem)}
 /* Two-color print edges for display type. Paint the face last to preserve the counters. */
 @media screen and (forced-colors:none) {
-  :where(.handbill h1>span,.scene-line h2,.grl-page-head h1,.pagehead .big-title,
+  :where(.scene-line h2,.grl-page-head h1,.pagehead .big-title,
       .transmission h1,.transmission section>h2,.crew-page h1,.work-examples h2,
       .venue-break h2,.grl-email h2,.grl-gig-type h1,.grl-venue-hero h1) {
     --trim:#fff0d8;
@@ -392,36 +439,25 @@ section.transmission .channels .screen{aspect-ratio:1.42}
     paint-order:stroke fill;
     text-shadow:.043em .052em 0 var(--offset);
   }
-  .transmission h1,.transmission .scene-line h2,.grl-email h2,.grl-gig-type h1,.handbill h1>span {
+  .transmission h1,.transmission .scene-line h2,.grl-email h2,.grl-gig-type h1 {
     --trim:#ff3575;
     --offset:#70268d;
   }
-  .handbill h1>span+span,.transmission section>h2 {
+  .transmission section>h2 {
     --trim:#ff9d58;
     --offset:#711d64;
   }
   .transmission:is(.tv-page,.work-intro) :is(h1,h2){--trim:#ffe8c9;--offset:#cf115a}
-  /* Vary the airbrush behind the title while keeping the trim tight to the letterforms. */
-  .handbill-copy{position:relative}
-  .handbill-copy::before{
-    content:"";pointer-events:none;position:absolute;
-    inset:-7cqi -2cqi auto -8cqi;height:51cqi;
-    background:
-      radial-gradient(ellipse 22% 43% at 23% 44%,#2ced3892,transparent),
-      radial-gradient(ellipse 27% 31% at 66% 30%,#53fc205e,transparent),
-      radial-gradient(ellipse 20% 29% at 53% 69%,#19f3427d,transparent)
+  .handbill #cover-title>span:first-child{
+    -webkit-text-stroke:.025em #190d24;paint-order:stroke fill;
+    text-shadow:.02em .038em #a20b52,.035em .056em #321438;
+    filter:drop-shadow(-.009em -.012em .006em #74f85c) drop-shadow(-.025em -.01em .064em #5efa463d)
   }
-  .handbill h1{
-    filter:drop-shadow(.027em .03em #2c103d)
-           drop-shadow(-.013em -.009em .002em #65ff28)
-           drop-shadow(.019em .02em .001em #4cec38)
-           drop-shadow(-.021em -.01em .066em #26f940ad)
+  .handbill #cover-title .brand-live{
+    color:#88ff68;-webkit-text-stroke:.078em var(--bill-ink);paint-order:stroke fill
   }
-  .handbill .brand-live{-webkit-text-stroke-color:#29123a;paint-order:stroke fill}
-  .cover-star{-webkit-text-stroke:0;text-shadow:none}
-  .handbill h1>span{-webkit-text-stroke-width:clamp(1.65px,.039em,4px)}
+  .handbill #cover-title>span+span{filter:drop-shadow(.026em .045em #650c52)}
   /* Outline behind each letter, then offset the whole silhouette in pink. */
-  body .night-opening .grl-tonight-heading h2 span,
   .transmission:not(.tv-page,.work-intro) .scene-line h2,
   .grl-email h2,.grl-gig-type h1 {
     --line:clamp(1.4px,.055em,2.25px);
@@ -435,7 +471,7 @@ section.transmission .channels .screen{aspect-ratio:1.42}
     filter:drop-shadow(.055em .075em 0 var(--pink))
   }
   body .night-opening .grl-tonight-heading h2 span{
-    display:inline-block;--line:clamp(1.4px,.065em,1.8px)
+    display:inline-block;filter:none;text-shadow:.055em .065em #ae0b53;-webkit-text-stroke:0
   }
 }
 .grl-map-plot{width:100%}
@@ -452,9 +488,6 @@ section.transmission .channels .screen{aspect-ratio:1.42}
 .email-slot{margin-bottom:2.5rem}
 .email-slot:has(+.updates-grid){margin-top:2rem}
 #main .grl-page,#main .home-guide{--board-lime:#ff9652;--discovery-green:#ff8a44;--discovery-pale-green:#ffd9c3;--discovery-cream:#f1e3ff;--discovery-purple-dark:#251435;--discovery-ink:#160d1c;--board-ink:#1a1024;--board-serif:var(--display)}
-#main .grl-day-heading{background:#221331;color:white;border-bottom:4px solid var(--pink)}
-#main .grl-day-heading h2{font-family:var(--display);line-height:1.06;letter-spacing:var(--display-spacing);font-weight:700;color:white}
-#main .grl-day-heading .grl-day-count{color:#ffab6b}
 #main .grl-event-row,#main .grl-event-row:hover{background:var(--cream);color:#1b121e}
 #main .grl-event-row:is(:hover,:focus-within){background:#ffdfed}
 .grl-catalog-note:not([hidden]){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;background:#ffceab;color:#261235;font-weight:650;padding:.55rem 4%}
