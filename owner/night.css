@@ -1,9 +1,10 @@
 body{background:var(--grl-canvas)}
-#login-view{background:var(--grl-canvas);--brand-paper:var(--grl-canvas);--brand-ink:var(--grl-media-background);--brand-pink:#ff458e}
-#login-view .login-panel{align-items:center}
+body:has(#login-view:not([hidden])){background:#1a0e21}
+#login-view{background:#1a0e21;--brand-paper:var(--grl-panel);--brand-ink:var(--grl-media-background);--brand-pink:#ff458e}
+#login-view .login-panel{align-items:center;background:#1a0e21;border-right-color:#ff458e}
 #login-view .login-panel::before{display:none}
 #login-view .login-art{background:linear-gradient(75deg,#200d3c4a,transparent),url("../assets/photos/artists/the-alternatives.webp") center 39% / cover no-repeat}
-#login-view .login-brand{box-shadow:none;padding:0;border:none;align-self:center;background:transparent;color:var(--grl-page-ink);gap:.7rem}
+#login-view .login-brand{box-shadow:none;padding:0;border:none;align-self:center;background:transparent;color:var(--grl-panel);gap:.7rem}
 #login-view .login-mark{width:6.75rem;height:6.75rem;aspect-ratio:1}
 #login-view .wordmark{display:block;font-size:1.46rem}
 #login-view .login-card{background:var(--grl-panel);box-shadow:6px 6px #341446}

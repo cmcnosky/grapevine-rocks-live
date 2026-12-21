@@ -291,16 +291,16 @@ body .night-opening .grl-tonight :is(a,button):focus-visible{outline:3px solid v
 .scene-line,.venue-break{justify-content:space-between;gap:.5rem 1rem;margin:0 0 1.2rem}
 .scene-line h2,.work-examples h2,.venue-break h2{font-size:clamp(2.25rem,4vw,4.2rem)}
 .transmission,.crew-page,.scene-partners,.work-examples,body .band.setlist{padding-block:clamp(1.8rem,4.1vw,4rem)}
-body .band.setlist{background:var(--grl-canvas);color:var(--ink)}
+body .band.setlist{background:var(--grl-page-background);color:var(--stage-ink,var(--ink))}
 .setlist .show-tools{margin-top:.65rem}
 .transmission{color:white;background:var(--grl-media-background);isolation:isolate;position:relative;--ink-on-dark:#fff}
 .transmission .scene-line>a,.transmission .show-tools a{color:#ffad70}
 .transmission section>h2{color:#ff5894;font-size:clamp(2.05rem,3.65vw,3.6rem);margin:1.6rem 0 .9rem}
 /* Standalone pages share the Next Shows canvas. Keep the homepage TV strip dark. */
-.transmission:is(.tv-page,.work-intro){background:var(--grl-canvas);color:var(--ink)}
-.tv-page .scene-line>a,.tv-page .show-tools a,.tv-page section>h2{color:#291434}
+.transmission:is(.tv-page,.work-intro){background:var(--grl-page-background);color:var(--stage-ink,var(--ink))}
+.tv-page .scene-line>a,.tv-page .show-tools a,.tv-page section>h2{color:var(--stage-ink,#291434)}
 .transmission.work-intro .wrap>a{background:var(--ink);color:white}
-#main :is(.tv-page,.work-intro) :focus-visible{outline-color:#31133b}
+#main :is(.tv-page,.work-intro) :focus-visible{outline-color:var(--grl-hover)}
 .transmission:is(.tv-page,.work-intro)::before{display:none}
 .channels,.scene-trio,.crew-grid,.dispatch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.65vw,1.7rem)}
 .channels.four{grid-template-columns:repeat(4,minmax(0,1fr))}

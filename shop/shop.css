@@ -229,6 +229,7 @@
   .rack-section .merch-card-copy h3{font-size:1.18rem}
 }
 .merch-feature.wrap{max-width:66rem;margin:clamp(1rem,4vw,3rem) auto;display:grid;grid-template-columns:minmax(0,1fr) 39%;align-items:center;background:radial-gradient(ellipse at 30% 5%,#421655,#100b17 80%);color:white;border:3px solid #170c21;border-radius:1rem;box-shadow:0 .35rem #ff347e;overflow:hidden}
+.grl-shop,#main{background:#1a0e21}
 .merch-feature>div{padding:clamp(1.1rem,4.5vw,3rem)}
 .merch-feature p{font-size:clamp(1.07rem,1.8vw,1.27rem);line-height:1.4;max-width:39ch;margin:0 0 1rem}
 .merch-feature .merch-place{font-size:1rem;font-weight:800;color:#ffb6d4;letter-spacing:.085em;text-transform:uppercase;margin:0}

@@ -6,19 +6,19 @@
   <style>
     /* The base is the fully lit sign. Only the peak adds the wider halo. */
     #bright:target {
-      --script: #ffe3ed;
+      --script: #ffcfe2;
       --star: #ffad6c;
       --star-edge: #ffd2ad;
-      --hand: #ffaeca;
+      --hand: #ff91b8;
       --rim: #ff167d;
-      --rim-core: #ffb7d8;
-      --live: #ffd3e1;
-      --bloom: .65;
-      --letters-top: #fff7e8;
-      --letters-base: #ffeedf;
+      --rim-core: #ffa8cd;
+      --live: #ffacce;
+      --bloom: .50;
+      --letters-top: #fff0dc;
+      --letters-base: #ffe5d4;
       --letters-foot: #ffc4d4;
-      --aura: .67;
-      --edge: #270118b5;
+      --aura: .48;
+      --edge: #200514e0;
       --core-width: 11;
       --script-width: 16.8;
       --hand-width: 21;
@@ -31,16 +31,16 @@
   </style>
   <defs>
     <filter id="bloom" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="12"/>
+      <feGaussianBlur stdDeviation="8"/>
     </filter>
     <filter id="halo" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="26"/>
+      <feGaussianBlur stdDeviation="14"/>
       <feColorMatrix type="saturate" values="3"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.72"/></feComponentTransfer>
+      <feComponentTransfer><feFuncA type="linear" slope="0.49"/></feComponentTransfer>
     </filter>
     <filter id="rim-light" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
-      <feGaussianBlur stdDeviation="26"/>
-      <feComponentTransfer><feFuncA type="linear" slope="2.12"/></feComponentTransfer>
+      <feGaussianBlur stdDeviation="14"/>
+      <feComponentTransfer><feFuncA type="linear" slope="1.65"/></feComponentTransfer>
     </filter>
     <!-- A narrow shadow separates the tubes from the bright inner rim. -->
     <filter id="keyline" color-interpolation-filters="sRGB">
@@ -116,9 +116,9 @@
     <use xlink:href="#tubes" opacity="var(--aura, 0)" filter="url(#halo)"/>
     <!-- The extra halo stays inside the rim at the peak of the pulse. -->
     <g opacity="var(--aura, 0)">
-      <use xlink:href="#name" filter="url(#rim-light)" opacity=".41"/>
-      <use xlink:href="#outline" stroke="url(#flare)" filter="url(#rim-light)" stroke-width="87"/>
-      <use xlink:href="#outline" stroke="#e71b73" stroke-width="38"/>
+      <use xlink:href="#name" filter="url(#rim-light)" opacity=".22"/>
+      <use xlink:href="#outline" stroke="url(#flare)" filter="url(#rim-light)" stroke-width="58"/>
+      <use xlink:href="#outline" stroke="#e71b73" stroke-width="33"/>
     </g>
     <use xlink:href="#tubes" class="glow" filter="url(#bloom)"/>
     <use xlink:href="#tubes" filter="url(#keyline)" opacity="var(--aura, 0)"/>

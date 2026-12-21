@@ -942,3 +942,66 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   }
   #main .grl-guide-page > .grl-page-head:not(.grl-venue-hero) { padding-bottom: .08rem }
 }
+
+/* Dark poster surrounds, with the reading surface confined to the printed cards.
+   The cover, venue signs, artwork and branded embeds retain their own colors. */
+@media (forced-colors: none) {
+  :root {
+    --grl-page-background: #24112f;
+    --stage-ink: #fff8ec;
+    --stage-link: #ffbdd4;
+    --stage-rule: #ad5287;
+  }
+  #main {
+    background: var(--grl-page-background);
+    color: var(--stage-ink);
+    display: flow-root;
+  }
+  #main :is(.grl-page,.pagehead,.grl-connect,.crew-page,.work-examples,.scene-partners,.grl-results-summary,.archive-help) {
+    color: var(--stage-ink);
+  }
+  #main :is(.grl-page-head,.pagehead,.crew-page,.work-intro,.grl-connect,.am-title) h1,
+  #main .pagehead .big-title, #main :is(.grl-section-heading,.scene-line,.venue-break,.work-examples) h2,
+  #main .tv-page section > h2 {
+    --trim: var(--bill-ink); --offset: #c20d55; color: var(--stage-ink);
+  }
+  #main :is(.scene-line,.venue-break)::after { border-color: var(--stage-rule); opacity: 1 }
+  #main :is(.pagehead,.dispatch,.grl-page-head,.grl-section,.compact,.grl-connect) { border-color: var(--stage-rule) }
+  #main .pagehead :is(.kicker,.sub), #main .grl-connect .kicker,
+  #main :is(.scene-line,.venue-break,.grl-section-heading,.setlist .show-tools) > a,
+  #main .grl-back-link:not(.grl-music-guide-button), #main :is(.grl-band-update,.venue-invite,.work-archive a),
+  #main .work-intro .shop-steps a, #main nav.shop-steps a {
+    color: var(--stage-link);
+  }
+  #main .grl-show-info .grl-band-update { color: var(--bill-berry) }
+  #main .atlas :is(.am-index-title,.am-no-results,.am-row:not(:hover,.is-active)) {
+    color: var(--stage-ink); border-color: var(--stage-rule);
+  }
+  #main .am-index-title #grl-map-count { color: var(--map-ink) }
+  @media (max-width: 600px) {
+    #main .am-title .am-jump { color: var(--stage-link); background: transparent }
+  }
+  #main .am-row:not(:hover,.is-active) :is(small,svg) { color: var(--stage-link) }
+  #main :is(.grl-page > .grl-page-head:not(.grl-venue-hero),.tv-headline,.tv-poster) {
+    border-color: #683056; border-bottom: .22rem solid var(--pink);
+  }
+  #main :is(.work-intro .wrap > a,.grl-guide-page .grl-filter-toggle[aria-expanded="true"]) {
+    background: var(--grl-hot-pink); color: var(--ink); border-color: var(--grl-hot-pink)
+  }
+  #main :is(.grl-venue-card,.grl-artist-card,.business-outro,.grl-saved-overview,.grl-saved-calendars,
+      .grl-calendar-panel,.grl-filters,.grl-filter-toggle,.grl-directory-search,.grl-venue-search,
+      .grl-empty,.grl-now-panel,.archive-controls,.grl-connect form,.contact-composer > div:first-child,
+      .story,.about-copy section,.archive-item,.grl-event-row,.grl-photo figcaption) {
+    color: var(--ink);
+  }
+  #main .grl-page :is(.grl-venue-hero,.grl-show-info,.grl-show-location) {
+    background: var(--bill-stock); color: var(--ink); padding: var(--pad);
+    border: 1px solid var(--edge); border-radius: var(--curve);
+  }
+  #main .grl-page .grl-venue-hero h1, #main .business-outro h2 { color: var(--ink); --trim: var(--bill-stock) }
+  #main .grl-guide-page .grl-discovery-nav a:not(.is-active) { border-color: #ac78b2 }
+  #main .grl-guide-page .grl-discovery-nav a:focus-visible { outline: 3px solid var(--grl-hover); outline-offset: 2px }
+  #main :is(.grl-guide-page,.grl-page,.tv-show,.crew-page,.work-examples,.pagehead) :focus-visible {
+    outline: 3px solid var(--grl-hot-pink); outline-offset: 2px;
+  }
+}

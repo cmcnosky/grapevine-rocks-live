@@ -3,10 +3,10 @@
   --tv-dark:#160d1e; --tv-pink:#ff3684; --tv-orange:#ff903b; --tv-highlight:var(--grl-hover);
   --tv-accent:var(--tv-pink);
 }
-#main .tv-show { padding-bottom:var(--space); color:var(--tv-dark) }
+#main .tv-show { padding-bottom:var(--space); color:var(--bill-stock) }
 .tv-show a, .tv-headline a { text-underline-offset:.17em }
 #main .tv-trail {display:flex; gap:.75rem; justify-content:space-between; align-items:center; margin:.25rem 0}
-#main .tv-trail a {display:flex; align-items:center; margin:0; min-height:44px; font:800 1rem/1.2 var(--body); color:var(--tv-dark)}
+#main .tv-trail a {display:flex; align-items:center; margin:0; min-height:44px; font:800 1rem/1.2 var(--body); color:var(--bill-stock)}
 .tv-trail .trail::before {content:"←"; margin-right:.3em}
 #main .tv-poster, #main .tv-headline {
   position:relative; isolation:isolate; overflow:hidden; background:#100c13;
@@ -74,10 +74,10 @@
 #main .tv-section-line {display:flex;align-items:center;gap:.35rem 1rem;flex-wrap:wrap;margin:1.35rem 0 .66rem}
 #main :is(.tv-section-line,.tv-send,.tv-more) h2 {margin:0;font:700 var(--section-title)/1 var(--display);text-transform:uppercase;letter-spacing:var(--display-spacing)}
 .tv-section-line h2 {scroll-margin-top:1rem}
-.tv-section-line::after {content:"";height:.35rem;border-block:2px solid #461b49;flex:1 1 3rem}
+.tv-section-line::after {content:"";height:.35rem;border-block:2px solid #bd527f;flex:1 1 3rem}
 .tv-section-line time {font:850 1rem/1.16 var(--body);padding:.36rem .68rem;color:#fff;background:var(--plum);border-radius:.38rem}
 .tv-cuts {display:grid;gap:.6rem}
-.tv-cut {position:relative;display:grid;grid-template-columns:7.5rem minmax(0,1fr) 9.35rem;grid-template-areas:"shot info play" "shot note play";gap:.32rem 1rem;align-items:center; padding:.63rem .78rem .63rem .63rem; border:2px solid var(--tv-dark);background:var(--grl-panel);border-radius:var(--curve)}
+.tv-cut {color:var(--tv-dark);position:relative;display:grid;grid-template-columns:7.5rem minmax(0,1fr) 9.35rem;grid-template-areas:"shot info play" "shot note play";gap:.32rem 1rem;align-items:center; padding:.63rem .78rem .63rem .63rem; border:2px solid var(--tv-dark);background:var(--grl-panel);border-radius:var(--curve)}
 .tv-cut:nth-child(even) {background:#ffebee}
 .tv-info {grid-area:info;align-self:end}
 .tv-thumb {grid-area:shot;align-self:stretch;overflow:hidden;position:relative;min-height:7.1rem;border-radius:.42rem;background:var(--tv-dark)}
