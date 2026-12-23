@@ -1,6 +1,11 @@
-// Public post references from the GRL Instagram profile. Snapshot, 2026-12-14.
+// Public post references from the GRL Instagram profile. Dec 14 snapshot with selected Dec 21–23, 2026 posts.
 // Generated from the first-party profile metadata. Tags use exact, curated artist, series, event and contributor matches.
 window.GRLPostIndex = [
+["DhSR2aGNDaJ", "2026-12-23", "Video", "Tolbert’s", ["Little Queen", "Gary", "Melissa", "Live music"]],
+["DhRZGXNt2tD", "2026-12-22", "Video", "Grapevine, Texas", ["Late Night Lauren", "Lauren", "The Christmas Episode"]],
+["DhQ8WzGtWDl", "2026-12-22", "Photo", "Willhoite’s", ["Ugly Sweater Party", "DJ Mike Wilson", "Karaoke"]],
+["DhPiISJtbo3", "2026-12-21", "Video", "Tolbert’s", ["Trinity River Ramblers", "Gary", "Live music"]],
+["DhOdaT2tWqr", "2026-12-21", "Photo", "Christmas Capital Of Texas", ["Live music guide", "Live music", "Karaoke", "Music Bingo"]],
 ["Dg773s_NX4e", "2026-12-14", "Photo", "Grapevine, Texas", ["Music Bingo", "Live music", "Karaoke", "Live music guide"]],
 ["Dg5pIB1NNqy", "2026-12-13", "Video", "Grapevine Elks Lodge", ["Live music", "DJ Mike Wilson", "Red Solo Cup Texas", "Karaoke", "Kelly Wheeler"]],
 ["Dg4eKPfNcqV", "2026-12-13", "Video", "Willhoite’s", ["One Last Remedy", "Melissa On Main", "Melissa", "Kelly Wheeler"]],

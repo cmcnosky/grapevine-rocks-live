@@ -1,4 +1,4 @@
-// GRL's public profiles and selected posts. Featured performances checked December 14, 2026.
+// GRL's public profiles and selected posts through December 23, 2026.
 // Links may open an account or sign-in prompt depending on the platform.
 window.GRLSocial = {
   profiles: [
@@ -138,11 +138,19 @@ window.GRLSocial = {
 
 // Each pick points to a first-party post. Dates and post formats come from
 // the Instagram index. Outing dates describe the local night of the show.
+const littleQueenAtTolberts = {
+  code: "DhSR2aGNDaJ", artist: "Little Queen", venue: "tolberts",
+  note: "Gary and Melissa caught Little Queen on stage at Tolbert’s.",
+};
 window.GRLSocial.programs = {
   "garys-rock-run": {
     title: ["Gary’s", "Rock Run"],
     intro: "You might know Gary from the door at Tolbert’s. Follow his camera from bluegrass in the Hop & Sting beer garden to ’70s rock back at Tolbert’s.",
     groups: [
+      { name: "At Tolbert’s", picks: [
+        littleQueenAtTolberts,
+        { code: "DhPiISJtbo3", artist: "Trinity River Ramblers", venue: "tolberts", note: "Gary caught the Trinity River Ramblers at Tolbert’s during Christmas week." },
+      ] },
       { name: "Five stops with Gary", night: "2026-12-11", picks: [
         { code: "Dg1Uftptr8f", artist: "Green Lincoln", venue: "hop-and-sting", note: "First stop, the Hop & Sting beer garden for a bluegrass set." },
         { code: "Dg1W336NRIq", artist: "Gen X Blossoms", venue: "third-rail", note: "Back to the ’90s with “Hey Jealousy” at Harvest Hall." },
@@ -162,6 +170,9 @@ window.GRLSocial.programs = {
     title: ["Melissa", "on Main"],
     intro: "Melissa Bass went from cheering for her favorite bands to filming them for GRL when Gary headed to Terlingua. Follow her from the patio at AJ’s to the dance floor at Tolbert’s.",
     groups: [
+      { name: "At Tolbert’s", picks: [
+        littleQueenAtTolberts,
+      ] },
       { name: "Saturday on Main", night: "2026-12-12", picks: [
         { code: "Dg4CDT4tPpG", artist: "Graceland Ninjaz", venue: "third-rail", note: "Melissa starts at Harvest Hall with mashups and a little Elvis swagger." },
         { code: "Dg4IY07NEBe", image: "series/Dg4IY07NEBe.webp", artist: "Brendon Preece", venue: "ajs-on-main", note: "A patio set with a little camera help from Lauren and Cody." },
@@ -208,6 +219,7 @@ window.GRLSocial.programs = {
     intro: "Lauren Jackson is a Grapevine mom, business owner, and live music fan. She takes the mic into the crowd to find out who’s singing, who’s dancing, and who’s giving back.",
     groups: [
       { name: "Out with Lauren", picks: [
+        { code: "DhRZGXNt2tD", title: "The Christmas Episode", note: "Lauren Jackson takes the mic to Main Street in search of live music and Christmas cheer." },
         { code: "DeV2YqUtEEp", title: "Meet Lauren Jackson", image: "dispatch/DeV2YqUtEEp.jpg", venue: "willhoites", also: "chill", note: "Lauren’s first two stops take her from Willhoite’s to Chill." },
         { code: "De6HA6JN9w8", title: "Episode 2 at AJ’s", venue: "ajs-on-main", note: "Lauren turns the microphone over to the local rock stars at AJ’s on Main." },
         { code: "DfG8YTAtmhG", title: "Karaoke with DJ Mike", venue: "ajs-on-main", note: "Rylee Burk and Chris McPike join Lauren for karaoke." },
@@ -218,9 +230,11 @@ window.GRLSocial.programs = {
   },
   "live-music-guide": {
     title: ["Live Music", "Guide"],
-    intro: "GRL puts out two guides each week, Monday through Thursday and Friday through Sunday. Browse the original posts here or check the current guide for changes before heading out.",
+    intro: "Find GRL’s weekday, weekend and holiday guides here. Check the current listings and venue schedules before heading out.",
     groups: [
       { name: "Guide editions", picks: [
+        // Dated editions also link from the guide while they are current in Grapevine.
+        { code: "DhOdaT2tWqr", startDate: "2026-12-21", endDate: "2026-12-27", title: "Dec 21–27, 2026", note: "Santa’s Live Music Guide covers Christmas week, including music bingo, karaoke and Saturday’s full lineup." },
         { code: "Dg773s_NX4e", image: "series/Dg773s_NX4e.webp", title: "Dec 14–17, 2026", note: "Weeknight rock, country, holiday concerts, open jams, karaoke, and music bingo." },
         { code: "DgvggLnFJmm", title: "Dec 11–13, 2026", note: "Dueling pianos, blues, and Chris Eric’s first Grapevine show with Red Solo Cup Texas." },
         { code: "Df6zjpSFMKI", image: "series/Df6zjpSFMKI.webp" },

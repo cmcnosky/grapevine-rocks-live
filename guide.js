@@ -1710,6 +1710,19 @@
     return name.replace(/^(Tolbert’s|Willhoite’s) Restaurant(?: & Chili Parlor)?$/, "$1");
   }
 
+  // The posted guide is a dated source, never a feed of approved events.
+  // Expire it at midnight in Grapevine using the same clock as the listings.
+  function postedGuideLink(date) {
+    const groups = window.GRLSocial?.programs?.["live-music-guide"]?.groups;
+    const edition = groups?.flatMap(group => group.picks).find(post =>
+      post.startDate <= date && date <= post.endDate
+    );
+    if (!edition) return "";
+    return '<a class="grl-posted-guide" href="https://www.instagram.com/p/' + encodeURIComponent(edition.code) +
+      '/" target="_blank" rel="noopener noreferrer"><span>' + escapeHTML(edition.title.replace(/, \d{4}$/, "")) +
+      ' guide on Instagram&nbsp;↗</span></a>';
+  }
+
   function tonightView(schedule = getHomeSchedule()) {
     const upcoming = nextSetLink(schedule);
     const { local, tonight, dateCovered } = schedule;
@@ -1785,7 +1798,7 @@
         : '<p class="grl-tonight-empty">' + (dateCovered
           ? 'No confirmed shows are listed for tonight.'
           : 'Tonight’s lineup has not been verified.') +
-        ' <a href="#venues">Check venue schedules</a></p>') + '</div></section>' + sponsorPlacement(local.date);
+        ' <a href="#venues">Check venue schedules</a>' + postedGuideLink(local.date) + '</p>') + '</div></section>' + sponsorPlacement(local.date);
   }
 
   function setTonightExpanded(toggle, expanded) {
@@ -1865,6 +1878,8 @@
     const mode = ["now", "tonight", "tomorrow", "weekend"].includes(requestedMode) ? requestedMode : "upcoming";
     const events = listingEvents(mode);
     const edition = editionState();
+    const postedGuide = postedGuideLink(chicagoDateKey());
+    const calendarEmpty = !events.length && !listingEvents("upcoming").length;
     const weekendSource = events.some(function (event) {
       return eventSources(event).some(function (source) {
         return source.url === GRL_WEEKEND_URL;
@@ -1891,20 +1906,22 @@
         mode === "tonight" ? "No confirmed shows are listed for tonight." :
           mode === "tomorrow" ? "No confirmed shows are listed for tomorrow." :
             mode === "weekend" ? "No confirmed shows are listed for this weekend." :
-              "No upcoming shows are listed. Check venue schedules or browse past shows.";
+              "No upcoming shows are listed on the site yet. Check with the venue before heading out.";
     }
     return [
       '<section class="grl-page grl-guide-page" aria-labelledby="guide-title">',
       '<header class="grl-page-head"><p class="grl-eyebrow">',
-      escapeHTML(edition.label),
+      escapeHTML(calendarEmpty && edition.key === "archive" ? "Grapevine, Texas" : edition.label),
       '</p><h1 id="guide-title">', headings[mode], '</h1>',
-      '<p class="grl-page-intro">', escapeHTML(intro), '</p><div class="grl-card-actions">',
+      '<p class="grl-page-intro">', escapeHTML(intro), '</p>', postedGuide,
+      '<div class="grl-card-actions">',
+      calendarEmpty ? '<a href="#venues">Venue schedules</a>' : '',
       mode !== "upcoming" ? '<a class="grl-music-guide-button" href="#guide">Full music guide</a>' : '',
       '<a href="#shows-archive">Past shows</a><a href="#artists">Artists</a><a href="#map">Map</a><a href="#saved">Saved</a>', weekendSource, '</div></header>',
-      discoveryNav(mode), nowStatusPanel(),
+      calendarEmpty ? "" : discoveryNav(mode) + nowStatusPanel(),
       '<details class="guide-sources"><summary>Where do listings come from?</summary><p>GRL checks venue calendars, artist announcements, and tips from bands and venues. Open a listing’s details for its sources and last check. Times are local to Grapevine.</p><a href="#submit">Send a show or correction →</a></details>',
       mode === "upcoming" ? featuredPlacements(events) : '',
-      guideFilters(events, mode),
+      calendarEmpty ? "" : guideFilters(events, mode),
       window.GRLEmail.form("guide"),
       '<section class="grl-calendar-panel" aria-labelledby="calendar-title"><div>',
       '<p class="grl-eyebrow">Take the guide with you</p><h2 id="calendar-title">Add this guide to your calendar.</h2>',

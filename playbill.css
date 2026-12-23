@@ -1,0 +1,216 @@
+/* GRL's stage covers, weekly handbill and TV cutouts. Keep artwork out of
+   forced-colors and print, and keep event information in live, selectable type. */
+@media (forced-colors: none) {
+  #main {
+    --cover-ink: #100811;
+    --cover-rose: #ffafca;
+    --cover-edge: #ea1468;
+    /* Bristle marks at both ends, with a second pass of lighter ink underneath. */
+    --swipe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 68' preserveAspectRatio='none'%3E%3Cpath fill='%23ff76a6' d='M7 19L51 14 21 14 91 9 404 4 392 8 414 8 389 15 409 13 390 20 417 19 402 24 412 25 381 35 27 52 35 45 1 47 23 41 0 40 13 35 2 36 15 31 5 30 24 25 3 26 40 19Z'/%3E%3Cpath fill='%23ffb2c9' d='M18 38L174 24 394 15 374 20 416 19 391 24 420 23 404 28 415 29 398 32 417 33 406 37 419 38 404 41 411 44 390 47 403 48 319 54 388 52 271 59 104 62 20 66 46 61 12 61 29 57 10 57 26 52 5 52 27 46 13 44 32 41Z'/%3E%3Cpath stroke='%23ff9cba' stroke-width='1.6' d='M20 12L140 5M58 64L16 67M290 5L400 1M365 53L410 49M7 33L40 25M400 11L410 10'/%3E%3C/svg%3E");
+    --torn: polygon(0 56%,3% 46%,4% 59%,8% 35%,11% 40%,13% 29%,18% 39%,23% 33%,24% 44%,28% 39%,33% 49%,36% 34%,38% 46%,41% 33%,46% 37%,49% 44%,53% 36%,56% 48%,61% 27%,62% 33%,65% 27%,71% 42%,75% 30%,77% 35%,81% 27%,85% 36%,89% 24%,93% 41%,95% 30%,97% 35%,100% 23%,100% 100%,0 100%);
+  }
+
+  /* The lettering gets the dark contour. The guitar pick keeps its original light. */
+  .mast .mast-title > span:first-child,
+  #main #cover-title > span:first-child {
+    -webkit-text-stroke: .105em #100811;
+    paint-order: stroke fill;
+    text-shadow: none;
+    filter: drop-shadow(.016em .025em #ff6fa3) drop-shadow(.022em .035em #8c0a48);
+  }
+  #main .handbill {
+    background: radial-gradient(ellipse at 68% 3%,#76378180,transparent 42%),
+      radial-gradient(ellipse at 89% 87%,#b80d5f73,transparent 41%),
+      linear-gradient(120deg,#09060d 5%,#250d27 52%,#180a31);
+  }
+  /* The folded ends sit behind the title ribbon, clear of the lettering. */
+  #main .handbill #cover-title > span + span {
+    transform: skew(-5deg);
+    filter: drop-shadow(.035em .056em var(--cover-ink));
+    margin: .17em 1.2% 0;
+    line-height: 1.17;
+  }
+  #main #cover-title > span + span::before {
+    inset: -8% 0 -16%;
+    background:
+      linear-gradient(15deg,transparent 48%,#650428 50%) 10.6% 100%/3% 15% no-repeat,
+      linear-gradient(-15deg,transparent 48%,#650428 50%) 89.4% 100%/3% 15% no-repeat,
+      linear-gradient(#ff518b,#ff3979) center top/79% 84% no-repeat,
+      #b60949;
+    clip-path: polygon(0 13%,11% 13%,11% 0,89% 0,89% 13%,100% 13%,96.5% 54%,100% 97%,87% 97%,87% 84%,13% 84%,13% 97%,0 97%,3.5% 54%);
+  }
+  #main #cover-title .cover-star, #main #cover-title > span + span::after {
+    color: var(--bill-stock);
+    top: 59%;
+    font-size: .49em;
+    filter: drop-shadow(.04em .07em #5a0730);
+  }
+  #main #cover-title .cover-star { right: 3.2% }
+  #main #cover-title > span + span::after { left: 3.2% }
+
+  /* Keep reels tappable and separate from the singer's profile. */
+  #main .spread > :is(a,.singer-card) {
+    border-width: clamp(2px,.65cqi,4px);
+    box-shadow: 0 0 0 2px var(--cover-ink),.34rem .42rem var(--cover-edge),0 6px 20px #090611a6;
+  }
+  #main .spread .singer-card { box-shadow: 0 0 0 2px var(--cover-ink),.34rem .42rem #a73ad0,0 6px 20px #090611a6 }
+  #main .spread-frame { position: relative }
+  #main .spread-frame::after {
+    content: "";
+    position: absolute;
+    inset: clamp(3px,1cqi,8px);
+    pointer-events: none;
+    border: clamp(9px,3cqi,19px) solid transparent;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100' height='100'%3E%3Cpath id='rim' fill='none' stroke='%23ec2078' stroke-width='3' d='M14 2H86A12 12 0 0 0 98 14V86A12 12 0 0 0 86 98H14A12 12 0 0 0 2 86V14A12 12 0 0 0 14 2Z'/%3E%3Cuse href='%23rim' style='stroke:%23ffe0eb;stroke-width:1.5'/%3E%3C/svg%3E") 16;
+    filter: drop-shadow(0 0 2px #c9005f);
+  }
+  #main .spread :is(a > span,.singer-reel) {
+    isolation: isolate;
+    bottom: 2%; left: 0; right: 0;
+    width: 100%; text-align: center; padding: .3em 0 .36em;
+    font-size: clamp(.73rem,2.7cqi,1.04rem);
+    color: #ffd7e5; background: transparent; text-shadow: 0 1px var(--cover-ink);
+  }
+  #main .spread :is(a > span,.singer-reel)::before {
+    content:""; position:absolute; inset: 50% 6% -2%; z-index:-1;
+    background: var(--cover-ink); transform: skew(-5deg);
+  }
+  #main .spread :is(a > span,.singer-reel) b {
+    position:relative; isolation:isolate;
+    font: 400 5.35cqi/1.22 var(--bill-script);
+    text-transform:none; letter-spacing:0; white-space:nowrap;
+    color: var(--bill-stock); -webkit-text-stroke: .175em var(--cover-ink);
+    paint-order: stroke fill; text-shadow: .05em .085em var(--cover-ink);
+    transform:rotate(-3deg); margin:0 1.2% .2em;
+  }
+  #main .spread :is(a > span,.singer-reel) b::before {
+    content:""; position:absolute; inset: -.16em 0 -.28em;
+    background: var(--swipe) center / 100% 100% no-repeat; z-index:-1;
+  }
+  #main .spread .singer-reel b { font-size: 6.15cqi; transform:rotate(-7deg) }
+  #main .spread :is(a:is(:hover,:focus-visible) > span,.singer-reel:is(:hover,:focus-visible)) { color: #ffbc79 }
+
+  #main .grl-tonight-heading #grl-tonight-title .grl-tonight-lead {
+    font-family: var(--bill-script); font-weight: 400; font-style: normal;
+    letter-spacing: 0; text-transform: none; color: var(--cover-rose);
+    -webkit-text-stroke: .1em var(--cover-ink); paint-order: stroke fill;
+    text-shadow: .025em .055em #8a073a; line-height: 1.24;
+  }
+  #main .night-opening .grl-tonight-empty {
+    display:flex; flex-wrap:wrap; align-items:center; gap:.32rem .65rem;
+    padding: .36rem 0; color:var(--bill-stock); font-size:1rem; line-height:1.4;
+  }
+  #main .grl-tonight-empty a[href="#venues"] { font-weight:700; text-underline-offset:.2em }
+  #main a.grl-posted-guide {
+    display:inline-flex; gap:.22rem; align-items:center;
+    min-height:44px; max-width:100%; padding:.5em .86em;
+    border-radius:.42rem; border:2px solid var(--cover-ink);
+    color:var(--cover-ink); background:var(--cover-rose);
+    font:800 1rem/1.25 var(--body); text-decoration:none;
+  }
+  #main a.grl-posted-guide span {text-wrap:balance; text-align:center}
+  #main a.grl-posted-guide:is(:hover,:focus-visible) { background:var(--grl-hover); text-decoration:underline }
+  #main .grl-page-head .grl-posted-guide { margin:.38rem 0 .08rem }
+  #main .grl-tonight-empty .grl-posted-guide { margin-left:auto }
+  @media (width < 70rem) {
+    #main .grl-tonight-empty .grl-posted-guide { margin-left:0 }
+  }
+
+  #main .handbill-copy p {text-wrap: balance; max-width:32ch}
+
+  /* The names on the photos use script. Directory and guide headings use
+     slanted poster caps, with one printed date or section label beside them. */
+  #main :is(.grl-page-head:not(.grl-venue-hero),.pagehead,.crew-page,.work-intro,.am-title,.grl-connect) h1,
+  #main :is(.scene-line,.venue-break,.work-examples,.grl-section-heading) h2,
+  #main .tv-page section > h2,
+  #main :is(.hero-copy,.merch-feature) h1 {
+    color: var(--bill-stock,#fff7ed);
+    -webkit-text-stroke: 0;
+    text-shadow: .04em .04em var(--cover-ink), -.04em .04em var(--cover-ink),
+      .04em -.04em var(--cover-ink), -.04em -.04em var(--cover-ink);
+    filter: drop-shadow(.038em .048em var(--cover-edge));
+  }
+  #main .grl-page-head > .grl-eyebrow,
+  #main .hero-copy p:first-child, #main .merch-feature .merch-place {
+    width:fit-content; max-width:100%;
+    font:italic 700 1.04rem/1.15 var(--display); letter-spacing:.07em;
+    color:var(--cover-ink);
+    background: var(--swipe) center/100% 100% no-repeat;
+    padding:.43em 1.2em .39em;
+    transform: rotate(-1deg); clip-path:none;
+  }
+  #main .grl-day-heading {
+    padding-block:.25rem;
+    background:var(--cover-ink); border-bottom:3px solid var(--cover-edge);
+  }
+  #main .grl-day-heading h2 {
+    width:fit-content; max-width:100%;
+    padding:.38em 1.15em .4em;
+    background:var(--swipe) center/100% 100% no-repeat;
+    color:var(--cover-ink); font:italic 700 clamp(1.18rem,2.1vw,1.8rem)/1.18 var(--display);
+    letter-spacing:.04em; text-transform:uppercase;
+  }
+  #main :is(.scene-line,.venue-break)::after {
+    border:none; height:.65rem;
+    background:linear-gradient(90deg,#ef4081,#ff9dc2 62%,#ef4081);
+    clip-path:polygon(0 26%,76% 0,100% 20%,98% 35%,34% 33%,6% 44%,95% 50%,100% 77%,85% 78%,87% 96%,0 67%);
+  }
+  #main .home-guide > .grl-empty {
+    grid-column:1/-1; display:flex; justify-content:center;
+    align-items:baseline; flex-wrap:wrap; gap:.22rem 1rem;
+    padding:.76rem 1rem; border-left:.35rem solid var(--cover-edge);
+    text-wrap:balance;
+  }
+  #main .home-guide > .grl-empty h3 {
+    font:800 clamp(1.04rem,1.5vw,1.24rem)/1.3 var(--body);
+    letter-spacing:0; text-transform:none; margin:0;
+  }
+  #main .home-guide > .grl-empty p {font-size:1rem; margin:0}
+
+  /* Torn stock between photography and credits, like GRL TV's cutaways. */
+  #main :is(.channel .screen, .crew-grid .portrait)::after {
+    height:clamp(.85rem,1.6vw,1.4rem); bottom:-1px;
+    background:var(--bill-stock); clip-path:var(--torn);
+  }
+  #main :is(.channel:nth-child(even) .screen,.crew-grid article:nth-child(even) .portrait)::after {
+    transform:scaleX(-1);
+  }
+  #main .crew-grid article h2 {
+    color:var(--bill-berry); font:400 clamp(1.8rem,3.15vw,2.6rem)/1.12 var(--bill-script);
+    letter-spacing:normal; text-transform:none;
+  }
+  #main :is(.tv-garys-rock-run,.tv-melissa-on-main,.tv-party-like-kelly) .tv-poster h1 {
+    text-transform:none; letter-spacing:0;
+    font:400 clamp(2.15rem,7.6vw,6.7rem)/1.08 var(--bill-script);
+    -webkit-text-stroke:.1em var(--cover-ink); paint-order:stroke fill;
+    text-shadow:none; filter:drop-shadow(.02em .03em #a70352);
+  }
+  #main :is(.tv-garys-rock-run,.tv-melissa-on-main,.tv-party-like-kelly) .tv-poster h1 em {
+    color:var(--cover-rose); font-style:normal; text-shadow:none;
+  }
+  #main .tv-late-night-lauren .tv-poster h1 {
+    font:800 clamp(1.68rem,6.9vw,5.4rem)/1.04 var(--bill-slab);
+    letter-spacing:-.018em; color:#ff76cd;
+    text-shadow:.035em .045em #6d1056, 0 0 .21em #e8098e99;
+  }
+  #main .tv-late-night-lauren .tv-poster h1 em {
+    display:block; font-style:normal; color:inherit; text-shadow:inherit;
+  }
+  #main .merch-feature h1 em {
+    font:400 1.04em/1 var(--bill-script); text-transform:none;
+    color:var(--cover-rose); letter-spacing:0;
+  }
+  #main .merch-feature #merch-destination { text-wrap:balance }
+  @media (width < 23rem) {
+    #main a.grl-posted-guide { font-size:.94rem; padding-inline:.38rem }
+    #main .merch-feature #merch-destination {padding-inline:.5rem}
+  }
+  @media (width < 42rem) {
+    #main .grl-page-head > .grl-eyebrow {font-size:1rem}
+    #main .grl-guide-page .grl-page-head:has(.grl-posted-guide) .grl-card-actions {gap:0 .48rem}
+    #main .grl-page-head a.grl-posted-guide {display:flex; justify-content:center}
+    #main .night-opening .grl-tonight-empty {padding:.18rem 0; gap:.22rem .55rem}
+    #main .grl-tonight-empty a.grl-posted-guide {flex:1 1 100%;justify-content:center}
+    #main .night-opening .grl-tonight-empty a[href="#venues"] {line-height:1.65}
+  }
+}

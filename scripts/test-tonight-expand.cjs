@@ -46,6 +46,30 @@ vm.runInContext(fs.readFileSync(path.join(__dirname, "../guide.js"), "utf8"), co
     assert.equal((variant.match(/data-grl-tonight-overflow-item hidden/g) || []).length, Math.max(0, count - 3));
   }
 
+  // A social edition may cover dates outside the approved calendar. Its link
+  // belongs only on the empty strip and must never make an event look live.
+  const emptyStrip = date => window.GRLGuide.tonightView({
+    ...schedule, local: { ...schedule.local, date }, dateCovered: false, tonight: [], next: [],
+  });
+  const originalShows = window.GRLGuide.getShows();
+  assert.doesNotMatch(emptyStrip("2026-12-15"), /grl-posted-guide/);
+  const picks = [
+    { code: "past", title: "Earlier edition" },
+    { code: "weekly", title: "Dec 14–17, 2026", startDate: "2026-12-14", endDate: "2026-12-17" },
+  ];
+  window.GRLSocial = { programs: { "live-music-guide": { groups: [{ picks }] } } };
+  for (const date of ["2026-12-14", "2026-12-15", "2026-12-17"]) {
+    const empty = emptyStrip(date);
+    assert(empty.includes('href="https://www.instagram.com/p/weekly/"'));
+    assert.match(empty, /Dec 14–17 guide on Instagram/);
+    assert.doesNotMatch(empty, /id="grl-tonight-list"/);
+  }
+  for (const date of ["2026-12-13", "2026-12-18"]) {
+    assert.doesNotMatch(emptyStrip(date), /grl-posted-guide/);
+  }
+  assert.doesNotMatch(window.GRLGuide.tonightView(schedule), /grl-posted-guide/);
+  assert.deepEqual(window.GRLGuide.getShows(), originalShows);
+
   const items = Array.from({ length: schedule.tonight.length - 3 }, () => ({ hidden: true }));
   const classes = new Set();
   const longLabel = { textContent: "" };
