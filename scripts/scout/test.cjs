@@ -64,3 +64,14 @@ assert.equal(roomCard(room,link,"2026-12-28").date,"2027-01-22");
 assert.equal(roomCard(room,link,"2026-12-28").time,"");
 assert.equal(roomCard(room,link,"2027-01-23"),undefined);
 assert.equal(roomCard(room,"https://example.org/events/grapevine/trio","2026-12-28"),undefined);
+const {update}=require("./refresh.cjs");
+const act={venueId:"tolberts",artist:"Example",title:"Example",date:"2027-01-01",time:"20:00",sourceURL:"https://tolbertsrestaurant.com/calendar/"};
+const base={venues:[{id:"tolberts"}],shows:[],edition:{startDate:"2026-12-20",endDate:"2026-12-26"}};
+const stage=(items,c=base)=>update(c,{items},"2026-12-28");
+const saved=stage([act,act]);
+assert.equal(saved.shows.length,1);
+assert.equal(stage([act],saved),null);
+for(const change of [{notes:"Unconfirmed"},{sourceURL:"https://example.org"},{title:"Closed"},{time:""},{date:"2026-12-27"}])
+  assert.equal(stage([{...act,...change}]),null);
+assert.equal(stage([act,{...act,artist:"Conflict"}]),null);
+console.log("Automatic publication, duplicate, source and conflict checks passed.");
