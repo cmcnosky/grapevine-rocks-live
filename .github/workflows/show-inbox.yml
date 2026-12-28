@@ -63,6 +63,7 @@ jobs:
           echo "GRL_PYTHON=$RUNNER_TEMP/lodge/bin/python" >> "$GITHUB_ENV"
           node test.cjs
       - name: Check public sources
+        id: source_scan
         if: steps.receipt.outputs.fresh != 'true'
         env:
           GRL_REVIEW_NOTES: ${{ secrets.GRL_REVIEW_NOTES }}
@@ -74,9 +75,9 @@ jobs:
           GRL_SCOUT_KEY: ${{ secrets.GRL_SCOUT_KEY }}
         run: node scripts/scout/send.cjs "$RUNNER_TEMP/report.json"
       - name: Publish confirmed venue listings
-        if: steps.receipt.outputs.fresh != 'true'
+        if: "!cancelled() && steps.source_scan.outcome == 'success'"
         env:
-          GRL_PUBLISH_ACCOUNT: ${{ secrets.GRL_PUBLISH_ACCOUNT }}
+          GRL_SCHEDULE_KEY: ${{ secrets.GRL_SCHEDULE_KEY }}
         run: node scripts/scout/refresh.cjs "$RUNNER_TEMP/report.json"
       - name: Discard report
         if: always()

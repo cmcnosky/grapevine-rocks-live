@@ -1,6 +1,6 @@
 "use strict";
 // Invoke from a private installation on a Mac with Chrome, Node and Tesseract.
-// Only the sender receives the write key. No passwords and no browser session.
+// The source reader has no write access. Each sender has a separate scoped key.
 const fs=require("node:fs"),path=require("node:path"),os=require("node:os");
 const {execFileSync}=require("node:child_process");
 const app=path.join(os.homedir(),"Library","Application Support","Grapevine Rocks Live");
@@ -32,7 +32,13 @@ async function main(){
       GRL_POSTER_PROOF:fs.existsSync(read)?fs.readFileSync(read,"utf8"):""},timeout:420000,stdio:"inherit"});
     const result=JSON.parse(fs.readFileSync(report,"utf8"));
     if(!result.items.length)throw Error("No data");
-    execFileSync(process.execPath,[path.join(__dirname,"send.cjs"),report],{env:{...env,GRL_SCOUT_KEY:key},timeout:140000,stdio:"inherit"});
+    const schedule=fs.readFileSync(path.join(app,"schedule.key"),"utf8").trim();
+    const failed=[];
+    for(const [script,secret] of [["refresh.cjs",{GRL_SCHEDULE_KEY:schedule}],["send.cjs",{GRL_SCOUT_KEY:key}]]){
+      try{execFileSync(process.execPath,[path.join(__dirname,script),report],{env:{...env,...secret},timeout:140000,stdio:"inherit"});}
+      catch{failed.push(script);}
+    }
+    if(failed.length){console.error("Check source or delivery status for "+failed.join(", "));process.exitCode=1;}
     if(result.checks.some(c=>c.name==="GRL Instagram"&&c.status!=="error"))
       fs.writeFileSync(marker,new Date().toISOString(),{mode:0o600});
     if(!result.checks.some(c=>c.name==="GRL guide on Instagram"))console.warn("Check the public Instagram profile for a new guide.");

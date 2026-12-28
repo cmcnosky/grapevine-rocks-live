@@ -27,7 +27,7 @@ async function submit(file) {
         "Calendar reports: "+calendars+"/"+registry.length+" · Source failures: "+errors,
         "Instagram: "+coverage,
         "Manual review flags: "+checks.filter(c=>c.status==="review").length,
-        "No publishing action was requested.", ""
+        "Public schedule updates have a separate receipt.", ""
       ].join("\n\n");
       if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
       if(coverage!=="Guide read")console.warn("::warning::Instagram: "+coverage+". Review the source report in the private inbox.");
