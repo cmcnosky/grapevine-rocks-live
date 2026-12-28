@@ -4,7 +4,7 @@
   font:800 1.08rem/1.35 var(--brand-body,system-ui); padding:.7rem 1rem;
 }
 #workspace #scout-overview:hover {background:#702765}
-#scout-badge:not([hidden]) {display:inline-block;padding:.12em .42em;margin-left:.4em;border-radius:1rem;color:white;background:#a71152;font-size:.95rem}
+#scout-badge:not([hidden]) {display:inline-block;white-space:nowrap;flex-shrink:0;min-width:max-content;padding:.12em .42em;margin-left:.4em;border-radius:1rem;color:white;background:#a71152;font-size:.95rem}
 #scout-panel {color:#211627;font:1rem/1.45 var(--brand-body,system-ui);margin-bottom:2rem}
 #scout-panel :where(p,h2,h3) {margin:0;color:inherit}
 #scout-panel :where(button,input,select) {font:inherit;color:inherit;min-height:44px;min-width:0;max-width:100%;padding:.52rem .85rem;border:1.5px solid #41294e;background:#fcf8ff;border-radius:6px}

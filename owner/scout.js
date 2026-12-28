@@ -28,6 +28,16 @@
   const equalAct = (x,y) => [...names(x)].some(n => names(y).has(n));
   const groups = { pending:"To review", ready:"Ready for draft", check:"Check details", saved:"In guide or draft", stale:"Not seen lately", hidden:"Dismissed" };
 
+  // Use the same daily order as the public guide, including on a phone.
+  const priority = new Map([["tolberts",0],["ajs-on-main",1],["willhoites",2],["chill",4]]);
+  function reviewOrder(a,b) {
+    const x=a.item,y=b.item;
+    return (x.date||"9999").localeCompare(y.date||"9999") ||
+      (priority.get(x.venueId)??3)-(priority.get(y.venueId)??3) ||
+      (a.venue?.name||x.venueName||"").localeCompare(b.venue?.name||y.venueName||"") ||
+      (x.time||"99").localeCompare(y.time||"99");
+  }
+
   // The guide covers Monday–Thursday and Friday–Sunday in Grapevine.
   // Work with the calendar date itself so local time zones cannot move a show.
   const dayLabel = new Intl.DateTimeFormat("en-US", {month:"short", day:"numeric", timeZone:"UTC"});
@@ -48,7 +58,7 @@
     const panel = document.getElementById("scout-panel");
     const badge = document.getElementById("scout-badge");
     const overview = document.getElementById("scout-overview");
-    let box, editionEnd="", rows=[], epoch=0, busy=false, limit=25, group="pending", filter="", search="";
+    let box, today="", editionEnd="", rows=[], epoch=0, busy=false, limit=25, group="pending", filter="", search="";
     const review = button("Review changes",()=>document.getElementById("desk-review-changes").click());
     const intro = el("div","sc-intro"), heading=el("div");
     const title = el("h2","","Show inbox"), last = el("p");
@@ -58,8 +68,7 @@
     const note = el("div","sc-note");
     const submissions = button("Band & venue submissions",()=>document.getElementById("owner-submission-inbox-trigger").click());
     submissions.setAttribute("aria-haspopup","dialog");
-    const cadence = el("p","","Choose Ready for draft to approve complete listings. Check details flags missing times and possible conflicts. Only Publish changes makes your draft public.");
-    cadence.dataset.socialLabel = "instagram";
+    const cadence = el("p","","Approve for draft saves a show privately. Check details flags gaps or conflicts. Only Publish changes makes it public.");
     note.append(cadence,submissions);
     const status = el("p","sc-status");
     status.setAttribute("role","status");
@@ -154,10 +163,10 @@
       controls.hidden=false;
       editionEnd=catalog.edition.endDate;
       review.hidden=!api.getState().changed;
-      const today=api.localDate();
+      today=api.localDate();
       box.current = currentItems(box.items);
       rows = box.current.filter(x=>x.date>=today || guidePeriod(x.date).key==="undated").map(x=>classify(x,catalog,live))
-        .sort((a,b)=>((a.item.date||"9999")+a.item.time).localeCompare((b.item.date||"9999")+b.item.time));
+        .sort(reviewOrder);
       const selectedDate = period.value;
       const periods = new Map();
       for (const row of rows) {
@@ -166,8 +175,9 @@
         periods.set(key,label);
       }
       period.replaceChildren(new Option("All dates",""));
+      period.add(new Option("Today · "+dayLabel.format(new Date(today+"T12:00:00Z")),"today"));
       for (const key of [...periods.keys()].sort()) period.add(new Option(periods.get(key),key));
-      period.value=periods.has(selectedDate)?selectedDate:"";
+      period.value=selectedDate==="today"||periods.has(selectedDate)?selectedDate:"";
       const pending=rows.filter(r=>["ready","check"].includes(r.kind)).length;
       badge.textContent=String(pending); badge.hidden=!pending;
       const stale = box.scannedAt && overdue();
@@ -177,7 +187,7 @@
       last.textContent=box.scannedAt? "Last scan  ·  "+stamp(box.scannedAt)+(stale?"  ·  Overdue":""):"Waiting for the first scan";
       checks.hidden=!box.checks.length;
       checks.classList.toggle("sc-warning",!!(stale||warnings));
-      const summary=el("summary","",warnings?"Check "+warnings+" source"+(warnings===1?"":"s")+" by hand":"Source checks ("+box.checks.length+")");
+      const summary=el("summary","",warnings?"Source checks · "+warnings+" need review":"Source checks ("+box.checks.length+")");
       checks.replaceChildren(summary);
       const prior=box.items.filter(x=>!x.hidden && !box.current.includes(x));
       if(prior.length){
@@ -196,7 +206,7 @@
       showList();
     }
     function showList() {
-      const filtered = rows.filter(({item:x,venue,period:key}) => (!period.value || key===period.value) && (!filter || x.sources.some(s=>instagram(s.url)===(filter==="ig"))) &&
+      const filtered = rows.filter(({item:x,venue,period:key}) => (!period.value || (period.value==="today" ? x.date===today : key===period.value)) && (!filter || x.sources.some(s=>instagram(s.url)===(filter==="ig"))) &&
         (!search || clean([x.artist,x.title,x.venueName,venue?.name,x.date].join(" ")).includes(search)));
       const inGroup=(r,key)=>key==="pending"?["check","ready"].includes(r.kind):r.kind===key;
       filters.replaceChildren(); groupMenu.replaceChildren();

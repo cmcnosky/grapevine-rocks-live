@@ -159,11 +159,25 @@ async function discoverPublicPosts() {
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", headless: true });
   try {
     const page = await browser.newPage();
-    await page.goto(PROFILE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
-    await page.locator('a[href*="/p/"],a[href*="/reel/"]').first().waitFor({ state: "attached", timeout: 20000 });
+    const postsOnProfile='a[href*="/grapevinerockslive/p/"],a[href*="/grapevinerockslive/reel/"]';
+    // The public grid sometimes takes longer than the header. Retry a transient
+    // navigation failure once. Respect sign-in, rate limits and restricted pages.
+    for(let attempt=0;attempt<2;attempt++){
+      const response=await page.goto(PROFILE_URL,{waitUntil:"domcontentloaded",timeout:30000}).catch(()=>null);
+      if(response && (response.status()>=400 && response.status()<500 ||
+          new URL(page.url()).pathname!=="/grapevinerockslive/"))throw Error("profile unavailable");
+      if(response?.ok() && await page.locator('a[href*="/p/"],a[href*="/reel/"]').first()
+          .waitFor({state:"attached",timeout:20000}).then(()=>true,()=>false))break;
+      if(await page.locator('input[type=password],iframe[title*="captcha" i]').count())throw Error("sign-in needed");
+      if(attempt){
+        console.warn("Instagram profile response: %s. Public grid did not load.",response?.status()||"no response");
+        throw Error("grid unavailable");
+      }
+      await page.waitForTimeout(4500);
+    }
     // Wait for the public grid to finish filling, including photo posts.
     await page.waitForTimeout(1200);
-    const discovered = await page.locator('a[href*="/p/"],a[href*="/reel/"]').evaluateAll((links) => links.map((link) => {
+    const discovered = await page.locator(postsOnProfile).evaluateAll((links) => links.slice(0,24).map((link) => {
       const image = link.querySelector("img");
       return {
         sourceURL: link.href,
@@ -189,7 +203,7 @@ async function discoverPublicPosts() {
         const embed = `${post.sourceURL}embed/captioned/`;
         return extractEmbed(await get(embed), post);
       } catch (error) {
-        return { ...post, caption: { text: "" }, embedError: error.message };
+        return { ...post, caption: { text: post.accessibilityCaption || "" }, embedError: error.message };
       }
     }));
     return enriched;
@@ -246,10 +260,13 @@ function guideDates(caption, today) {
   let year = todayYear;
   if (startMonth < todayMonth - 6) year += 1;
   if (startMonth > todayMonth + 6) year -= 1;
+  const statedEndYear=text.slice(match.index+match[0].length).match(/^\s*,?\s*(20\d{2})\b/);
+  if(statedEndYear)year=Number(statedEndYear[1])-(endMonth<startMonth?1:0);
   const start = new Date(Date.UTC(year, startMonth - 1, Number(match[2])));
   let endYear = year;
   if (endMonth < startMonth) endYear += 1;
   const end = new Date(Date.UTC(endYear, endMonth - 1, Number(match[4])));
+  if (start.getUTCMonth()!==startMonth-1 || end.getUTCMonth()!==endMonth-1 || end-start>6*86400000) return [];
   const dates = [];
   for (let cursor = start; cursor <= end && dates.length < 7; cursor = new Date(cursor.getTime() + 86400000))
     dates.push(cursor.toISOString().slice(0, 10));
@@ -464,7 +481,10 @@ function explicitCaptionDate(caption, today) {
   const thisMonth = Number(today.slice(5, 7));
   if (month < thisMonth - 6) year += 1;
   if (month > thisMonth + 6) year -= 1;
-  return isoDate(year, month, Number(match[2]));
+  const statedYear=caption.slice(match.index+match[0].length).match(/^\s*,?\s*(20\d{2})\b/);
+  if(statedYear)year=Number(statedYear[1]);
+  const date=isoDate(year, month, Number(match[2]));
+  return new Date(Date.UTC(year,month-1,Number(match[2]))).toISOString().slice(0,10)===date ? date : "";
 }
 
 function captionFallback(node, catalog, today) {
@@ -556,20 +576,22 @@ async function collect({ catalog, today, cacheDir }) {
       message: `Discovered ${nodes.length} current first-party public posts in a fresh standard Chrome context without login or stored cookies.`,
     });
   } catch (error) {
-    checks.push({ name: "instagram-public-profile", url: PROFILE_URL, status: "error", message: "The public profile did not load. Open the latest guide to check for missing shows." });
+    const reason = ({"profile unavailable":"Public profile unavailable","sign-in needed":"Instagram needs sign-in","grid unavailable":"No public posts loaded","the public profile returned no timeline posts":"No GRL post links found"})[error.message] || "Profile check failed";
+    console.warn("Instagram: "+reason);
+    checks.push({ name: "instagram-public-profile", url: PROFILE_URL, status: "error", message: reason+". Open the latest guide to check for missing shows." });
     return { items, checks };
   }
 
   const guideNodes = nodes.filter((node) => /\b(?:live\s+music\s+guide|music\s+guide|weekend\s+(?:guide|lineup)|weekday\s+(?:guide|lineup))\b/i.test(node.caption?.text || node.accessibilityCaption || ""));
-  const skipped=nodes.filter(n=>!n.caption?.text).length;
+  const skipped=nodes.filter(n=>!n.caption?.text || n.embedError).length;
   if (!guideNodes.length || skipped) {
     checks[0].status="review";
     checks[0].message="Checked "+nodes.length+" posts. "+(!guideNodes.length?"No recent guide was identified. ":"")+
-      (skipped?skipped+" posts had no readable caption. ":"")+"Check the original profile for omissions.";
+      (skipped?skipped+" post captions need checking. ":"")+"Check the original profile for omissions.";
   } else checks[0].message="Checked "+nodes.length+" recent posts.";
   for (const node of guideNodes.slice(0, 3)) {
     const url = postURL(node);
-    const dates = guideDates(node.caption.text, today);
+    const dates = guideDates(node.caption?.text || node.accessibilityCaption, today);
     if (dates.length && dates.every(date=>date<today)) continue;
     const imageURL = candidateImage(node);
     if (!dates.length || !imageURL) {

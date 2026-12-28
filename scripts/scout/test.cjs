@@ -54,3 +54,13 @@ const notes=JSON.stringify({checked:"2026-12-28",entries:[{...named,sources:[["C
 addReview(report,{venues:[{id:"hall",name:"Hall"}]},"2027-01-01",notes);
 assert.equal(report.items.length,0);
 console.log("Calendar time, exceptions, cancellations, closures and source reconciliation passed.");
+const thirdRail=SOURCE_REGISTRY.find(x=>x.id==="third-rail");
+assert(thirdRail.include({name:"J’s Dueling Pianos"}));
+assert(!thirdRail.include({name:"Comedy Night"}));
+const {roomCard}=require("./supplement.cjs");
+const room="Concerts & Music\nExample Trio | Live in the Living Room\nJan 22, 2027 - Jan 22, 2027";
+const link="https://www.hotelvin.com/events/grapevine/trio";
+assert.equal(roomCard(room,link,"2026-12-28").date,"2027-01-22");
+assert.equal(roomCard(room,link,"2026-12-28").time,"");
+assert.equal(roomCard(room,link,"2027-01-23"),undefined);
+assert.equal(roomCard(room,"https://example.org/events/grapevine/trio","2026-12-28"),undefined);

@@ -39,4 +39,10 @@ assert.equal(_test.matchVenue("WILLHOITE'S", _test.venueIndex(catalog)).venueId,
 assert.equal(_test.safeMediaURL("https://scontent-dfw5-1.cdninstagram.com/example.jpg"), "https://scontent-dfw5-1.cdninstagram.com/example.jpg");
 assert.throws(() => _test.safeMediaURL("https://example.com/not-instagram.jpg"), /rejected non-Instagram/);
 
+assert.deepEqual(_test.guideDates("Dec 31-Jan 2, 2026 weekend guide","2026-12-28"),
+  ["2025-12-31","2026-01-01","2026-01-02"]);
+const caption = text => _test.captionFallback({sourceURL:"https://www.instagram.com/p/abc123/",caption:{text}},catalog,"2026-12-28");
+assert.equal(caption("Dec 30, 2025 at 8 PM at Tolbert's").length,0);
+assert.equal(caption("Dec 27 at 8 PM at Tolbert's").length,0);
+assert.equal(caption("Dec 30, 2026 at 8 PM at Tolbert's").length,1);
 console.log("instagram collector unit tests passed");

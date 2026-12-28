@@ -511,7 +511,7 @@ function normalizeClock(value) {
 function entertainmentEvent(event) {
   const text = `${event && event.name || ''} ${event && event.description || ''}`;
   if (/\b(?:closed|closure|private event)\b/i.test(text)) return false;
-  return /\b(?:live|music|musical|karaoke|concert|band|dj|trivia|bingo|open mic|singer|songwriter)\b/i.test(text);
+  return /\b(?:live|music|musical|karaoke|concert|band|dj|trivia|bingo|open mic|singer|songwriter|dueling pianos?|acoustic set|jazz|bluegrass|blues jam)\b/i.test(text);
 }
 
 function activityTitle(title) {

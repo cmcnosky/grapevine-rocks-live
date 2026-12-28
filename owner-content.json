@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "revision": 7,
+  "revision": 8,
   "edition": {
-    "startDate": "2026-12-08",
-    "endDate": "2026-12-20",
-    "label": "December 8–20, 2026",
-    "sourceCheckedDate": "2026-12-08"
+    "startDate": "2026-12-28",
+    "endDate": "2027-02-27",
+    "label": "December 28 – February 27",
+    "sourceCheckedDate": "2026-12-28"
   },
   "venues": [
     {
@@ -2799,6 +2799,1978 @@
       ],
       "sourceStatus": "Chill’s December calendar",
       "verifiedAt": "2026-12-14"
+    },
+    {
+      "id": "grl-tolberts-2026-12-28-2000",
+      "venueId": "tolberts",
+      "date": "2026-12-28",
+      "title": "Jerry Don Branch & Company Ft Mike Morgan",
+      "artist": "Jerry Don Branch & Company Ft Mike Morgan",
+      "time": "20:00",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2026-12-28-2000",
+      "venueId": "chill",
+      "date": "2026-12-28",
+      "title": "Karaoke & Trivia Night",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2026-12-29-1900",
+      "venueId": "third-rail",
+      "date": "2026-12-29",
+      "title": "Name That Tune: Music Trivia",
+      "artist": "Name That Tune: Music Trivia",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music trivia",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall official events",
+          "url": "https://www.harvesthall.com/events/grapevine/name-that-tune-music-trivia-13335309"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hop-and-sting-2026-12-29-1900",
+      "venueId": "hop-and-sting",
+      "date": "2026-12-29",
+      "title": "MUSIC BINGO",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hop & Sting public events",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2026-12-29-2000",
+      "venueId": "tolberts",
+      "date": "2026-12-29",
+      "title": "Honcho",
+      "artist": "Honcho",
+      "time": "20:00",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2026-12-29-2000",
+      "venueId": "willhoites",
+      "date": "2026-12-29",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Willhoite’s official entertainment calendar",
+          "url": "https://www.willhoites.com/calendar/karaoke/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2026-12-29-2000",
+      "venueId": "chill",
+      "date": "2026-12-29",
+      "title": "Karaoke & B$ Bingo",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2026-12-30-1900",
+      "venueId": "third-rail",
+      "date": "2026-12-30",
+      "title": "Music Bingo",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall official events",
+          "url": "https://www.harvesthall.com/events/grapevine/music-bingo-13335302"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2026-12-30-2030",
+      "venueId": "tolberts",
+      "date": "2026-12-30",
+      "title": "Incognito",
+      "artist": "Incognito",
+      "time": "20:30",
+      "endTime": "23:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2026-12-30-2200",
+      "venueId": "chill",
+      "date": "2026-12-30",
+      "title": "Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2026-12-31-1500",
+      "venueId": "tolberts",
+      "date": "2026-12-31",
+      "title": "Babylon Brothers NYE Matinee",
+      "artist": "Babylon Brothers NYE Matinee",
+      "time": "15:00",
+      "endTime": "18:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hop-and-sting-2026-12-31-1700",
+      "venueId": "hop-and-sting",
+      "date": "2026-12-31",
+      "title": "Live Music: The Haze",
+      "artist": "The Haze",
+      "time": "17:00",
+      "endTime": "20:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hop & Sting public events",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2026-12-31-1800",
+      "venueId": "third-rail",
+      "date": "2026-12-31",
+      "title": "Midnight on Main: NYE at Harvest Hall",
+      "artist": "Midnight on Main: NYE at Harvest Hall",
+      "time": "18:00",
+      "endTime": "23:59",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall official events",
+          "url": "https://www.harvesthall.com/events/grapevine/midnight-on-main-nye-at-harvest-hall"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2026-12-31-1930",
+      "venueId": "chez-fabien",
+      "date": "2026-12-31",
+      "title": "George Miadis",
+      "artist": "George Miadis",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/george-miadis-15/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-piaf-2026-12-31-1930",
+      "venueId": "piaf",
+      "date": "2026-12-31",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "PIAF official events",
+          "url": "https://piafkitchen.com/events/sylvester-jones-296/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-rock-and-brews-2026-12-31-2000",
+      "venueId": "rock-and-brews",
+      "date": "2026-12-31",
+      "title": "New Year’s Eve Bash",
+      "artist": "New Year’s Eve Bash",
+      "time": "20:00",
+      "endTime": "00:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Rock & Brews",
+          "url": "https://www.rockandbrews.com/events/new-years-eve-bash-22f459ce"
+        },
+        {
+          "label": "Visit Grapevine",
+          "url": "https://www.grapevinetexasusa.com/blog/post/celebrate-new-years-eve-in-the-christmas-capital-of-texas/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2026-12-31-2100",
+      "venueId": "willhoites",
+      "date": "2026-12-31",
+      "title": "Texas Turmoil",
+      "artist": "Texas Turmoil",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Willhoite’s monthly poster",
+          "url": "https://www.willhoites.com/wp-content/uploads/2026/12/Willhoites-Dec-2026-posts.jpg"
+        },
+        {
+          "label": "Visit Grapevine",
+          "url": "https://www.grapevinetexasusa.com/blog/post/celebrate-new-years-eve-in-the-christmas-capital-of-texas/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-glass-cactus-2026-12-31-2100",
+      "venueId": "glass-cactus",
+      "date": "2026-12-31",
+      "title": "New Year’s Eve with Elevation by Emerald City",
+      "artist": "Elevation by Emerald City",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Visit Grapevine",
+          "url": "https://www.grapevinetexasusa.com/event/new-years-eve-at-glass-cactus-featuring-elevation-by-emerald-city/42648/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2026-12-31-2130",
+      "venueId": "tolberts",
+      "date": "2026-12-31",
+      "title": "Big Mike's Box of Rock NYE EDITION",
+      "artist": "Big Mike's Box of Rock NYE EDITION",
+      "time": "21:30",
+      "endTime": "00:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2026-12-31-2200",
+      "venueId": "chill",
+      "date": "2026-12-31",
+      "title": "New Year's Eve Party",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        },
+        {
+          "label": "Visit Grapevine",
+          "url": "https://www.grapevinetexasusa.com/blog/post/celebrate-new-years-eve-in-the-christmas-capital-of-texas/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-randjs-bar-and-grill-2027-01-01-1800",
+      "venueId": "randjs-bar-and-grill",
+      "date": "2027-01-01",
+      "title": "Music Bingo Friday",
+      "artist": "Music Bingo Friday",
+      "time": "18:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "R&J’s official events calendar",
+          "url": "https://randjsbargrill.com/events"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-01-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-01",
+      "title": "Boddy Dade | Live in the Living Room",
+      "artist": "Boddy Dade",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/boddy-dade--live-in-the-living-room"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-01-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-01",
+      "title": "J's Dueling Pianos",
+      "artist": "J's Dueling Pianos",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall official events",
+          "url": "https://www.harvesthall.com/events/tarrant-county/js-dueling-pianos-13864728"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-01-2200",
+      "venueId": "chill",
+      "date": "2027-01-01",
+      "title": "Friday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-02-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-02",
+      "title": "The Hattons | Live in the Living Room",
+      "artist": "The Hattons",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/the-hattons--live-in-the-living-room"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-02-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-02",
+      "title": "SLEIGHER | LIVE at Third Rail",
+      "artist": "SLEIGHER",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall official events",
+          "url": "https://www.harvesthall.com/events/tarrant-county/vinylize--live-at-third-rail"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-02-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-02",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/sylvester-jones-146/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-02-2100",
+      "venueId": "tolberts",
+      "date": "2027-01-02",
+      "title": "The Alternatives",
+      "artist": "The Alternatives",
+      "time": "21:00",
+      "endTime": "23:59",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-02-2200",
+      "venueId": "chill",
+      "date": "2027-01-02",
+      "title": "Saturday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-03-1900",
+      "venueId": "tolberts",
+      "date": "2027-01-03",
+      "title": "David Carr Jr.",
+      "artist": "David Carr Jr.",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-03-2200",
+      "venueId": "chill",
+      "date": "2027-01-03",
+      "title": "Sunday Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-04-1900",
+      "venueId": "tolberts",
+      "date": "2027-01-04",
+      "title": "Zuriel Merek",
+      "artist": "Zuriel Merek",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-04-2000",
+      "venueId": "chill",
+      "date": "2027-01-04",
+      "title": "Karaoke & Trivia Night",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-01-05-1900",
+      "venueId": "hop-and-sting",
+      "date": "2027-01-05",
+      "title": "MUSIC BINGO",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hop & Sting public events",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-05-1930",
+      "venueId": "tolberts",
+      "date": "2027-01-05",
+      "title": "Jet Poets",
+      "artist": "Jet Poets",
+      "time": "19:30",
+      "endTime": "21:45",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-05-2000",
+      "venueId": "chill",
+      "date": "2027-01-05",
+      "title": "Karaoke & B$ Bingo",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-06-2000",
+      "venueId": "tolberts",
+      "date": "2027-01-06",
+      "title": "Jackie Don Loe Band",
+      "artist": "Jackie Don Loe Band",
+      "time": "20:00",
+      "endTime": "22:45",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-06-2200",
+      "venueId": "chill",
+      "date": "2027-01-06",
+      "title": "Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-07-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-07",
+      "title": "Marisela",
+      "artist": "Marisela",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/marisela-36/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-07-2000",
+      "venueId": "tolberts",
+      "date": "2027-01-07",
+      "title": "The Brad Thompson Band",
+      "artist": "The Brad Thompson Band",
+      "time": "20:00",
+      "endTime": "22:45",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-07-2200",
+      "venueId": "chill",
+      "date": "2027-01-07",
+      "title": "Thursday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-08-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-08",
+      "title": "Little Queen | Live in the Living Room",
+      "artist": "Little Queen",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/little-queen--live-in-the-living-room"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-08-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-08",
+      "title": "Chasing Texas Band",
+      "artist": "Chasing Texas Band",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall on Eventbrite",
+          "url": "https://www.eventbrite.com/e/chasing-texas-band-live-in-third-rail-tickets-2006548676105"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-08-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-08",
+      "title": "Ford Nelson",
+      "artist": "Ford Nelson",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/ford-nelson-155/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-08-2100",
+      "venueId": "tolberts",
+      "date": "2027-01-08",
+      "title": "Chicago Tribute Authority",
+      "artist": "Chicago Tribute Authority",
+      "time": "21:00",
+      "endTime": "23:59",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-08-2200",
+      "venueId": "chill",
+      "date": "2027-01-08",
+      "title": "Friday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-09-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-09",
+      "title": "Willie Lain | Live in the Living Room",
+      "artist": "Willie Lain",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/willie-lain--live-in-the-living-room-13864715"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-09-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-09",
+      "title": "Seven River Day",
+      "artist": "Seven River Day",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall on Eventbrite",
+          "url": "https://www.eventbrite.com/e/seven-river-day-live-in-third-rail-tickets-2006553688096"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-09-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-09",
+      "title": "Aautumn",
+      "artist": "Aautumn",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/aautumn-37/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-09-2100",
+      "venueId": "tolberts",
+      "date": "2027-01-09",
+      "title": "Escape",
+      "artist": "Escape",
+      "time": "21:00",
+      "endTime": "23:59",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-09-2200",
+      "venueId": "chill",
+      "date": "2027-01-09",
+      "title": "Saturday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-10-1900",
+      "venueId": "tolberts",
+      "date": "2027-01-10",
+      "title": "Jerry Don Branch",
+      "artist": "Jerry Don Branch",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Tolbert’s official calendar",
+          "url": "https://tolbertsrestaurant.com/calendar/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-10-2200",
+      "venueId": "chill",
+      "date": "2027-01-10",
+      "title": "Sunday Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-11-2000",
+      "venueId": "chill",
+      "date": "2027-01-11",
+      "title": "Karaoke & Trivia Night",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-01-12-1900",
+      "venueId": "hop-and-sting",
+      "date": "2027-01-12",
+      "title": "MUSIC BINGO",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hop & Sting public events",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-12-2000",
+      "venueId": "chill",
+      "date": "2027-01-12",
+      "title": "Karaoke & B$ Bingo",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-13-2200",
+      "venueId": "chill",
+      "date": "2027-01-13",
+      "title": "Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-14-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-14",
+      "title": "Live Band Karaoke: Sing for the Win!",
+      "artist": "Live Band Karaoke: Sing for the Win!",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall on Eventbrite",
+          "url": "https://www.eventbrite.com/e/live-band-karaoke-sing-for-the-win-tickets-1984566609151"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-14-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-14",
+      "title": "George Miadis",
+      "artist": "George Miadis",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/george-miadis-16/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-14-2200",
+      "venueId": "chill",
+      "date": "2027-01-14",
+      "title": "Thursday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-15-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-15",
+      "title": "Van Chapman | Live in the Living Room",
+      "artist": "Van Chapman",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/van-chapman--live-in-the-living-room-13864716"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-15-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-15",
+      "title": "Triple Lindy",
+      "artist": "Triple Lindy",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Harvest Hall on Eventbrite",
+          "url": "https://www.eventbrite.com/e/triple-lindy-live-in-third-rail-tickets-2006553985987"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-15-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-15",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/sylvester-jones-147/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-15-2200",
+      "venueId": "chill",
+      "date": "2027-01-15",
+      "title": "Friday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-16-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-16",
+      "title": "Zack King Unplugged | Live in the Living Room",
+      "artist": "Zack King Unplugged",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/zack-king-unplugged--live-in-the-living-room"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-16-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-16",
+      "title": "Sylvester Jones",
+      "artist": "Sylvester Jones",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/sylvester-jones-148/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-16-2200",
+      "venueId": "chill",
+      "date": "2027-01-16",
+      "title": "Saturday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-17-2200",
+      "venueId": "chill",
+      "date": "2027-01-17",
+      "title": "Sunday Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-18-2000",
+      "venueId": "chill",
+      "date": "2027-01-18",
+      "title": "Karaoke & Trivia Night",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-01-19-1900",
+      "venueId": "hop-and-sting",
+      "date": "2027-01-19",
+      "title": "MUSIC BINGO",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hop & Sting public events",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-19-2000",
+      "venueId": "chill",
+      "date": "2027-01-19",
+      "title": "Karaoke & B$ Bingo",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-20-2200",
+      "venueId": "chill",
+      "date": "2027-01-20",
+      "title": "Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-21-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-21",
+      "title": "Amanda",
+      "artist": "Amanda",
+      "time": "19:30",
+      "endTime": "21:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/amanda-2/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-21-2200",
+      "venueId": "chill",
+      "date": "2027-01-21",
+      "title": "Thursday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-22-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-22",
+      "title": "The Blue Fiddles | Live in the Living Room",
+      "artist": "The Blue Fiddles",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/the-blue-fiddles--live-in-the-living-room-13864720"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-22-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-22",
+      "title": "Ford Nelson",
+      "artist": "Ford Nelson",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/ford-nelson-156/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-22-2200",
+      "venueId": "chill",
+      "date": "2027-01-22",
+      "title": "Friday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-23-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-23",
+      "title": "Corey Breedlove | Live in the Living Room",
+      "artist": "Corey Breedlove",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/corey-breedlove--live-in-the-living-room-13864721"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chez-fabien-2027-01-23-1930",
+      "venueId": "chez-fabien",
+      "date": "2027-01-23",
+      "title": "Aautumn",
+      "artist": "Aautumn",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chez Fabien official events",
+          "url": "https://chezfabienbistro.com/events/aautumn-38/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-23-2200",
+      "venueId": "chill",
+      "date": "2027-01-23",
+      "title": "Saturday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-24-2200",
+      "venueId": "chill",
+      "date": "2027-01-24",
+      "title": "Sunday Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-25-2000",
+      "venueId": "chill",
+      "date": "2027-01-25",
+      "title": "Karaoke & Trivia Night",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-01-26-1900",
+      "venueId": "hop-and-sting",
+      "date": "2027-01-26",
+      "title": "MUSIC BINGO",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hop & Sting public events",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-26-2000",
+      "venueId": "chill",
+      "date": "2027-01-26",
+      "title": "Karaoke & B$ Bingo",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-27-2200",
+      "venueId": "chill",
+      "date": "2027-01-27",
+      "title": "Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-28-2200",
+      "venueId": "chill",
+      "date": "2027-01-28",
+      "title": "Thursday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-29-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-29",
+      "title": "Dusty Moats | Live in the Living Room",
+      "artist": "Dusty Moats",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/dusty-moats--live-in-the-living-room-13864722"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-29-2200",
+      "venueId": "chill",
+      "date": "2027-01-29",
+      "title": "Friday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-01-30-1500",
+      "venueId": "palace-theatre",
+      "date": "2027-01-30",
+      "title": "Tribute Masters Live",
+      "artist": "Tribute Masters Live",
+      "time": "15:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Arts Center listing",
+          "url": "https://tickets.grapevineticketline.com/tickets/TributeMastersLive-Ultimate-Jan2027"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hotel-vin-lobby-2027-01-30-1900",
+      "venueId": "hotel-vin-lobby",
+      "date": "2027-01-30",
+      "title": "Willie Lain | Live in the Living Room",
+      "artist": "Willie Lain",
+      "time": "19:00",
+      "endTime": "22:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hotel Vin official events",
+          "url": "https://www.hotelvin.com/events/grapevine/willie-lain--live-in-the-living-room-13864724"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-01-30-1930",
+      "venueId": "palace-theatre",
+      "date": "2027-01-30",
+      "title": "Tribute Masters Live",
+      "artist": "Tribute Masters Live",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Arts Center listing",
+          "url": "https://tickets.grapevineticketline.com/tickets/TributeMastersLive-Ultimate-Jan2027"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-30-2200",
+      "venueId": "chill",
+      "date": "2027-01-30",
+      "title": "Saturday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-01-31-2200",
+      "venueId": "chill",
+      "date": "2027-01-31",
+      "title": "Sunday Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Chill’s event calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-02-02-1900",
+      "venueId": "hop-and-sting",
+      "date": "2027-02-02",
+      "title": "MUSIC BINGO",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Hop & Sting public events",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-02-13-1500",
+      "venueId": "palace-theatre",
+      "date": "2027-02-13",
+      "title": "Super Trouper - The ABBA Sensation",
+      "artist": "Super Trouper",
+      "time": "15:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Arts Center listing",
+          "url": "https://www.grapevinetexasusa.com/event/super-trouper%3A-the-abba-sensation/42532/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-02-13-1930",
+      "venueId": "palace-theatre",
+      "date": "2027-02-13",
+      "title": "Super Trouper - The ABBA Sensation",
+      "artist": "Super Trouper",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Arts Center listing",
+          "url": "https://www.grapevinetexasusa.com/event/super-trouper%3A-the-abba-sensation/42532/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-02-27-1500",
+      "venueId": "palace-theatre",
+      "date": "2027-02-27",
+      "title": "Walkin’ the Line starring Bennie Wheels",
+      "artist": "Bennie Wheels",
+      "time": "15:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Arts Center listing",
+          "url": "https://www.grapevinetexasusa.com/event/walkin%E2%80%99-the-line-starring-bennie-wheels/42643/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-02-27-1930",
+      "venueId": "palace-theatre",
+      "date": "2027-02-27",
+      "title": "Walkin’ the Line starring Bennie Wheels",
+      "artist": "Bennie Wheels",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Arts Center listing",
+          "url": "https://www.grapevinetexasusa.com/event/walkin%E2%80%99-the-line-starring-bennie-wheels/42643/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
     }
   ]
 }

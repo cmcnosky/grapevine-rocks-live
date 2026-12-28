@@ -97,8 +97,74 @@ async function chill(today) {
     return [...new Map(rows.map(r=>[[r.date,r.time,r.title].join("|"),r])).values()];
   } finally {await b.close();}
 }
+// The initial Hotel Vin calendar has six structured results. The visible list
+// fills in additional dates after load. Match each of those to its own page.
+function roomCard(text,url,today) {
+  if(!/^https:\/\/www\.hotelvin\.com\/events\/grapevine\/[a-z0-9-]+\/?$/i.test(url))return;
+  const lines=text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const title=lines.find(x=>/\|\s*Live in the Living Room$/i.test(x));
+  const dateText=lines.find(x=>/^[a-z]{3} \d{1,2}, 20\d{2} [-–] /i.test(x));
+  if(!title||!dateText)return;
+  const dates=dateText.split(/ [-–] /).map(x=>Date.parse(x+" 12:00 UTC"));
+  if(dates.length!==2||!Number.isFinite(dates[0])||dates[0]!==dates[1])return;
+  const date=iso(new Date(dates[0]));
+  if(date<today)return;
+  return {venueId:"hotel-vin-lobby",venueName:"Hotel Vin Lobby Lounge",title,
+    artist:title.split("|")[0].trim(),date,time:"",endTime:"",sourceURL:url,sourceLabel:"Hotel Vin event page",
+    notes:"The calendar lists the artist and date. Check the event page for the time."};
+}
+async function roomShows(report,today) {
+  const check=report.checks.find(c=>c.url==="https://www.hotelvin.com/events");
+  if(!check)return;
+  let b;
+  try{
+    const {_internals:{extractJsonLdEvents,jsonLdToItem},SOURCE_REGISTRY}=require("./venues/index.cjs");
+    const venue=SOURCE_REGISTRY.find(v=>v.id==="hotel-vin-lobby");
+    b=await require("playwright-core").chromium.launch({channel:"chrome",headless:true});
+    const p=await b.newPage({timezoneId:"America/Chicago",locale:"en-US"});
+    await p.goto(check.url,{waitUntil:"domcontentloaded",timeout:24000});
+    const selector='a[href*="/events/grapevine/"]';
+    await p.locator(selector).first().waitFor({state:"attached",timeout:12000});
+    await p.locator("#pagination-event li").first().waitFor({state:"attached",timeout:6000}).catch(()=>{});
+    const seen=new Set(report.items.map(x=>x.sourceURL));
+    let missing=0;
+    for(let i=0;i<3;i++){
+      const links=await p.locator(selector).evaluateAll(nodes=>nodes.map(a=>[a.innerText,a.href]));
+      const extras=[];
+      for(const [text,url] of links){
+        if(seen.has(url))continue;
+        const row=roomCard(text,url,today);
+        if(row){extras.push(row);seen.add(url);}
+      }
+      for(let j=0;j<extras.length;j+=3)await Promise.all(extras.slice(j,j+3).map(async row=>{
+        try{
+          const r=await fetch(row.sourceURL,{redirect:"error",signal:AbortSignal.timeout(14000)});
+          if(r.ok){
+            const matches=extractJsonLdEvents(await r.text()).filter(x=>x.name?.split("|")[0].trim().toLowerCase()===row.artist.toLowerCase())
+              .map(e=>jsonLdToItem({...e,url:row.sourceURL},venue,row.sourceURL)).filter(x=>x?.date===row.date);
+            if(matches.length===1){report.items.push(matches[0]);return;}
+          }
+        }catch{/* Keep the dated card for review without inferring a showtime. */}
+        missing++;report.items.push(row);
+      }));
+      const next=p.locator("#pagination-event li:not(.active) a.next-arrow").first();
+      if(!await next.isVisible())break;
+      await next.click({timeout:4000});
+      await p.waitForFunction(([s,old])=>document.querySelector(s)?.href && document.querySelector(s).href!==old,[selector,links[0]?.[1]],{timeout:6000});
+    }
+    const count=report.items.filter(x=>x.venueId===venue.id).length;
+    if(count){
+      check.status=missing?"review":"ok";
+      check.message="Read "+count+" dated events from Hotel Vin."+(missing?" Confirm "+missing+" start times.":"");
+    }
+  }catch{
+    check.status="review";
+    check.message="Check Hotel Vin’s full calendar for more dates. The expanded list was unavailable.";
+  }finally{if(b)await b.close();}
+}
+
 async function enrich(report,today) {
-  const [bands,calendar]=await Promise.allSettled([poster(today),chill(today)]);
+  const [bands,calendar]=await Promise.allSettled([poster(today),chill(today),roomShows(report,today)]);
   const will=report.checks.find(c=>c.url===willURL);
   if (bands.value?.length){
     report.items.push(...bands.value);
@@ -111,4 +177,4 @@ async function enrich(report,today) {
   } else if(check) Object.assign(check,{url:chillURL,status:"review",message:"Check Chill’s calendar by hand. No dated entries could be read."});
   return report;
 }
-module.exports={enrich,readBands,readChill};
+module.exports={enrich,readBands,readChill,roomCard,roomShows};
