@@ -3,7 +3,13 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const catalog = require("../owner-content.json");
+// This fixture exercises an expired December edition, independently of live imports.
+const published = require("../owner-content.json");
+const catalog = {
+  ...published,
+  edition: {startDate:"2026-12-08",endDate:"2026-12-20",sourceCheckedDate:"2026-12-08",label:"December 8–20, 2026"},
+  shows: published.shows.filter(show => show.date <= "2026-12-20"),
+};
 
 let fixed = Date.parse("2026-12-15T18:00:00Z");
 class FixedDate extends Date {
