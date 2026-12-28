@@ -7,6 +7,7 @@ const { execFile } = require("node:child_process");
 const { promisify } = require("node:util");
 
 const execFileAsync = promisify(execFile);
+const {readEmbed,accountMedia,merged}=require("./feed.cjs");
 const PROFILE_URL = "https://www.instagram.com/grapevinerockslive/";
 const SOURCE_LABEL = "GRL Instagram";
 const SCOUT_UA = "GRLCalendarScout/1.0 (+https://cmcnosky.github.io/grapevine-rocks-live/)";
@@ -156,7 +157,7 @@ function loadPlaywright() { return require("playwright-core"); }
 
 async function discoverPublicPosts() {
   const { chromium } = loadPlaywright();
-  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", headless: true });
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", headless: true, env: {PATH:process.env.PATH, HOME:os.homedir(), TMPDIR:os.tmpdir()} });
   try {
     const page = await browser.newPage();
     const postsOnProfile='a[href*="/grapevinerockslive/p/"],a[href*="/grapevinerockslive/reel/"]';
@@ -341,6 +342,9 @@ function venueIndex(catalog) {
     "grapevine-elks": ["elks lodge", "grapevine elks"],
     "randjs-bar-and-grill": ["r j s", "randjs", "r and j s"],
     "chez-fabien": ["chez fabien"],
+    napolis: ["napolis", "napoli s", "napoli s italian kitchen"],
+    "bohemian-bull": ["bohemian bull", "bohemian bull grapevine"],
+    "grape-vine-springs": ["grape vine springs winery", "grapevine springs winery"],
     piaf: ["piaf"],
     chill: ["chill"],
   };
@@ -465,7 +469,7 @@ function parseGuideTsv(tsv, dates, catalog, sourceURL) {
           endTime: time.endTime,
           sourceURL,
           sourceLabel: SOURCE_LABEL,
-          notes: `Review required: OCR candidates are never auto-approved${uncertainty.length ? `; ${uncertainty.join("; ")}` : ""}. OCR text: ${venueRaw} | ${titleRaw} | ${row.raw}`,
+          notes: `Check OCR against independent source${uncertainty.length ? `; ${uncertainty.join("; ")}` : ""}. OCR text: ${venueRaw} | ${titleRaw} | ${row.raw}`,
         });
       }
     }
@@ -485,6 +489,30 @@ function explicitCaptionDate(caption, today) {
   if(statedYear)year=Number(statedYear[1]);
   const date=isoDate(year, month, Number(match[2]));
   return new Date(Date.UTC(year,month-1,Number(match[2]))).toISOString().slice(0,10)===date ? date : "";
+}
+
+// Publish only unambiguous schedule lines attributed to the GRL account.
+// Never treat the date of a reel or a relative "tonight" as the event date.
+function captionRows(node,catalog,today){
+  const body=node.caption?.text||"";
+  const sourceURL=postURL(node);
+  if(!/^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]{5,20}\/$/.test(sourceURL)||
+    /cancel|postpon|rescheduled|closed|throwback|recap|last night|sold out/i.test(body))return [];
+  const out=[],venues=venueIndex(catalog);
+  for(const line of body.split(/\r?\n/)){
+    const m=line.trim().match(/^(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,? +)?([a-z]{3,9}\.? +\d{1,2}(?:st|nd|rd|th)?(?:,? +20\d\d)?)\s*[|:·—–-]\s*([^|·@]{2,90}?)\s+(?:at|@)\s+([^|·]{2,72}?)\s*[|·—–-]\s*(\d{1,2}(?::[0-5]\d)?\s*(?:am|pm)(?:\s*[-–]\s*\d{1,2}(?::[0-5]\d)?\s*(?:am|pm))?)\s*$/i);
+    if(!m)continue;
+    const date=explicitCaptionDate(m[1],today), artist=m[2].trim();
+    if(!date||date<today||/\b(?:near|outside|join us|tonight|tomorrow)\b/i.test(artist))continue;
+    if(!/20\d\d/.test(m[1])&&(!node.timestamp||Math.abs(node.timestamp*1000-Date.parse(date))>45*86400000))continue;
+    const matches=venues.filter(x=>x.alias===normalize(m[3]));
+    if(new Set(matches.map(x=>x.venueId)).size!==1)continue;
+    const times=parseTimes(m[4]);
+    if(times.length!==1||!times[0].time)continue;
+    const {venueId,venueName}=matches[0];
+    out.push({date,artist,title:artist,venueId,venueName,...times[0],sourceURL,sourceLabel:SOURCE_LABEL,notes:"",evidence:"grl-explicit"});
+  }
+  return out;
 }
 
 function captionFallback(node, catalog, today) {
@@ -511,7 +539,7 @@ function captionFallback(node, catalog, today) {
     endTime: time.endTime,
     sourceURL: postURL(node),
     sourceLabel: SOURCE_LABEL,
-    notes: "Review required: parsed from caption text rather than a structured venue calendar.",
+    notes: "Caption match. Cross-check against venue schedule.",
   }));
 }
 
@@ -565,31 +593,24 @@ async function collect({ catalog, today, cacheDir }) {
   fs.mkdirSync(directory, { recursive: true });
   const checks = [];
   const items = [];
-  let nodes;
-  try {
-    nodes = await discoverPublicPosts();
-    if (!nodes.length) throw new Error("the public profile returned no timeline posts");
-    checks.push({
-      name: "instagram-public-profile",
-      url: PROFILE_URL,
-      status: "ok",
-      message: `Discovered ${nodes.length} current first-party public posts in a fresh standard Chrome context without login or stored cookies.`,
-    });
-  } catch (error) {
-    const reason = ({"profile unavailable":"Public profile unavailable","sign-in needed":"Instagram needs sign-in","grid unavailable":"No public posts loaded","the public profile returned no timeline posts":"No GRL post links found"})[error.message] || "Profile check failed";
-    console.warn("Instagram: "+reason);
-    checks.push({ name: "instagram-public-profile", url: PROFILE_URL, status: "error", message: reason+". Open the latest guide to check for missing shows." });
-    return { items, checks };
+  const token=process.env.GRL_INSTAGRAM_TOKEN;
+  delete process.env.GRL_INSTAGRAM_TOKEN;
+  const api=token?await accountMedia(token).catch(()=>null):null;
+  const [embed,grid]=api?[[],[]]:await Promise.all([readEmbed(get).catch(()=>[]),discoverPublicPosts().catch(()=>[])]);
+  const nodes=merged([api,embed,grid]);
+  const readable=nodes.filter(n=>n.caption?.text);
+  const sources=[api&&"account feed",embed.length&&"public embed",grid.length&&"profile grid"].filter(Boolean);
+  checks.push({name:"instagram-public-profile",url:PROFILE_URL,status:readable.length?"ok":"error",
+    message:readable.length?"Read "+readable.length+" distinct GRL posts via "+sources.join(" and ")+".":"No readable GRL posts. Retrying on the next scan."});
+  if(token&&!api)checks.push({name:"Instagram account connection",url:PROFILE_URL,status:"error",message:"Account feed unavailable. Check the Instagram Login token."});
+  if(!readable.length)return {items,checks};
+  const guideNodes=nodes.filter(n=>/\b(?:(?:live\s+)?music\s+(?:guide|lineup|calendar|schedule)|(?:weekend|weekday|weekly)\s+(?:guide|lineup|music)|grlguide|livemusicguide)\b/i.test((n.caption?.text||"")+" "+(n.accessibilityCaption||""))
+    || (n.sourceURL.includes("/p/") && guideDates(n.caption?.text,today).length>1));
+  if(readable.length<nodes.length) {
+    checks[0].status="review";checks[0].message+=" "+(nodes.length-readable.length)+" captions unavailable.";
   }
-
-  const guideNodes = nodes.filter((node) => /\b(?:live\s+music\s+guide|music\s+guide|weekend\s+(?:guide|lineup)|weekday\s+(?:guide|lineup))\b/i.test(node.caption?.text || node.accessibilityCaption || ""));
-  const skipped=nodes.filter(n=>!n.caption?.text || n.embedError).length;
-  if (!guideNodes.length || skipped) {
-    checks[0].status="review";
-    checks[0].message="Checked "+nodes.length+" posts. "+(!guideNodes.length?"No recent guide was identified. ":"")+
-      (skipped?skipped+" post captions need checking. ":"")+"Check the original profile for omissions.";
-  } else checks[0].message="Checked "+nodes.length+" recent posts.";
-  for (const node of guideNodes.slice(0, 3)) {
+  console.log("Instagram: "+checks[0].message);
+  for (const node of guideNodes) {
     const url = postURL(node);
     const dates = guideDates(node.caption?.text || node.accessibilityCaption, today);
     if (dates.length && dates.every(date=>date<today)) continue;
@@ -599,8 +620,10 @@ async function collect({ catalog, today, cacheDir }) {
       checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: "Guide post found, but its date range or image needs manual review." });
       continue;
     }
+    const pages=node.images?.length?node.images:[imageURL];
+    for(const [n,imageURL] of pages.entries()){
     const extension = imageURL.includes(".png") ? ".png" : ".jpg";
-    const imagePath = path.join(directory, `instagram-${shortcodeFor(node)}${extension}`);
+    const imagePath = path.join(directory, `instagram-${shortcodeFor(node)}-${n}${extension}`);
     try {
       fs.writeFileSync(imagePath, await get(safeMediaURL(imageURL), { binary: true }));
       const tsv = await tesseract(imagePath);
@@ -610,7 +633,7 @@ async function collect({ catalog, today, cacheDir }) {
         checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: "Guide image downloaded, but no individual rows passed OCR parsing." });
       } else {
         items.push(...detected);
-        const uncertain = detected.filter((item) => item.notes.startsWith("Review required")).length;
+        const uncertain = detected.filter((item) => item.notes.startsWith("Check OCR")).length;
         checks.push({
           name: `instagram-guide-${shortcodeFor(node)}`,
           url,
@@ -619,17 +642,19 @@ async function collect({ catalog, today, cacheDir }) {
         });
       }
     } catch (error) {
-      items.push(reviewItem(node, `guide OCR failed (${error.message}).`, dates));
-      checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: `Public guide found, but OCR failed: ${error.message}` });
+      items.push(reviewItem(node, `guide image could not be read.`, dates));
+      checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: `Public guide found. Image scan failed.` });
+    }
     }
   }
 
-  if (guideNodes.length && !checks.some(c=>c.name.startsWith("instagram-guide-"))) {
-    checks[0].status="review";
-    checks[0].message="Checked "+nodes.length+" posts. The visible guide dates have passed. Check the profile for a newer guide.";
+  if (!checks.some(c=>c.name.startsWith("instagram-guide-"))) {
+    checks[0].message+=" No current guide in these posts.";
   }
   let captionCount = 0;
   for (const node of nodes) {
+    const direct=captionRows(node,catalog,today);
+    if(direct.length){items.push(...direct);continue;}
     if (guideNodes.includes(node)) continue;
     const fallback = captionFallback(node, catalog, today);
     if (fallback.length) {
@@ -642,7 +667,7 @@ async function collect({ catalog, today, cacheDir }) {
     url: PROFILE_URL,
     status: captionCount ? "review" : "ok",
     message: captionCount
-      ? `Found ${captionCount} caption-derived listing${captionCount === 1 ? "" : "s"}; caption-derived fields require approval.`
+      ? `Found ${captionCount} caption-derived listing${captionCount === 1 ? "" : "s"}; matching against venue schedules.`
       : "No additional explicit-date, venue, and time caption listings were found.",
   });
   return { items: uniqueItems(items), checks };
@@ -651,7 +676,7 @@ async function collect({ catalog, today, cacheDir }) {
 module.exports = {
   collect,
   _test: {
-    captionFallback,
+    captionRows,captionFallback,
     extractProfileNodes,
     guideDates,
     matchVenue,

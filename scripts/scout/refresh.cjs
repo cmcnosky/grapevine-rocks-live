@@ -1,5 +1,5 @@
 "use strict";
-// Only publish dated, timed first-party events. The private inbox and the
+// Publish timed listings from matched calendars, ticket pages and account posts. The private inbox and the
 // public guide are separate. Never copy notes, contacts or submissions.
 const fs=require("node:fs");
 const site="https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site";
@@ -10,7 +10,8 @@ const hosts={
   "randjs-bar-and-grill":"randjsbargrill.com","hop-and-sting":"hopandsting.myshopify.com",
   piaf:"piafkitchen.com","rock-and-brews":"rockandbrews.com","glass-cactus":"glasscactus.gaylordtexan.com",
   "ajs-on-main":"ajsonmaintx.com",napolis:"napolisgrapevine.com","grape-vine-springs":"grapevinespringswinery.com",
-  "palace-theatre":"grapevinetexasusa.com"
+  "palace-theatre":"grapevinetexasusa.com","bohemian-bull":"bohemianbull.com",
+  "grapevine-elks":"elks.org","airport-cities-vfw":"vfw10454.net"
 };
 const clock=/^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -21,7 +22,18 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
     if(!Object.hasOwn(hosts,x.venueId)||typeof x.sourceURL!=="string"||x.sourceURL.length>600)return false;
     try{
       const u=new URL(x.sourceURL);
-      return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&u.hostname.replace(/^www\./,"")===hosts[x.venueId];
+      if(u.protocol!=="https:"||u.username||u.password||u.port)return false;
+      const domain=u.hostname.replace(/^www\./,"");
+      if(x.evidence==="venue-address-date"&&domain==="happeningnext.com"&&
+         ["ajs-on-main","napolis","rock-and-brews","airport-cities-vfw","willhoites","third-rail","tolberts","grape-vine-springs","glass-cactus"].includes(x.venueId))
+        return /^\/event\/[\w-]+$/.test(u.pathname);
+      if(x.venueId==="willhoites"&&x.evidence==="venue-address-date"&&u.href==="https://stayhappening.com/e/strangle-love-live-at-willhoites-E2IT083J1YA")return true;
+      if(domain==="instagram.com")return ["grl-explicit","grl-exact-poster"].includes(x.evidence)&&/^\/(p|reel)\/[\w-]{5,20}\/$/.test(u.pathname);
+      if(x.venueId==="airport-cities-vfw"&&domain==="learnwithsonora.com")
+        return u.pathname==="/jams/fort-worth-tx/open-jams"&&x.title==="Monday Night Open Jam"&&x.time==="20:30"&&new Date(x.date+"T12:00Z").getUTCDay()===1;
+      if(x.venueId==="palace-theatre"&&domain==="tickets.grapevineticketline.com")return /^\/(event|tickets)\/[\w-]+$/.test(u.pathname);
+      if(x.venueId==="glass-cactus"&&domain==="grapevinetexasusa.com")return /^\/event\/[^/]*glass-cactus[^/]*\/\d+\/$/.test(u.pathname);
+      return domain===hosts[x.venueId];
     }catch{return false}
   };
   // A rescheduled event keeps its original link and calendar UID. Ambiguous
@@ -36,7 +48,7 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
       clean(s.artist)===clean(x.artist)&&clean(s.title)===clean(x.title));
     if(matches.length!==1)continue;
     const s=matches[0];
-    if(!s.id.startsWith("grl-")||!["Venue calendar","Published schedule"].includes(s.sourceStatus)||
+    if((x.venueId==="palace-theatre"&&s.time!==x.time)||!s.id.startsWith("grl-")||!["Venue calendar","Published schedule"].includes(s.sourceStatus)||
        s.status&&s.status!=="scheduled"||!s.sources?.some(a=>a.url===x.sourceURL))continue;
     const alternatives=report.items.filter(y=>y!==x&&y.date===x.date&&y.venueId===x.venueId&&
       (clean(y.artist)===clean(x.artist)||y.time===x.time));
@@ -62,13 +74,21 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
     if(conflict||!validText(artist)||!validText(title)||x.action||/cancel|closed|postpon|reschedul|private (party|event)|\btba\b|no live music/i.test(title+" "+artist+" "+(x.notes||"")))continue;
     if(x.notes&&!(venueId==="hop-and-sting"&&x.notes==="Repeating calendar entry. Confirm any exceptions."))continue;
     const url=new URL(sourceURL);
+    const isSocial=url.hostname==="www.instagram.com",isRegional=url.hostname==="happeningnext.com"||url.hostname==="stayhappening.com"||url.hostname==="www.learnwithsonora.com";
+    const boxOffice=url.hostname==="tickets.grapevineticketline.com";
+    const sourceLabel=isSocial?"Grapevine Rocks Live":boxOffice?"Palace Theatre box office":isRegional?
+      (url.hostname==="happeningnext.com"?"HappeningNext · Grapevine":url.hostname==="stayhappening.com"?"StayHappening · Grapevine":"Sonora open jam calendar"):url.hostname==="www.grapevinetexasusa.com"?"Visit Grapevine":"Official calendar";
+    const sources=[{label:sourceLabel,url:url.href}];
+    if(x.venueId==="grapevine-elks"&&/^https:\/\/www\.elks\.org\/lodges\/(?:home|lodgefacilities)\.cfm\?LodgeNumber=2483$/.test(x.supportURL))sources.push({label:"Lodge hours",url:x.supportURL});
+    if(x.venueId==="grapevine-elks"&&x.supportURL==="https://www.eventbrite.com/e/grapevine-elks-new-years-eve-party-tickets-2006848725561")sources.push({label:"Performance schedule",url:x.supportURL});
+    if(x.venueId==="willhoites"&&/^https:\/\/(?:www\.instagram\.com\/(?:p|reel)\/[\w-]+\/|happeningnext\.com\/event\/[\w-]+)$/.test(x.supportURL))sources.push({label:"Performance time",url:x.supportURL});
     if(catalog.shows.some(s=>s.id===id||s.date===date&&s.venueId===venueId&&
-      (s.time===time||clean(s.artist)===clean(artist)||clean(s.title)===clean(title))))continue;
+      (s.time===time||!boxOffice&&(clean(s.artist)===clean(artist)||clean(s.title)===clean(title)))))continue;
     if(slots.has(id))continue;
     const genres=/karaoke/i.test(title)?"Karaoke":/bingo/i.test(title)?"Music bingo":/trivia/i.test(title)?"Music trivia":/\bdj\b/i.test(artist)?"DJ":"Live music";
     slots.set(id,true);
-    rows.push({id,venueId,date,title,artist,time,endTime,genres,cover:"Not listed",summary:"",
-      sources:[{label:"Official calendar",url:url.href}],sourceStatus:"Venue calendar",verifiedAt:today});
+    rows.push({id,venueId,date,title,artist,time,endTime,genres,cover:"Not listed",summary:venueId==="grapevine-elks"?"Check with the lodge for guest access and reservations.":venueId==="airport-cities-vfw"?"Check with the post for guest access and schedule changes.":"",
+      sources,sourceStatus:isRegional||isSocial?"Published schedule":"Venue calendar",verifiedAt:today});
   }
   if(!rows.length&&!changes.size)return null;
   rows.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));

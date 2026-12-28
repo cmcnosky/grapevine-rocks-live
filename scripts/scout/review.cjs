@@ -8,6 +8,8 @@ function addReview(report,catalog,today,notes){
   for(const row of entries){
     const v=catalog.venues.find(v=>v.id===row.venueId);
     if(!v||!/^\d{4}-\d\d-\d\d$/.test(row.date)||row.date<today||!row.title||!row.sources?.length)continue;
+    // Current, complete, direct evidence supersedes old research notes.
+    if(report.items.some(x=>x.venueId===v.id&&x.date===row.date&&x.time&&x.time===row.time&&!x.notes))continue;
     const note="Source checked "+checked+". "+row.note;
     const match=report.items.find(x=>x.venueId===v.id && x.date===row.date && x.artist?.toLowerCase()===row.artist.toLowerCase() && (!x.time||x.time===row.time));
     if(match && !match.time && row.time){

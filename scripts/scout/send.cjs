@@ -20,17 +20,19 @@ async function submit(file) {
       const errors=checks.filter(c=>c.status==="error").length;
       const social=checks.find(c=>c.name==="GRL Instagram");
       const coverage=!social || social.status==="error" ? "Unavailable" :
-        checks.some(c=>c.name==="GRL guide on Instagram" && c.status==="ok") ? "Guide read" : "Check profile";
+        checks.some(c=>c.name==="GRL guide on Instagram" && c.status==="ok") ? "Guide read" : "Posts read, no current guide detected";
       const summary=[
         "## Private inbox receipt", "",
         "Suggestions accepted: "+data.accepted+" · Skipped: "+data.skipped,
         "Calendar reports: "+calendars+"/"+registry.length+" · Source failures: "+errors,
         "Instagram: "+coverage,
-        "Manual review flags: "+checks.filter(c=>c.status==="review").length,
+        "Incomplete source checks: "+checks.filter(c=>c.status==="review").length,
         "Public schedule updates have a separate receipt.", ""
       ].join("\n\n");
       if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
-      if(coverage!=="Guide read")console.warn("::warning::Instagram: "+coverage+". Review the source report in the private inbox.");
+      if(!social||social.status!=="ok"||checks.some(c=>c.name==="GRL guide on Instagram"&&c.status!=="ok"))
+        console.warn("::warning::Instagram: "+coverage+". Check the source report.");
+      else console.log("Instagram: "+coverage+".");
       if(!items.length || !data.accepted || data.skipped || calendars!==registry.length || !social) {
         console.error("Incomplete scan. Check Show inbox for the source report.");
         process.exitCode=1;

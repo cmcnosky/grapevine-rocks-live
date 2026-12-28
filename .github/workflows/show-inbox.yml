@@ -62,10 +62,12 @@ jobs:
           "$RUNNER_TEMP/lodge/bin/python" -m pip install -q --only-binary=:all: PyMuPDF==1.26.5 || echo "::warning::Lodge PDF needs manual review."
           echo "GRL_PYTHON=$RUNNER_TEMP/lodge/bin/python" >> "$GITHUB_ENV"
           node test.cjs
+          node coverage-test.cjs
       - name: Check public sources
         id: source_scan
         if: steps.receipt.outputs.fresh != 'true'
         env:
+          GRL_INSTAGRAM_TOKEN: ${{ secrets.GRL_INSTAGRAM_TOKEN }}
           GRL_REVIEW_NOTES: ${{ secrets.GRL_REVIEW_NOTES }}
           GRL_POSTER_PROOF: ${{ secrets.GRL_POSTER_PROOF }}
         run: node scripts/scout/collect.cjs "$RUNNER_TEMP/report.json"
@@ -79,6 +81,9 @@ jobs:
         env:
           GRL_SCHEDULE_KEY: ${{ secrets.GRL_SCHEDULE_KEY }}
         run: node scripts/scout/refresh.cjs "$RUNNER_TEMP/report.json"
+      - name: Compare venue results with the live calendar
+        if: "!cancelled() && steps.source_scan.outcome == 'success'"
+        run: node scripts/scout/audit.cjs "$RUNNER_TEMP/report.json"
       - name: Discard report
         if: always()
         run: rm -f "$RUNNER_TEMP/report.json"

@@ -8,9 +8,8 @@ const endpoint="https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site/im
 async function main(){
   const key=fs.readFileSync(path.join(app,"scout.key"),"utf8").trim();
   const status=await fetch(endpoint,{method:"POST",headers:{Authorization:"Bearer "+key},
-    redirect:"error",signal:AbortSignal.timeout(20000)});
-  if(!status.ok)throw Error("Status unavailable");
-  const {instagramAt,scannedAt}=await status.json();
+    redirect:"error",signal:AbortSignal.timeout(20000)}).catch(()=>null);
+  const {instagramAt,scannedAt}=status?.ok?await status.json().catch(()=>({})):{};
   // A recent cloud delivery can still have missed Instagram. Keep an independent
   // timestamp of public profile reads here, including reads with no new flyer.
   const marker=path.join(app,"last-profile-check");
@@ -34,14 +33,14 @@ async function main(){
     if(!result.items.length)throw Error("No data");
     const schedule=fs.readFileSync(path.join(app,"schedule.key"),"utf8").trim();
     const failed=[];
-    for(const [script,secret] of [["refresh.cjs",{GRL_SCHEDULE_KEY:schedule}],["send.cjs",{GRL_SCOUT_KEY:key}]]){
+    for(const [script,secret] of [["refresh.cjs",{GRL_SCHEDULE_KEY:schedule}],["send.cjs",{GRL_SCOUT_KEY:key}],["audit.cjs",{}]]){
       try{execFileSync(process.execPath,[path.join(__dirname,script),report],{env:{...env,...secret},timeout:140000,stdio:"inherit"});}
       catch{failed.push(script);}
     }
     if(failed.length){console.error("Check source or delivery status for "+failed.join(", "));process.exitCode=1;}
     if(result.checks.some(c=>c.name==="GRL Instagram"&&c.status!=="error"))
       fs.writeFileSync(marker,new Date().toISOString(),{mode:0o600});
-    if(!result.checks.some(c=>c.name==="GRL guide on Instagram"))console.warn("Check the public Instagram profile for a new guide.");
+
   }finally{fs.rmSync(temp,{recursive:true,force:true});}
 }
 main().catch(()=>{console.error("Backup collection did not complete. Check the private source report.");process.exitCode=1;});

@@ -29,7 +29,7 @@ function proofread(result, directory, proof, catalog) {
   })) return false;
   result.items=result.items.filter(s=>!belongs(s.sourceURL));
   for(const s of proof.rows) result.items.push({...s,venueName:catalog.venues.find(v=>v.id===s.venueId)?.name||"",
-    title:s.artist,sourceLabel:"GRL Instagram",sourceURL:check.url,notes:""});
+    title:s.artist,evidence:"grl-exact-poster",sourceLabel:"GRL Instagram",sourceURL:check.url,notes:""});
   check.status="ok";
   check.message="Matched the original image to a checked transcription of "+proof.rows.length+" listings.";
   return true;
@@ -83,6 +83,7 @@ async function run(out){
     const places=venues.value||{items:[],checks:catalog.venues.map(v=>({name:v.name,url:v.url,status:"error",message:"Calendar check failed. Check the venue directly."}))};
     if(process.env.GRL_POSTER_PROOF) proofread(feed,options.cacheDir,JSON.parse(process.env.GRL_POSTER_PROOF),catalog);
     await addCalendars(places,today,dir);
+    await require("./coverage.cjs").extend(places,catalog,today);
     const data=combine([places,feed],catalog,today);
     addReview(data,catalog,today,process.env.GRL_REVIEW_NOTES);
     data.items=reconcile(data.items);

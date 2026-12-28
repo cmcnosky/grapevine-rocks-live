@@ -33,7 +33,7 @@ def read(page):
         elif red and ('FRIDAY NIGHT MEAL' in text.upper() or re.search(r'\b(Band|Concert|Live Music)\b',red,re.I)):
             title=re.sub(r"^New Year.?s Eve Party\s*", "",red,flags=re.I)
         else:continue
-        if title:yield dict(title=title,artist=title,date=day.isoformat())
+        if title:yield dict(title=title,artist=title,date=day.isoformat(),program="friday" if "FRIDAY NIGHT MEAL" in text.upper() else "special")
 
 with fitz.open(sys.argv[1]) as doc:
     if len(doc)>12: raise ValueError('unexpected calendar size')
