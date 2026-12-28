@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "revision": 8,
+  "revision": 10,
   "edition": {
     "startDate": "2026-12-28",
-    "endDate": "2027-02-27",
-    "label": "December 28 – February 27",
+    "endDate": "2027-04-03",
+    "label": "Dec 28, 2026 – Apr 3, 2027",
     "sourceCheckedDate": "2026-12-28"
   },
   "venues": [
@@ -4767,6 +4767,1218 @@
         {
           "label": "Palace Arts Center listing",
           "url": "https://www.grapevinetexasusa.com/event/walkin%E2%80%99-the-line-starring-bennie-wheels/42643/"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-airport-cities-vfw-2026-12-28-2030",
+      "venueId": "airport-cities-vfw",
+      "date": "2026-12-28",
+      "title": "Monday Night Open Jam",
+      "artist": "Monday Night Open Jam",
+      "time": "20:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the post for guest access and schedule changes.",
+      "sources": [
+        {
+          "label": "Sonora open jam calendar",
+          "url": "https://www.learnwithsonora.com/jams/fort-worth-tx/open-jams"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2026-12-30-2000",
+      "venueId": "willhoites",
+      "date": "2026-12-30",
+      "title": "Tom Loris",
+      "artist": "Tom Loris",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.willhoites.com/wp-content/uploads/2026/12/Willhoites-Dec-2026-posts.jpg"
+        },
+        {
+          "label": "Performance time",
+          "url": "https://happeningnext.com/event/tom-loris-at-willhoites-eid3a0edlwkgg"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2026-12-31-2030",
+      "venueId": "grapevine-elks",
+      "date": "2026-12-31",
+      "title": "New Year’s Eve with 2:Fourteen",
+      "artist": "2:Fourteen Band",
+      "time": "20:30",
+      "endTime": "00:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Performance schedule",
+          "url": "https://www.eventbrite.com/e/grapevine-elks-new-years-eve-party-tickets-2006848725561"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-02-1900",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-02",
+      "title": "Willie Lain",
+      "artist": "Willie Lain",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-03-1700",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-03",
+      "title": "Blues at the Bull",
+      "artist": "Blues at the Bull",
+      "time": "17:00",
+      "endTime": "20:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-03-1900",
+      "venueId": "willhoites",
+      "date": "2027-01-03",
+      "title": "Douglas Woodlane",
+      "artist": "Douglas Woodlane",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/douglas-woodlane-live-at-willhoites-eid3a0egktpi8"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-05-2000",
+      "venueId": "willhoites",
+      "date": "2027-01-05",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.willhoites.com/entertainment-calendar/"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-07-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-07",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-08-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-08",
+      "title": "Now & Then Duo",
+      "artist": "Now & Then Duo",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-08-2100",
+      "venueId": "willhoites",
+      "date": "2027-01-08",
+      "title": "Haworth Band",
+      "artist": "Haworth Band",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/haworth-band-live-at-willhoites-eid3a0eh58d8c"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-09-1900",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-09",
+      "title": "The Traditional Blues Band",
+      "artist": "The Traditional Blues Band",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-09-2100",
+      "venueId": "willhoites",
+      "date": "2027-01-09",
+      "title": "The Halftones",
+      "artist": "The Halftones",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/the-halftones-live-at-willhoites-eid3a0eggsetl"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-10-1700",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-10",
+      "title": "Blues at the Bull",
+      "artist": "Blues at the Bull",
+      "time": "17:00",
+      "endTime": "20:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-10-1900",
+      "venueId": "willhoites",
+      "date": "2027-01-10",
+      "title": "Devin Leigh",
+      "artist": "Devin Leigh",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/devin-leigh-live-at-willhoites-eid3a0egivek7"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-12-2000",
+      "venueId": "willhoites",
+      "date": "2027-01-12",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.willhoites.com/entertainment-calendar/"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-14-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-14",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-tolberts-2027-01-14-2030",
+      "venueId": "tolberts",
+      "date": "2027-01-14",
+      "title": "Trenton Page & The Helm of Awe",
+      "artist": "Trenton Page & The Helm of Awe",
+      "time": "20:30",
+      "endTime": "22:45",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/trenton-page-andamp-the-helm-of-awe-live-at-tolberts-eid3a0ee83ncx"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-15-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-15",
+      "title": "Stevie J Rose & Trio Grande",
+      "artist": "Stevie J Rose & Trio Grande",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-16-1900",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-16",
+      "title": "Darron Williams",
+      "artist": "Darron Williams",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-16-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-16",
+      "title": "The Coppertones",
+      "artist": "The Coppertones",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/the-coppertones-live-in-third-rail-eid1ef0lamm9wha"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-ajs-on-main-2027-01-16-1930",
+      "venueId": "ajs-on-main",
+      "date": "2027-01-16",
+      "title": "RSC Tx",
+      "artist": "RSC Tx",
+      "time": "19:30",
+      "endTime": "22:30",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/rsc-tx-live-at-ajs-on-main-eid3a0ei5v23u"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-airport-cities-vfw-2027-01-16-2100",
+      "venueId": "airport-cities-vfw",
+      "date": "2027-01-16",
+      "title": "TIJUANA YACHT CLUB DUO",
+      "artist": "TIJUANA YACHT CLUB DUO",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the post for guest access and schedule changes.",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/grapevine-live-yacht-rock-vfw-tijuana-yacht-club-duo-eid3a0ei7q6c9"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-17-1700",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-17",
+      "title": "Blues at the Bull",
+      "artist": "Blues at the Bull",
+      "time": "17:00",
+      "endTime": "20:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-19-2000",
+      "venueId": "willhoites",
+      "date": "2027-01-19",
+      "title": "Karaoke",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.willhoites.com/entertainment-calendar/"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-20-2000",
+      "venueId": "willhoites",
+      "date": "2027-01-20",
+      "title": "Jimmy Cole Duo",
+      "artist": "Jimmy Cole Duo",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/jimmy-cole-duo-live-at-willhoites-eid3a0egktpl6"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-21-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-21",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-21-2000",
+      "venueId": "willhoites",
+      "date": "2027-01-21",
+      "title": "Big Daddy Band",
+      "artist": "Big Daddy Band",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/big-daddy-band-live-at-willhoites-eid3a0egi6a9c"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-22-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-22",
+      "title": "The Halftones",
+      "artist": "The Halftones",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/the-halftones-live-in-third-rail-eid1ef0lammbocr"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-rock-and-brews-2027-01-22-1900",
+      "venueId": "rock-and-brews",
+      "date": "2027-01-22",
+      "title": "Texas Flood",
+      "artist": "Texas Flood",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/texas-flood-at-rock-and-brews-eid3a0egbpjuh"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-22-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-22",
+      "title": "Legends Show",
+      "artist": "Legends Show",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-23-1900",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-23",
+      "title": "The Tijuana Yacht Club",
+      "artist": "The Tijuana Yacht Club",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-23-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-23",
+      "title": "Chasing Angels",
+      "artist": "Chasing Angels",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/chasing-angels-live-in-third-rail-eid1ef0lammd8er"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-bohemian-bull-2027-01-24-1700",
+      "venueId": "bohemian-bull",
+      "date": "2027-01-24",
+      "title": "Blues at the Bull",
+      "artist": "Blues at the Bull",
+      "time": "17:00",
+      "endTime": "20:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-24-1900",
+      "venueId": "willhoites",
+      "date": "2027-01-24",
+      "title": "Colin Boyd",
+      "artist": "Colin Boyd",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/colin-boyd-live-at-willhoites-eid3a0eggsiae"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-28-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-28",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-28-2000",
+      "venueId": "willhoites",
+      "date": "2027-01-28",
+      "title": "Chloe & Terry",
+      "artist": "Chloe & Terry",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/chloe-andamp-terry-live-at-willhoites-eid3a0egktrx5"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-29-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-29",
+      "title": "Texan Fool",
+      "artist": "Texan Fool",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/texan-fool-live-in-third-rail-eid1ef0lammf0aa"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-01-29-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-01-29",
+      "title": "Sweatin' Bullets",
+      "artist": "Sweatin' Bullets",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-29-2100",
+      "venueId": "willhoites",
+      "date": "2027-01-29",
+      "title": "Strangle Love",
+      "artist": "Strangle Love",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "StayHappening · Grapevine",
+          "url": "https://stayhappening.com/e/strangle-love-live-at-willhoites-E2IT083J1YA"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-01-30-1900",
+      "venueId": "third-rail",
+      "date": "2027-01-30",
+      "title": "Super Kilo",
+      "artist": "Super Kilo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/super-kilo-live-in-third-rail-eid1ef0lammh2jr"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-willhoites-2027-01-31-1900",
+      "venueId": "willhoites",
+      "date": "2027-01-31",
+      "title": "Noman Acoustic",
+      "artist": "Noman Acoustic",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/noman-acoustic-at-willhoites-eid3a0egktqsl"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-04-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-04",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-05-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-05",
+      "title": "Eddy and the Heartbreakers",
+      "artist": "Eddy and the Heartbreakers",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-11-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-11",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-12-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-12",
+      "title": "Preston Ormsby and Smidge",
+      "artist": "Preston Ormsby and Smidge",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-18-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-18",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-19-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-19",
+      "title": "Brent Rozell and the Soulmates",
+      "artist": "Brent Rozell and the Soulmates",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-25-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-25",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-02-26-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-02-26",
+      "title": "Killing Pearce Band",
+      "artist": "Killing Pearce Band",
+      "time": "19:30",
+      "endTime": "23:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-03-12-1930",
+      "venueId": "palace-theatre",
+      "date": "2027-03-12",
+      "title": "Larry Gatlin — Songs & Stories",
+      "artist": "Larry Gatlin — Songs & Stories",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Theatre box office",
+          "url": "https://tickets.grapevineticketline.com/event/larry-gatlin-march2027"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-03-20-1500",
+      "venueId": "palace-theatre",
+      "date": "2027-03-20",
+      "title": "Bill Griese sings James Taylor",
+      "artist": "Bill Griese sings James Taylor",
+      "time": "15:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Theatre box office",
+          "url": "https://tickets.grapevineticketline.com/event/bill-griese-sings-james-taylor-march2027"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-03-20-1930",
+      "venueId": "palace-theatre",
+      "date": "2027-03-20",
+      "title": "Bill Griese sings James Taylor",
+      "artist": "Bill Griese sings James Taylor",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Theatre box office",
+          "url": "https://tickets.grapevineticketline.com/event/bill-griese-sings-james-taylor-march2027"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-palace-theatre-2027-03-27-1930",
+      "venueId": "palace-theatre",
+      "date": "2027-03-27",
+      "title": "REFUGEE: Tribute to Tom Petty & The Heartbreakers",
+      "artist": "REFUGEE: Tribute to Tom Petty & The Heartbreakers",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Palace Theatre box office",
+          "url": "https://tickets.grapevineticketline.com/event/refugee-a-tribute-to-tom-petty-the-heartbreakers"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-third-rail-2027-04-03-1900",
+      "venueId": "third-rail",
+      "date": "2027-04-03",
+      "title": "Hotel MacDoobie",
+      "artist": "Hotel MacDoobie",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/hotel-macdoobie-live-at-third-rail-at-harvest-hall-hotel-vin-eid3a0efhilxd"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-airport-cities-vfw-2027-01-04-2030",
+      "venueId": "airport-cities-vfw",
+      "date": "2027-01-04",
+      "title": "Monday Night Open Jam",
+      "artist": "Monday Night Open Jam",
+      "time": "20:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the post for guest access and schedule changes.",
+      "sources": [
+        {
+          "label": "Sonora open jam calendar",
+          "url": "https://www.learnwithsonora.com/jams/fort-worth-tx/open-jams"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-airport-cities-vfw-2027-01-11-2030",
+      "venueId": "airport-cities-vfw",
+      "date": "2027-01-11",
+      "title": "Monday Night Open Jam",
+      "artist": "Monday Night Open Jam",
+      "time": "20:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the post for guest access and schedule changes.",
+      "sources": [
+        {
+          "label": "Sonora open jam calendar",
+          "url": "https://www.learnwithsonora.com/jams/fort-worth-tx/open-jams"
+        }
+      ],
+      "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-airport-cities-vfw-2027-01-18-2030",
+      "venueId": "airport-cities-vfw",
+      "date": "2027-01-18",
+      "title": "Monday Night Open Jam",
+      "artist": "Monday Night Open Jam",
+      "time": "20:30",
+      "endTime": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the post for guest access and schedule changes.",
+      "sources": [
+        {
+          "label": "Sonora open jam calendar",
+          "url": "https://www.learnwithsonora.com/jams/fort-worth-tx/open-jams"
         }
       ],
       "sourceStatus": "Published schedule",
