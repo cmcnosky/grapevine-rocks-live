@@ -86,7 +86,7 @@ async function run() {
     assert.equal(await page.locator(".grl-paid-feature").count(), 0);
     let getRow = id => page.locator('[data-event-id="' + id + '"]');
     for (const [id, num] of [[ticketId, "2005309364290"], [reanimateId, "2003930752826"], [justinId, "2003931174086"]]) {
-      const button = getRow(id).getByRole("link", {name: /view official tickets/i});
+      const button = getRow(id).getByRole("link", {name: /^View tickets for .+/i});
       await check(button.waitFor(), "Upcoming row ticket button " + num);
       assert.match(await button.getAttribute("href"), new RegExp("eventbrite\\.com/e/.+-" + num + "$"));
     }
@@ -97,7 +97,7 @@ async function run() {
     assert.equal(await getRow("tolberts-fossil-rock-2026-12-11").locator(".grl-ticket-action").count(), 0);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await load("#show/" + ticketId);
-    await check(page.getByRole("link", {name: /view official tickets/i}).waitFor(), "Deep-linked show detail ticket button");
+    await check(page.getByRole("link", {name: /^View tickets for .+/i}).waitFor(), "Deep-linked show detail ticket button");
     await load("venue-lineup.html?venue=third-rail");
     await check(page.getByText("This venue has not enabled an embedded lineup.").waitFor(), "Embed remains gated without an upgrade");
     await page.setViewportSize({ width: 320, height: 740 });

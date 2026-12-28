@@ -238,31 +238,29 @@
   function featuredSeries(id) {
     const program = social.programs?.[id];
     const groups = orderedGroups(program?.groups);
-    const episode = groups[0]?.picks[0];
-    const reels = groups.flatMap(group => group.picks)
-      .filter(item => item.title && item.image && tvPosts.get(item.code)?.[2] === "Video")
+    // The first collection is the episode archive. A later field clip or
+    // missing thumbnail should never displace a published full episode.
+    const playable = item => item.title && tvPosts.get(item.code)?.[2] === "Video";
+    const reels = groups.flatMap(group => group.picks).filter(playable)
       .sort((a,b) => tvPosts.get(b.code)[1].localeCompare(tvPosts.get(a.code)[1]));
-    const [pick, more] = reels;
+    const pick = groups[0]?.picks.find(playable) || reels[0];
     if (!pick) return channel(id, "tv");
     const [, date] = tvPosts.get(pick.code);
     const name = program.title.join(" ");
-    const moreLink = more?.title && tvPosts.get(more.code)?.[2] === "Video"
-      ? `<a class="tv-spotlight-more" href="https://www.instagram.com/reel/${esc(more.code)}/" target="_blank" rel="noopener noreferrer">Also watch ${esc(more.title)} ↗</a>` : "";
-    // A more recent clip from the host is distinct from a full episode.
-    const episodeLink = episode && episode !== pick && episode !== more &&
-      episode.title && tvPosts.get(episode.code)?.[2] === "Video"
-      ? `<a class="tv-spotlight-more" href="https://www.instagram.com/reel/${esc(episode.code)}/" target="_blank" rel="noopener noreferrer">Latest episode · ${esc(episode.title)} ↗</a>` : "";
+    const art = pick.image || (id === "late-night-lauren" ? "dispatch/DeV2YqUtEEp.jpg" : "bartenders.webp");
+    const moreLinks = reels.filter(reel => reel.code !== pick.code).slice(0,2).map(more =>
+      `<a class="tv-spotlight-more" href="https://www.instagram.com/reel/${esc(more.code)}/" target="_blank" rel="noopener noreferrer">Also watch ${esc(more.title)} ↗</a>`).join("");
     const posted = displayDate(date, {month:"short", day:"numeric", year:"numeric"});
     return `<article class="tv-spotlight" data-post="${esc(pick.code)}">
-      <div class="tv-spotlight-art"><img src="assets/${esc(pick.image)}" alt="" width="640" height="1136" loading="lazy"></div>
+      <div class="tv-spotlight-art"><img src="assets/${esc(art)}" alt="" width="640" height="1136" loading="lazy"></div>
       <div class="tv-spotlight-copy">
         <a class="tv-spotlight-name" href="#series/${id}">${esc(name)} →</a>
         <h3>${esc(pick.title)}</h3>
         <p>${esc(pick.note)}</p>
         <time datetime="${date}">Posted ${posted}</time>
         <a class="tv-spotlight-watch" href="https://www.instagram.com/reel/${esc(pick.code)}/" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch ${esc(pick.title)} on Instagram in a new tab">Watch reel ↗</a>
-        ${episodeLink}${moreLink}
+          aria-label="Watch reel ↗ ${esc(pick.title)} on Instagram (opens in a new tab)">Watch reel ↗</a>
+        ${moreLinks}
       </div>
     </article>`;
   }
@@ -282,7 +280,7 @@
             <div class="handbill-links"><a href="#guide">Live Music Guide →</a><a href="#tv">Watch GRL TV</a></div>
           </div>
           <div class="spread">
-            <a href="https://www.instagram.com/reel/DgA-wErNvYo/" target="_blank" rel="noreferrer" aria-label="Watch The Alternatives at Tolbert’s on Instagram (opens in a new tab)">
+            <a href="https://www.instagram.com/reel/DgA-wErNvYo/" target="_blank" rel="noreferrer" aria-label="The Alternatives Tolbert’s ↗ Watch on Instagram (opens in a new tab)">
               <div class="spread-frame"><img src="assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp"
                    srcset="assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-240.webp 240w,
                            assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-480.webp 480w,
@@ -290,7 +288,7 @@
                            assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp 941w"
                    sizes="(max-width: 49rem) min(43vw, 14rem), min(23vw, 340px)"
                    width="941" height="1672" fetchpriority="high" alt="The Alternatives’ guitarists lean into a riff in front of the drum kit at Tolbert’s"></div>
-              <span><b>The Alternatives</b><i data-social-slot aria-hidden="true"></i>Tolbert’s ↗</span>
+              <span><b>The Alternatives</b> <i data-social-slot aria-hidden="true"></i>Tolbert’s ↗</span>
             </a>
             <div class="singer-card">
               <a class="spread-frame" href="#artist/Cherry%20Bomb" aria-label="Cherry Bomb artist profile">
@@ -300,8 +298,8 @@
                      width="1122" height="1402" fetchpriority="high"
                      alt="Jennifer Bangs of Cherry Bomb smiles and raises a glass">
               </a>
-              <a class="singer-reel" href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Watch GRL’s Cherry Bomb reel from Tolbert’s on Instagram (opens in a new tab)">
-                <b>Cherry Bomb</b><i data-social-slot aria-hidden="true"></i>Tolbert’s reel ↗
+              <a class="singer-reel" href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Cherry Bomb Tolbert’s reel ↗ Watch on Instagram (opens in a new tab)">
+                <b>Cherry Bomb</b> <i data-social-slot aria-hidden="true"></i>Tolbert’s reel ↗
               </a>
             </div>
           </div>
@@ -1220,15 +1218,14 @@
         "org",
       ) +
       '<div class="wrap email-slot">' + window.GRLEmail.form("updates") + '</div>'+
-      '<div class="wrap compact updates-grid"><section class="story calendar-card"><span class="meta">Public music calendar</span><h2>Keep the listings in your calendar app</h2><p>Subscribe once to receive calendar updates from the published guide, or download the current calendar file.</p><div class="calendar-actions">' +
+      '<div class="wrap compact updates-grid"><section class="story calendar-card"><span class="meta">Public music calendar</span><h2>Keep the listings in your calendar app</h2><p>Subscribe for newly published shows, time changes and cancellations.</p><div class="calendar-actions">' +
       externalButton(
         "Subscribe in your calendar app",
         calendarLinks.subscribe,
         "ink",
       ) +
-      '<a class="btn light" href="' +
-      esc(calendarLinks.download) +
-      '" download data-grl-calendar-download>Download calendar file</a></div><p class="meta">Show details can change. Open each listing’s source and check with the venue before heading out.</p></section><section class="story follow-card"><span class="meta">On social</span><h2>Follow Grapevine Rocks Live</h2><p>Instagram and Facebook carry the music guides, venue coverage and new GRL stories. Find GRL on every channel below.</p><p class="inline-links">' +
+      (calendarLinks.download ? '<a class="btn light" href="' + esc(calendarLinks.download) +
+        '" download data-grl-calendar-download>Download full calendar including past shows</a>' : '') + '</div><p class="meta">Show details can change. Open each listing’s source and check with the venue before heading out.</p></section><section class="story follow-card"><span class="meta">On social</span><h2>Follow Grapevine Rocks Live</h2><p>Instagram and Facebook carry the music guides, venue coverage and new GRL stories. Find GRL on every channel below.</p><p class="inline-links">' +
       profileLinks() +
       '</p><p><a class="grl-music-guide-button" href="#guide">Browse the published music guide</a></p></section></div>'
     );
@@ -1240,7 +1237,7 @@
         "About Grapevine Rocks Live",
         "Local entertainment, original shows and marketing in Grapevine, Texas.",
       ) +
-      '<div class="wrap compact about-copy"><section class="founder"><img src="assets/dispatch/DcsJi0btzxQ.jpg" alt="Jaime Paxton" loading="lazy"><h2 class="box-title">Meet Jaime</h2><p>After more than 20 years in television production and creative development, Jaime Paxton founded Grapevine Rocks Live in 2026. Her crew takes cameras from the stage to the bar and out onto Main Street. <a href="https://www.instagram.com/reel/DcsJi0btzxQ/" rel="external noopener">Watch Jaime introduce GRL</a>.</p><a href="#crew">Meet the GRL Crew →</a></section><section><h2 class="box-title">Find a show</h2><p>Browse the <a href="#guide">music guide</a> by date, artist, or venue, then open a listing for its published source. Times and lineups can change, so check with the venue before heading out.</p><a href="#updates">Get the guide by email →</a></section><section><h2 class="box-title">Corrections and submissions</h2><p>If a listing needs a correction, message GRL on <a href="https://ig.me/m/grapevinerockslive" rel="external noopener">Instagram</a> or <a href="https://m.me/GrapevineRocksLive" rel="external noopener">Facebook</a>. Musicians and venues can also <a href="#submit">submit a show</a> for the guide.</p></section><section><h2 class="box-title">About GRL</h2><p>Grapevine Rocks Live is a local entertainment media and marketing company. We publish the Live Music Guide, produce original shows and <a href="#partners">work with local businesses</a> across Grapevine.</p><p>' +
+      '<div class="wrap compact about-copy"><section class="founder"><img src="assets/dispatch/DcsJi0btzxQ.jpg" alt="Jaime Paxton" loading="lazy"><h2 class="box-title">Meet Jaime</h2><p>After more than 20 years in television production and creative development, Jaime Paxton founded Grapevine Rocks Live. Her crew takes cameras from the stage to the bar and out onto Main Street. <a href="https://www.instagram.com/reel/DcsJi0btzxQ/" rel="external noopener">Watch Jaime introduce GRL</a>.</p><a href="#crew">Meet the GRL Crew →</a></section><section><h2 class="box-title">Find a show</h2><p>Browse the <a href="#guide">music guide</a> by date, artist, or venue, then open a listing for its published source. Times and lineups can change, so check with the venue before heading out.</p><a href="#updates">Get the guide by email →</a></section><section><h2 class="box-title">Corrections and submissions</h2><p>If a listing needs a correction, message GRL on <a href="https://ig.me/m/grapevinerockslive" rel="external noopener">Instagram</a> or <a href="https://m.me/GrapevineRocksLive" rel="external noopener">Facebook</a>. Musicians and venues can also <a href="#submit">submit a show</a> for the guide.</p></section><section><h2 class="box-title">About GRL</h2><p>Grapevine Rocks Live is a local entertainment media and marketing company. We publish the Live Music Guide, produce original shows and <a href="#partners">work with local businesses</a> across Grapevine.</p><p>' +
       external(
         "Grapevine Chamber listing",
         "https://business.grapevinechamber.org/list/member/grapevine-rocks-live-15383",
@@ -1544,7 +1541,7 @@
   catalogNote.append(noteCopy, retry);
   main.before(catalogNote);
   let stale = false, guideClockKey = "";
-  const scheduleRoute = () => /^(?:home|guide|venues?|artists?|saved|show|shows-archive|map)$/.test(location.hash.slice(1).split("/")[0] || "home");
+  const scheduleRoute = () => /^(?:home|guide|venues?|artists?|saved|show|shows-archive|map|updates)$/.test(location.hash.slice(1).split("/")[0] || "home");
   function showCatalogStatus(result) {
     stale = Boolean(result.stale);
     noteCopy.textContent = result.source === "embedded" ? "The latest guide is unavailable. Check with the venue before heading out." : "Showing the last available schedule. Recent changes may be missing.";
@@ -1556,7 +1553,7 @@
     refreshHomeClock();
     const route = location.hash.slice(1).split("/")[0];
     if (route === "map") window.GRLCityMap.refreshSchedule();
-    if (["guide","saved","show","venue","venues","artist","artists","shows-archive"].includes(route)) {
+    if (["guide","saved","show","venue","venues","artist","artists","shows-archive","updates"].includes(route)) {
       const key = homeClockSignature(window.GRLGuide.homeSchedule());
       if (guideClockKey && guideClockKey !== key) refreshPublicGuide();
       guideClockKey = key;

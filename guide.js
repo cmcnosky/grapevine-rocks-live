@@ -998,7 +998,7 @@
     if (cancelled(event) || hasEnded(event, chicagoTimeKey())) return "";
     const url = window.GRLCommercial?.ticket(event.id);
     return url ? '<a class="grl-ticket-action" target="_blank" rel="noopener noreferrer" href="' +
-      escapeHTML(url) + '" aria-label="View official tickets for ' + escapeHTML(event.title) + '">View tickets</a>' : "";
+      escapeHTML(url) + '" aria-label="View tickets for ' + escapeHTML(event.title) + '">View tickets</a>' : "";
   }
 
   function admissionText(event) {
@@ -1890,6 +1890,40 @@
     ["randjs-bar-and-grill", "https://randjsbargrill.com/events"],
     ["chill", "https://chilldfw.com/google-business"],
   ]);
+  // Direct links published by the venues. Third Rail is in Harvest Hall.
+  const venueSocials = {
+    "tolberts": [
+      {"label": "Instagram", "url": "https://www.instagram.com/tolbertsrestaurant/"},
+      {"label": "Facebook", "url": "https://www.facebook.com/tolbertsrestaurant/"}
+    ],
+    "ajs-on-main": [
+      {"label": "Facebook", "url": "https://www.facebook.com/AjsOnMain/"}
+    ],
+    "willhoites": [
+      {"label": "Instagram", "url": "https://www.instagram.com/willhoitesgrapevine/"},
+      {"label": "Facebook", "url": "https://www.facebook.com/willhoitesgrapevine/"}
+    ],
+    "third-rail": [
+      {"label": "Instagram", "url": "https://www.instagram.com/harvesthalltx/"},
+      {"label": "Facebook", "url": "https://www.facebook.com/HarvestHallTX/"}
+    ],
+    "chill": [
+      {"label": "Instagram", "url": "https://www.instagram.com/chillbargrapevine/"}
+    ],
+    "hop-and-sting": [
+      {"label": "Instagram", "url": "https://www.instagram.com/hopandsting/"}
+    ],
+    "bohemian-bull": [
+      {"label": "Facebook", "url": "https://www.facebook.com/BohemianBullGrapevineTX3/"}
+    ]
+  };
+  function venueProfileLinks(venue) {
+    const profiles = venueSocials[venue.id] || [];
+    const calendar = venue.id === "ajs-on-main" ? "" : venueCalendarLink(venue);
+    return calendar + profiles.map(({url, label}) => '<a href="' + escapeHTML(url) +
+      '" target="_blank" rel="noopener noreferrer">' +
+      (venue.id === "third-rail" ? "Harvest Hall " : "") + escapeHTML(label) + ' ↗</a>').join("");
+  }
   function venueCalendarLink(venue) {
     // AJ’s links to Facebook for updates. Its old event archive is inactive.
     if (venue.id === "ajs-on-main") return '<a href="https://www.facebook.com/AjsOnMain/" target="_blank" rel="noreferrer">Venue updates ↗</a>';
@@ -2026,10 +2060,11 @@
       window.GRLEmail.form("guide"),
       '<section class="grl-calendar-panel" aria-labelledby="calendar-title"><div>',
       '<p class="grl-eyebrow">Take the guide with you</p><h2 id="calendar-title">Add this guide to your calendar.</h2>',
-      '<p>Download this edition, or subscribe to the calendar URL in a compatible calendar app.</p></div>',
-      '<div class="grl-calendar-actions"><a class="grl-button" href="',
-      escapeHTML(CALENDAR_DOWNLOAD),
-      '" download data-grl-calendar-download>Download .ics</a><a class="grl-button grl-button--outline" data-grl-calendar-subscribe href="',
+      calendarEmpty ? '<p>Subscribe now and new shows will appear as GRL publishes them.</p></div>' :
+        '<p>Subscribe for changes or download the full calendar, including past shows.</p></div>',
+      '<div class="grl-calendar-actions">',
+      calendarEmpty ? '' : '<a class="grl-button" href="' + escapeHTML(CALENDAR_DOWNLOAD) + '" download data-grl-calendar-download>Download .ics</a>',
+      '<a class="grl-button grl-button--outline" data-grl-calendar-subscribe href="',
       escapeHTML(calendarSubscribeURL()),
       '">Subscribe</a></div></section>',
       '</section>',
@@ -2362,19 +2397,76 @@
     ].join("");
   }
 
+  // Recurring programs belong in the calendar and show archive, but they are
+  // not artists unless Jaime has deliberately published a band profile for
+  // that exact name. Named hosts and editorial aliases stay in the directory.
+  const GENERIC_ARTIST_PROGRAMS = new Set([
+    "dj night",
+    "karaoke",
+    "live band karaoke",
+    "live music",
+    "music bingo",
+    "name that tune",
+  ]);
+
+  function isArtistDirectoryEvent(event) {
+    const name = artistKey(event.artist);
+    return !GENERIC_ARTIST_PROGRAMS.has(name) || Boolean(getBandProfile(event.artist));
+  }
+
+  function artistOnlyLinks(links) {
+    return Object.fromEntries(Object.entries(links || {}).filter(([label]) =>
+      !/^(venue\b|show info$|official event$)/i.test(label)
+    ));
+  }
+
+  function artistDirectoryActions(record) {
+    const choices = {
+      ...(record.profile?.siteUrl || record.profile?.officialUrl ? {
+        "Artist website": record.profile.siteUrl || record.profile.officialUrl,
+      } : {}),
+      ...(record.profile?.listenUrl ? { Listen: record.profile.listenUrl } : {}),
+      ...artistOnlyLinks(record.links),
+    };
+    const rank = label => /website/i.test(label) ? 0 :
+      /^instagram$/i.test(label) ? 1 :
+        /^facebook$/i.test(label) ? 2 :
+          /^linktree$/i.test(label) ? 3 :
+            /^(youtube|bandsintown|reverbnation)$/i.test(label) ? 4 :
+              /^(spotify|apple music|listen)/i.test(label) ? 5 :
+                /live clip/i.test(label) ? 6 : 7;
+    const seen = new Set();
+    const links = Object.entries(choices)
+      .map(([label, value], index) => ({ label, url: artistWebURL(value), index }))
+      .filter(({ url }) => url)
+      .sort((a, b) => rank(a.label) - rank(b.label) || a.index - b.index)
+      .filter(({ url }) => {
+        if (seen.has(url)) return false;
+        seen.add(url);
+        return true;
+      })
+      .slice(0, 2)
+      .map(({ label, url }) => '<a href="' + escapeHTML(url) +
+        '" target="_blank" rel="noopener noreferrer">' + escapeHTML(label) + ' ↗</a>');
+    return links.join("");
+  }
+
   function artistDirectoryRecords() {
     const local = chicagoTimeKey();
     const records = new Map();
     publicEvents().forEach(function (event) {
+      if (!isArtistDirectoryEvent(event)) return;
       const id = artistFavoriteId(event.artist);
       if (!id) return;
       if (!records.has(id)) {
         const profile = getBandProfile(event.artist);
+        const media = showMedia({ artist: event.artist });
         records.set(id, {
           id: id,
           artist: profile?.artist || event.artist,
           profile: profile,
-          photo: profile?.photo || listingPhoto("artists", event) || showMedia({ artist: event.artist }).photo,
+          photo: profile?.photo || listingPhoto("artists", event) || media.photo,
+          links: media.links,
           events: [],
           upcoming: [],
         });
@@ -2415,10 +2507,7 @@
         encodeURIComponent(next.venueId) + '">' + escapeHTML(venue?.name || "Venue TBA") + '</a></p>' :
         '<p class="grl-artist-next"><span>No upcoming date listed</span>' + artistListingLink(last, "Last listed") + '</p>') +
       '<div class="grl-card-actions"><a href="' + escapeHTML(artistRoute(record.artist)) + '">Artist profile</a>' +
-      (record.profile?.listenUrl ? '<a href="' + escapeHTML(record.profile.listenUrl) + '" target="_blank" rel="noreferrer">Listen</a>' : '') +
-      (record.profile?.siteUrl || record.profile?.officialUrl ? '<a href="' +
-        escapeHTML(record.profile.siteUrl || record.profile.officialUrl) + '" target="_blank" rel="noreferrer">Official link</a>' : '') +
-      '</div></div></article>';
+      artistDirectoryActions(record) + '</div></div></article>';
   }
 
   let artistDirectoryQuery = "";
@@ -2584,7 +2673,7 @@
       escapeHTML(venue.address),
       '</span><a href="',
       escapeHTML(safeURL(venue.url)),
-      '" target="_blank" rel="noreferrer">Official site</a>', venueCalendarLink(venue), '<a href="',
+      '" target="_blank" rel="noreferrer">Official site</a>', venueProfileLinks(venue), '<a href="',
       escapeHTML(directionsURL(venue.address)),
       '" target="_blank" rel="noreferrer" aria-label="Get directions to ',
       escapeHTML(venue.name),
@@ -2649,8 +2738,9 @@
       window.GRLCommercial?.intakeOpen("booking") ?
         '<a class="grl-button" href="bookings.html?kind=booking&amp;artist=' +
           encodeURIComponent(profile.artist) + '">Ask GRL about booking</a>' : '',
-      '</div>', performerLinks({ ...artistMedia.links, Website: profile.siteUrl || profile.officialUrl ? "" : artistMedia.links.Website,
-        Listen: profile.listenUrl ? "" : artistMedia.links.Listen }), '</div>', photo, '</header>',
+      '</div>', performerLinks(artistOnlyLinks({ ...artistMedia.links,
+        Website: profile.siteUrl || profile.officialUrl ? "" : artistMedia.links.Website,
+        Listen: profile.listenUrl ? "" : artistMedia.links.Listen })), '</div>', photo, '</header>',
       '<section class="grl-section grl-band-listings" aria-labelledby="grl-band-next"><header class="grl-section-heading"><h2 id="grl-band-next">Upcoming shows</h2></header>',
       next.length ? '<div class="grl-event-list">' + next.map(event => eventRow(event, { omitProfile: true })).join("") + '</div>'
         : emptyState("No upcoming shows are listed", "Check the artist’s own channels for new dates."),
@@ -3235,7 +3325,7 @@
     refreshTimeStates: refreshTimeStates,
     calendarLinks: function () {
       return {
-        download: CALENDAR_DOWNLOAD,
+        download: listingEvents("upcoming").length ? CALENDAR_DOWNLOAD : "",
         subscribe: calendarSubscribeURL(),
       };
     },

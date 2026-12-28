@@ -123,7 +123,22 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   color: var(--bill-berry); text-transform: none;
 }
 #main .grl-event-copy :is(.grl-performer, .grl-row-address) { font: 550 1rem/1.35 var(--body); color: var(--show-subtle) }
-#main .grl-event-copy .grl-row-address { margin-top: .12rem }
+/* Give adjoining venue, address and show links distinct tap areas. */
+#main .grl-event-venue a.grl-venue-name,
+#main .grl-event-copy .grl-row-address,
+#main .grl-artist-next > a {
+  display: inline-block;
+  max-width: 100%;
+  min-height: max(26px, 1.65rem);
+  padding-block: .15rem;
+  vertical-align: middle;
+}
+#main .grl-event-copy .grl-row-address { margin-top: .12rem; display: block; width: fit-content }
+@media (pointer: coarse) {
+  #main .grl-event-venue a.grl-venue-name,
+  #main .grl-event-copy .grl-row-address,
+  #main .grl-artist-next > a { min-height: 2rem; padding-block: .34rem }
+}
 .grl-performer a { display: inline-flex; align-items: center; min-height: 1.5rem }
 .grl-listing-tools { display: grid; gap: .38rem; align-content: center; justify-items: stretch }
 #main .grl-listing-tools button { width: 100%; min-height: 44px; font-size: 1rem }

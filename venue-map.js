@@ -139,7 +139,7 @@
             .map(
               (
                 v,
-              ) => `<button type="button" class="grl-map-marker am-tag" hidden data-map-venue="${esc(v.id)}" aria-pressed="false" aria-label="Show ${esc(v.name)}">
+              ) => `<button type="button" class="grl-map-marker am-tag" hidden data-map-venue="${esc(v.id)}" aria-pressed="false" aria-label="Show ${esc(v.name.includes(label(v)) ? v.name : label(v) + " · " + v.name)}">
             <span>${v.partner ? '<b aria-hidden="true">★</b>' : ""}${esc(label(v))}</span></button>`,
             )
             .join("")}

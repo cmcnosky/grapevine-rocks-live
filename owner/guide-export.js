@@ -3,6 +3,7 @@
 
   const PARTNERS = ["tolberts", "ajs-on-main", "willhoites"];
   const PARTNER_RANK = new Map(PARTNERS.map((id, index) => [id, index]));
+  const CHILL_VENUE_ID = "chill";
   const COLORS = Object.freeze({
     ink: "#171318",
     paper: "#fff5e6",
@@ -95,21 +96,23 @@
 
   const venueMap = catalog => new Map((catalog?.venues || []).map(venue => [venue.id, venue]));
 
-  const chronological = (a, b, venues) =>
-    String(a.date).localeCompare(String(b.date))
-    || timeMinutes(a.time) - timeMinutes(b.time)
-    || String(venues.get(a.venueId)?.name || "").localeCompare(String(venues.get(b.venueId)?.name || ""))
-    || showName(a).localeCompare(showName(b));
+  const partnerVenue = venueId => PARTNER_RANK.has(venueId);
 
-  const graphicOrder = (a, b, venues) => {
-    const aPartner = (venues.get(a.venueId)?.partner === true);
-    const bPartner = (venues.get(b.venueId)?.partner === true);
-    if (aPartner !== bPartner) return aPartner ? -1 : 1;
-    if (aPartner) {
-      const rank = (PARTNER_RANK.get(a.venueId) ?? 50) - (PARTNER_RANK.get(b.venueId) ?? 50);
-      if (rank) return rank;
-    }
-    return chronological(a, b, venues);
+  const venuePriority = venueId => partnerVenue(venueId)
+    ? PARTNER_RANK.get(venueId)
+    : venueId === CHILL_VENUE_ID ? 1000 : 100;
+
+  // The venue sequence is a publishing rule: partner venues lead in Jaime's
+  // specified order, the remaining rooms are alphabetical, and Chill is last.
+  const venueOrder = (aId, bId, venues) => {
+    const rank = venuePriority(aId) - venuePriority(bId);
+    if (rank) return rank;
+    if (aId === bId) return 0;
+    return String(venues.get(aId)?.name || "").localeCompare(
+      String(venues.get(bId)?.name || ""),
+      "en-US",
+      { sensitivity: "base" },
+    );
   };
 
   // Match guide.js publication rules, excluding cancellations from social graphics and captions.
@@ -117,12 +120,21 @@
     show.draft !== true && show.confirmed !== false && (show.status == null || show.status === "" ||
       (typeof show.status === "string" && /^(scheduled|confirmed|approved|published)$/i.test(show.status)));
 
+  const graphicOrder = (a, b, venues) =>
+    venueOrder(a.venueId, b.venueId, venues)
+    || timeMinutes(a.time) - timeMinutes(b.time)
+    || showName(a).localeCompare(showName(b), "en-US", { sensitivity: "base" });
+
+  const guideOrder = (a, b, venues) =>
+    String(a.date).localeCompare(String(b.date))
+    || graphicOrder(a, b, venues);
+
   const publishedInRange = (catalog, dates) => {
     const wanted = new Set(dates);
     const venues = venueMap(catalog);
     return records(catalog)
       .filter(show => eligibleForGuide(show) && wanted.has(show.date) && venues.has(show.venueId))
-      .sort((a, b) => chronological(a, b, venues));
+      .sort((a, b) => guideOrder(a, b, venues));
   };
 
   const splitPages = (catalog, dates) => {
@@ -206,7 +218,8 @@
     const image = new Image();
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
-    image.src = new URL("../assets/grl-official.jpg", window.location.href).href;
+    // Use the vector artwork so the logo remains crisp in the 2x PNG export.
+    image.src = new URL("../assets/grl-pick-neon.svg#bright", window.location.href).href;
   });
 
   const loadRoom = async (page, featuredRooms) => {
@@ -250,7 +263,7 @@
       coverImage(context, logo, 58, 42, 118, 118);
       context.restore();
       context.lineWidth = 6;
-      for (const [offset, color] of [[12, "#ff347e"], [6, "#39d829"], [0, "#ff8b38"]]) {
+      for (const [offset, color] of [[10, COLORS.pink], [5, COLORS.orange], [0, COLORS.paper]]) {
         context.strokeStyle = color;
         roundedRect(context, 58 - offset, 42 - offset, 118 + 2 * offset, 118 + 2 * offset, 16 + offset);
         context.stroke();
@@ -268,17 +281,23 @@
     setType(context, 21, 800, sans);
     context.fillText("YOUR ULTIMATE GUIDE FOR LIVE MUSIC IN GRAPEVINE, TEXAS", 198, 126);
 
-    context.fillStyle = COLORS.pink;
+    context.lineWidth = 3;
+    context.strokeStyle = COLORS.pink;
+    context.fillStyle = COLORS.paper;
     setType(context, 81);
-    context.fillText(batch === "weekend" ? "WEEKEND LIVE MUSIC GUIDE" : "WEEKDAY LIVE MUSIC GUIDE", 56, 248, 968);
+    const guideTitle = batch === "weekend" ? "WEEKEND LIVE MUSIC GUIDE" : "WEEKDAY LIVE MUSIC GUIDE";
+    context.strokeText(guideTitle, 56, 248, 968);
+    context.fillText(guideTitle, 56, 248, 968);
+    context.fillStyle = COLORS.orange;
+    context.fillRect(58, 257, 520, 5);
     context.fillStyle = COLORS.paper;
     setType(context, 52);
-    context.fillText(longDate(page.date).toUpperCase(), 58, 304);
+    context.fillText(longDate(page.date).toUpperCase(), 58, 315);
     if (page.parts > 1) {
       context.fillStyle = COLORS.orange;
       setType(context, 31, 900, sans);
       context.textAlign = "right";
-      context.fillText("PART " + page.part + " OF " + page.parts, 1020, 300);
+      context.fillText("PART " + page.part + " OF " + page.parts, 1020, 311);
       context.textAlign = "left";
     }
 
@@ -287,20 +306,32 @@
     const rowHeight = room ? (page.shows.length === 3 ? 160 : 203) : Math.floor(846/page.shows.length);
     page.shows.forEach((show, index) => {
       const venue = venues.get(show.venueId);
-      const partner = (venues.get(show.venueId)?.partner === true);
+      const partner = partnerVenue(show.venueId);
       const y = rowTop + index * rowHeight;
-      context.fillStyle = partner ? (index % 2 ? COLORS.orange : COLORS.pink) : (index % 2 ? COLORS.lavender : COLORS.paper);
+      context.fillStyle = index % 2 ? COLORS.white : COLORS.paper;
       roundedRect(context, 54, y, 972, rowHeight - 7, 12);
       context.fill();
+      if (partner) {
+        context.save();
+        roundedRect(context, 54, y, 972, rowHeight - 7, 12);
+        context.clip();
+        context.fillStyle = PARTNER_RANK.get(show.venueId) % 2 ? COLORS.orange : COLORS.pink;
+        context.fillRect(54, y, 12, rowHeight - 7);
+        context.restore();
+      }
 
       const mid = y + (rowHeight - 7) / 2;
       const size = Math.min(1.7, rowHeight / 100);
       context.fillStyle = COLORS.ink;
       if (partner) {
-        star(context, 86, mid - (show.endTime ? 29 : 18)*size, 13, 6);
+        context.fillStyle = PARTNER_RANK.get(show.venueId) % 2 ? COLORS.orange : COLORS.pink;
+        roundedRect(context, 74, mid - (show.endTime ? 48 : 37)*size, 106, 27, 8);
         context.fill();
-        setType(context, 17, 900, sans);
-        context.fillText("PARTNER", 104, mid - (show.endTime ? 29 : 18)*size + 6);
+        context.fillStyle = COLORS.ink;
+        star(context, 87, mid - (show.endTime ? 35 : 24)*size, 9, 4);
+        context.fill();
+        setType(context, 15, 900, sans);
+        context.fillText("PARTNER", 101, mid - (show.endTime ? 35 : 24)*size + 5);
       }
       drawFittedText(context, displayTime(show.time), 75, mid + (partner ? (show.endTime ? 9 : 21) : (show.endTime ? 0 : 11))*size, {
         maxWidth:212, maxSize:Math.floor(34*size), minSize:24, weight:900, family:sans,
@@ -326,7 +357,11 @@
       context.save();
       roundedRect(context,54,y,972,height,10);
       context.clip();
+      context.filter = "grayscale(1) contrast(1.12) brightness(.92)";
       coverImage(context,room.image,54,y,972,height);
+      context.filter = "none";
+      context.fillStyle = "#ff2f821c";
+      context.fillRect(54,y,972,height);
       context.fillStyle = "#100b15e8";
       context.fillRect(54,y+height-58,972,58);
       context.fillStyle = COLORS.white;
@@ -375,7 +410,7 @@
       if (!dayShows.length) continue;
       lines.push(longDate(date).toUpperCase());
       for (const show of dayShows) {
-        const partner = (venues.get(show.venueId)?.partner === true) ? "★ " : "";
+        const partner = partnerVenue(show.venueId) ? "★ " : "";
         lines.push(`${displayTime(show.time)} · ${showName(show)} · ${partner}${venues.get(show.venueId)?.name || "Venue TBA"}`);
       }
       lines.push("");
@@ -430,6 +465,24 @@
     if (venueUrl && !seen.has(venueUrl)) sources.push({ label: `${venue.name} website`, url: venueUrl });
     return sources;
   };
+
+  if (window.GRL_GUIDE_EXPORT_TESTING) {
+    window.GRLGuideExportTest = Object.freeze({
+      PARTNERS: [...PARTNERS],
+      CHILL_VENUE_ID,
+      MAX_ROWS,
+      outputSize: [BASE_WIDTH * EXPORT_SCALE, BASE_HEIGHT * EXPORT_SCALE],
+      normalizedStart,
+      dateRange,
+      venueMap,
+      venueOrder,
+      publishedInRange,
+      splitPages,
+      captionText,
+      loadLogo,
+      drawSlide,
+    });
+  }
 
   window.GRLInstallGuideExport = options => {
     if (!options || document.getElementById("owner-guide-export-trigger")) return;
@@ -525,7 +578,7 @@
     const graphicActions = element("div", "grl-guide-actions");
     const downloadAll = element("button", "primary-button", "Download all PNGs");
     downloadAll.type = "button";
-    const exportNote = element("p", "grl-guide-export-note", "Portrait PNGs are 2160 × 2700 pixels. Each day opens with GRL Partner Venues. Other listings follow by time.");
+    const exportNote = element("p", "grl-guide-export-note", "Portrait PNGs are 2160 × 2700 pixels. Each day starts with Tolbert’s, AJ’s on Main and Willhoite’s, followed by other venues alphabetically, with Chill last.");
     graphicActions.append(downloadAll, exportNote);
     const slides = element("div", "grl-guide-slides");
     panels.get("graphics").append(graphicActions, slides);
@@ -556,6 +609,7 @@
     const helpItems = [
       ["Add or edit a show", "Open Shows, then add a listing or select an existing one. Include the official source and verification date before saving the draft.", "Open Shows", "shows"],
       ["Cancel or restore a show", "Find the listing in Shows and choose Mark cancelled or Restore show. Canceling keeps the record and its links intact; restoring brings it back into the guide.", "Open Shows", "shows"],
+      ["Create a recurring run or one-date exception", "Open Operations and choose Create recurring shows. Every generated date is an independent listing, so you can edit, move, cancel, or restore one occurrence without changing the rest of the run.", "Open Operations", "operations"],
       ["Review band and venue submissions", "Open Operations and review the submission inbox. Approve only after confirming the date, time, venue, and source.", "Open Operations", "operations"],
       ["Publish before exporting", "Review changes, then publish. This studio deliberately uses only the public published catalog so the graphic always matches what visitors can see.", "Go to overview", "overview"],
     ];
@@ -675,11 +729,7 @@
       const allShows = records(catalog).filter(eligibleForGuide);
       const venues = venueMap(catalog);
       const venueIds = new Set(venues.keys());
-      const orderedIds = [...venueIds].filter(id => venues.has(id)).sort((a, b) => {
-        const aRank = (venues.get(a)?.partner === true) ? (PARTNER_RANK.get(a) ?? 50) : 99;
-        const bRank = (venues.get(b)?.partner === true) ? (PARTNER_RANK.get(b) ?? 50) : 99;
-        return aRank - bRank || venues.get(a).name.localeCompare(venues.get(b).name);
-      });
+      const orderedIds = [...venueIds].filter(id => venues.has(id)).sort((a, b) => venueOrder(a, b, venues));
 
       for (const date of missingDates) {
         dayAlerts.append(element("li", "", `${longDate(date)} has no published listings. Confirm that this is intentional before exporting.`));
@@ -702,13 +752,13 @@
         if (stale) warnings.push(checked ? `Latest recorded source check is ${age} days old.` : "No source-check date is recorded.");
         if (warnings.length) warningCount++;
 
-        const row = element("li", `grl-guide-coverage-row${(venues.get(venueId)?.partner === true) ? " is-partner" : ""}${warnings.length ? " is-warning" : ""}`);
+        const row = element("li", `grl-guide-coverage-row${partnerVenue(venueId) ? " is-partner" : ""}${warnings.length ? " is-warning" : ""}`);
         const checkbox = element("input");
         checkbox.type = "checkbox";
         checkbox.setAttribute("aria-label", `Mark ${venue.name} checked`);
         const name = element("div", "grl-guide-coverage-name");
         name.append(element("strong", "", venue.name));
-        if ((venues.get(venueId)?.partner === true)) name.append(element("span", "grl-partner-badge", "GRL Partner"));
+        if (partnerVenue(venueId)) name.append(element("span", "grl-partner-badge", "GRL Partner"));
         const status = element("div", "grl-guide-check-meta");
         status.append(element("strong", "", `${venueRangeShows.length} published ${venueRangeShows.length === 1 ? "show" : "shows"}`));
         status.append(document.createElement("br"));

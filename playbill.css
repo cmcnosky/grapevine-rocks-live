@@ -250,7 +250,6 @@
   #main :is(.grl-guide-page > .grl-page-head, .tv-headline, .grl-email) {
     background:linear-gradient(117deg,#212124,#101011 76%); border-color:#67676c;
   }
-  #main .grl-guide-page > .grl-page-head {border-left:4px solid var(--orange)}
   #main .handbill-links a[href="#tv"] {background:#111113; color:#fff; border-color:#ddd}
   #main .night-opening .grl-tonight .grl-tonight-date {color:#efefef}
   #main .night-opening .grl-tonight-links a.primary,
@@ -278,3 +277,50 @@
 #main .grl-venue-sources span {display:block; font:550 1rem/1.35 var(--body);margin-top:.25rem}
 #main .grl-venue-sources div > a {color:#ffab69;display:inline-flex;align-items:center;min-height:44px;gap:.24em;font:750 1rem/1.23 var(--body)}
 #main .grl-venue-sources a:is(:hover,:focus-visible) {color:#ffc7db}
+
+/* Repeat the sign's green along navigation and show controls. Leave the
+   photography, sponsor badges, band artwork and printed material untouched. */
+@media screen and (forced-colors: none) {
+  body .mast { border-bottom-color: var(--grl-neon) }
+  body .mast .menu-toggle {
+    color: var(--bill-stock,white); background: #101012;
+    border-color: var(--grl-neon); border-width: 3px;
+  }
+  body .mast .menu-toggle[aria-expanded=true] { background: var(--grl-neon); color: var(--cover-ink,#100e14) }
+  body .mast nav.mast-shortcuts a:is([aria-current],:hover,:focus-visible) {
+    color: var(--grl-neon); text-decoration-color: currentColor;
+  }
+  #main .handbill-links a[href],
+  #main .night-out a,
+  #main .night-opening .grl-tonight-links .primary,
+  #main .work-intro .wrap > a {
+    border-color: var(--grl-neon); box-shadow: var(--grl-neon-ring);
+  }
+  #main .tv-spotlight-watch,
+  #main .grl-calendar-actions a.grl-button,
+  #main .grl-email-fields button[type=submit]:enabled {
+    box-shadow: 0 0 0 2px #100e14, 0 0 0 4px var(--grl-neon), 0 0 0 5px #100e14;
+  }
+  #main :is(.scene-line,.venue-break)::after {
+    background: linear-gradient(90deg,var(--grl-neon) 0 12%, #a7afa6 32%,#525257);
+  }
+  #main .grl-day-heading { border-bottom-color: var(--grl-neon) }
+  #main .grl-page > .grl-page-head:not(.grl-venue-hero) { border-left: 4px solid var(--grl-neon) }
+  #main .home-guide > .grl-empty { border-left-color: var(--grl-neon) }
+  #main .grl-guide-page[aria-labelledby="guide-title"] .grl-discovery-nav a.is-active,
+  #main .directory-modes button[aria-pressed=true] {
+    background:var(--grl-neon); color:#100e14; border-color:#100e14;
+  }
+  #main .grl-event-row .grl-details-toggle {
+    box-shadow: inset 0 0 0 2px var(--grl-neon);
+  }
+  #main .grl-save-button { box-shadow: inset 0 0 0 2px var(--grl-neon) }
+  #main .grl-save-button[aria-pressed=true] {
+    background: var(--grl-neon); border-color:#341849; color:#100e14;
+  }
+  #main .grl-save-button[aria-pressed=true] .grl-save-star { fill: #ff8b38 }
+  body .mast .menu-toggle:focus-visible,
+  #main :is(.handbill-links a,.night-out a,.tv-spotlight-watch,.grl-details-toggle,.grl-save-button,.grl-music-guide-button):focus-visible {
+    outline:3px solid white; outline-offset:3px; box-shadow:0 0 0 7px #100e14;
+  }
+}

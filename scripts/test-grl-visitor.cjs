@@ -90,6 +90,11 @@ const previews = process.env.GRL_PREVIEW_DIR;
     await find(".grl-last-date").waitFor();
     assert.equal(await find(".grl-posted-guide").getAttribute("href"), weekly);
     assert.equal(await find("[data-event-id]").count(), 0);
+    assert.equal(await find("[data-grl-calendar-download]").count(), 0, "An expired calendar should not offer old shows as a new edition");
+    assert.equal(await find("[data-grl-calendar-subscribe]").count(), 1);
+    await open("updates", ".calendar-card");
+    assert.equal(await find("[data-grl-calendar-download]").count(), 0);
+    assert.equal(await find(".calendar-card a").count(), 1);
     await open("guide/tomorrow",".grl-guide-page");
     assert.equal(await find(".grl-posted-guide").count(), 0, "Sunday’s post cannot cover Monday");
     await open("guide/weekend",".grl-guide-page");
@@ -99,14 +104,25 @@ const previews = process.env.GRL_PREVIEW_DIR;
     await find(".grl-posted-guide").waitFor({state:"detached"});
     await find('.grl-card-actions a[href="#venues"]').click();
     await find(".grl-venue-card").first().waitFor();
+    for (const [venue, networks] of [["tolberts",2],["ajs-on-main",1],["willhoites",2]]) {
+      await open("venue/" + venue, ".grl-venue-meta");
+      const accounts = await find(".grl-venue-meta a").evaluateAll(links =>
+        links.map(a => a.href).filter(link => /^https:\/\/www\.(instagram|facebook)\.com\//.test(link)));
+      assert.equal(accounts.length, networks);
+      assert.equal(new Set(accounts).size, networks);
+    }
     await find(".brand").click();
     await find(".handbill").waitFor();
     assert.equal(await find(".grl-posted-guide").count(), 0);
-    assert.equal(await find(".tv-spotlight").count(), 2);
+    const verifyEpisodes = async () => assert.deepEqual(
+      await find(".tv-spotlight").evaluateAll(cards => cards.map(card => card.dataset.post)),
+      ["DhZazeiNezO", "DhRZGXNt2tD"], "Full episodes lead even when a newer clip has a thumbnail");
+    await verifyEpisodes();
     assert.equal(await page.evaluate(() => window.GRLGuide.getShows().length), catalog.shows.length);
     console.log("PASS Local midnight, dated social guide, no invented dates, venue fallback.");
     await find('.handbill-links a[href="#tv"]').click();
     await find(".tv-page").waitFor();
+    await verifyEpisodes();
     assert.equal(await find(".tv-page a[href^='#series/']").count(), 7);
     for (const [series, code, venue, date] of posts) {
       await open("tv",".tv-page");
