@@ -2,8 +2,11 @@
 // Generated from the first-party profile metadata. Tags use exact, curated artist, series, event and contributor matches.
 window.GRLPostIndex = [
 ["DhdogQLtTjL", "2026-12-27", "Video", "Willhoite’s", ["Not That Band", "Late Night Lauren", "Lauren", "Live music"]],
-["Dhdkr1gtEaL", "2026-12-27", "Video", "PIAF", ["Sylvester Jones Jr.", "Late Night Lauren", "Lauren", "Live music"]],
+["Dhdkr1gtEaL", "2026-12-27", "Video", "PIAF Kitchen + Wine + Bar", ["Sylvester Jones Jr.", "Late Night Lauren", "Lauren", "Live music"]],
+["DhckgOotrXd", "2026-12-27", "Video", "Tolbert’s", ["90 Proof Country", "Melissa On Main", "Melissa", "Elexis", "Live music"]],
+["DhcFUEvt4Oe", "2026-12-26", "Video", "Third Rail", ["Little Queen", "Melissa On Main", "Melissa", "Live music"]],
 ["DhZazeiNezO", "2026-12-25", "Video", "Chez Fabien", ["The Real Bartenders of Grapevine", "James C."]],
+["DhTYZFlt_Cc", "2026-12-23", "Video", "Willhoite’s", ["DJ Mike Wilson", "Karaoke", "Kelly Wheeler", "Ugly Sweater Party"]],
 ["DhSR2aGNDaJ", "2026-12-23", "Video", "Tolbert’s", ["Little Queen", "Gary", "Melissa", "Live music"]],
 ["DhRZGXNt2tD", "2026-12-22", "Video", "Grapevine, Texas", ["Late Night Lauren", "Lauren", "The Christmas Episode"]],
 ["DhQ8WzGtWDl", "2026-12-22", "Photo", "Willhoite’s", ["Ugly Sweater Party", "DJ Mike Wilson", "Karaoke"]],

@@ -706,7 +706,24 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   }
 }
 @container mast (width < 50rem) {
-  .mast .mast-shortcuts a[href="#venues"], .mast .mast-shortcuts a[href="#map"] { display: none }
+  .mast .mast-shortcuts a[href="#venues"], .mast .mast-shortcuts a[href="#saved"] { display: none }
+}
+@container mast (width < 42rem) {
+  body .mast .mast-inner:has(.mast-shortcuts) { flex-wrap: wrap; row-gap: .25rem; padding-bottom: 0 }
+  .mast nav.mast-shortcuts {
+    display: flex; order: 1; flex: 1 0 100%; justify-content: space-around;
+    border-top: 1px solid #49494d; gap: 0;
+  }
+  .mast nav.mast-shortcuts a {
+    display: inline-flex; align-items: center; min-height: 44px; justify-content: center;
+    flex: auto; font: 750 1rem/1.2 var(--body); color: white; text-decoration: none;
+  }
+  .mast nav.mast-shortcuts a:is([aria-current],:hover,:focus-visible) {
+    color: #ffb064; text-decoration: underline 3px var(--pink); text-underline-offset: .32em;
+  }
+}
+@container mast (50rem <= width < 60rem) {
+  .mast .mast-shortcuts a[href="#venues"] { display: none }
 }
 .mast .menu-toggle[aria-expanded="true"] { background: var(--grl-hover); color: var(--ink) }
 .mast #primary.open { overscroll-behavior: contain; padding-bottom: max(.6rem,env(safe-area-inset-bottom)) }
@@ -761,7 +778,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
   border: 1px solid var(--edge); border-bottom: 4px solid var(--plum); border-radius: var(--curve);
 }
 #main :is(.story,.about-copy section) :is(.meta,h2,.sub) { color: var(--ink); margin-block: .24rem }
-#main :is(.about-copy section,.story):nth-of-type(even) { background: #ffe1ed }
+#main :is(.about-copy section,.story):nth-of-type(even) { background: #ebe9ef }
 #main .about-copy .founder img {
   float: left; width: min(32%,8rem); aspect-ratio: .86; object-fit: cover; object-position: 50% 36%;
   margin: 0 .9rem .4rem 0; border-radius: .55rem; border: 2px solid var(--plum)
@@ -781,7 +798,7 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
 #main .shop-steps .trail { margin-block: 0 }
 #main #archive-rows { border-radius: var(--curve); overflow: clip; border: 1px solid var(--edge); background: var(--grl-panel) }
 #main .archive-item { padding-inline: var(--pad); border-top: 0; border-bottom: 1px solid #a685b1 }
-#main .archive-item:nth-child(even) { background: #ffe1ed }
+#main .archive-item:nth-child(even) { background: #ebe9ef }
 #main .archive-item :is(.meta,p,h2 a) { color: var(--ink) }
 #main .archive-item h2 a:hover { text-decoration: underline }
 #main .archive-item h2 span { color: #8e134b; font-family: var(--body); font-size: .84em }
@@ -947,10 +964,10 @@ body .mast .mast-title { font-size: min(7.3vw, 2.3rem) }
    The cover, venue signs, artwork and branded embeds retain their own colors. */
 @media (forced-colors: none) {
   :root {
-    --grl-page-background: #24112f;
-    --stage-ink: #fff8ec;
-    --stage-link: #ffbdd4;
-    --stage-rule: #ad5287;
+    --grl-page-background: #0e0e10;
+    --stage-ink: #faf9f7;
+    --stage-link: #f4f2f7;
+    --stage-rule: #737378;
   }
   #main {
     background: var(--grl-page-background);

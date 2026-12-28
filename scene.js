@@ -13,7 +13,7 @@
     "randjs-bar-and-grill":"R&J’s Bar & Grill"
   };
   function compareVenues(a,b) {
-    const rank = v => !v.partner ? 100 : order.includes(v.id) ? order.indexOf(v.id) : 50;
+    const rank = v => order.includes(v.id) ? order.indexOf(v.id) : v.id === "chill" ? 300 : 100;
     return rank(a)-rank(b) || a.name.localeCompare(b.name);
   }
   const partners = () => window.GRLGuide.getCatalog().venues.filter(v=>v.partner===true).sort(compareVenues);

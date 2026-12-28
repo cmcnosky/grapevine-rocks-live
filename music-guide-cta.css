@@ -1,14 +1,14 @@
 /* Shared by the main site, shop, and standalone pages. */
 :root {
   --grl-canvas: #f7ebda;
-  --grl-panel: #fff8ec;
+  --grl-panel: #fbfaf8;
   --grl-hot-pink: #ff4184;
   --grl-hover: #ff9dbf;
-  --grl-plum: #31153f;
-  --grl-blush: #ffd5e5;
+  --grl-plum: #201c25;
+  --grl-blush: #edeaf2;
   --grl-mint: #b6fac8;
   --grl-page-ink: #151018;
-  --grl-media-background: #100c16;
+  --grl-media-background: #101012;
 }
 
 /* One Music Guide call to action, including the chevron, on every GRL surface. */
@@ -27,9 +27,9 @@
   min-height: 44px;
   gap: .52em;
   padding: .3rem .56rem;
-  border: 2px solid var(--grl-hot-pink);
+  border: 2px solid #ff994f;
   border-radius: .48rem;
-  background: var(--grl-hot-pink);
+  background: #ff994f;
   color: var(--grl-guide-button-ink);
   font: 750 1rem/1.12 var(--body, "DM Sans", system-ui, sans-serif);
   letter-spacing: 0;
@@ -92,30 +92,20 @@ a.grl-music-guide-button:focus-visible {
   background: #000;
   box-shadow: none;
 }
-/* The artwork is slightly below and right of center in the original square.
-   Trim only its black margin and preserve the star and the tip of the pick. */
+/* The scalable base sign is the image itself, including without CSS.
+   Only the registered peak needs an overlay. */
 picture.grl-pick > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  clip-path: inset(8% 4% 4% 8.5% round 3px);
-  transform: scale(1.12) translate(-2.5%, -2%);
-  filter: brightness(1.36) contrast(1.18) saturate(1.2);
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
 }
-/* Keep the original image and its alt text beneath the scalable neon sign. */
-.grl-pick::before,
 .grl-pick::after {
   content: "";
   position: absolute;
   inset: var(--mark-band);
   pointer-events: none;
   background: center / contain no-repeat;
-}
-.grl-pick::before {
-  z-index: 1;
-  background-image: url("assets/grl-pick-neon.svg?v=f8786ff72a");
-  border-radius: 3px;
 }
 :is(.error-brand, .booking-brand, .desk-brand) .grl-pick { --mark-band: 3px; }
 .footer .foot-name { display: inline-block; }
@@ -143,7 +133,7 @@ picture.grl-pick > img {
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   .grl-pick { transition: --grl-pick-floor .24s ease-in-out; }
   /* Composite both faces on the same pixel grid, even at fractional widths. */
-  .grl-pick::before, .grl-pick::after { will-change: transform; }
+  .grl-pick::after { will-change: transform; }
   .grl-pick::after { animation: pick-halo 4s cubic-bezier(.61, 0, .39, 1) infinite; }
   @keyframes pick-halo {
     0%, 100% { opacity: 1 }

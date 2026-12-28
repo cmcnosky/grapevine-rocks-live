@@ -6,6 +6,7 @@
   const CALENDAR_DOWNLOAD = "./calendar.ics";
   const CALENDAR_SUBSCRIBE =
     "webcal://cmcnosky.github.io/grapevine-rocks-live/calendar.ics";
+  const GRL_INSTAGRAM_URL = "https://www.instagram.com/grapevinerockslive/";
   const GRL_WEEKEND_URL = "https://www.instagram.com/p/Df6zjpSFMKI/";
   const GRL_WEEKEND_SOURCE = {
     label: "GRL weekend guide",
@@ -959,6 +960,40 @@
     });
   }
 
+  // Jaime's public guide order is deliberate, not an alphabetical accident:
+  // the three GRL partners lead, independent venues follow alphabetically, and
+  // Chill closes the list. Keep this local to the public guide so chronological
+  // source data can still drive countdowns, live-state checks, and next-show logic.
+  const PARTNER_VENUE_ORDER = new Map([
+    ["tolberts", 0],
+    ["ajs-on-main", 1],
+    ["willhoites", 2],
+  ]);
+
+  function venueDisplayRank(venue) {
+    if (!venue) return 200;
+    if (PARTNER_VENUE_ORDER.has(venue.id)) return PARTNER_VENUE_ORDER.get(venue.id);
+    if (venue.id === "chill") return 300;
+    return 100;
+  }
+
+  function compareVenuePriority(a, b) {
+    return venueDisplayRank(a) - venueDisplayRank(b) ||
+      String(a?.name || "").localeCompare(String(b?.name || ""), "en", { sensitivity: "base" }) ||
+      String(a?.id || "").localeCompare(String(b?.id || ""));
+  }
+
+  function compareEventsWithinDate(a, b) {
+    return compareVenuePriority(getVenue(a.venueId), getVenue(b.venueId)) ||
+      String(a.time || "").localeCompare(String(b.time || "")) ||
+      String(a.title || a.artist || "").localeCompare(String(b.title || b.artist || ""), "en", { sensitivity: "base" }) ||
+      String(a.id || "").localeCompare(String(b.id || ""));
+  }
+
+  function compareGuideEvents(a, b) {
+    return String(a.date || "").localeCompare(String(b.date || "")) || compareEventsWithinDate(a, b);
+  }
+
   function ticketAction(event) {
     if (cancelled(event) || hasEnded(event, chicagoTimeKey())) return "";
     const url = window.GRLCommercial?.ticket(event.id);
@@ -1662,7 +1697,7 @@
         weekday: "long", month: "long", day: "numeric", timeZone: CALENDAR_TIMEZONE
       }).format(new Date(date + "T12:00:00Z"))) + '</h2><span class="grl-day-count">' +
       listings.length + (listings.length === 1 ? ' show' : ' shows') + '</span></div>' +
-      listings.map(event => eventRow(event, {
+      listings.slice().sort(compareEventsWithinDate).map(event => eventRow(event, {
         historical: options.historical,
       })).join("") + '</section>'
     ).join("");
@@ -1742,13 +1777,19 @@
     return last ? "Last listing · " + formatDate(last.date, true) : "";
   }
 
+  function latestGuideLink() {
+    return '<a class="grl-guide-instagram" href="' + GRL_INSTAGRAM_URL +
+      '" target="_blank" rel="noopener noreferrer">Latest GRL guides on Instagram&nbsp;↗</a>';
+  }
+
   function tonightView(schedule = getHomeSchedule()) {
     const upcoming = nextSetLink(schedule);
     const { local, tonight, dateCovered } = schedule;
+    const displayTonight = tonight.slice().sort(compareEventsWithinDate);
     const date = escapeHTML(formatDate(local.date));
     const visibleCount = 3;
-    const hasOverflow = tonight.length > visibleCount;
-    const listings = tonight.map((event, index) => {
+    const hasOverflow = displayTonight.length > visibleCount;
+    const listings = displayTonight.map((event, index) => {
       const venue = getVenue(event.venueId);
       const venueName = venue?.name || "Venue TBA";
       const badge = partnerBadge(venue);
@@ -1805,8 +1846,8 @@
       (hasOverflow
         ? '<button type="button" class="grl-tonight-guide primary grl-tonight-overflow" data-grl-tonight-toggle ' +
           'aria-expanded="false" aria-controls="grl-tonight-list">' +
-          '<span class="home-action-long">See All ' + tonight.length + ' Shows</span>' +
-          '<span class="home-action-short">All ' + tonight.length + ' shows</span></button>'
+          '<span class="home-action-long">See All ' + displayTonight.length + ' Shows</span>' +
+          '<span class="home-action-short">All ' + displayTonight.length + ' shows</span></button>'
         : '<a href="#guide" class="grl-tonight-guide primary grl-music-guide-button">Music Guide</a>') +
       (playingNowEvents(local).length ? '<a href="#guide/now" class="grl-tonight-past">Live now</a>' : '') +
       '</nav><div class="grl-tonight-shortcuts">' +
@@ -1816,8 +1857,9 @@
       (listings ? '<ul class="grl-tonight-list" id="grl-tonight-list">' + listings + '</ul>'
         : '<p class="grl-tonight-empty">' + (dateCovered
           ? 'No confirmed shows are listed for tonight.'
-          : 'GRL hasn’t confirmed tonight’s lineup yet.') +
-        ' <a href="#venues">Check venue schedules</a>' + postedGuideLink(local.date) + '</p>') + '</div></section>' + sponsorPlacement(local.date);
+          : 'Tonight’s lineup has not been verified.') +
+        ' <a href="#venues">Check venue schedules</a>' +
+        (postedGuideLink(local.date) || latestGuideLink()) + '</p>') + '</div></section>' + sponsorPlacement(local.date);
   }
 
   function setTonightExpanded(toggle, expanded) {
@@ -1838,15 +1880,47 @@
     return true;
   }
 
+  // Link to the venue's own schedules when GRL has a gap. These destinations
+  // are not events and must never feed calendar exports or live counts.
+  const venueCalendars = new Map([
+    ["tolberts", "https://tolbertsrestaurant.com/calendar/"],
+    ["willhoites", "https://www.willhoites.com/entertainment-calendar/"],
+    ["third-rail", "https://www.harvesthall.com/events"],
+    ["hotel-vin-lobby", "https://www.hotelvin.com/events"],
+    ["randjs-bar-and-grill", "https://randjsbargrill.com/events"],
+    ["chill", "https://chilldfw.com/google-business"],
+  ]);
+  function venueCalendarLink(venue) {
+    // AJ’s links to Facebook for updates. Its old event archive is inactive.
+    if (venue.id === "ajs-on-main") return '<a href="https://www.facebook.com/AjsOnMain/" target="_blank" rel="noreferrer">Venue updates ↗</a>';
+    const url = venueCalendars.get(venue.id);
+    return url ? '<a href="' + url + '" target="_blank" rel="noreferrer">Event calendar ↗</a>' : '';
+  }
+  function venueSources() {
+    const rooms = catalog.venues.filter(v => v.partner && PARTNER_VENUE_ORDER.has(v.id)).sort(compareVenuePriority);
+    if (!rooms.length) return "";
+    return '<div class="grl-venue-sources">' + rooms.map(venue => {
+      const photo = listingPhoto("venues", venue);
+      const name = escapeHTML(venue.name.split(" Restaurant")[0]);
+      const address = escapeHTML(venue.address?.split(",")[0] || "");
+      return '<article>' + (photo ? photoImage(photo, true, "directory", "") : "") +
+        '<div><h3><a href="#venue/' + encodeURIComponent(venue.id) + '">' + name + '</a></h3>' +
+        '<span>' + address + '</span>' +
+        (venueCalendarLink(venue) || '<a href="' + escapeHTML(safeURL(venue.url)) + '" target="_blank" rel="noreferrer">Official site ↗</a>') +
+        '</div></article>';
+    }).join("") + '</div>';
+  }
+
   function homeRows(schedule = getHomeSchedule()) {
     const nextDateKey = schedule.next[0]?.date;
-    const later = schedule.next.filter(event => event.date === nextDateKey).slice(0, 3);
+    const later = schedule.next.filter(event => event.date === nextDateKey)
+      .sort(compareEventsWithinDate).slice(0, 3);
     // Show every remaining show today before the existing preview of the next show date.
-    const shows = [...schedule.tonight, ...later];
+    const shows = [...schedule.tonight.slice().sort(compareEventsWithinDate), ...later];
     return shows.length
       ? shows.map(event => eventRow(event, { compact: true, homeLocal: schedule.local })).join("")
       : emptyState(lastListingNote(schedule.local) || "No upcoming dates confirmed yet",
-        "Check a venue’s calendar or send GRL a show to review.");
+        "Check a venue’s calendar or send GRL a show to review.") + venueSources();
   }
 
   function showArchiveView() {
@@ -1861,7 +1935,7 @@
   }
 
   function guideFilters(events, mode = "upcoming") {
-    const venues = catalog.venues.slice().sort((a, b) => a.name.localeCompare(b.name));
+    const venues = catalog.venues.slice().sort(compareVenuePriority);
     const dates = [...new Set(events.map(event => event.date))].sort();
     if (mode === "archive") dates.reverse();
     return [
@@ -1901,7 +1975,8 @@
     const local = chicagoTimeKey();
     const dates = mode === "weekend" ? weekendDates(local.date).filter(date => date >= local.date)
       : [mode === "tomorrow" ? nextDate(local.date) : local.date];
-    const postedGuide = events.length ? "" : postedGuideLink(dates[0], dates.at(-1));
+    const postedGuide = events.length ? "" :
+      (postedGuideLink(dates[0], dates.at(-1)) || latestGuideLink());
     const calendarEmpty = !events.length && !listingEvents("upcoming").length;
     const lastDate = calendarEmpty ? lastListingNote(local) : "";
     const weekendSource = events.some(function (event) {
@@ -1930,7 +2005,7 @@
         mode === "tonight" ? "No confirmed shows are listed for tonight." :
           mode === "tomorrow" ? "No confirmed shows are listed for tomorrow." :
             mode === "weekend" ? "No confirmed shows are listed for this weekend." :
-              "No upcoming shows are confirmed yet. Check the venue’s calendar before heading out.";
+              "No upcoming shows are listed here yet. Check the venue’s own calendar for new dates.";
     }
     return [
       '<section class="grl-page grl-guide-page" aria-labelledby="guide-title">',
@@ -1944,7 +2019,7 @@
       !events.length ? '<a href="#venues">Venue schedules</a><a href="#submit">Submit a show</a>' : '',
       mode !== "upcoming" ? '<a class="grl-music-guide-button" href="#guide">Full music guide</a>' : '',
       '<a href="#shows-archive">Past shows</a><a href="#artists">Artists</a><a href="#map">Map</a><a href="#saved">Saved</a>', weekendSource, '</div></header>',
-      calendarEmpty ? "" : discoveryNav(mode) + nowStatusPanel(),
+      calendarEmpty ? venueSources() : discoveryNav(mode) + nowStatusPanel(),
       '<details class="guide-sources"><summary>Where do listings come from?</summary><p>GRL checks venue calendars, artist announcements, and tips from bands and venues. Open a listing’s details for its sources and last check. Times are local to Grapevine.</p><a href="#submit">Send a show or correction →</a></details>',
       mode === "upcoming" ? featuredPlacements(events) : '',
       calendarEmpty ? "" : guideFilters(events, mode),
@@ -2194,7 +2269,7 @@
       encodeURIComponent(venue.id),
       '">View venue</a><a href="',
       escapeHTML(safeURL(venue.url)),
-      '" target="_blank" rel="noreferrer">Official site</a><a href="',
+      '" target="_blank" rel="noreferrer">Official site</a>', venueCalendarLink(venue), '<a href="',
       escapeHTML(directionsURL(venue.address)),
       '" target="_blank" rel="noreferrer" aria-label="Get directions to ',
       escapeHTML(venue.name),
@@ -2242,7 +2317,7 @@
     return catalog.venues.filter(venue => {
       const searchable = searchableText([venue.name, venue.address, ...venue.features, venue.description].join(" "));
       return words.every(word => searchable.includes(word));
-    }).sort(window.GRLScene.compareVenues);
+    }).sort(compareVenuePriority);
   }
 
   function bindVenues() {
@@ -2430,8 +2505,8 @@
   function savedView() {
     const favorites = readFavorites();
     const artists = artistDirectoryRecords().filter(record => favorites.artists.includes(record.id));
-    const venues = catalog.venues.filter(venue => favorites.venues.includes(venue.id));
-    const shows = publicEvents().filter(event => favorites.shows.includes(event.id));
+    const venues = catalog.venues.filter(venue => favorites.venues.includes(venue.id)).sort(compareVenuePriority);
+    const shows = publicEvents().filter(event => favorites.shows.includes(event.id)).sort(compareGuideEvents);
     const events = favoriteEvents(favorites);
     const total = favorites.artists.length + favorites.venues.length + favorites.shows.length;
     const picks = !total ? discoveryEvents("upcoming").slice(0, 3) : [];
@@ -2464,7 +2539,7 @@
   }
 
   function mapView(requested) {
-    const venues = catalog.venues.slice().sort(window.GRLScene.compareVenues).map(venue => {
+    const venues = catalog.venues.slice().sort(compareVenuePriority).map(venue => {
       const pin = VENUE_COORDINATES[venue.id];
       return {
         ...venue, pin, photo: listingPhoto("venues", venue),
@@ -2509,7 +2584,7 @@
       escapeHTML(venue.address),
       '</span><a href="',
       escapeHTML(safeURL(venue.url)),
-      '" target="_blank" rel="noreferrer">Official site</a><a href="',
+      '" target="_blank" rel="noreferrer">Official site</a>', venueCalendarLink(venue), '<a href="',
       escapeHTML(directionsURL(venue.address)),
       '" target="_blank" rel="noreferrer" aria-label="Get directions to ',
       escapeHTML(venue.name),
@@ -2529,7 +2604,9 @@
             .join("")
         : emptyState(
             "No upcoming shows are listed here",
-            "Use the official-site link for the venue’s latest schedule.",
+            venueCalendars.has(venue.id) ? "Check the event calendar above for the venue’s latest dates." :
+              venue.id === "ajs-on-main" ? "Check venue updates above for news from AJ’s." :
+                "Check the official site above for the venue’s latest schedule.",
           ),
       "</div></section>",
       window.GRLScene.rail({venue:venue.id,shows:publicEvents()}),
@@ -3140,7 +3217,7 @@
       return clone(publicEvents());
     },
     getVenues: function () {
-      return clone(catalog.venues);
+      return clone(catalog.venues.slice().sort(compareVenuePriority));
     },
     getCatalog: publicCatalog,
     upcomingForVenue: function (id) { return clone(upcomingForVenue(id)); },

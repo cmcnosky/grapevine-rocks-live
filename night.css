@@ -21,7 +21,7 @@
   --pick-night:#09080b; --pick-red:var(--pink); --pick-gold:#ff9853;
   --pick-line:#b79bb8; --pick-dust:#f7e5fd;
 }
-body .mast {background:#000;color:white;border-bottom:4px solid var(--pink)}
+body .mast {background:#000;color:white;border-bottom:4px solid #3f3f43}
 .mast .official-mark{
   width:clamp(4.75rem,37vw - 2.3rem,8rem);--mark-band:3px
 }
@@ -48,7 +48,7 @@ body .mast {background:#000;color:white;border-bottom:4px solid var(--pink)}
 }
 :is(.mast-title,#cover-title)>span+span::before{
   content:"";position:absolute;inset:-2% 0 -7%;z-index:-1;
-  background:var(--pink) url("assets/menu-pink-paper.png") center/cover;
+  background:var(--bill-stock);
   clip-path:polygon(0 10%,6% 6%,3% 1%,33% 4%,38% 1%,93% 0,100% 5%,97% 19%,100% 26%,97% 49%,99% 58%,96% 80%,100% 90%,92% 90%,96% 96%,54% 94%,34% 99%,4% 98%,7% 93%,0 91%,3% 72%,1% 64%,4% 52%,0 46%,3% 30%);
 }
 :is(.mast-title,#cover-title) .cover-star,
@@ -78,7 +78,7 @@ body .mast {background:#000;color:white;border-bottom:4px solid var(--pink)}
 .mast #primary a {font-weight:730;letter-spacing:0;white-space:nowrap}
 .mast #primary a.nav-cta{color:#fff;border-color:var(--pink);padding:.46rem .55rem}
 .mast #primary a.nav-cta:hover{color:#ff8eb7}
-body .mast .menu-toggle{color:#100c11;background:var(--pink);border:4px solid var(--pink);box-shadow:none;border-radius:.48rem}
+body .mast .menu-toggle{color:#100c11;background:var(--bill-stock);border:4px solid var(--bill-stock);box-shadow:none;border-radius:.48rem}
 @container mast (max-width:77em) {
   .mast-inner .menu-toggle {display:inline-flex;align-items:center;gap:.55rem;padding:.55rem .9rem;font-weight:800;min-height:44px}
   .mast-inner #primary{display:none;background:#100c15;position:absolute;inset:100% 0 auto;padding:1rem 4% 1.3rem;max-height:calc(100dvh - 100%);overflow-y:auto;grid-template-columns:1fr 1fr;gap:.35rem .7rem;z-index:10}
@@ -92,7 +92,7 @@ body .home-opening.night-opening {display:block;justify-items:stretch;padding:0;
 /* The masthead supplies the top rule. */
 body .night-opening .grl-tonight {
   position:relative;width:100%;margin:0;padding:.5rem 0;
-  background:linear-gradient(112deg,#321344,#170e21 53%);color:var(--bill-stock);border:0;border-bottom:3px solid var(--pink)
+  background:#141416;color:var(--bill-stock);border:0;border-bottom:1px solid #59595c
 }
 .grl-tonight-bill{display:contents}
 .night-opening .grl-tonight-list li{isolation:isolate}

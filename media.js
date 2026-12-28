@@ -36,6 +36,15 @@ window.GRLSocial = {
   },
   episodes: [
     {
+      title: "James C. of Chez Fabien",
+      series: "real-bartenders",
+      platform: "Instagram",
+      url: "https://www.instagram.com/reel/DhZazeiNezO/",
+      date: "Dec 25, 2026",
+      description:
+        "A Christmas Day episode of The Real Bartenders of Grapevine featuring James C. of Chez Fabien.",
+    },
+    {
       title: "Incognito at Tolbert’s",
       series: "melissa-on-main",
       platform: "Instagram",
@@ -176,6 +185,10 @@ window.GRLSocial.programs = {
     title: ["Melissa", "on Main"],
     intro: "Melissa Bass went from cheering for her favorite bands to filming them for GRL when Gary headed to Terlingua. Follow her from the patio at AJ’s to the dance floor at Tolbert’s.",
     groups: [
+      { name: "Christmas weekend coverage", picks: [
+        { code: "DhckgOotrXd", artist: "90 Proof Country", venue: "tolberts", note: "Melissa and Elexis capture 90 Proof Country bringing the party to Tolbert’s." },
+        { code: "DhcFUEvt4Oe", artist: "Little Queen", venue: "third-rail", note: "Melissa shares Little Queen’s second Grapevine show that week, this time at Third Rail." },
+      ] },
       { name: "At Tolbert’s", picks: [
         littleQueenAtTolberts,
       ] },
@@ -200,6 +213,7 @@ window.GRLSocial.programs = {
     intro: "Kelly Wheeler takes the GRL microphone to the parade route, the lake, and the crowd on Main Street. Look for her interviews, local celebrations, and the occasional ride-home reminder.",
     groups: [
       { name: "Kelly on location", picks: [
+        { code: "DhTYZFlt_Cc", title: "Willhoite’s Christmas bash", venue: "willhoites", note: "Kelly Wheeler hosts the ugly sweater contest during karaoke with DJ Mike Wilson, with birthday wishes for Laura and a send-off for Sarah’s last shift." },
         { code: "Dgx_B3dT7DG", title: "Parade of Lights", note: "Kelly catches the lights, the bubbles, and the crowd lining Main Street." },
         { code: "DgTWY-XtAjK", title: "Sleigher at Carol of Lights", artist: "Sleigher", note: "Kelly and Nolin Wheeler cover the start of Sleigher’s holiday season." },
         { code: "Dg5pIB1NNqy", image: "series/Dg5pIB1NNqy.webp", title: "From karaoke to lead singer", artist: "Red Solo Cup Tx.", venue: "grapevine-elks", note: "Kelly helps capture Chris Eric’s Grapevine debut with Red Solo Cup Texas after his karaoke start at Willhoite’s." },
@@ -213,10 +227,12 @@ window.GRLSocial.programs = {
     title: ["The Real Bartenders", "of Grapevine"],
     intro: "Donaven Richie of Willhoite’s wanted the people who hear everyone else’s stories to get a turn behind the microphone. His coworkers started with him.",
     groups: [
-      { name: "Behind the bar", picks: [
-        { code: "DhZazeiNezO", title: "James C. at Chez Fabien", venue: "chez-fabien", image: "series/DhZazeiNezO.jpg", note: "GRL visits James C. behind the bar at Chez Fabien for a Christmas episode." },
+      { name: "Episodes", picks: [
+        { code: "DhZazeiNezO", title: "James C. of Chez Fabien", venue: "chez-fabien", image: "series/DhZazeiNezO.jpg", note: "The Christmas Day episode introduces James C. of Chez Fabien." },
         { code: "Df3BniVt2Sc", title: "Alister King", venue: "airport-cities-vfw", also: "grapevine-elks", image: "series/Df3BniVt2Sc.webp", note: "Meet the Grapevine dad and soccer coach who makes people feel at home at both the VFW and the Elks Lodge." },
         { code: "De-TDy1N-Iy", title: "Donaven Richie", venue: "willhoites", image: "series/real-bartenders-v1.webp", note: "In the premiere, Sarah, Jess, and Dawn tell us what makes Donaven special." },
+      ] },
+      { name: "Series trailer", picks: [
         { code: "DeuUFDIN-_T", title: "The series trailer", image: "bartenders.webp", note: "See the original announcement and tag a bartender you’d like GRL to interview." },
       ] },
     ],
@@ -225,9 +241,7 @@ window.GRLSocial.programs = {
     title: ["Late Night", "Lauren"],
     intro: "Lauren Jackson is a Grapevine mom, business owner, and live music fan. She takes the mic into the crowd to find out who’s singing, who’s dancing, and who’s giving back.",
     groups: [
-      { name: "Out with Lauren", picks: [
-        { code: "DhdogQLtTjL", title: "Not That Band at Willhoite’s", artist: "Not That Band", venue: "willhoites", image: "series/DhdogQLtTjL.jpg", note: "Lauren and friends hit the dance floor for a night of ’90s songs at Willhoite’s." },
-        { code: "Dhdkr1gtEaL", title: "Sylvester Jones Jr. at PIAF", artist: "Sylvester Jones Jr.", venue: "piaf", image: "series/Dhdkr1gtEaL.jpg", note: "Lauren catches Sylvester Jones Jr. playing sax on the rooftop patio." },
+      { name: "Episodes and features", picks: [
         { code: "DhRZGXNt2tD", title: "The Christmas Episode", note: "Lauren Jackson takes the mic to Main Street in search of live music and Christmas cheer." },
         { code: "DgxkU5WNjxr", title: "Elevate Our City", note: "Kathleen Bryant talks with Lauren about raising money to pay off local students’ lunch debt." },
         { code: "DgOsee7NEvl", title: "Thanksgiving on Main", venue: "tolberts", also: "chill", additional: "ajs-on-main", note: "Lauren catches up with Andy Pearce at Tolbert’s, Darron Williams at AJ’s, and DJ Junior at Chill." },
@@ -235,6 +249,10 @@ window.GRLSocial.programs = {
         { code: "De6HA6JN9w8", title: "Episode 2 at AJ’s", venue: "ajs-on-main", note: "Lauren turns the microphone over to the local rock stars at AJ’s on Main." },
         { code: "DeV2YqUtEEp", title: "Meet Lauren Jackson", image: "dispatch/DeV2YqUtEEp.jpg", venue: "willhoites", also: "chill", note: "Lauren’s first two stops take her from Willhoite’s to Chill." },
         { code: "DeUm_G3ty5J", title: "The Late Night Lauren trailer", note: "Meet Lauren Jackson before her first night on Main Street with the GRL microphone." },
+      ] },
+      { name: "Coverage shared by Lauren", picks: [
+        { code: "DhdogQLtTjL", title: "Not That Band at Willhoite’s", artist: "Not That Band", venue: "willhoites", image: "series/DhdogQLtTjL.jpg", note: "Lauren and friends share the dance-floor view as Not That Band brings a ’90s party to Willhoite’s." },
+        { code: "Dhdkr1gtEaL", title: "Sylvester Jones Jr. at PIAF", artist: "Sylvester Jones Jr.", venue: "piaf", image: "series/Dhdkr1gtEaL.jpg", note: "Lauren shares Sylvester Jones Jr. playing on the rooftop patio at PIAF." },
       ] },
     ],
   },

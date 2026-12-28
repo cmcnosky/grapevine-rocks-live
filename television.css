@@ -211,11 +211,11 @@
   display:grid; grid-template-columns:34% 1fr; align-items:center;
   gap:clamp(.85rem,1.65vw,1.45rem); padding:clamp(.9rem,1.5vw,1.45rem);
   border-radius:var(--curve); border:1px solid #a95490; border-bottom:.25rem solid #ff4187;
-  background:radial-gradient(ellipse at 5% 25%,#6d2c6e,transparent 60%),#180d21;
+  background:radial-gradient(ellipse at 5% 25%,#362738,transparent 60%),#151517;
   color:#fff7ed;
 }
 .tv-spotlight:nth-child(even) {
-  background:radial-gradient(ellipse at 5% 25%,#83301b,transparent 60%),#1b1019;
+  background:radial-gradient(ellipse at 5% 25%,#372921,transparent 60%),#151517;
   border-color:#ab633f; border-bottom-color:#ff9747;
 }
 .tv-spotlight-art {
@@ -228,7 +228,7 @@
 .tv-spotlight-copy {min-width:0}
 .tv-spotlight-more {
   display:flex; width:fit-content; align-items:center; gap:.25rem; min-height:44px;
-  position:relative; color:#ffdaec; font:700 .93rem/1.35 var(--body); text-underline-offset:.18em;
+  position:relative; color:#faf9f6; font:700 .93rem/1.35 var(--body); text-underline-offset:.18em;
 }
 .tv-spotlight-name {
   display:inline-block; color:#ffb0cd; font:700 1rem/1.25 var(--body); text-underline-offset:.2em;
@@ -241,7 +241,7 @@
   margin:.52rem 0; color:inherit;
 }
 .tv-spotlight-copy p {margin:.55rem 0; font:500 1rem/1.36 var(--body); text-wrap:pretty}
-.tv-spotlight-copy time {display:block; color:#edcde6; font:650 .9rem/1.3 var(--body)}
+.tv-spotlight-copy time {display:block; color:#e4e1e3; font:650 .9rem/1.3 var(--body)}
 #main .tv-spotlight-watch {
   position:relative; display:inline-flex; align-items:center; justify-content:center;
   min-height:44px; padding:.4rem .85rem; margin-top:.8rem; border-radius:.45rem;

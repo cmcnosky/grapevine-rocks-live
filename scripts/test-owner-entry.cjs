@@ -36,7 +36,7 @@ async function run() {
   });
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
-    const errors = [], writes = [];
+    const errors = [], writes = [], inquiries = [];
     let saved = { version: 2, draft: null };
     const fixtures = {
       "/public/catalog.json": catalog, "/public/monetization.json": commerce, "/public/storefront.json": storefront,
@@ -60,6 +60,10 @@ async function run() {
       if (origin === service) {
         const reply = json => route.fulfill({ headers, json });
         if (method === "OPTIONS") return route.fulfill({ status: 204, headers });
+        if (method === "POST" && pathname === "/public/commerce-requests") {
+          inquiries.push(req.postDataJSON());
+          return reply({ status: "received" });
+        }
         if (method !== "GET") writes.push(method + " " + pathname);
         if (pathname === "/owner/login" && method === "POST") return reply({ token: "synthetic-session" });
         if (pathname.startsWith("/owner/") && req.headers().authorization !== "Bearer synthetic-session") {
@@ -97,6 +101,35 @@ async function run() {
     await find("#inquiry-form").waitFor();
     assert.equal(await find("#service").inputValue(), "custom");
     await noCheckout();
+    assert.equal(await find("#sponsor-interest").isVisible(), false);
+    await find('.mast-shortcuts a[href="#tv"]').click();
+    await find(".tv-spotlight-name").first().waitFor();
+    assert.deepEqual(await find(".tv-spotlight-name, .tv-page .channel").evaluateAll(nodes => nodes.map(a => a.hash)),
+      ["#series/real-bartenders", "#series/late-night-lauren", "#series/garys-rock-run", "#series/melissa-on-main",
+        "#series/party-like-kelly", "#series/band-of-the-month"]);
+    await find('.tv-spotlight-name[href="#series/late-night-lauren"]').click();
+    await find('a[href="#inquiry/sponsorship/late-night-lauren"]').click();
+    await find("#sponsor-show").waitFor();
+    assert.equal(await find("#sponsor-show").inputValue(), "Late Night Lauren");
+    await find("#sponsor-scope").selectOption({label:"One episode"});
+    await find("#service").selectOption("production");
+    assert.equal(await find("#sponsor-interest").isVisible(), false);
+    assert.equal(await find("#project").getAttribute("maxlength"), "900");
+    await find("#project").fill("a".repeat(900));
+    await find("#service").selectOption("sponsorship");
+    assert.equal(await find("#project").evaluate(field => field.checkValidity()), false);
+    assert.equal((await find("#project").inputValue()).length, 900);
+    await find("#project").fill("Fall concert");
+    await find('#inquiry-form [name="place"]').fill("Example venue");
+    await find('#inquiry-form [name="name"]').fill("Example Person");
+    await find('#inquiry-form [name="email"]').fill("inquiry@example.org");
+    await find('#inquiry-form [name="permission"]').check();
+    await find('#inquiry-form button[type="submit"]').click();
+    await find("#inquiry-status h2").waitFor();
+    assert.equal(inquiries.length, 1);
+    assert.equal(inquiries[0].details, "Late Night Lauren · One episode\nFall concert");
+    assert.equal(inquiries[0].service, "sponsorship");
+    console.log("PASS Flagship order, sponsor form selection, length limits and offline receipt.");
     await find('footer a[href="shop/"]').click();
     await find("#merch-feature").waitFor();
     assert.equal(await page.evaluate(() => window.GRLStorefrontData.ready), true);
@@ -192,6 +225,7 @@ async function run() {
     await find('[data-event-id="public-set"]').first().waitFor();
     assert.doesNotMatch(await find("main").innerText(), /Draft Band|Undated Band/);
     assert.deepEqual(writes, ["POST /owner/login", "PUT /owner/draft", "POST /owner/logout", "POST /owner/login", "POST /owner/logout"]);
+    assert.equal(inquiries.length, 1);
     assert.deepEqual(errors, []);
     console.log("PASS Older draft protected, public guide isolated, no unexpected requests or page errors.");
   } finally {
