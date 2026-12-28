@@ -235,13 +235,7 @@
 #main #sponsor-interest[hidden] {display:none}
 
 @media screen and (forced-colors:none) {
-  /* Keep venue signs, map symbols, social icons, dated flyers and original
-     full-photo links in color. Black-and-white applies to editorial photos. */
-  #main :is(.spread-frame, .scene-trio, .local-spotlight, .founder, .tv-print, .screen, .portrait, .gallery .photo) img:not(.grl-pick img,[src*="venue-marks"],[src*="logo"]),
-  #main .grl-directory-image img[src*="venues/"],
-  #main .dispatch :is(img[src*="dispatch/"],img[src*="series/"]) {
-    filter:grayscale(1) contrast(1.06);
-  }
+  /* Keep the original colors of each photograph. The neutral palette belongs to the page. */
   #main .handbill::before {opacity:.36}
   #main .handbill {border-color:#6c6c71}
   #main .business-outro {background:var(--bill-stock);border-left:.32rem solid var(--orange)}
@@ -269,7 +263,7 @@
   border:1px solid #5a595e; border-radius:.65rem; overflow:hidden;
 }
 #main .grl-venue-sources img {
-  width:32%; flex:none; object-fit:cover; height:auto; filter:grayscale(1);
+  width:32%; flex:none; object-fit:cover; height:auto;
 }
 #main .grl-venue-sources article > div {align-self:center; padding:.75rem .82rem 0;min-width:0}
 #main .grl-venue-sources h3 {font:italic 700 1.65rem/1.1 var(--display); text-transform:uppercase; margin:0}

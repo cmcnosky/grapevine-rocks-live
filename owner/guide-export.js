@@ -357,11 +357,8 @@
       context.save();
       roundedRect(context,54,y,972,height,10);
       context.clip();
-      context.filter = "grayscale(1) contrast(1.12) brightness(.92)";
+      // Keep the venue photo in its original color. Darken only the credit strip.
       coverImage(context,room.image,54,y,972,height);
-      context.filter = "none";
-      context.fillStyle = "#ff2f821c";
-      context.fillRect(54,y,972,height);
       context.fillStyle = "#100b15e8";
       context.fillRect(54,y+height-58,972,58);
       context.fillStyle = COLORS.white;
