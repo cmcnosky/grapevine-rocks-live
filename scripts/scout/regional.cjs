@@ -88,7 +88,7 @@ async function regional(report,today,get){
       check.status="review";
       check.message+=" A regional listing has conflicting or incomplete details.";
     }
-    if(id==="napolis"&&!extra.length)check.message="Restaurant page has no dated listings. No venue match in "+lists.filter(a=>a.length).length+" regional calendars. Nearby stages excluded.";
+    if(id==="napolis"&&!extra.length&&check.status==="review")check.message="Restaurant page has no dated listings. No venue match in "+lists.filter(a=>a.length).length+" regional calendars. Nearby stages excluded.";
   }
   report.checks.push({name:"Grapevine regional music calendars",url:start+"music",
     status:lists[0].length&&lists[1].length&&found.size<=55?"ok":"error",

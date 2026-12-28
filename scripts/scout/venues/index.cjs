@@ -87,6 +87,18 @@ async function runSource(source, context) {
 async function manualCheck(source, context) {
   try {
     const page = await fetchPage(source.url, context.cacheDir);
+    // Some venues move between an embedded social feed and native events.
+    // Re-detect first-party event markup on every read, even for an empty site.
+    if(!page.fromCache && source.id==="napolis" && new URL(page.finalUrl).origin===new URL(source.url).origin){
+      const events=extractJsonLdEvents(page.text).filter(e=>{
+        if(!entertainmentEvent(e))return false;
+        const where=cleanText(e.location?.name||"");
+        if(!/^napoli[’']?s\b/i.test(where))return false;
+        const address=e.location?.address;
+        return /^309 S(?:outh)?\.? Main St/i.test(address?.streetAddress||"")&&/^Grapevine$/i.test(address.addressLocality||"");
+      }).map(e=>jsonLdToItem({...e,url:source.url},source,source.url)).filter(x=>x?.date>=context.today&&x.time);
+      if(events.length)return {items:events,check:{name:source.name,url:source.url,status:"ok",message:"Read "+events.length+" events on the restaurant’s own schedule."}};
+    }
     const blocked = page.status >= 400 || /just a moment|captcha|cf-chl-/i.test(page.text.slice(0, 10000));
     return {
       items: [],

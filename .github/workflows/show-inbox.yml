@@ -41,11 +41,11 @@ jobs:
               if(scannedAt>Date.now()/1000-12*60)require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT,"fresh=true\n");
             }).catch(()=>console.warn("No recent receipt verified. Continuing with a scan."));
           JS
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         if: steps.receipt.outputs.fresh != 'true'
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         if: steps.receipt.outputs.fresh != 'true'
         with:
           node-version: 22

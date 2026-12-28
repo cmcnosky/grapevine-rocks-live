@@ -204,6 +204,8 @@ async function extend(report,catalog,today,get=read){
       if(c){if(c.status==="ok")c.status="review";c.message="Supplemental calendar unavailable or changed. "+c.message;}
     }
   }));
-  await require("./regional.cjs").regional(report,today,get);
+  const {hotel,town}=require("./alternates.cjs");
+  await Promise.all([require("./regional.cjs").regional(report,today,get),hotel(report,today,get).catch(()=>{})]);
+  await town(report,today,get).catch(()=>{});
 }
 module.exports={extend,bull,series,palaceIndex,palaceRows,jamRows};

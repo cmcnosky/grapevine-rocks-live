@@ -49,3 +49,10 @@ accountMedia("mock-key",async(u,opts)=>{
   assert.equal(u.host,"graph.instagram.com");assert(!u.href.includes("mock-key"));assert.equal(opts.redirect,"error");
   return {ok:true,json:async()=>({data:[{username:"grapevinerockslive",permalink:"https://www.instagram.com/p/abcde/",caption:"Guide",media_type:"IMAGE"}]})};
 }).then(r=>{assert.equal(r.length,1);console.log("Social source identity, structured posts, cross-year dates, multi-show tickets, venue matches and public reconciliation passed.")});
+
+const {vinIndex,localMatch}=require("./alternates.cjs");
+const vin="https://www.hotelvin.com/events/grapevine/a-live-in-the-living-room-123";
+assert.deepEqual(vinIndex("<loc>"+vin+"</loc><loc>"+vin+"</loc><loc>"+vin.replace("hotelvin.com","example.com")+"</loc>"),[vin]);
+const nap={venue:{id:"venue-c31b084c6004ea0b7536",name:"Napolis Italian Kitchen & Market",address:{city:"Grapevine",region:"TX",street:"309 S Main St",postalCode:"76051"}},links:{suumer:"https://suumer.com/e/test",source:"https://www.napolisgrapevine.com/events/"}};
+assert.equal(localMatch(nap),"napolis");
+assert.equal(localMatch({...nap,venue:{...nap.venue,name:"Historic Grapevine near Napoli's"}}),undefined);

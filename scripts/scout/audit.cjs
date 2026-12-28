@@ -46,8 +46,10 @@ async function verify(file){
   const summary=["","## Published calendar coverage","", "Venue | Scan | Upcoming | Last date | Unmatched readings","---|---|---:|---|---:"];
   for(const r of a.rows){
     summary.push([r.name,r.source,r.published,r.last,r.gaps].join(" | "));
-    if(r.gaps||!r.published||r.source!=="ok")
+    if(r.gaps||r.source!=="ok")
       console.warn("::warning::"+r.name+" — "+r.source+", "+r.published+" upcoming, "+r.gaps+" unmatched readings.");
+    else if(!r.published)console.log(r.name+" — calendar checked, no upcoming dates listed.");
+
   }
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.join("\n")+"\n");
   if(a.residual.length||a.repeated.length||a.rows.some(r=>r.source==="missing"))throw Error("Coverage does not reconcile");
