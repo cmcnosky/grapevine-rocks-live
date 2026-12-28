@@ -29,8 +29,9 @@ async function test(){
   console.log("Starting simulated source checks (fixtures only).");
   const venueCheck={name:catalog.venues[0].name,status:"review"};
   const report={checks:[venueCheck],items:[]};
-  await napolis(report,date,async url=>url===place?empty:url.endsWith(".ics")?ics(""):"");
-  assert.equal(venueCheck.status,"ok");
+  const samplePosts="Napoli's Italian Kitchen & Market 117200317567 309 S Main Street #100 <article><h5>12/23/2026</h5><p>Christmas menu</p></article>";
+  await napolis(report,date,async url=>url===place?empty:url.endsWith(".ics")?ics(""):samplePosts);
+  assert.equal(venueCheck.status,"ok");assert.match(venueCheck.message,/1 public restaurant updates/);
   const failed={...venueCheck,status:"review"};
   await napolis({checks:[failed],items:[]},date,async()=>"bad response");
   assert.equal(failed.status,"review");
