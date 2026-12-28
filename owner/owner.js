@@ -690,7 +690,7 @@
   function restoreAfterReauthentication(payload) {
     const pending = state.pendingReauth;
     if (!pending) {
-      selectTab("overview");
+      selectTab(window.location.hash === "#show-inbox" ? "scout" : "overview");
       desk("desk-agenda-date").replaceChildren();
       useCatalog(payload);
       return "loaded";

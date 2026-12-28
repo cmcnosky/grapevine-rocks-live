@@ -78,13 +78,23 @@ async function chill(today) {
     const p=await b.newPage({timezoneId:"America/Chicago",locale:"en-US",viewport:{width:1280,height:880}});
     await p.goto(chillURL,{waitUntil:"domcontentloaded",timeout:24000});
     await p.waitForSelector('[class~="grid-cols-7"] button [title]',{timeout:17000});
-    const grid=await p.evaluate(()=>{
+    const read=()=>p.evaluate(()=>{
       const cells=[...document.querySelectorAll('[class~="grid-cols-7"]')].find(x=>x.children.length>=28);
       return {heading:cells.parentElement.previousElementSibling.innerText,days:Array.from(cells.children, c=>({
         day:c.querySelector("span").textContent.trim(), events:Array.from(c.querySelectorAll("[title]"),x=>({title:x.title,text:x.textContent.trim()}))
       }))};
     });
-    return readChill(grid,today);
+    const grid=await read(), rows=readChill(grid,today);
+    // A month grid also includes days from the adjacent months.
+    const next=p.getByRole("button",{name:"Next month",exact:true});
+    try{
+      await next.click({timeout:3000});
+      await p.waitForFunction(old=>[...document.querySelectorAll("h3")].some(e=>e.innerText!==old && /^[A-Za-z]+ 20[0-9]{2}$/.test(e.innerText)),grid.heading,{timeout:4000});
+      await p.waitForTimeout(800);
+      const second=await read();
+      if(second.heading!==grid.heading)rows.push(...readChill(second,today));
+    }catch{/* The current grid is still valid if navigation is unavailable. */}
+    return [...new Map(rows.map(r=>[[r.date,r.time,r.title].join("|"),r])).values()];
   } finally {await b.close();}
 }
 async function enrich(report,today) {

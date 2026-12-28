@@ -26,7 +26,7 @@
   const clean = s => s.toLowerCase().normalize("NFKD").replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
   const names = item => new Set([item.artist, item.title].filter(Boolean).map(clean).filter(Boolean));
   const equalAct = (x,y) => [...names(x)].some(n => names(y).has(n));
-  const groups = { pending:"To review", ready:"New", check:"Check details", saved:"In guide or draft", stale:"Not seen lately", hidden:"Dismissed" };
+  const groups = { pending:"To review", ready:"Ready for draft", check:"Check details", saved:"In guide or draft", stale:"Not seen lately", hidden:"Dismissed" };
 
   // The guide covers Monday–Thursday and Friday–Sunday in Grapevine.
   // Work with the calendar date itself so local time zones cannot move a show.
@@ -58,7 +58,7 @@
     const note = el("div","sc-note");
     const submissions = button("Band & venue submissions",()=>document.getElementById("owner-submission-inbox-trigger").click());
     submissions.setAttribute("aria-haspopup","dialog");
-    const cadence = el("p","","Instagram and venue checks are scheduled every 15 minutes. Approve shows for your draft, then select Publish changes to go live.");
+    const cadence = el("p","","Choose Ready for draft to approve complete listings. Check details flags missing times and possible conflicts. Only Publish changes makes your draft public.");
     cadence.dataset.socialLabel = "instagram";
     note.append(cadence,submissions);
     const status = el("p","sc-status");
@@ -100,6 +100,21 @@
         equalAct(s,item) && (!item.endTime || item.endTime===s.endTime));
     };
     const overdue = () => !box?.scannedAt || Date.now()/1000-box.scannedAt>45*60;
+    // Old scans can contain closures or incomplete versions of a show whose
+    // calendar has since supplied the missing field. Keep every genuine conflict.
+    function currentItems(items) {
+      return items.filter(x=>{
+        if (x.hidden || x.action) return true;
+        if (/^(closed\b|private (party|event)\b|no (live )?music\b)/i.test(x.title)) return false;
+        if (!x.date || !x.venueId || (x.artist && x.time && x.endTime)) return true;
+        const replacements=items.filter(y=>y!==x && y.seen>x.seen && !y.action && x.date===y.date &&
+          x.venueId===y.venueId && equalAct(x,y) && (!x.artist || clean(x.artist)===clean(y.artist)) &&
+          (!x.time || x.time===y.time) && (!x.endTime || x.endTime===y.endTime) &&
+          y.artist && y.time && (!x.artist || !x.time || y.endTime) &&
+          x.sources.some(src=>y.sources.some(other=>other.url===src.url)));
+        return replacements.length!==1;
+      });
+    }
     function classify(item,catalog,live) {
       const venue = catalog.venues.find(v=>v.id===item.venueId);
       const found = matches(item,catalog);
@@ -108,7 +123,7 @@
       const concerns=[];
       const others = catalog.shows.filter(s=>s.date===item.date && s.venueId===item.venueId &&
         (s.time===item.time || equalAct(s,item) || !item.time || !item.artist));
-      const otherReports = box.items.filter(s=>s.id!==item.id && !s.hidden && item.venueId &&
+      const otherReports = box.current.filter(s=>s.id!==item.id && !s.hidden && item.venueId &&
         s.date===item.date && s.venueId===item.venueId && (item.time && s.time===item.time || equalAct(s,item))
         && !others.some(o=>o.time===s.time && equalAct(o,s) && (!s.endTime || o.endTime===s.endTime)));
       if (item.action) concerns.push("Possible schedule change");
@@ -140,7 +155,8 @@
       editionEnd=catalog.edition.endDate;
       review.hidden=!api.getState().changed;
       const today=api.localDate();
-      rows = box.items.filter(x=>x.date>=today || guidePeriod(x.date).key==="undated").map(x=>classify(x,catalog,live))
+      box.current = currentItems(box.items);
+      rows = box.current.filter(x=>x.date>=today || guidePeriod(x.date).key==="undated").map(x=>classify(x,catalog,live))
         .sort((a,b)=>((a.item.date||"9999")+a.item.time).localeCompare((b.item.date||"9999")+b.item.time));
       const selectedDate = period.value;
       const periods = new Map();
@@ -163,6 +179,13 @@
       checks.classList.toggle("sc-warning",!!(stale||warnings));
       const summary=el("summary","",warnings?"Check "+warnings+" source"+(warnings===1?"":"s")+" by hand":"Source checks ("+box.checks.length+")");
       checks.replaceChildren(summary);
+      const prior=box.items.filter(x=>!x.hidden && !box.current.includes(x));
+      if(prior.length){
+        const more=el("details","sc-history");
+        more.append(el("summary","",prior.length+" closures or earlier reports"));
+        for(const x of prior)more.append(el("p","",[x.date,x.venueName,x.title].join(" · ")),link(x.sources[0].url,"Check original"));
+        checks.append(more);
+      }
       if (stale) checks.append(el("p","","The last scan is over 45 minutes old. Open the source links to check for changes."));
       for (const check of [...box.checks].sort((a,b)=>(a.status==="ok")-(b.status==="ok"))) {
         const line=el("div","sc-checkline");
@@ -197,7 +220,7 @@
     source.onchange=()=>{filter=source.value;limit=25;showList();};
     function seed(row) {
       const x=row.item;
-      const category=/karaoke/i.test(x.title)?"Karaoke":/\bDJ\b/i.test(x.title)?"DJ":"Live music";
+      const category=/karaoke/i.test(x.title)?"Karaoke":/music bingo/i.test(x.title)?"Music bingo":/music trivia/i.test(x.title)?"Music trivia":/open jam/i.test(x.title)?"Open jam":/\bDJ\b/i.test(x.artist+" "+x.title)?"DJ":"Live music";
       return {id:"show-"+x.id,artist:x.artist,title:x.title||x.artist,date:x.date,time:x.time,endTime:x.endTime,
         venueId:row.venue?.id||"",genres:category,cover:"Not listed",summary:"",sourceNote:"",
         verifiedAt:api.localDate(),sourceStatus:x.sources.some(s=>instagram(s.url))?"GRL guide":"Venue calendar",

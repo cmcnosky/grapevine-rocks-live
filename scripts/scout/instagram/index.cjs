@@ -147,7 +147,7 @@ function extractEmbed(html, fallback) {
     || html.match(/<img[^>]+src=["']([^"']+)["'][^>]+class=["'][^"']*EmbeddedMediaImage/i);
   return {
     ...fallback,
-    caption: { text: captionMatch ? stripMarkup(captionMatch[1]) : "" },
+    caption: { text: captionMatch ? stripMarkup(captionMatch[1]) : fallback.accessibilityCaption || "" },
     imageURL: imageMatch ? decodeEntities(imageMatch[1]) : fallback.imageURL,
   };
 }
@@ -161,6 +161,8 @@ async function discoverPublicPosts() {
     const page = await browser.newPage();
     await page.goto(PROFILE_URL, { waitUntil: "domcontentloaded", timeout: 30000 });
     await page.locator('a[href*="/p/"],a[href*="/reel/"]').first().waitFor({ state: "attached", timeout: 20000 });
+    // Wait for the public grid to finish filling, including photo posts.
+    await page.waitForTimeout(1200);
     const discovered = await page.locator('a[href*="/p/"],a[href*="/reel/"]').evaluateAll((links) => links.map((link) => {
       const image = link.querySelector("img");
       return {
@@ -468,7 +470,7 @@ function explicitCaptionDate(caption, today) {
 function captionFallback(node, catalog, today) {
   const caption = node.caption?.text || "";
   const date = explicitCaptionDate(caption, today);
-  if (!date) return [];
+  if (!date || date < today) return [];
   const index = venueIndex(catalog);
   const normalized = normalize(caption);
   const venues = index.filter((venue) => normalized.includes(venue.alias)).sort((a, b) => b.alias.length - a.alias.length);
@@ -477,9 +479,10 @@ function captionFallback(node, catalog, today) {
   if (!venue || !times.length) return [];
   const pattern = new RegExp(`([^.!?\\n]{2,80})\\s+(?:at|@)\\s+${venue.alias.replace(/\s+/g, "\\s+")}`, "i");
   const match = normalize(caption).match(pattern);
-  const title = match?.[1]?.split(/\b(?:on|this|join|catch)\b/).at(-1)?.trim() || "Instagram event post";
+  const rawTitle = match?.[1]?.split(/\b(?:on|this|join|catch)\b/).at(-1)?.trim() || "Instagram event post";
+  const title = /^(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]* )?(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* [0-9]{1,2}$/i.test(rawTitle) ? "Instagram event post" : rawTitle;
   return times.map((time) => ({
-    artist: title,
+    artist: title === "Instagram event post" ? "" : title,
     title,
     venueId: venue.venueId,
     venueName: venue.venueName,
@@ -557,11 +560,11 @@ async function collect({ catalog, today, cacheDir }) {
     return { items, checks };
   }
 
-  const guideNodes = nodes.filter((node) => /\b(?:live\s+music\s+guide|music\s+guide|weekend\s+(?:guide|lineup))\b/i.test(node.caption?.text || ""));
+  const guideNodes = nodes.filter((node) => /\b(?:live\s+music\s+guide|music\s+guide|weekend\s+(?:guide|lineup)|weekday\s+(?:guide|lineup))\b/i.test(node.caption?.text || node.accessibilityCaption || ""));
   const skipped=nodes.filter(n=>!n.caption?.text).length;
   if (!guideNodes.length || skipped) {
     checks[0].status="review";
-    checks[0].message=(!guideNodes.length?"No recent guide was identified. ":"")+
+    checks[0].message="Checked "+nodes.length+" posts. "+(!guideNodes.length?"No recent guide was identified. ":"")+
       (skipped?skipped+" posts had no readable caption. ":"")+"Check the original profile for omissions.";
   } else checks[0].message="Checked "+nodes.length+" recent posts.";
   for (const node of guideNodes.slice(0, 3)) {
@@ -599,6 +602,10 @@ async function collect({ catalog, today, cacheDir }) {
     }
   }
 
+  if (guideNodes.length && !checks.some(c=>c.name.startsWith("instagram-guide-"))) {
+    checks[0].status="review";
+    checks[0].message="Checked "+nodes.length+" posts. The visible guide dates have passed. Check the profile for a newer guide.";
+  }
   let captionCount = 0;
   for (const node of nodes) {
     if (guideNodes.includes(node)) continue;

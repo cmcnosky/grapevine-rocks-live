@@ -15,12 +15,28 @@ async function submit(file) {
       const data=await res.json();
       if(!Number.isInteger(data.accepted))throw Error("Missing receipt");
       console.log("Private inbox received %d suggestions. %d skipped.",data.accepted,data.skipped);
-      if(!items.length) {
+      const registry=require("./venues/index.cjs").SOURCE_REGISTRY;
+      const calendars=registry.filter(v=>checks.some(c=>c.name===v.name)).length;
+      const errors=checks.filter(c=>c.status==="error").length;
+      const social=checks.find(c=>c.name==="GRL Instagram");
+      const coverage=!social || social.status==="error" ? "Unavailable" :
+        checks.some(c=>c.name==="GRL guide on Instagram" && c.status==="ok") ? "Guide read" : "Check profile";
+      const summary=[
+        "## Private inbox receipt", "",
+        "Suggestions accepted: "+data.accepted+" · Skipped: "+data.skipped,
+        "Calendar reports: "+calendars+"/"+registry.length+" · Source failures: "+errors,
+        "Instagram: "+coverage,
+        "Manual review flags: "+checks.filter(c=>c.status==="review").length,
+        "No publishing action was requested.", ""
+      ].join("\n\n");
+      if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary);
+      if(coverage!=="Guide read")console.warn("::warning::Instagram: "+coverage+". Review the source report in the private inbox.");
+      if(!items.length || !data.accepted || data.skipped || calendars!==registry.length || !social) {
         console.error("Incomplete scan. Check Show inbox for the source report.");
         process.exitCode=1;
-      } else if(checks.some(c=>c.status==="error"&&/instagram/i.test(c.name))) {
-        console.warn("::warning::Instagram needs a second check. Source alert saved in the private inbox.");
-        if (!process.env.GITHUB_ACTIONS) process.exitCode=1;
+      } else if(errors) {
+        console.warn("::warning::Delivery confirmed, but "+errors+" sources were unavailable. Retry on the next scan.");
+        if(!process.env.GITHUB_ACTIONS) process.exitCode=1;
       }
       return;
     }

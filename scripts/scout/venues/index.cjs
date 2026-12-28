@@ -8,7 +8,7 @@ const CHICAGO = 'America/Chicago';
 const USER_AGENT = 'GRLCalendarScout/1.0 (+https://cmcnosky.github.io/grapevine-rocks-live/)';
 
 const SOURCE_REGISTRY = [
-  { id: 'tolberts', name: 'Tolbert’s Restaurant & Chili Parlor', url: 'https://tolbertsrestaurant.com/calendar/', label: 'Tolbert’s official calendar', adapter: 'jsonld', include: () => true },
+  { id: 'tolberts', name: 'Tolbert’s Restaurant & Chili Parlor', url: 'https://tolbertsrestaurant.com/calendar/', label: 'Tolbert’s official calendar', adapter: 'jsonld', include: event => !/^(?:closed\b|private (?:party|event)\b|no (?:live )?music\b)/i.test(cleanText(event.name)) },
   { id: 'willhoites', name: 'Willhoite’s Restaurant', url: 'https://www.willhoites.com/entertainment-calendar/', label: 'Willhoite’s official entertainment calendar', adapter: 'willhoites' },
   { id: 'ajs-on-main', name: 'AJ’s on Main', url: 'https://www.ajsonmaintx.com/', label: 'AJ’s official site', adapter: 'manual', message: 'Official site has no machine-readable public entertainment calendar. Review its social links or obtain a first-party feed.' },
   { id: 'third-rail', name: 'Third Rail at Harvest Hall', url: 'https://www.harvesthall.com/events', label: 'Harvest Hall official events', adapter: 'jsonld', include: entertainmentEvent },
@@ -20,7 +20,7 @@ const SOURCE_REGISTRY = [
   { id: 'chez-fabien', name: 'Chez Fabien Bistro', url: 'https://chezfabienbistro.com/', label: 'Chez Fabien official events', adapter: 'eventon' },
   { id: 'piaf', name: 'PIAF Kitchen + Wine + Bar', url: 'https://piafkitchen.com/the-perch-rooftop-patio/', label: 'PIAF official events', adapter: 'eventon' },
   { id: 'grapevine-elks', name: 'Grapevine Elks Lodge #2483', url: 'https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf', label: 'Grapevine Elks official calendar PDF', adapter: 'manual', message: 'The official lodge calendar is a PDF/image document. Review it manually; this collector will not guess shows from OCR.' },
-  { id: 'airport-cities-vfw', name: 'Airport Cities VFW Post 10454', url: 'https://www.vfw10454.net/', label: 'Airport Cities VFW official site', adapter: 'manual', message: 'No dependable dated entertainment calendar is exposed on the official site. Manual verification is required.' },
+  { id: 'airport-cities-vfw', name: 'Airport Cities VFW Post 10454', url: 'https://www.vfw10454.net/calendar', label: 'Airport Cities VFW official site', adapter: 'manual', message: 'No dependable dated entertainment calendar is exposed on the official site. Manual verification is required.' },
   { id: 'chill', name: 'Chill Bar & Grill', url: 'https://chilldfw.com/events', label: 'Chill official events page', adapter: 'manual', message: 'Official events route has no server-rendered dated lineup. Review the page/social channel manually or obtain a first-party feed.' },
   { id: 'bohemian-bull', name: 'Bohemian Bull Grapevine', url: 'https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events', label: 'Bohemian Bull official Grapevine page', adapter: 'manual', message: 'Official page sends upcoming events to Facebook and exposes no dated first-party records. Review the linked official social calendar.' },
   { id: 'grape-vine-springs', name: 'Grape Vine Springs Winery', url: 'https://www.grapevinespringswinery.com/events', label: 'Grape Vine Springs official events', adapter: 'squarespace' },
@@ -288,7 +288,8 @@ function jsonLdToItem(event, source, fallbackURL) {
     title,
     date: start.date,
     time: start.time,
-    endTime: end && end.date === start.date ? end.time : '',
+    endTime: end && (end.date === start.date || (end.time < start.time &&
+      Date.parse(end.date) - Date.parse(start.date) === 86400000)) ? end.time : '',
     sourceURL: validHttpUrl(event.url) || fallbackURL,
     notes: /cancel/i.test(event.eventStatus || '') ? "Canceled on the venue calendar. Check before changing the guide." :
       /postpon|reschedul/i.test(event.eventStatus || '') ? "Postponed or rescheduled. Confirm the new time." : ''

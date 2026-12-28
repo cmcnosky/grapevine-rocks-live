@@ -11,16 +11,18 @@ async function main(){
     redirect:"error",signal:AbortSignal.timeout(20000)});
   if(!status.ok)throw Error("Status unavailable");
   const {instagramAt,scannedAt}=await status.json();
-  if(Math.min(instagramAt,scannedAt)>Date.now()/1000-15*60) {
-    console.log("Recent scan includes Instagram. No retry needed.");return;
+  if(!process.argv.includes("--force") && scannedAt>Date.now()/1000-12*60 && (instagramAt>Date.now()/1000-30*60 || scannedAt>Date.now()/1000-4*60)) {
+    console.log("Recent inbox delivery. No retry needed.");return;
   }
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),"grl-retry-"));
   const report=path.join(temp,"scan.json");
   const env={PATH:"/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",HOME:os.homedir(),TMPDIR:os.tmpdir(),
     TZ:"America/Chicago",OMP_THREAD_LIMIT:"1"};
   const read=path.join(app,"guide-proof.json");
+  const notes=path.join(app,"review-notes.json");
   try{
     execFileSync(process.execPath,[path.join(__dirname,"collect.cjs"),report],{env:{...env,
+      GRL_REVIEW_NOTES:fs.existsSync(notes)?fs.readFileSync(notes,"utf8"):"",
       GRL_POSTER_PROOF:fs.existsSync(read)?fs.readFileSync(read,"utf8"):""},timeout:420000,stdio:"inherit"});
     const result=JSON.parse(fs.readFileSync(report,"utf8"));
     if(!result.items.length)throw Error("No data");

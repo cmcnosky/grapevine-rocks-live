@@ -5,6 +5,11 @@ on:
     # Offset from the catalog mirror so the two jobs do not start together.
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  # The independent mirror often runs when the primary schedule is delayed.
+  workflow_run:
+    workflows: ["Mirror published catalog"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,20 +20,37 @@ concurrency:
 
 jobs:
   collect:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
       TZ: America/Chicago
       OMP_THREAD_LIMIT: 1
     steps:
+      - name: Check last inbox receipt
+        id: receipt
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          GRL_SCOUT_KEY: ${{ secrets.GRL_SCOUT_KEY }}
+        run: |
+          node <<'JS'
+          const endpoint="https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site/imports/status";
+          fetch(endpoint,{method:"POST",redirect:"error",signal:AbortSignal.timeout(15000),
+            headers:{Authorization:"Bearer "+process.env.GRL_SCOUT_KEY}})
+            .then(r=>r.json()).then(({scannedAt})=>{
+              if(scannedAt>Date.now()/1000-12*60)require("node:fs").appendFileSync(process.env.GITHUB_OUTPUT,"fresh=true\n");
+            }).catch(()=>console.warn("No recent receipt verified. Continuing with a scan."));
+          JS
       - uses: actions/checkout@v4
+        if: steps.receipt.outputs.fresh != 'true'
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
+        if: steps.receipt.outputs.fresh != 'true'
         with:
           node-version: 22
       - name: Set up calendar and poster readers
+        if: steps.receipt.outputs.fresh != 'true'
         working-directory: scripts/scout
         run: |
           npm ci --ignore-scripts --no-fund --no-audit
@@ -36,12 +58,18 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
           fi
+          python3 -m venv "$RUNNER_TEMP/lodge"
+          "$RUNNER_TEMP/lodge/bin/python" -m pip install -q --only-binary=:all: PyMuPDF==1.26.5 || echo "::warning::Lodge PDF needs manual review."
+          echo "GRL_PYTHON=$RUNNER_TEMP/lodge/bin/python" >> "$GITHUB_ENV"
           node test.cjs
       - name: Check public sources
+        if: steps.receipt.outputs.fresh != 'true'
         env:
+          GRL_REVIEW_NOTES: ${{ secrets.GRL_REVIEW_NOTES }}
           GRL_POSTER_PROOF: ${{ secrets.GRL_POSTER_PROOF }}
         run: node scripts/scout/collect.cjs "$RUNNER_TEMP/report.json"
       - name: Deliver privately
+        if: steps.receipt.outputs.fresh != 'true'
         env:
           GRL_SCOUT_KEY: ${{ secrets.GRL_SCOUT_KEY }}
         run: node scripts/scout/send.cjs "$RUNNER_TEMP/report.json"

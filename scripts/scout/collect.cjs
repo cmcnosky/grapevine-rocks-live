@@ -4,6 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const {createHash} = require("node:crypto");
+const {addCalendars}=require("./public-events.cjs");
+const {addReview,reconcile}=require("./review.cjs");
 const {enrich}=require("./supplement.cjs");
 const site="https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site";
 const profile="https://www.instagram.com/grapevinerockslive/";
@@ -80,7 +82,10 @@ async function run(out){
     const feed=social.value||{items:[],checks:[{name:"GRL Instagram",status:"error",url:profile,message:"Instagram did not return listings. Open the latest guide."}]};
     const places=venues.value||{items:[],checks:catalog.venues.map(v=>({name:v.name,url:v.url,status:"error",message:"Calendar check failed. Check the venue directly."}))};
     if(process.env.GRL_POSTER_PROOF) proofread(feed,options.cacheDir,JSON.parse(process.env.GRL_POSTER_PROOF),catalog);
+    await addCalendars(places,today,dir);
     const data=combine([places,feed],catalog,today);
+    addReview(data,catalog,today,process.env.GRL_REVIEW_NOTES);
+    data.items=reconcile(data.items);
     fs.writeFileSync(out,JSON.stringify(data),{mode:0o600});
     console.log("Checks completed: %d. Findings: %d. Source alerts: %d.",data.checks.length,data.items.length,data.checks.filter(c=>c.status!=="ok").length);
   } finally {fs.rmSync(dir,{recursive:true,force:true});}

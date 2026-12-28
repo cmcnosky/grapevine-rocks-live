@@ -27,3 +27,30 @@ try {
  assert.equal(proofread(result,dir,proof,{venues:[]}),true);assert.equal(result.items[0].title,"Checked");
 } finally {fs.rmSync(dir,{recursive:true,force:true});}
 console.log("Poster, rollover, and proof checks passed.");
+const {readEvents}=require("./public-events.cjs");
+const {reconcile,addReview}=require("./review.cjs");
+const {SOURCE_REGISTRY}=require("./venues/index.cjs");
+const calendar=[
+  "BEGIN:VCALENDAR","VERSION:2.0","X-WR-CALNAME:Public Events","X-WR-TIMEZONE:America/Chicago",
+  "BEGIN:VEVENT","UID:concert","DTSTART:20261229T010000Z","DTEND:20261229T030000Z",
+  "RRULE:FREQ=WEEKLY;COUNT=3","EXDATE:20270105T010000Z","SUMMARY:Live Music: Fixture","END:VEVENT",
+  "BEGIN:VEVENT","UID:concert","RECURRENCE-ID:20270112T010000Z","DTSTART:20270112T010000Z",
+  "DTEND:20270112T030000Z","STATUS:CANCELLED","SUMMARY:Live Music: Fixture","END:VEVENT",
+  "BEGIN:VEVENT","UID:food","DTSTART:20261230T010000Z","SUMMARY:Food Truck","END:VEVENT","END:VCALENDAR"
+].join("\r\n");
+const gigs=readEvents(calendar,"2026-12-28");
+assert.deepEqual(gigs.map(x=>[x.date,x.time,x.endTime,x.artist]),[["2026-12-28","19:00","21:00","Fixture"],["2027-01-11","19:00","21:00","Fixture"]]);
+assert.match(gigs[1].notes,/Canceled/);
+assert.equal(readEvents(calendar.replace("Public Events","Food Trucks"),"2026-12-28"),null);
+assert.equal(SOURCE_REGISTRY.find(x=>x.id==="tolberts").include({name:"Closed for New Year's Day"}),false);
+const slot={date:"2026-12-31",time:"21:00",venueId:"hall",title:"Party",sourceURL:"https://hall.test"};
+const named={...slot,artist:"A Band",title:"A Band"};
+assert.equal(reconcile([slot,named]).length,2);
+const proofRow={...slot,artist:"A Band",sourceURL:"https://events.test",notes:"Check the poster"};
+assert.equal(reconcile([slot,{...named},proofRow]).length,2);
+assert.equal(reconcile([{...slot,action:"cancel"},{...named},proofRow]).length,3);
+const report={items:[]};
+const notes=JSON.stringify({checked:"2026-12-28",entries:[{...named,sources:[["Calendar",slot.sourceURL]],note:"Confirm time."}]});
+addReview(report,{venues:[{id:"hall",name:"Hall"}]},"2027-01-01",notes);
+assert.equal(report.items.length,0);
+console.log("Calendar time, exceptions, cancellations, closures and source reconciliation passed.");
