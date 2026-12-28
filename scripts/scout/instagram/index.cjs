@@ -61,7 +61,7 @@ async function get(url, options = {}) {
   const timer = setTimeout(() => controller.abort(), options.timeout || 20000);
   try {
     const response = await fetch(url, {
-      redirect: "follow",
+      redirect: options.binary ? "error" : "follow",
       signal: controller.signal,
       headers: {
         "user-agent": options.userAgent || SCOUT_UA,
@@ -126,6 +126,7 @@ function candidateImage(node) {
 
 function safeMediaURL(value) {
   const url = new URL(decodeEntities(value));
+  if(url.username||url.password||url.port)throw Error("invalid media url");
   const allowed = ["instagram.com", "cdninstagram.com", "fbcdn.net"];
   if (url.protocol !== "https:" || !allowed.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`)))
     throw new Error(`rejected non-Instagram media host: ${url.hostname}`);
@@ -159,54 +160,54 @@ async function discoverPublicPosts() {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", headless: true, env: {PATH:process.env.PATH, HOME:os.homedir(), TMPDIR:os.tmpdir()} });
   try {
-    const page = await browser.newPage();
-    const postsOnProfile='a[href*="/grapevinerockslive/p/"],a[href*="/grapevinerockslive/reel/"]';
-    // The public grid sometimes takes longer than the header. Retry a transient
-    // navigation failure once. Respect sign-in, rate limits and restricted pages.
-    for(let attempt=0;attempt<2;attempt++){
-      const response=await page.goto(PROFILE_URL,{waitUntil:"domcontentloaded",timeout:30000}).catch(()=>null);
-      if(response && (response.status()>=400 && response.status()<500 ||
-          new URL(page.url()).pathname!=="/grapevinerockslive/"))throw Error("profile unavailable");
-      if(response?.ok() && await page.locator('a[href*="/p/"],a[href*="/reel/"]').first()
-          .waitFor({state:"attached",timeout:20000}).then(()=>true,()=>false))break;
-      if(await page.locator('input[type=password],iframe[title*="captcha" i]').count())throw Error("sign-in needed");
-      if(attempt){
-        console.warn("Instagram profile response: %s. Public grid did not load.",response?.status()||"no response");
-        throw Error("grid unavailable");
-      }
-      await page.waitForTimeout(4500);
-    }
-    // Wait for the public grid to finish filling, including photo posts.
-    await page.waitForTimeout(1200);
-    const discovered = await page.locator(postsOnProfile).evaluateAll((links) => links.slice(0,24).map((link) => {
-      const image = link.querySelector("img");
-      return {
-        sourceURL: link.href,
-        imageURL: image?.currentSrc || image?.src || "",
-        accessibilityCaption: image?.alt || "",
-      };
-    }));
-    const unique = new Map();
-    for (const post of discovered) {
-      const match = post.sourceURL.match(/^https:\/\/www\.instagram\.com\/grapevinerockslive\/(p|reel)\/([\w-]+)\/?/);
-      if (!match) continue;
-      unique.set(match[2], {
-        ...post,
-        sourceURL: `https://www.instagram.com/${match[1]}/${match[2]}/`,
-        code: match[2],
-        product_type: match[1] === "reel" ? "clips" : "feed",
-        media_type: match[1] === "reel" ? 2 : 1,
-      });
-    }
-    const posts = [...unique.values()];
-    const enriched = await Promise.all(posts.map(async (post) => {
+    // Read both public tabs. Follow only account-specific links that the page
+    // displays normally. Stop at a sign-in prompt, challenge or unchanged grid.
+    const unique=new Map();
+    async function tab(suffix) {
+      const page=await browser.newPage();
       try {
-        const embed = `${post.sourceURL}embed/captioned/`;
-        return extractEmbed(await get(embed), post);
-      } catch (error) {
-        return { ...post, caption: { text: post.accessibilityCaption || "" }, embedError: error.message };
-      }
-    }));
+        const url=PROFILE_URL+suffix;
+        const response=await page.goto(url,{waitUntil:"domcontentloaded",timeout:24000});
+        if(!response?.ok()||page.url().split("?")[0]!==url)return;
+        const links=page.locator('a[href*="/grapevinerockslive/p/"],a[href*="/grapevinerockslive/reel/"]');
+        await links.first().waitFor({state:"attached",timeout:16000});
+        await page.waitForTimeout(1100);
+        const seen=new Set();
+        const until=Date.now()+16000;
+        while(Date.now()<until){
+          const before=seen.size;
+          const batch=await links.evaluateAll(list=>list.map(a=>{
+            const image=a.querySelector("img");
+            return {sourceURL:a.href,imageURL:image?.currentSrc||image?.src||"",accessibilityCaption:image?.alt||""};
+          }));
+          for(const post of batch){
+            const m=post.sourceURL.match(/^https:\/\/www\.instagram\.com\/grapevinerockslive\/(p|reel)\/([\w-]{5,20})\/?(?:\?|$)/);
+            if(!m)continue;
+            const [,type,code]=m;
+            seen.add(code);
+            if(!unique.has(code)||!unique.get(code).imageURL)unique.set(code,{...post,sourceURL:"https://www.instagram.com/"+type+"/"+code+"/",
+              code,product_type:type==="reel"?"clips":"feed",media_type:type==="reel"?2:1});
+          }
+          if(seen.size===before||await page.locator('input[type=password],iframe[title*="captcha" i],[role=dialog]').count())break;
+          await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+          await page.waitForTimeout(1300);
+        }
+      }finally{await page.close()}
+    }
+    await Promise.allSettled([tab(""),tab("reels/")]);
+    const posts=[...unique.values()];
+    const enriched=[];
+    // Use the published timestamp of a post for year inference when available.
+    for(let i=0;i<posts.length;i+=4){
+      const batch=await Promise.all(posts.slice(i,i+4).map(async post=>{
+        try{
+          const html=await get(post.sourceURL+"embed/captioned/",{timeout:8000});
+          const stamp=Date.parse(html.match(/<time\b[^>]*\bdatetime=["']([^"']+)/i)?.[1]);
+          return {...extractEmbed(html,post),timestamp:Number.isFinite(stamp)?stamp/1000:undefined};
+        }catch{return {...post,caption:{text:post.accessibilityCaption||""},embedError:true}}
+      }));
+      enriched.push(...batch);
+    }
     return enriched;
   } finally {
     await browser.close();
@@ -342,7 +343,7 @@ function venueIndex(catalog) {
     "grapevine-elks": ["elks lodge", "grapevine elks"],
     "randjs-bar-and-grill": ["r j s", "randjs", "r and j s"],
     "chez-fabien": ["chez fabien"],
-    napolis: ["napolis", "napoli s", "napoli s italian kitchen"],
+    napolis: ["napolis", "napoli s", "napoli s italian kitchen", "napoli s italian kitchen and market","napolis italian kitchen and market","napoli s italian cafe"],
     "bohemian-bull": ["bohemian bull", "bohemian bull grapevine"],
     "grape-vine-springs": ["grape vine springs winery", "grapevine springs winery"],
     piaf: ["piaf"],
@@ -593,27 +594,44 @@ async function collect({ catalog, today, cacheDir }) {
   fs.mkdirSync(directory, { recursive: true });
   const checks = [];
   const items = [];
-  const token=process.env.GRL_INSTAGRAM_TOKEN;
+  const token=process.env.GRL_INSTAGRAM_TOKEN,batchFile=process.env.GRL_INSTAGRAM_BATCH;
   delete process.env.GRL_INSTAGRAM_TOKEN;
-  const api=token?await accountMedia(token).catch(()=>null):null;
-  const [embed,grid]=api?[[],[]]:await Promise.all([readEmbed(get).catch(()=>[]),discoverPublicPosts().catch(()=>[])]);
+  delete process.env.GRL_INSTAGRAM_BATCH;
+  let batch;
+  if(batchFile){
+    try{batch=JSON.parse(fs.readFileSync(batchFile,"utf8"))}
+    catch{batch={failed:true}}
+    finally{fs.rmSync(batchFile,{force:true})}
+  }
+  const api=batch?.posts?.length?batch.posts:token?await accountMedia(token).catch(()=>null):null;
+  const [embed,grid]=api&&!batch?.incomplete?[[],[]]:await Promise.all([readEmbed(get).catch(()=>[]),discoverPublicPosts().catch(()=>[])]);
   const nodes=merged([api,embed,grid]);
-  const readable=nodes.filter(n=>n.caption?.text);
-  const sources=[api&&"account feed",embed.length&&"public embed",grid.length&&"profile grid"].filter(Boolean);
+  const readable=nodes.filter(n=>n.caption?.text||n.imageURL);
+  const sources=[api&&"account feed",embed.length&&"public embed",grid.length&&"public profile tabs"].filter(Boolean);
   checks.push({name:"instagram-public-profile",url:PROFILE_URL,status:readable.length?"ok":"error",
-    message:readable.length?"Read "+readable.length+" distinct GRL posts via "+sources.join(" and ")+".":"No readable GRL posts. Retrying on the next scan."});
-  if(token&&!api)checks.push({name:"Instagram account connection",url:PROFILE_URL,status:"error",message:"Account feed unavailable. Check the Instagram Login token."});
+    message:readable.length?"Read "+readable.length+" distinct GRL posts via "+sources.join(" and ")+". "+
+      (batch?.pages?batch.pages+" account pages read.":api?"":"Public sample only."):"No readable GRL posts. Retrying on the next scan."});
+  if(token&&!api||batch?.failed||batch?.renewalPending||batch?.incomplete){
+    checks.push({name:"Instagram account connection",url:PROFILE_URL,status:"review",message:batch?.renewalPending?
+      "Account renewal pending. Retrying next scan.":batch?.incomplete?"Some account media was incomplete. Also checked public posts.":"Account feed unavailable. Retrying next scan."});
+  }
   if(!readable.length)return {items,checks};
+  // Resolve month/day references against the post's own year, never the
+  // scan year. Old flyers from the same week in another year must stay old.
+  const posted=node=>node.timestamp&&Number.isFinite(node.timestamp)?
+    new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago"}).format(new Date(node.timestamp*1000)):today;
+  const recent=node=>Date.parse(today)-Date.parse(posted(node))<=14*86400000;
+  const range=node=>guideDates(node.caption?.text||node.accessibilityCaption,posted(node));
   const guideNodes=nodes.filter(n=>/\b(?:(?:live\s+)?music\s+(?:guide|lineup|calendar|schedule)|(?:weekend|weekday|weekly)\s+(?:guide|lineup|music)|grlguide|livemusicguide)\b/i.test((n.caption?.text||"")+" "+(n.accessibilityCaption||""))
-    || (n.sourceURL.includes("/p/") && guideDates(n.caption?.text,today).length>1));
+    || (n.sourceURL.includes("/p/") && range(n).length>1));
   if(readable.length<nodes.length) {
-    checks[0].status="review";checks[0].message+=" "+(nodes.length-readable.length)+" captions unavailable.";
+    checks[0].status="review";checks[0].message+=" "+(nodes.length-readable.length)+" posts unreadable.";
   }
   console.log("Instagram: "+checks[0].message);
   for (const node of guideNodes) {
     const url = postURL(node);
-    const dates = guideDates(node.caption?.text || node.accessibilityCaption, today);
-    if (dates.length && dates.every(date=>date<today)) continue;
+    const dates = range(node);
+    if (dates.length ? dates.every(date=>date<today) : !recent(node)) continue;
     const imageURL = candidateImage(node);
     if (!dates.length || !imageURL) {
       items.push(reviewItem(node, !dates.length ? "the guide date range could not be resolved." : "the guide image URL was absent.", dates));
@@ -651,12 +669,12 @@ async function collect({ catalog, today, cacheDir }) {
   if (!checks.some(c=>c.name.startsWith("instagram-guide-"))) {
     checks[0].message+=" No current guide in these posts.";
   }
-  let captionCount = 0;
+  let captionCount = 0,explicitCount=0;
   for (const node of nodes) {
     const direct=captionRows(node,catalog,today);
-    if(direct.length){items.push(...direct);continue;}
+    if(direct.length){items.push(...direct);explicitCount+=direct.length;continue;}
     if (guideNodes.includes(node)) continue;
-    const fallback = captionFallback(node, catalog, today);
+    const fallback = captionFallback(node, catalog, posted(node)).filter(row=>row.date>=today);
     if (fallback.length) {
       captionCount += fallback.length;
       items.push(...fallback);
@@ -668,9 +686,16 @@ async function collect({ catalog, today, cacheDir }) {
     status: captionCount ? "review" : "ok",
     message: captionCount
       ? `Found ${captionCount} caption-derived listing${captionCount === 1 ? "" : "s"}; matching against venue schedules.`
-      : "No additional explicit-date, venue, and time caption listings were found.",
+      : explicitCount+" explicit schedule lines found in captions.",
   });
-  return { items: uniqueItems(items), checks };
+  // One service check per guide, even for a long multi-image carousel.
+  const consolidated=new Map();
+  for(const c of checks){
+    const prior=consolidated.get(c.name);
+    if(!prior)consolidated.set(c.name,c);
+    else if(c.status!=="ok") {prior.message=c.message;prior.status=c.status}
+  }
+  return { items: uniqueItems(items), checks:[...consolidated.values()] };
 }
 
 module.exports = {

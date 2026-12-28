@@ -24,29 +24,44 @@ async function readEmbed(get){
   if(!rows.length)throw Error("No public GRL posts in embed");
   return rows;
 }
-// Only the official account's media, via the Instagram Login API. No token
-// in request URLs, redirects, scan output or browser subprocesses.
-async function accountMedia(token,read=fetch){
-  const out=[];
-  let after="";
-  for(let i=0;i<3;i++){
-    const u=new URL("https://graph.instagram.com/me/media");
-    u.search=new URLSearchParams({fields:"username,caption,permalink,media_type,media_url,thumbnail_url,timestamp,children{media_type,media_url}",limit:"25",...(after?{after}:{})});
-    const res=await read(u,{headers:{authorization:"Bearer "+token},redirect:"error",signal:AbortSignal.timeout(15000)});
-    if(!res.ok)throw Error("Instagram account feed unavailable");
-    const data=await res.json();
-    for(const m of data.data||[]){
-      const match=/^https:\/\/(?:www\.)?instagram\.com\/(?:grapevinerockslive\/)?(p|reel)\/([\w-]{5,20})\/?$/.exec(m.permalink);
-      if(!match||m.username?.toLowerCase()!==profile)continue;
-      out.push({code:match[2],caption:{text:m.caption||""},imageURL:m.media_type==="VIDEO"?m.thumbnail_url:m.media_url,
-        images:(m.children?.data||[]).filter(s=>s.media_type==="IMAGE").map(s=>s.media_url).slice(0,10),
-        timestamp:Date.parse(m.timestamp)/1000,sourceURL:"https://www.instagram.com/"+match[1]+"/"+match[2]+"/"});
+// Never follow a provider's next URL. It may contain credentials. Rebuild
+// each request from the opaque cursor and fail visibly on truncated feeds.
+async function allPages(page){
+  const batch=[],seen=new Set();
+  let after="",renewalPending=false,incomplete=false;
+  for(;;){
+    const data=await page(after);
+    if(data?.connected===false&&!after)return {connected:false};
+    if(!Array.isArray(data?.data))throw Error("Invalid Instagram account page");
+    renewalPending ||= !!data.renewalPending;
+    for(const m of data.data){
+      const match=/^https:\/\/(?:www\.)?instagram\.com\/(?:grapevinerockslive\/)?(p|reel|tv)\/([\w-]{5,20})\/?(?:[?#].*)?$/.exec(m.permalink);
+      if(!match||m.username?.toLowerCase()!==profile){incomplete=true;continue;}
+      const image=item=>item.media_type==="VIDEO"?item.thumbnail_url:item.media_url;
+      const images=(m.children?.data||[]).map(image).filter(Boolean);
+      if(m.children?.incomplete||m.children?.paging?.next)incomplete=true;
+      batch.push({code:match[2],caption:{text:m.caption||""},imageURL:image(m)||images[0],images,
+        timestamp:Date.parse(m.timestamp)/1000,sourceURL:"https://www.instagram.com/"+(match[1]==="tv"?"p":match[1])+"/"+match[2]+"/"});
     }
+    if(!data.paging?.next)break;
     after=data.paging?.cursors?.after;
-    if(!after||!data.paging.next||out.at(-1)?.timestamp<Date.now()/1000-14*86400)break;
+    if(!after||typeof after!=="string"||seen.has(after))throw Error("Incomplete Instagram pagination");
+    seen.add(after);
   }
-  if(!out.length)throw Error("No GRL records");
-  return out;
+  const posts=merged([batch]);
+  if(!posts.length)throw Error("No GRL records");
+  return {connected:true,pages:seen.size+1,posts,renewalPending,incomplete};
+}
+async function accountMedia(token,read=fetch){
+  const result=await allPages(async after=>{
+    const u=new URL("https://graph.instagram.com/v27.0/me/media");
+    u.search=new URLSearchParams({fields:"username,caption,permalink,media_type,media_url,thumbnail_url,timestamp,children.limit(50){media_type,media_url,thumbnail_url}",limit:"100",...(after?{after}:{})});
+    const res=await read(u,{headers:{authorization:"Bearer "+token},redirect:"error",signal:AbortSignal.timeout(20000)});
+    if(!res.ok)throw Error("Instagram account feed unavailable");
+    return res.json();
+  });
+  if(result.incomplete)throw Error("Partial Instagram account response");
+  return result.posts;
 }
 function merged(feeds){
   const posts=new Map();
@@ -59,4 +74,4 @@ function merged(feeds){
   }
   return [...posts.values()];
 }
-module.exports={readEmbed,publicEmbed,accountMedia,merged};
+module.exports={allPages,readEmbed,publicEmbed,accountMedia,merged};

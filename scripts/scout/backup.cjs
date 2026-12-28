@@ -26,7 +26,9 @@ async function main(){
   const read=path.join(app,"guide-proof.json");
   const notes=path.join(app,"review-notes.json");
   try{
-    execFileSync(process.execPath,[path.join(__dirname,"collect.cjs"),report],{env:{...env,
+    const batch=path.join(temp,"grl-account.json");
+    execFileSync(process.execPath,[path.join(__dirname,"instagram/fetch.cjs"),batch],{env:{...env,GRL_SCOUT_KEY:key},timeout:185000,stdio:"inherit"});
+    execFileSync(process.execPath,[path.join(__dirname,"collect.cjs"),report],{env:{...env,GRL_INSTAGRAM_BATCH:batch,
       GRL_REVIEW_NOTES:fs.existsSync(notes)?fs.readFileSync(notes,"utf8"):"",
       GRL_POSTER_PROOF:fs.existsSync(read)?fs.readFileSync(read,"utf8"):""},timeout:420000,stdio:"inherit"});
     const result=JSON.parse(fs.readFileSync(report,"utf8"));

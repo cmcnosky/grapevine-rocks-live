@@ -28,6 +28,8 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
          ["ajs-on-main","napolis","rock-and-brews","airport-cities-vfw","willhoites","third-rail","tolberts","grape-vine-springs","glass-cactus"].includes(x.venueId))
         return /^\/event\/[\w-]+$/.test(u.pathname);
       if(x.venueId==="willhoites"&&x.evidence==="venue-address-date"&&u.href==="https://stayhappening.com/e/strangle-love-live-at-willhoites-E2IT083J1YA")return true;
+      if(x.venueId==="napolis"&&x.evidence==="napolis-calendar"&&domain==="suumer.com"&&u.hostname===domain)
+        return !u.search&&!u.hash&&/^\/e\/[a-z0-9_-]+$/.test(u.pathname)&&u.pathname.endsWith("-"+x.date);
       if(domain==="instagram.com")return ["grl-explicit","grl-exact-poster"].includes(x.evidence)&&/^\/(p|reel)\/[\w-]{5,20}\/$/.test(u.pathname);
       if(x.venueId==="airport-cities-vfw"&&domain==="learnwithsonora.com")
         return u.pathname==="/jams/fort-worth-tx/open-jams"&&x.title==="Monday Night Open Jam"&&x.time==="20:30"&&new Date(x.date+"T12:00Z").getUTCDay()===1;
@@ -74,10 +76,10 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
     if(conflict||!validText(artist)||!validText(title)||x.action||/cancel|closed|postpon|reschedul|private (party|event)|\btba\b|no live music/i.test(title+" "+artist+" "+(x.notes||"")))continue;
     if(x.notes&&!(venueId==="hop-and-sting"&&x.notes==="Repeating calendar entry. Confirm any exceptions."))continue;
     const url=new URL(sourceURL);
-    const isSocial=url.hostname==="www.instagram.com",isRegional=url.hostname==="happeningnext.com"||url.hostname==="stayhappening.com"||url.hostname==="www.learnwithsonora.com";
+    const isSocial=url.hostname==="www.instagram.com",isRegional=url.hostname==="suumer.com"||url.hostname==="happeningnext.com"||url.hostname==="stayhappening.com"||url.hostname==="www.learnwithsonora.com";
     const boxOffice=url.hostname==="tickets.grapevineticketline.com";
     const sourceLabel=isSocial?"Grapevine Rocks Live":boxOffice?"Palace Theatre box office":isRegional?
-      (url.hostname==="happeningnext.com"?"HappeningNext · Grapevine":url.hostname==="stayhappening.com"?"StayHappening · Grapevine":"Sonora open jam calendar"):url.hostname==="www.grapevinetexasusa.com"?"Visit Grapevine":"Official calendar";
+      (url.hostname==="suumer.com"?"Suumer · Napoli’s calendar":url.hostname==="happeningnext.com"?"HappeningNext · Grapevine":url.hostname==="stayhappening.com"?"StayHappening · Grapevine":"Sonora open jam calendar"):url.hostname==="www.grapevinetexasusa.com"?"Visit Grapevine":"Official calendar";
     const sources=[{label:sourceLabel,url:url.href}];
     if(x.venueId==="grapevine-elks"&&/^https:\/\/www\.elks\.org\/lodges\/(?:home|lodgefacilities)\.cfm\?LodgeNumber=2483$/.test(x.supportURL))sources.push({label:"Lodge hours",url:x.supportURL});
     if(x.venueId==="grapevine-elks"&&x.supportURL==="https://www.eventbrite.com/e/grapevine-elks-new-years-eve-party-tickets-2006848725561")sources.push({label:"Performance schedule",url:x.supportURL});

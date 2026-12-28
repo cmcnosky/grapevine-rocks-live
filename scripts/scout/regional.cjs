@@ -8,7 +8,7 @@ const clean=s=>decodeHtml(s||"").replace(/\s+/g," ").trim();
 const norm=s=>clean(s).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
 const rooms={
   "ajs-on-main":[/^ajsonmain$/, /^651s(?:outh)?main/],
-  napolis:[/^napolis(?:italian(?:kitchen(?:andmarket)?|restaurant))?(?:grapevine)?$/, /^309s(?:outh)?main/],
+  napolis:[/^napolis(?:italian(?:kitchen(?:andmarket)?|restaurant|cafe))?(?:grapevine)?$/, /^309s(?:outh)?main/],
   "rock-and-brews":[/^rockandbrewsgrapevine$/, /^520w(?:est)?(?:state)?(?:hwy|highway)114/],
   "airport-cities-vfw":[/^airportcitiesvfw(?:post)?(?:10454)?$/, /^221n(?:orth)?main/],
   willhoites:[/^willhoites(?:restaurant)?$/, /^(?:432s(?:outh)?main|140w(?:est)?franklin)/],
@@ -41,7 +41,7 @@ function detail(index,event,today){
     title:artist,artist,notes:"",evidence:"venue-address-date"};
 }
 async function regional(report,today,get){
-  const lists=await Promise.all(["music","live-music","concerts","nightlife","this-weekend"].map(async suffix=>{
+  const lists=await Promise.all(["music","live-music","concerts","nightlife","this-weekend","performances"].map(async suffix=>{
     try{return extractJsonLdEvents(await get(start+suffix));}catch{return [];}
   }));
   const found=new Map();
@@ -51,7 +51,7 @@ async function regional(report,today,get){
     found.set(e.url,e);
   }
   const unresolved=new Set(),rows=[];
-  const candidates=[...found.values()].slice(0,55);
+  const candidates=[...found.values()].sort((a,b)=>Number(identify(b)==="napolis")-Number(identify(a)==="napolis")).slice(0,55);
   for(let i=0;i<candidates.length;i+=4){
     await Promise.all(candidates.slice(i,i+4).map(async e=>{
       const id=identify(e);

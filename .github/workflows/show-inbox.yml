@@ -63,10 +63,17 @@ jobs:
           echo "GRL_PYTHON=$RUNNER_TEMP/lodge/bin/python" >> "$GITHUB_ENV"
           node test.cjs
           node coverage-test.cjs
+          node source-test.cjs
+      - name: Read connected GRL account privately
+        if: steps.receipt.outputs.fresh != 'true'
+        env:
+          GRL_SCOUT_KEY: ${{ secrets.GRL_SCOUT_KEY }}
+        run: node scripts/scout/instagram/fetch.cjs "$RUNNER_TEMP/grl-account.json"
       - name: Check public sources
         id: source_scan
         if: steps.receipt.outputs.fresh != 'true'
         env:
+          GRL_INSTAGRAM_BATCH: ${{ runner.temp }}/grl-account.json
           GRL_INSTAGRAM_TOKEN: ${{ secrets.GRL_INSTAGRAM_TOKEN }}
           GRL_REVIEW_NOTES: ${{ secrets.GRL_REVIEW_NOTES }}
           GRL_POSTER_PROOF: ${{ secrets.GRL_POSTER_PROOF }}
@@ -86,4 +93,4 @@ jobs:
         run: node scripts/scout/audit.cjs "$RUNNER_TEMP/report.json"
       - name: Discard report
         if: always()
-        run: rm -f "$RUNNER_TEMP/report.json"
+        run: rm -f "$RUNNER_TEMP/report.json" "$RUNNER_TEMP/grl-account.json"

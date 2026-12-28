@@ -207,5 +207,6 @@ async function extend(report,catalog,today,get=read){
   const {hotel,town}=require("./alternates.cjs");
   await Promise.all([require("./regional.cjs").regional(report,today,get),hotel(report,today,get).catch(()=>{})]);
   await town(report,today,get).catch(()=>{});
+  await require("./napolis.cjs").napolis(report,today,get);
 }
 module.exports={extend,bull,series,palaceIndex,palaceRows,jamRows};
