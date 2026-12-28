@@ -1,4 +1,4 @@
-// GRL's public profiles and selected posts through December 23, 2026.
+// Selected posts through Dec 27, 2026. Follower counts are dated separately below.
 // Links may open an account or sign-in prompt depending on the platform.
 window.GRLSocial = {
   profiles: [
@@ -28,6 +28,12 @@ window.GRLSocial = {
       url: "https://www.youtube.com/@GrapevineRocksLive",
     },
   ],
+  // Public profile snapshots, Dec 27 in Grapevine (Dec 28 UTC). Each
+  // platform counts its own followers, and some people follow several.
+  audience: {
+    date: "2026-12-27",
+    followers: { Facebook: 4495, Instagram: 1818, TikTok: 1447, Threads: 45 },
+  },
   episodes: [
     {
       title: "Incognito at Tolbert’s",
@@ -208,8 +214,9 @@ window.GRLSocial.programs = {
     intro: "Donaven Richie of Willhoite’s wanted the people who hear everyone else’s stories to get a turn behind the microphone. His coworkers started with him.",
     groups: [
       { name: "Behind the bar", picks: [
-        { code: "De-TDy1N-Iy", title: "Donaven Richie", venue: "willhoites", image: "series/real-bartenders-v1.webp", note: "In the premiere, Sarah, Jess, and Dawn tell us what makes Donaven special." },
+        { code: "DhZazeiNezO", title: "James C. at Chez Fabien", venue: "chez-fabien", image: "series/DhZazeiNezO.jpg", note: "GRL visits James C. behind the bar at Chez Fabien for a Christmas episode." },
         { code: "Df3BniVt2Sc", title: "Alister King", venue: "airport-cities-vfw", also: "grapevine-elks", image: "series/Df3BniVt2Sc.webp", note: "Meet the Grapevine dad and soccer coach who makes people feel at home at both the VFW and the Elks Lodge." },
+        { code: "De-TDy1N-Iy", title: "Donaven Richie", venue: "willhoites", image: "series/real-bartenders-v1.webp", note: "In the premiere, Sarah, Jess, and Dawn tell us what makes Donaven special." },
         { code: "DeuUFDIN-_T", title: "The series trailer", image: "bartenders.webp", note: "See the original announcement and tag a bartender you’d like GRL to interview." },
       ] },
     ],
@@ -219,12 +226,15 @@ window.GRLSocial.programs = {
     intro: "Lauren Jackson is a Grapevine mom, business owner, and live music fan. She takes the mic into the crowd to find out who’s singing, who’s dancing, and who’s giving back.",
     groups: [
       { name: "Out with Lauren", picks: [
+        { code: "DhdogQLtTjL", title: "Not That Band at Willhoite’s", artist: "Not That Band", venue: "willhoites", image: "series/DhdogQLtTjL.jpg", note: "Lauren and friends hit the dance floor for a night of ’90s songs at Willhoite’s." },
+        { code: "Dhdkr1gtEaL", title: "Sylvester Jones Jr. at PIAF", artist: "Sylvester Jones Jr.", venue: "piaf", image: "series/Dhdkr1gtEaL.jpg", note: "Lauren catches Sylvester Jones Jr. playing sax on the rooftop patio." },
         { code: "DhRZGXNt2tD", title: "The Christmas Episode", note: "Lauren Jackson takes the mic to Main Street in search of live music and Christmas cheer." },
-        { code: "DeV2YqUtEEp", title: "Meet Lauren Jackson", image: "dispatch/DeV2YqUtEEp.jpg", venue: "willhoites", also: "chill", note: "Lauren’s first two stops take her from Willhoite’s to Chill." },
-        { code: "De6HA6JN9w8", title: "Episode 2 at AJ’s", venue: "ajs-on-main", note: "Lauren turns the microphone over to the local rock stars at AJ’s on Main." },
-        { code: "DfG8YTAtmhG", title: "Karaoke with DJ Mike", venue: "ajs-on-main", note: "Rylee Burk and Chris McPike join Lauren for karaoke." },
-        { code: "DgOsee7NEvl", title: "Thanksgiving on Main", venue: "tolberts", also: "chill", additional: "ajs-on-main", note: "Lauren catches up with Andy Pearce at Tolbert’s, Darron Williams at AJ’s, and DJ Junior at Chill." },
         { code: "DgxkU5WNjxr", title: "Elevate Our City", note: "Kathleen Bryant talks with Lauren about raising money to pay off local students’ lunch debt." },
+        { code: "DgOsee7NEvl", title: "Thanksgiving on Main", venue: "tolberts", also: "chill", additional: "ajs-on-main", note: "Lauren catches up with Andy Pearce at Tolbert’s, Darron Williams at AJ’s, and DJ Junior at Chill." },
+        { code: "DfG8YTAtmhG", title: "Karaoke with DJ Mike", venue: "ajs-on-main", note: "Rylee Burk and Chris McPike join Lauren for karaoke." },
+        { code: "De6HA6JN9w8", title: "Episode 2 at AJ’s", venue: "ajs-on-main", note: "Lauren turns the microphone over to the local rock stars at AJ’s on Main." },
+        { code: "DeV2YqUtEEp", title: "Meet Lauren Jackson", image: "dispatch/DeV2YqUtEEp.jpg", venue: "willhoites", also: "chill", note: "Lauren’s first two stops take her from Willhoite’s to Chill." },
+        { code: "DeUm_G3ty5J", title: "The Late Night Lauren trailer", note: "Meet Lauren Jackson before her first night on Main Street with the GRL microphone." },
       ] },
     ],
   },

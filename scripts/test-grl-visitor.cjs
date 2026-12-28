@@ -1,0 +1,161 @@
+// Offline Playwright regression for the public entry points, including a
+// visitor outside Central time. Set GRL_PREVIEW_DIR to capture local previews.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+let chromium;
+try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require("playwright-core")); }
+
+const root = path.resolve(__dirname, "..");
+const base = "https://grl.test/";
+const api = "https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site";
+const catalog = structuredClone(require("../owner-content.json"));
+// Keep dates fixed even as the automated catalog mirror adds new shows.
+catalog.edition = {startDate:"2026-12-18", endDate:"2026-12-23", sourceCheckedDate:"2026-12-18", label:"Fixture week"};
+const past = {id:"fixture", title:"Live band", artist:"Live band", date:"2026-12-20", time:"19:00",
+  venueId:"willhoites", genres:"Rock", cover:"Free", verifiedAt:"2026-12-18",
+  sources:[{label:"Venue",url:"https://example.org/lineup"}]};
+catalog.shows = [past, {...past, id:"called-off", date:"2026-12-21", status:"cancelled"}];
+const posts = [
+  ["late-night-lauren", "DhdogQLtTjL", "willhoites", "2026-12-27"],
+  ["late-night-lauren", "Dhdkr1gtEaL", "piaf", "2026-12-27"],
+  ["real-bartenders", "DhZazeiNezO", "chez-fabien", "2026-12-25"],
+];
+const reel = code => "https://www.instagram.com/reel/" + code + "/";
+const weekly = "https://www.instagram.com/p/DhOdaT2tWqr/";
+const previews = process.env.GRL_PREVIEW_DIR;
+
+(async () => {
+  const browser = await chromium.launch({executablePath: process.env.GRL_CHROME_EXECUTABLE || undefined});
+  try {
+    const page = await browser.newPage({
+      serviceWorkers: "block", timezoneId: "Asia/Tokyo", viewport: {width: 390, height: 844},
+    });
+    const errors = [], frames = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.setDefaultTimeout(6000);
+    await page.route("**/*", route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin === api && url.pathname === "/public/catalog.json") return route.fulfill({json: catalog});
+      if (url.origin === api && url.pathname === "/public/monetization.json") {
+        return route.fulfill({json: {version:0, sponsor:null, features:[], venues:[], tickets:[], intake:{}}});
+      }
+      if (url.origin === api && url.pathname === "/public/storefront.json") {
+        return route.fulfill({json: {version:0, merch:{products:[]}}});
+      }
+      if (posts.some(([, code]) => url.href === reel(code) + "embed/")) {
+        frames.push(url.href);
+        return route.fulfill({contentType:"text/html",body:"<p>Offline embed</p>"});
+      }
+      if (url.origin + "/" === base && request.method() === "GET") {
+        const file = path.resolve(root, "." + (url.pathname === "/" ? "/index.html" : url.pathname));
+        if (file.startsWith(root + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile()) {
+          return route.fulfill({path: file});
+        }
+      }
+      errors.push("Blocked " + request.method() + " " + url.pathname);
+      return route.abort();
+    });
+
+    const find = selector => page.locator(selector);
+    const open = async (hash, selector) => {
+      await page.goto(base + "#" + hash);
+      await page.evaluate(() => window.GRLGuide.ready);
+      await find(selector).first().waitFor();
+    };
+    async function layout(view) {
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await Promise.all(Array.from(document.querySelectorAll(".tv-spotlight img, .tv-cut img"), image => {
+          image.loading = "eager";
+          return image.decode();
+        }));
+      });
+      const width = page.viewportSize().width;
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), view + " at " + width);
+      if (previews && [390,1280].includes(width)) {
+        fs.mkdirSync(previews, {recursive:true});
+        await page.screenshot({path:path.join(previews,view+"-"+width+".png")});
+      }
+    }
+    // The published guide stops on the 20th. In Grapevine it is still Sunday
+    // the 27th, despite the visitor being a day ahead.
+    await page.clock.setFixedTime(new Date("2026-12-28T05:59:00Z"));
+    await open("home", ".handbill");
+    assert.equal(await find(".grl-posted-guide").getAttribute("href"), weekly);
+    assert.match(await find(".home-guide").innerText(), /Dec 20, 2026/);
+    assert.equal(await find("#grl-tonight-list").count(), 0);
+    await find('.handbill-links a[href="#guide"]').click();
+    await find(".grl-last-date").waitFor();
+    assert.equal(await find(".grl-posted-guide").getAttribute("href"), weekly);
+    assert.equal(await find("[data-event-id]").count(), 0);
+    await open("guide/tomorrow",".grl-guide-page");
+    assert.equal(await find(".grl-posted-guide").count(), 0, "Sunday’s post cannot cover Monday");
+    await open("guide/weekend",".grl-guide-page");
+    assert.equal(await find(".grl-posted-guide").count(), 1);
+    await page.clock.setFixedTime(new Date("2026-12-28T06:00:00Z"));
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await find(".grl-posted-guide").waitFor({state:"detached"});
+    await find('.grl-card-actions a[href="#venues"]').click();
+    await find(".grl-venue-card").first().waitFor();
+    await find(".brand").click();
+    await find(".handbill").waitFor();
+    assert.equal(await find(".grl-posted-guide").count(), 0);
+    assert.equal(await find(".tv-spotlight").count(), 2);
+    assert.equal(await page.evaluate(() => window.GRLGuide.getShows().length), catalog.shows.length);
+    console.log("PASS Local midnight, dated social guide, no invented dates, venue fallback.");
+    await find('.handbill-links a[href="#tv"]').click();
+    await find(".tv-page").waitFor();
+    assert.equal(await find(".tv-page a[href^='#series/']").count(), 7);
+    for (const [series, code, venue, date] of posts) {
+      await open("tv",".tv-page");
+      const feature = find(".tv-spotlight").filter({has:find('[href="#series/'+series+'"]')});
+      assert.equal(await feature.locator('a[href="'+reel(code)+'"]').count(), 1);
+      await feature.locator(".tv-spotlight-name").click();
+      const card = find('.tv-cut[data-post="'+code+'"]');
+      await card.waitFor();
+      assert.equal(await card.locator(".tv-original").getAttribute("href"), reel(code));
+      assert.equal(await card.locator('a[href="#venue/'+venue+'"]').count(), 1);
+      assert.ok((await card.locator(".tv-meta").innerText()).toLowerCase().includes("dec "+date.slice(-2)+", 2026"));
+      assert.equal(await find(".post-reader iframe").count(), 0);
+      await card.locator("summary").click();
+      await card.locator("iframe").waitFor();
+      assert.equal(await card.locator("iframe").getAttribute("src"), reel(code) + "embed/");
+      await card.locator("summary").click();
+      await card.locator("iframe").waitFor({state:"detached"});
+      await find('.tv-actions a[href="#archive/'+series+'"]').click();
+      await find('#archive-rows a[href="'+reel(code)+'"]').waitFor();
+      assert.equal(await find('#archive-rows a[href="'+reel(code)+'"]').count(), 1);
+      assert.ok(await page.evaluate(() => new Set(window.GRLPostIndex.map(row=>row[0])).size === window.GRLPostIndex.length));
+    }
+    assert.equal(frames.length,3);
+    console.log("PASS Homepage to GRL TV, three dated reels, episode readers, venue and archive links.");
+    await find('footer a[href="#partners"]').click();
+    await find(".grl-audience").waitFor();
+    assert.equal(await find(".grl-audience time").getAttribute("datetime"), "2026-12-27");
+    const counts = await find(".grl-audience a").evaluateAll(links =>
+      links.map(a => [a.hostname, a.querySelector("strong").textContent]));
+    assert.deepEqual(counts, [["www.instagram.com","1,818"],["www.facebook.com","4,495"],
+      ["www.tiktok.com","1,447"],["www.threads.com","45"]]);
+    assert.equal(await find("a[href*='stripe.com']").count(), 0);
+    await page.evaluate(() => { window.GRLSocial.audience.date = ""; });
+    await open("tv", ".tv-page");
+    await open("partners", ".work-intro");
+    assert.equal(await find(".grl-audience").count(), 0, "No undated counts");
+    await page.reload();
+    await find(".grl-audience").waitFor();
+    console.log("PASS Linked platform counts, date requirement and no checkout.");
+    for (const width of [320,390,768,980,1280,1536]) {
+      await page.setViewportSize({width, height:width<600 ? 844 : 960});
+      for (const [hash,selector] of [["home",".handbill"],["tv",".tv-page"],["guide",".grl-guide-page"],
+        ["partners",".grl-audience"],["series/late-night-lauren",".tv-late-night-lauren"],
+        ["series/real-bartenders",".tv-real-bartenders"]]) {
+        await open(hash,selector);
+        await layout(hash.replace("series/",""));
+      }
+    }
+    assert.deepEqual(errors,[]);
+    console.log("PASS Six views at six widths (320–1536 px), loadable art, no unexpected requests or script errors.");
+  } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});

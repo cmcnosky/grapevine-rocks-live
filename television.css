@@ -201,3 +201,80 @@
   #main .tv-archive .tv-bug {font-size:1.45rem}
   #main .tv-archive .tv-headline {gap:.28rem .75rem}
 }
+
+/* Dated GRL Originals use the existing vertical series art at its full aspect ratio. */
+.tv-spotlights {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap);
+}
+.tv-spotlight {
+  position:relative; isolation:isolate;
+  display:grid; grid-template-columns:34% 1fr; align-items:center;
+  gap:clamp(.85rem,1.65vw,1.45rem); padding:clamp(.9rem,1.5vw,1.45rem);
+  border-radius:var(--curve); border:1px solid #a95490; border-bottom:.25rem solid #ff4187;
+  background:radial-gradient(ellipse at 5% 25%,#6d2c6e,transparent 60%),#180d21;
+  color:#fff7ed;
+}
+.tv-spotlight:nth-child(even) {
+  background:radial-gradient(ellipse at 5% 25%,#83301b,transparent 60%),#1b1019;
+  border-color:#ab633f; border-bottom-color:#ff9747;
+}
+.tv-spotlight-art {
+  width:100%; max-width:11.75rem; margin:auto;
+  transform:rotate(-3deg); border:3px solid var(--bill-stock);
+  box-shadow:.24rem .25rem #ff3684;
+}
+.tv-spotlight:nth-child(even) .tv-spotlight-art {transform:rotate(3deg); box-shadow:.24rem .25rem #ff9747}
+.tv-spotlight-art img {display:block; width:100%; height:auto; aspect-ratio:9/16}
+.tv-spotlight-copy {min-width:0}
+.tv-spotlight-more {
+  display:flex; width:fit-content; align-items:center; gap:.25rem; min-height:44px;
+  position:relative; color:#ffdaec; font:700 .93rem/1.35 var(--body); text-underline-offset:.18em;
+}
+.tv-spotlight-name {
+  display:inline-block; color:#ffb0cd; font:700 1rem/1.25 var(--body); text-underline-offset:.2em;
+}
+.tv-spotlight:nth-child(even) .tv-spotlight-name {color:#ffbf89}
+.tv-spotlight-name::before {content:""; position:absolute; inset:0; border-radius:var(--curve)}
+#main .tv-spotlight-copy h3 {
+  font:italic 700 clamp(1.67rem,3vw,2.8rem)/.98 var(--display);
+  letter-spacing:var(--display-spacing); text-transform:uppercase; text-wrap:balance;
+  margin:.52rem 0; color:inherit;
+}
+.tv-spotlight-copy p {margin:.55rem 0; font:500 1rem/1.36 var(--body); text-wrap:pretty}
+.tv-spotlight-copy time {display:block; color:#edcde6; font:650 .9rem/1.3 var(--body)}
+#main .tv-spotlight-watch {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  min-height:44px; padding:.4rem .85rem; margin-top:.8rem; border-radius:.45rem;
+  color:#1a0c1b; background:var(--bill-stock); font:800 1rem/1.25 var(--body); text-decoration:none;
+}
+#main .tv-spotlight-watch:is(:hover,:focus-visible) {background:#ffb0cd}
+#main .tv-spotlight-name:focus-visible::before {outline:3px solid white;outline-offset:2px}
+#main .tv-spotlight-name:hover {text-decoration-thickness:3px}
+.tv-also {margin-top:var(--gap)}
+@media (width >= 61rem) {
+  #main .tv-also .channel {display:grid; grid-template-columns:35% 1fr}
+  #main .tv-also .screen {height:100%; aspect-ratio:auto}
+  #main .tv-also .screen::after {display:none}
+  #main .tv-also .screen img {position:absolute; inset:0}
+  #main .tv-also .electric-type {font-size:clamp(1.4rem,2vw,2rem)}
+}
+@media (width < 61rem) {
+  .tv-spotlights {grid-template-columns:1fr}
+  .tv-spotlight {grid-template-columns:min(33%,9rem) 1fr; gap:1.15rem}
+  #main .tv-spotlight-copy h3 {font-size:clamp(1.65rem,5.7vw,2.4rem)}
+}
+@media (width < 30rem) {
+  .tv-spotlight {grid-template-columns:31% 1fr;padding:.87rem .72rem;gap:.9rem}
+  .tv-spotlight-name {font-size:.95rem}
+  .tv-spotlight-copy p {font-size:.94rem;line-height:1.3}
+  .tv-spotlight-copy time {font-size:.86rem}
+  #main .tv-spotlight-watch {font-size:.94rem;padding-inline:.52rem;margin-top:.58rem}
+}
+@media (width < 23rem) {
+  .tv-spotlight {grid-template-columns:29% 1fr;gap:.78rem}
+  #main .tv-spotlight-copy h3 {font-size:1.47rem}
+}
+@media (forced-colors:active) {
+  .tv-spotlight, #main .tv-spotlight-watch {border:2px solid ButtonText}
+  .tv-spotlight-art {transform:none; box-shadow:none}
+}

@@ -112,11 +112,16 @@
     return chronological(a, b, venues);
   };
 
+  // Match guide.js publication rules, excluding cancellations from social graphics and captions.
+  const eligibleForGuide = show => show && show.approved !== false && show.published !== false &&
+    show.draft !== true && show.confirmed !== false && (show.status == null || show.status === "" ||
+      (typeof show.status === "string" && /^(scheduled|confirmed|approved|published)$/i.test(show.status)));
+
   const publishedInRange = (catalog, dates) => {
     const wanted = new Set(dates);
     const venues = venueMap(catalog);
     return records(catalog)
-      .filter(show => show && !/^(?:cancelled|canceled|draft|unconfirmed|tentative)$/i.test(show.status || "") && wanted.has(show.date) && venues.has(show.venueId))
+      .filter(show => eligibleForGuide(show) && wanted.has(show.date) && venues.has(show.venueId))
       .sort((a, b) => chronological(a, b, venues));
   };
 
@@ -617,8 +622,11 @@
       return remainder ? `${hours}h ${remainder}m ago` : `${hours} ${hours === 1 ? "hour" : "hours"} ago`;
     };
 
-    const renderReadiness = async version => {
+    const renderReadiness = async (version, missingDates) => {
       const revision = options.getState?.()?.revision;
+      const coverageNote = missingDates.length
+        ? `No published listings for ${missingDates.map(shortDate).join(" · ")}. Confirm these dates before sharing. `
+        : "";
       readiness.className = "grl-guide-readiness is-checking";
       readinessState.textContent = "Checking sources…";
       readinessScan.textContent = "Latest scan · Checking…";
@@ -626,7 +634,7 @@
       readinessRevision.textContent = Number.isInteger(revision)
         ? `Published revision · ${revision}`
         : "Published revision · Not available";
-      readinessCopy.textContent = "Loading the latest Show inbox status. Downloads stay available after you manually verify the lineup.";
+      readinessCopy.textContent = coverageNote + "Loading the latest Show inbox status. Downloads stay available after you manually verify the lineup.";
 
       try {
         if (typeof options.request !== "function") throw new Error("Source status is unavailable");
@@ -638,7 +646,7 @@
         const manualChecks = checks.filter(check => check?.status !== "ok");
         const stale = !hasScan || Date.now() / 1000 - scannedAt > 45 * 60;
         const partial = !checks.length || manualChecks.length > 0;
-        const needsReview = stale || partial;
+        const needsReview = stale || partial || missingDates.length > 0;
 
         readiness.className = `grl-guide-readiness ${needsReview ? "is-warning" : "is-ready"}`;
         readinessState.textContent = needsReview ? "Manual check before sharing" : "Sources checked";
@@ -649,7 +657,7 @@
           ? `Source checks · ${checks.length - manualChecks.length} checked · ${manualChecks.length} need review`
           : "Source checks · No current status";
         readinessCopy.textContent = needsReview
-          ? `${stale ? "The latest scan is missing or more than 45 minutes old. " : ""}${partial ? `${manualChecks.length || "Some"} source ${manualChecks.length === 1 ? "check needs" : "checks need"} review. ` : ""}Open Show inbox and manually verify the lineup before sharing. Downloads remain available after verification.`
+          ? coverageNote + `${stale ? "The latest scan is missing or more than 45 minutes old. " : ""}${partial ? `${manualChecks.length || "Some"} source ${manualChecks.length === 1 ? "check needs" : "checks need"} review. ` : ""}Open Show inbox and manually verify the lineup before sharing. Downloads remain available after verification.`
           : `The scan is within 45 minutes and all ${checks.length} source ${checks.length === 1 ? "check is" : "checks are"} complete. Verify the final lineup before sharing.`;
       } catch (_error) {
         if (version !== renderVersion || !dialog.open) return;
@@ -657,15 +665,14 @@
         readinessState.textContent = "Manual check before sharing";
         readinessScan.textContent = "Latest scan · Couldn’t load";
         readinessSources.textContent = "Source checks · Couldn’t load";
-        readinessCopy.textContent = "Current source status could not be loaded. Open Show inbox and manually verify the lineup before sharing. Downloads remain available after verification.";
+        readinessCopy.textContent = coverageNote + "Current source status could not be loaded. Open Show inbox and manually verify the lineup before sharing. Downloads remain available after verification.";
       }
     };
 
-    const renderCoverage = (catalog, dates) => {
+    const renderCoverage = (catalog, inRange, missingDates) => {
       coverageList.replaceChildren();
       dayAlerts.replaceChildren();
-      const allShows = records(catalog).filter(show => show && show.status !== "cancelled");
-      const inRange = publishedInRange(catalog, dates);
+      const allShows = records(catalog).filter(eligibleForGuide);
       const venues = venueMap(catalog);
       const venueIds = new Set(venues.keys());
       const orderedIds = [...venueIds].filter(id => venues.has(id)).sort((a, b) => {
@@ -674,10 +681,8 @@
         return aRank - bRank || venues.get(a).name.localeCompare(venues.get(b).name);
       });
 
-      for (const date of dates) {
-        if (!inRange.some(show => show.date === date)) {
-          dayAlerts.append(element("li", "", `${longDate(date)} has no published listings. Confirm that this is intentional before exporting.`));
-        }
+      for (const date of missingDates) {
+        dayAlerts.append(element("li", "", `${longDate(date)} has no published listings. Confirm that this is intentional before exporting.`));
       }
 
       const today = options.localDate?.() || isoDate(new Date());
@@ -725,7 +730,7 @@
       }
       coverageCount.textContent = warningCount
         ? `${warningCount} ${warningCount === 1 ? "venue needs" : "venues need"} review`
-        : "Coverage checks are current";
+        : missingDates.length ? "Review missing dates" : "Coverage checks are current";
     };
 
     const render = async () => {
@@ -742,8 +747,9 @@
       start.value = normalizedStart(start.value || options.localDate?.(), batch.value);
       activeDates = dateRange(start.value, batch.value);
       range.textContent = `${longDate(activeDates[0])} through ${longDate(activeDates.at(-1))}`;
-      renderReadiness(version);
       const selected = publishedInRange(activeCatalog, activeDates);
+      const missingDates = activeDates.filter(date => !selected.some(show => show.date === date));
+      renderReadiness(version, missingDates);
       summary.replaceChildren();
       summary.append(element("span", "", `${selected.length} published ${selected.length === 1 ? "listing" : "listings"}`));
       summary.append(element("span", "", `${new Set(selected.map(show => show.venueId)).size} venues`));
@@ -751,7 +757,7 @@
       caption.value = captionText(activeCatalog, activeDates, batch.value);
       if (caption.value.includes("Swipe through for the full lineup.")) summary.append(element("span", "", "The full lineup is on the slides. The caption uses daily totals to fit."));
       copyCaption.disabled = !caption.value;
-      renderCoverage(activeCatalog, activeDates);
+      renderCoverage(activeCatalog, selected, missingDates);
 
       const pages = splitPages(activeCatalog, activeDates);
       if (!pages.length) {

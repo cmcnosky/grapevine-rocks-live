@@ -707,6 +707,14 @@
     return text;
   }
 
+  // Older published shows have no status. Keep cancellations for shared
+  // links and calendars, but never promote review records to public listings.
+  function isPublishedShow(show) {
+    return show.approved !== false && show.published !== false && show.draft !== true &&
+      show.confirmed !== false && (show.status == null || show.status === "" ||
+        (typeof show.status === "string" && /^(scheduled|confirmed|approved|published|cancell?ed)$/i.test(show.status)));
+  }
+
   function normalizeCatalog(payload) {
     let input = payload;
     if (typeof input === "string") {
@@ -776,11 +784,14 @@
       };
     });
     const showIds = new Set();
-    const events = input.shows.map(function (rawShow, index) {
+    const { shows, ...metadata } = input;
+    const events = [];
+    shows.forEach(function (rawShow, index) {
       const field = "shows[" + index + "]";
       if (!rawShow || typeof rawShow !== "object" || Array.isArray(rawShow)) {
         throw new TypeError(field + " must be an object.");
       }
+      if (!isPublishedShow(rawShow)) return;
       const id = requiredId(rawShow.id, field + ".id");
       if (showIds.has(id)) throw new TypeError("Duplicate show ID: " + id);
       showIds.add(id);
@@ -806,7 +817,7 @@
       if (verifiedAt && !validDate(verifiedAt)) {
         throw new TypeError(field + ".verifiedAt must be YYYY-MM-DD.");
       }
-      return {
+      events.push({
         ...rawShow,
         id: id,
         title: requiredString(rawShow.title, field + ".title"),
@@ -822,10 +833,10 @@
         sourceNote: optionalString(rawShow.sourceNote),
         verifiedAt: verifiedAt,
         sources: sources,
-      };
+      });
     });
     return {
-      ...input,
+      ...metadata,
       schemaVersion: 1,
       revision: input.revision,
       edition: edition,
@@ -1065,7 +1076,7 @@
 
   function isVerified(event, local) {
     const checked = event.verifiedAt || catalog.edition.sourceCheckedDate;
-    return !cancelled(event) && !/^(tentative|draft|unconfirmed)$/i.test(event.status || "") &&
+    return !cancelled(event) && isPublishedShow(event) &&
       validDate(checked) && checked <= local.date && eventSources(event).length > 0;
   }
 
@@ -1712,15 +1723,23 @@
 
   // The posted guide is a dated source, never a feed of approved events.
   // Expire it at midnight in Grapevine using the same clock as the listings.
-  function postedGuideLink(date) {
+  function postedGuideLink(date, through = date) {
     const groups = window.GRLSocial?.programs?.["live-music-guide"]?.groups;
     const edition = groups?.flatMap(group => group.picks).find(post =>
-      post.startDate <= date && date <= post.endDate
+      validDate(post.startDate) && validDate(post.endDate) && post.code && post.title &&
+      post.startDate <= date && through <= post.endDate
     );
     if (!edition) return "";
     return '<a class="grl-posted-guide" href="https://www.instagram.com/p/' + encodeURIComponent(edition.code) +
       '/" target="_blank" rel="noopener noreferrer"><span>' + escapeHTML(edition.title.replace(/, \d{4}$/, "")) +
       ' guide on Instagram&nbsp;↗</span></a>';
+  }
+
+  // An edition can span days with no shows. Use an actual, checked listing
+  // for the date, never the end of the edition or the time of the last fetch.
+  function lastListingNote(local) {
+    const last = publicEvents().findLast(event => hasEnded(event, local) && isVerified(event, local));
+    return last ? "Last listing · " + formatDate(last.date, true) : "";
   }
 
   function tonightView(schedule = getHomeSchedule()) {
@@ -1797,7 +1816,7 @@
       (listings ? '<ul class="grl-tonight-list" id="grl-tonight-list">' + listings + '</ul>'
         : '<p class="grl-tonight-empty">' + (dateCovered
           ? 'No confirmed shows are listed for tonight.'
-          : 'Tonight’s lineup has not been verified.') +
+          : 'GRL hasn’t confirmed tonight’s lineup yet.') +
         ' <a href="#venues">Check venue schedules</a>' + postedGuideLink(local.date) + '</p>') + '</div></section>' + sponsorPlacement(local.date);
   }
 
@@ -1826,7 +1845,8 @@
     const shows = [...schedule.tonight, ...later];
     return shows.length
       ? shows.map(event => eventRow(event, { compact: true, homeLocal: schedule.local })).join("")
-      : emptyState("No upcoming dates are confirmed here", "Check venues directly for the latest schedules.");
+      : emptyState(lastListingNote(schedule.local) || "No upcoming dates confirmed yet",
+        "Check a venue’s calendar or send GRL a show to review.");
   }
 
   function showArchiveView() {
@@ -1878,8 +1898,12 @@
     const mode = ["now", "tonight", "tomorrow", "weekend"].includes(requestedMode) ? requestedMode : "upcoming";
     const events = listingEvents(mode);
     const edition = editionState();
-    const postedGuide = postedGuideLink(chicagoDateKey());
+    const local = chicagoTimeKey();
+    const dates = mode === "weekend" ? weekendDates(local.date).filter(date => date >= local.date)
+      : [mode === "tomorrow" ? nextDate(local.date) : local.date];
+    const postedGuide = events.length ? "" : postedGuideLink(dates[0], dates.at(-1));
     const calendarEmpty = !events.length && !listingEvents("upcoming").length;
+    const lastDate = calendarEmpty ? lastListingNote(local) : "";
     const weekendSource = events.some(function (event) {
       return eventSources(event).some(function (source) {
         return source.url === GRL_WEEKEND_URL;
@@ -1906,16 +1930,18 @@
         mode === "tonight" ? "No confirmed shows are listed for tonight." :
           mode === "tomorrow" ? "No confirmed shows are listed for tomorrow." :
             mode === "weekend" ? "No confirmed shows are listed for this weekend." :
-              "No upcoming shows are listed on the site yet. Check with the venue before heading out.";
+              "No upcoming shows are confirmed yet. Check the venue’s calendar before heading out.";
     }
     return [
       '<section class="grl-page grl-guide-page" aria-labelledby="guide-title">',
       '<header class="grl-page-head"><p class="grl-eyebrow">',
       escapeHTML(calendarEmpty && edition.key === "archive" ? "Grapevine, Texas" : edition.label),
       '</p><h1 id="guide-title">', headings[mode], '</h1>',
-      '<p class="grl-page-intro">', escapeHTML(intro), '</p>', postedGuide,
+      '<p class="grl-page-intro">', escapeHTML(intro), '</p>',
+      lastDate ? '<p class="grl-last-date">' + escapeHTML(lastDate) + '</p>' : '',
+      postedGuide,
       '<div class="grl-card-actions">',
-      calendarEmpty ? '<a href="#venues">Venue schedules</a>' : '',
+      !events.length ? '<a href="#venues">Venue schedules</a><a href="#submit">Submit a show</a>' : '',
       mode !== "upcoming" ? '<a class="grl-music-guide-button" href="#guide">Full music guide</a>' : '',
       '<a href="#shows-archive">Past shows</a><a href="#artists">Artists</a><a href="#map">Map</a><a href="#saved">Saved</a>', weekendSource, '</div></header>',
       calendarEmpty ? "" : discoveryNav(mode) + nowStatusPanel(),

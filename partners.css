@@ -325,3 +325,27 @@
   .partner-ticket, .partner-project, .partner-placement { break-inside: avoid; }
   .partner-subnav { display: none; }
 }
+
+/* Public profile counts stay separate from (and never enable) plan controls. */
+#main .grl-audience {
+  display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:1rem;
+  padding:1.15rem clamp(1rem,2vw,1.75rem); margin-bottom:.75rem;
+  border-block:2px solid #c34780; background:#170c20; color:var(--bill-stock);
+}
+.grl-audience h2 {
+  margin:0; text-transform:uppercase; font:italic 700 2rem/1 var(--display);
+}
+.grl-audience p {font:500 1rem/1.35 var(--body);margin:.4rem 0 0}
+.grl-audience ul {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:.75rem .4rem;
+  padding:0; margin:0; list-style:none; text-align:center;
+}
+.grl-audience a {display:block; font-weight:700; color:#ffb9d3; text-underline-offset:.18em; text-decoration:none}
+.grl-audience a span {display:block; text-decoration:underline}
+.grl-audience strong {
+  display:block; color:var(--bill-stock);
+  font:700 clamp(2rem,4vw,3.25rem)/1.15 var(--display);
+}
+.grl-audience a:is(:hover,:focus-visible) span {color:white}
+@media (width < 64rem) { #main .grl-audience {grid-template-columns:1fr} }
+@media (width < 41rem) { .grl-audience ul {grid-template-columns:repeat(2,1fr)} }

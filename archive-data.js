@@ -1,6 +1,9 @@
-// Public post references from the GRL Instagram profile. Dec 14 snapshot with selected Dec 21–23, 2026 posts.
+// Public post references from the GRL Instagram profile. Dec 14 snapshot with selected Dec 21–27, 2026 posts.
 // Generated from the first-party profile metadata. Tags use exact, curated artist, series, event and contributor matches.
 window.GRLPostIndex = [
+["DhdogQLtTjL", "2026-12-27", "Video", "Willhoite’s", ["Not That Band", "Late Night Lauren", "Lauren", "Live music"]],
+["Dhdkr1gtEaL", "2026-12-27", "Video", "PIAF", ["Sylvester Jones Jr.", "Late Night Lauren", "Lauren", "Live music"]],
+["DhZazeiNezO", "2026-12-25", "Video", "Chez Fabien", ["The Real Bartenders of Grapevine", "James C."]],
 ["DhSR2aGNDaJ", "2026-12-23", "Video", "Tolbert’s", ["Little Queen", "Gary", "Melissa", "Live music"]],
 ["DhRZGXNt2tD", "2026-12-22", "Video", "Grapevine, Texas", ["Late Night Lauren", "Lauren", "The Christmas Episode"]],
 ["DhQ8WzGtWDl", "2026-12-22", "Photo", "Willhoite’s", ["Ugly Sweater Party", "DJ Mike Wilson", "Karaoke"]],
