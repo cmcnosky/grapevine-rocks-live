@@ -29,6 +29,7 @@ const profilePayload = {
 };
 const html = `<script type="application/json" data-sjs>${JSON.stringify(profilePayload)}</script>`;
 assert.equal(_test.extractProfileNodes(html).length, 1);
+assert.equal(_test.extractProfileNodes(html.replace("polaris_timeline_connection","polaris_ordered_timeline_connection"))[0].caption.text, "Dec 14-17 Live Music Guide");
 
 const catalog = { venues: [
   { id: "tolberts", name: "Tolbert’s Restaurant & Chili Parlor" },

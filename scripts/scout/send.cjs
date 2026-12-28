@@ -21,11 +21,19 @@ async function submit(file) {
       const social=checks.find(c=>c.name==="GRL Instagram");
       const coverage=!social || social.status==="error" ? "Unavailable" :
         checks.some(c=>c.name==="GRL guide on Instagram" && c.status==="ok") ? "Guide read" : "Posts read, no current guide detected";
+      const union=data.coverage?.public24h,nap=data.coverage?.napoli;
+      const napAge=nap?Math.max(0,Math.floor((data.scannedAt-nap.at)/60)):Infinity;
+      const lines=[];
+      if(union&&social?.message.includes("Public sample only."))lines.push("Instagram public captions checked across both readers in the past 24 hours: "+union+".");
+      if(nap)lines.push("Napoli’s most recent successful social read: "+napAge+" min ago. "+nap.count+" posts, latest "+nap.latest+".");
+      for(const line of lines)console.log(line);
+      if(checks.some(c=>c.name==="Napoli’s Italian Restaurant"&&c.message.includes("post mirror unavailable"))&&napAge>=60)
+        console.warn("::warning::Napoli’s supplemental social feed has no successful read in the last hour. See the separate calendar result.");
       const summary=[
         "## Private inbox receipt", "",
         "Suggestions accepted: "+data.accepted+" · Skipped: "+data.skipped,
         "Calendar reports: "+calendars+"/"+registry.length+" · Source failures: "+errors,
-        "Instagram: "+coverage,
+        "Instagram: "+coverage,...lines,
         "Incomplete source checks: "+checks.filter(c=>c.status==="review").length,
         "Public schedule updates have a separate receipt.", ""
       ].join("\n\n");

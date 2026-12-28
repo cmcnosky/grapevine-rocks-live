@@ -55,6 +55,7 @@ async function napolis(report,today,get){
   if(!check)return;
   const [ics,html,feed]=await Promise.all([place+"/calendar.ics",place,posts].map(url=>get(url).catch(()=>"")));
   const updates=social(feed,today);
+  if(updates)report.napoliRead={count:updates.length,latest:updates[0].date};
   const recent=updates?.filter(x=>music.test(x.caption)&&!nearby.test(x.caption))||[];
   const note=updates?" "+updates.length+" public restaurant updates checked, latest "+updates[0].date+".":" Restaurant post mirror unavailable or stale.";
   const direct=check.status==="ok",previous=check.message;
@@ -77,7 +78,6 @@ async function napolis(report,today,get){
   }
   if(!direct)check.url=place;
   check.status=pending.length||recent.length||rows.some(x=>!x.evidence)?"review":"ok";
-  if(!updates)console.warn("::warning::Napoli’s supplemental social feed is unavailable or stale. Dated calendar verified.");
   check.message=(direct?"Direct or regional dates also found. ":"Restaurant widget unavailable. ")+
     "Suumer venue calendar and address verified. "+rows.length+" upcoming entries."+note+
     (recent.length?" Music announcement detected.":"");

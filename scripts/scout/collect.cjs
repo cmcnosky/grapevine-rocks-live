@@ -85,6 +85,8 @@ async function run(out){
     await addCalendars(places,today,dir);
     await require("./coverage.cjs").extend(places,catalog,today);
     const data=combine([places,feed],catalog,today);
+    data.publicCodes=feed.publicCodes||[];
+    if(places.napoliRead)data.napoliRead=places.napoliRead;
     addReview(data,catalog,today,process.env.GRL_REVIEW_NOTES);
     data.items=reconcile(data.items);
     fs.writeFileSync(out,JSON.stringify(data),{mode:0o600});

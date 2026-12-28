@@ -85,8 +85,8 @@ function findTimeline(value) {
       continue;
     }
     if (!item || typeof item !== "object") continue;
-    if (item.polaris_timeline_connection?.edges) {
-      const candidate = item.polaris_timeline_connection;
+    for(const candidate of [item.polaris_ordered_timeline_connection,item.polaris_timeline_connection]){
+      if(!candidate?.edges)continue;
       if (!best || candidate.edges.length > best.edges.length) best = candidate;
     }
     stack.push(...Object.values(item));
@@ -162,7 +162,7 @@ async function discoverPublicPosts() {
   try {
     // Read both public tabs. Follow only account-specific links that the page
     // displays normally. Stop at a sign-in prompt, challenge or unchanged grid.
-    const unique=new Map();
+    const unique=new Map(),profileContent=[];
     async function tab(suffix) {
       const page=await browser.newPage();
       try {
@@ -172,6 +172,17 @@ async function discoverPublicPosts() {
         const links=page.locator('a[href*="/grapevinerockslive/p/"],a[href*="/grapevinerockslive/reel/"]');
         await links.first().waitFor({state:"attached",timeout:16000});
         await page.waitForTimeout(1100);
+        // Public grid labels often describe only the picture. Use the caption
+        // actually attached to this account in the public timeline.
+        const json=await page.locator('script[type="application/json"]').allTextContents();
+        const timeline=extractProfileNodes(json.filter(s=>s.includes("timeline_connection")).map(s=>'<script type="application/json">'+s+'</script>').join(""));
+        for(const node of timeline){
+          if(node.user?.username?.toLowerCase()!=="grapevinerockslive"||!/^[\w-]{5,20}$/.test(node.code))continue;
+          const type=node.media_type===2||node.product_type==="clips"?"reel":"p";
+          profileContent.push({code:node.code,sourceURL:"https://www.instagram.com/"+type+"/"+node.code+"/",
+            caption:{text:node.caption.text},timestamp:node.taken_at||undefined,imageURL:candidateImage(node),
+            images:(node.carousel_media||[]).map(candidateImage).filter(Boolean)});
+        }
         const seen=new Set();
         const until=Date.now()+16000;
         while(Date.now()<until){
@@ -195,11 +206,12 @@ async function discoverPublicPosts() {
       }finally{await page.close()}
     }
     await Promise.allSettled([tab(""),tab("reels/")]);
-    const posts=[...unique.values()];
+    const posts=merged([profileContent,[...unique.values()]]);
     const enriched=[];
     // Use the published timestamp of a post for year inference when available.
     for(let i=0;i<posts.length;i+=4){
       const batch=await Promise.all(posts.slice(i,i+4).map(async post=>{
+        if(post.caption?.text)return post;
         try{
           const html=await get(post.sourceURL+"embed/captioned/",{timeout:8000});
           const stamp=Date.parse(html.match(/<time\b[^>]*\bdatetime=["']([^"']+)/i)?.[1]);
@@ -695,7 +707,8 @@ async function collect({ catalog, today, cacheDir }) {
     if(!prior)consolidated.set(c.name,c);
     else if(c.status!=="ok") {prior.message=c.message;prior.status=c.status}
   }
-  return { items: uniqueItems(items), checks:[...consolidated.values()] };
+  const publicCodes=api?[]:readable.filter(n=>n.caption?.text&&n.caption.text!==n.accessibilityCaption).map(n=>n.code);
+  return { items: uniqueItems(items), checks:[...consolidated.values()],publicCodes };
 }
 
 module.exports = {
