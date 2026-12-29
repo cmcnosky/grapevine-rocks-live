@@ -75,6 +75,7 @@ jobs:
         if: steps.receipt.outputs.fresh != 'true'
         env:
           GRL_INSTAGRAM_BATCH: ${{ runner.temp }}/grl-account.json
+          GRL_SEPARATE_FEED: "1"
           GRL_INSTAGRAM_TOKEN: ${{ secrets.GRL_INSTAGRAM_TOKEN }}
           GRL_REVIEW_NOTES: ${{ secrets.GRL_REVIEW_NOTES }}
           GRL_POSTER_PROOF: ${{ secrets.GRL_POSTER_PROOF }}

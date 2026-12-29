@@ -66,6 +66,7 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
   for(const x of report.items){
     if(!verified(x))continue;
     const {date,time,venueId,artist,title,sourceURL,endTime=""}=x;
+    if(catalog.edition?.notices?.some(n=>n.date===date&&n.venueId===venueId&&["No live music","Closed"].includes(n.title)))continue;
     if(!hosts[venueId]||!catalog.venues.some(v=>v.id===venueId)||!clock.test(time)||endTime&&!clock.test(endTime))continue;
     if(!/^20\d\d-\d\d-\d\d$/.test(date)||date<today||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||Date.parse(date)-Date.parse(today)>120*86400000)continue;
     const id="grl-"+venueId+"-"+date+"-"+time.replace(":","");
@@ -108,7 +109,9 @@ module.exports={update};
 async function run(){
   const key=process.env.GRL_SCHEDULE_KEY?.trim();
   if(!/^[a-f0-9]{64}$/.test(key))throw Error("Schedule credential missing");
-  const {items}=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
+  const {items,dispatch}=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
+  let socialError=false;
+  if(dispatch)try{await require("./social.cjs").publish(dispatch,key)}catch{socialError=true;console.error("Social feed update failed. The calendar will still run.");}
   if(!Array.isArray(items)||!items.length)throw Error("No readings");
   for(let n=0;n<3;n++){
     const res=await fetch(site+"/imports/schedule",{method:"POST",redirect:"error",
@@ -118,7 +121,7 @@ async function run(){
       const {added,updated,revision}=await res.json();
       if(![added,updated,revision].every(Number.isSafeInteger))throw Error("No receipt");
       const msg="Public guide revision "+revision+" · "+added+" added · "+updated+" updated.";
-      console.log(msg);
+      console.log(msg);if(socialError)process.exitCode=1;
       if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"\n"+msg+"\n");
       return;
     }

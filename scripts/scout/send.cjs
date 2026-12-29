@@ -4,7 +4,7 @@ const endpoint = "https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site/
 async function submit(file) {
   const key=process.env.GRL_SCOUT_KEY?.trim();
   if(!/^[a-f0-9]{64}$/.test(key))throw Error("Missing collector access");
-  const body=fs.readFileSync(file,"utf8");
+  const {dispatch,...inbox}=JSON.parse(fs.readFileSync(file,"utf8"));const body=JSON.stringify(inbox);
   const {items,checks}=JSON.parse(body);
   if(!checks.length||!Array.isArray(items))throw Error("Missing source report");
   for(let attempt=1;attempt<=3;attempt++){

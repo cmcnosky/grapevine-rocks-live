@@ -1,0 +1,49 @@
+name: GRL social feed
+
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [grl-post-published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grl-social-feed
+  cancel-in-progress: false
+
+jobs:
+  read-posts:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    defaults:
+      run:
+        working-directory: scripts/scout
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts --no-fund --no-audit && node social-test.cjs
+      - name: Read connected Instagram
+        env:
+          GRL_SCOUT_KEY: ${{ secrets.GRL_SCOUT_KEY }}
+        run: node instagram/fetch.cjs "$RUNNER_TEMP/grl-account.json"
+      - name: Collect GRL permalinks
+        env:
+          GRL_FACEBOOK_PAGE_TOKEN: ${{ secrets.GRL_FACEBOOK_PAGE_TOKEN }}
+          GRL_THREADS_TOKEN: ${{ secrets.GRL_THREADS_TOKEN }}
+          GRL_TIKTOK_TOKEN: ${{ secrets.GRL_TIKTOK_TOKEN }}
+          GRL_INSTAGRAM_TOKEN: ${{ secrets.GRL_INSTAGRAM_TOKEN }}
+        run: node post-feed.cjs read "$RUNNER_TEMP/posts.json" "$RUNNER_TEMP/grl-account.json"
+      - name: Update the website
+        env:
+          GRL_SCHEDULE_KEY: ${{ secrets.GRL_SCHEDULE_KEY }}
+        run: node post-feed.cjs publish "$RUNNER_TEMP/posts.json"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/posts.json" "$RUNNER_TEMP/grl-account.json"

@@ -10,7 +10,7 @@ const nearby=/giving machine|light the world|next to|in front of|near\b|outside\
 const music=/\b(?:live music|live at|concert|duo|band|trio|acoustic|karaoke|guitarist|singer|perform(?:ing|ance)|jazz|music|dj|choir|open mic|yacht rock)\b/i;
 function identity(html) {
   const info=[...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)]
-    .map(m=>{try{return JSON.parse(m[1])}catch{return null}}).find(x=>x?.["@type"]==="Place"&&x.url===place);
+    .map(m=>{try{return JSON.parse(m[1])}catch{return null}}).find(x=>x?.["@type"]==="Place"&&[place,place.replace("suumer.com","suumer.dev")].includes(x.url));
   return !!(info&&info.name==="Napolis Italian Kitchen & Market"&&info.sameAs==="https://www.napolisgrapevine.com/"&&
     info.address?.addressLocality==="Grapevine"&&info.address?.addressRegion==="TX"&&info.address?.postalCode==="76051"&&
     /309 S(?:outh)?\.? Main St(?:reet)?, Grapevine, TX 76051/i.test(text(html)));
@@ -53,7 +53,9 @@ function social(html,today){
 async function napolis(report,today,get){
   const check=report.checks.find(x=>x.name===venue.name);
   if(!check)return;
-  const [ics,html,feed]=await Promise.all([place+"/calendar.ics",place,posts].map(url=>get(url).catch(()=>"")));
+  const [ics,html,feed]=await Promise.all([place+"/calendar.ics",place,posts].map(async url=>{
+    try{return await get(url)}catch{return get(url).catch(()=>"")}
+  }));
   const updates=social(feed,today);
   if(updates)report.napoliRead={count:updates.length,latest:updates[0].date};
   const recent=updates?.filter(x=>music.test(x.caption)&&!nearby.test(x.caption))||[];

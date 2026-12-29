@@ -75,8 +75,9 @@ async function run(out){
     if(!catalog.venues?.length || !catalog.shows)throw Error("Missing catalog data");
     const options={catalog,today,cacheDir:path.join(dir,"instagram")};
     fs.mkdirSync(options.cacheDir,{recursive:true});
-    const [social,venues]=await Promise.allSettled([
+    const [social,networks,venues]=await Promise.allSettled([
       require("./instagram/index.cjs").collect(options),
+      process.env.GRL_SEPARATE_FEED ? {} : require("./social.cjs").networks(),
       require("./venues/index.cjs").collect({...options,cacheDir:path.join(dir,"venues")}).then(r=>enrich(r,today))
     ]);
     const feed=social.value||{items:[],checks:[{name:"GRL Instagram",status:"error",url:profile,message:"Instagram did not return listings. Open the latest guide."}]};
@@ -86,6 +87,7 @@ async function run(out){
     await require("./coverage.cjs").extend(places,catalog,today);
     const data=combine([places,feed],catalog,today);
     data.publicCodes=feed.publicCodes||[];
+    if(!process.env.GRL_SEPARATE_FEED)data.dispatch=require("./social.cjs").format(feed.posts||[],networks.value||{},feed.connected);
     if(places.napoliRead)data.napoliRead=places.napoliRead;
     addReview(data,catalog,today,process.env.GRL_REVIEW_NOTES);
     data.items=reconcile(data.items);

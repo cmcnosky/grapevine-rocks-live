@@ -8,6 +8,7 @@ const CHICAGO = 'America/Chicago';
 const USER_AGENT = 'GRLCalendarScout/1.0 (+https://cmcnosky.github.io/grapevine-rocks-live/)';
 
 const SOURCE_REGISTRY = [
+  { id: 'cross-timbers', name: 'Cross Timbers Winery', url: 'https://crosstimberswinery.com/services/', label: 'Cross Timbers Winery events', adapter: 'jsonld', include: entertainmentEvent },
   { id: 'tolberts', name: 'Tolbert’s Restaurant & Chili Parlor', url: 'https://tolbertsrestaurant.com/calendar/', label: 'Tolbert’s official calendar', adapter: 'jsonld', include: event => !/^(?:closed\b|private (?:party|event)\b|no (?:live )?music\b)/i.test(cleanText(event.name)) },
   { id: 'willhoites', name: 'Willhoite’s Restaurant', url: 'https://www.willhoites.com/entertainment-calendar/', label: 'Willhoite’s official entertainment calendar', adapter: 'willhoites' },
   { id: 'ajs-on-main', name: 'AJ’s on Main', url: 'https://www.ajsonmaintx.com/', label: 'AJ’s official site', adapter: 'manual', message: 'Official site has no machine-readable public entertainment calendar. Review its social links or obtain a first-party feed.' },

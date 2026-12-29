@@ -61,17 +61,39 @@ async function get(url, options = {}) {
   const timer = setTimeout(() => controller.abort(), options.timeout || 20000);
   try {
     const response = await fetch(url, {
-      redirect: options.binary ? "error" : "follow",
+      redirect: options.binary ? "manual" : "follow",
       signal: controller.signal,
       headers: {
         "user-agent": options.userAgent || SCOUT_UA,
         accept: options.accept || "text/html,application/xhtml+xml,image/avif,image/webp,image/*,*/*;q=0.8",
       },
     });
+    if(options.binary && response.status>=300&&response.status<400&&response.headers.has("location")&&(options.depth||0)<3) {
+      await response.body?.cancel();
+      return get(safeMediaURL(new URL(response.headers.get("location"),url).href),{...options,depth:(options.depth||0)+1});
+    }
+    if(options.binary&&response.ok){
+      if(!/^image\/(jpeg|jpg|png|webp|avif)/i.test(response.headers.get("content-type")||""))throw Error("Expected a photo");
+      let size=0;const parts=[];
+      for await(const chunk of response.body){
+        if((size+=chunk.length)>16*1024*1024)throw Error("Poster exceeds reader limit");
+        parts.push(chunk);
+      }
+      return Buffer.concat(parts);
+    }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return options.binary ? Buffer.from(await response.arrayBuffer()) : await response.text();
+    return await response.text();
   } finally {
     clearTimeout(timer);
+  }
+}
+
+async function poster(src){
+  const u=safeMediaURL(src);
+  try{return await get(u,{binary:true})}
+  catch(error){
+    if(error.cause?.code||error.name==="AbortError"||/^HTTP 5/.test(error.message))return get(u,{binary:true});
+    throw error;
   }
 }
 
@@ -158,7 +180,7 @@ function loadPlaywright() { return require("playwright-core"); }
 
 async function discoverPublicPosts() {
   const { chromium } = loadPlaywright();
-  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", headless: true, env: {PATH:process.env.PATH, HOME:os.homedir(), TMPDIR:os.tmpdir()} });
+  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", args:["--disable-quic"], headless: true, env: {PATH:process.env.PATH, HOME:os.homedir(), TMPDIR:os.tmpdir()} });
   try {
     // Read both public tabs. Follow only account-specific links that the page
     // displays normally. Stop at a sign-in prompt, challenge or unchanged grid.
@@ -211,7 +233,7 @@ async function discoverPublicPosts() {
     // Use the published timestamp of a post for year inference when available.
     for(let i=0;i<posts.length;i+=4){
       const batch=await Promise.all(posts.slice(i,i+4).map(async post=>{
-        if(post.caption?.text)return post;
+        if(post.caption?.text&&post.timestamp)return post;
         try{
           const html=await get(post.sourceURL+"embed/captioned/",{timeout:8000});
           const stamp=Date.parse(html.match(/<time\b[^>]*\bdatetime=["']([^"']+)/i)?.[1]);
@@ -571,12 +593,12 @@ function reviewItem(node, reason, dates = []) {
   };
 }
 
-async function tesseract(imagePath) {
+async function tesseract(imagePath, mode="11") {
   const candidates = [process.env.TESSERACT_PATH, "/opt/homebrew/bin/tesseract", "/usr/local/bin/tesseract", "tesseract"].filter(Boolean);
   let lastError;
   for (const command of candidates) {
     try {
-      const result = await execFileAsync(command, [imagePath, "stdout", "--psm", "11", "tsv"], {
+      const result = await execFileAsync(command, [imagePath, "stdout", "--psm", mode, "tsv"], {
         encoding: "utf8",
         timeout: 45000,
         maxBuffer: 16 * 1024 * 1024,
@@ -640,9 +662,25 @@ async function collect({ catalog, today, cacheDir }) {
     checks[0].status="review";checks[0].message+=" "+(nodes.length-readable.length)+" posts unreadable.";
   }
   console.log("Instagram: "+checks[0].message);
+  // Inspect the artwork even when the caption is only a holiday greeting.
+  // Text from the poster is used for discovery, never as unverified changes.
+  const scans=new Map();
+  for(const node of nodes.filter(n=>n.timestamp&&recent(n)&&n.sourceURL.includes("/p/")&&!range(n).length).slice(0,10)){
+    const src=candidateImage(node);
+    if(!src)continue;
+    try{
+      const file=path.join(directory,"instagram-"+shortcodeFor(node)+"-0.jpg");
+      fs.writeFileSync(file,await poster(src));
+      const text=(await tesseract(file,"6")).split("\n").map(s=>s.split("\t")[11]||"").filter(Boolean).join(" ");
+      const dates=guideDates(text,posted(node));
+      if(!dates.length||!/(?:grapevin|willhoite|tolbert|live music|music guide)/i.test(text))continue;
+      scans.set(node,{file,dates});
+      if(!guideNodes.includes(node))guideNodes.push(node);
+    }catch{checks.push({name:"instagram-guide-"+shortcodeFor(node),url:postURL(node),status:"review",message:"Could not read the poster image on this post."})}
+  }
   for (const node of guideNodes) {
     const url = postURL(node);
-    const dates = range(node);
+    const dates = scans.get(node)?.dates||range(node);
     if (dates.length ? dates.every(date=>date<today) : !recent(node)) continue;
     const imageURL = candidateImage(node);
     if (!dates.length || !imageURL) {
@@ -650,12 +688,17 @@ async function collect({ catalog, today, cacheDir }) {
       checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: "Guide post found, but its date range or image needs manual review." });
       continue;
     }
+    if(catalog.edition?.guideURL===url&&catalog.edition?.guideThrough===dates.at(-1)&&catalog.edition?.posterHash&&scans.has(node)&&
+      require("node:crypto").createHash("sha256").update(fs.readFileSync(scans.get(node).file)).digest("hex")===catalog.edition.posterHash){
+      checks.push({name:"instagram-guide-"+shortcodeFor(node),url,status:"ok",message:"Poster matches the reconciled GRL guide."});
+      continue;
+    }
     const pages=node.images?.length?node.images:[imageURL];
     for(const [n,imageURL] of pages.entries()){
     const extension = imageURL.includes(".png") ? ".png" : ".jpg";
     const imagePath = path.join(directory, `instagram-${shortcodeFor(node)}-${n}${extension}`);
     try {
-      fs.writeFileSync(imagePath, await get(safeMediaURL(imageURL), { binary: true }));
+      fs.writeFileSync(imagePath, await poster(imageURL));
       const tsv = await tesseract(imagePath);
       const detected = parseGuideTsv(tsv, dates, catalog, url);
       if (!detected.length) {
@@ -708,11 +751,12 @@ async function collect({ catalog, today, cacheDir }) {
     else if(c.status!=="ok") {prior.message=c.message;prior.status=c.status}
   }
   const publicCodes=api?[]:readable.filter(n=>n.caption?.text&&n.caption.text!==n.accessibilityCaption).map(n=>n.code);
-  return { items: uniqueItems(items), checks:[...consolidated.values()],publicCodes };
+  return { items: uniqueItems(items), checks:[...consolidated.values()],publicCodes,
+    posts:nodes.map(({sourceURL,caption,timestamp})=>({sourceURL,caption,timestamp})),connected:!!api&&!batch?.incomplete };
 }
 
 module.exports = {
-  collect,
+  collect,readPublicPosts:discoverPublicPosts,
   _test: {
     captionRows,captionFallback,
     extractProfileNodes,
