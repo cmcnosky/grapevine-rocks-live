@@ -73,6 +73,9 @@ async function napolis(report,today,get){
     if(!report.items.some(x=>x.venueId===venue.id&&x.date===row.date&&x.time===row.time&&!x.notes))report.items.push(row);
   }
   if(!direct)check.url=place;
+  // Only a clean, independently verified empty calendar can be supplemented
+  // by the other reader's recent post scan. A conflict stays a conflict.
+  if(!direct&&!pending.length&&!rows.length&&!recent.length&&!updates)report.napoliNeedsPosts=true;
   check.status=pending.length||recent.length||rows.some(x=>!x.evidence)||!direct&&!updates&&!rows.length?"review":"ok";
   check.message=(direct?"Direct or regional dates also found. ":"Restaurant widget unavailable. ")+
     "Suumer venue calendar and address verified. "+rows.length+" upcoming entries."+note+

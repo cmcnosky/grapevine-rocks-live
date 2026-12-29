@@ -89,6 +89,7 @@ async function run(out){
     data.publicCodes=feed.publicCodes||[];
     if(!process.env.GRL_SEPARATE_FEED)data.dispatch=require("./social.cjs").format(feed.posts||[],networks.value||{},feed.connected);
     if(places.napoliRead)data.napoliRead=places.napoliRead;
+    if(places.napoliNeedsPosts)data.napoliNeedsPosts=true;
     addReview(data,catalog,today,process.env.GRL_REVIEW_NOTES);
     data.items=reconcile(data.items);
     const guide=require("./instagram/guide-check.cjs").compareGuide(catalog,today);

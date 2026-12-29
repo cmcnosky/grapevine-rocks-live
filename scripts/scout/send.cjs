@@ -23,6 +23,18 @@ async function submit(file) {
         checks.some(c=>c.name==="GRL guide on Instagram" && c.status==="ok") ? "Guide read" : "Posts read, no current guide detected";
       const union=data.coverage?.public24h,nap=data.coverage?.napoli;
       const napAge=nap?Math.max(0,Math.floor((data.scannedAt-nap.at)/60)):Infinity;
+      if(inbox.napoliNeedsPosts&&nap?.combined&&napAge<35){
+        const venue=checks.find(c=>c.name==="Napoli’s Italian Restaurant");
+        if(venue?.status==="review"){
+          venue.status="ok";
+          // Pass only the combined check to the local audit. Leave every
+          // listing exactly as collected and never touch publishing evidence.
+          const report=JSON.parse(body);
+          report.checks=checks;
+          if(dispatch)report.dispatch=dispatch;
+          fs.writeFileSync(file,JSON.stringify(report),{mode:0o600});
+        }
+      }
       const lines=[];
       if(union&&social?.message.includes("Public sample only."))lines.push("Instagram public captions checked across both readers in the past 24 hours: "+union+".");
       if(nap)lines.push("Napoli’s most recent successful social read: "+napAge+" min ago. "+nap.count+" posts, latest "+nap.latest+".");
