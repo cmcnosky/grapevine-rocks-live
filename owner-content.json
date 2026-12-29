@@ -1,11 +1,57 @@
 {
   "schemaVersion": 1,
-  "revision": 14,
+  "revision": 15,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
     "label": "Dec 28, 2026 – Apr 3, 2027",
-    "sourceCheckedDate": "2026-12-28"
+    "sourceCheckedDate": "2026-12-29",
+    "guideURL": "https://www.instagram.com/p/DhgdbJXtkS1/",
+    "guideThrough": "2027-01-03",
+    "notices": [
+      {
+        "date": "2026-12-28",
+        "venueId": "airport-cities-vfw",
+        "title": "No open jam",
+        "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+      },
+      {
+        "date": "2026-12-30",
+        "venueId": "ajs-on-main",
+        "title": "No live music",
+        "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+      },
+      {
+        "date": "2027-01-01",
+        "venueId": "tolberts",
+        "title": "Closed",
+        "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+      },
+      {
+        "date": "2027-01-01",
+        "venueId": "ajs-on-main",
+        "title": "Closed",
+        "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+      },
+      {
+        "date": "2027-01-01",
+        "venueId": "willhoites",
+        "title": "Closed",
+        "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+      },
+      {
+        "date": "2027-01-02",
+        "venueId": "ajs-on-main",
+        "title": "Closed",
+        "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+      },
+      {
+        "date": "2027-01-03",
+        "venueId": "ajs-on-main",
+        "title": "No live music",
+        "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+      }
+    ]
   },
   "venues": [
     {
@@ -13,7 +59,7 @@
       "name": "Tolbert’s Restaurant & Chili Parlor",
       "address": "423 South Main Street, Grapevine, TX 76051",
       "url": "https://tolbertsrestaurant.com/",
-      "description": "A Main Street restaurant and concert room with a published live-music calendar.",
+      "description": "Come for a bowl of red, stay for the guitar solos. The stage sits right in the dining room at the corner of Main and Franklin.",
       "features": [
         "Live music",
         "Food + bar",
@@ -26,7 +72,7 @@
       "name": "Willhoite’s Restaurant",
       "address": "432 South Main Street, Grapevine, TX 76051",
       "url": "https://www.willhoites.com/",
-      "description": "A long-running Grapevine restaurant and bar whose official site advertises live music Wednesday through Sunday.",
+      "description": "From Tuesday karaoke to a Saturday dance floor, this former filling station on Main has a way of turning dinner into a late night.",
       "features": [
         "Live music",
         "Food + bar",
@@ -39,7 +85,7 @@
       "name": "AJ’s on Main",
       "address": "651 South Main Street, Grapevine, TX 76051",
       "url": "https://www.ajsonmaintx.com/",
-      "description": "A Main Street barbecue destination listed in the City of Grapevine’s downtown guide.",
+      "description": "Follow the barbecue smoke down South Main. Grab a spot on the front patio, then head in for a set close enough to see the strings move.",
       "features": [
         "Barbecue",
         "Main Street",
@@ -52,7 +98,7 @@
       "name": "Third Rail at Harvest Hall",
       "address": "815 South Main Street, Grapevine, TX 76051",
       "url": "https://www.harvesthall.com/about",
-      "description": "Harvest Hall’s intimate event space with a year-round mix of bands, DJs, comedy and community programming.",
+      "description": "Pick up dinner from one of Harvest Hall’s kitchens, then duck into Third Rail for a show, a round of music trivia or dueling pianos.",
       "features": [
         "Live music",
         "Events",
@@ -64,7 +110,7 @@
       "name": "Glass Cactus",
       "address": "1501 Gaylord Trail, Grapevine, TX 76051",
       "url": "https://glasscactus.gaylordtexan.com/nightlife",
-      "description": "A large lakeside nightlife venue at Gaylord Texan with live music, DJs and a dance floor.",
+      "description": "For a big night by the lake, head to the Gaylord Texan. There’s room to dance here. Check the ticket and age rules for your show.",
       "features": [
         "Live music",
         "Nightlife",
@@ -76,7 +122,7 @@
       "name": "Napoli’s Italian Restaurant",
       "address": "309 South Main Street, Grapevine, TX 76051",
       "url": "https://www.napolisgrapevine.com/",
-      "description": "A family-run Italian restaurant and bar in historic downtown Grapevine.",
+      "description": "Pasta, a glass of wine and a set on Main Street. Napoli’s is an easy pick when your dinner plans and music plans are the same.",
       "features": [
         "Restaurant",
         "Full bar",
@@ -88,7 +134,7 @@
       "name": "Hop & Sting Brewing Co.",
       "address": "906 Jean Street, Grapevine, TX 76051",
       "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule",
-      "description": "A Grapevine brewery and taproom whose official site lists live music among its regular events.",
+      "description": "Bring your crew to the taproom on Jean Street for a local pour. Music bingo and the bluegrass jam bring very different kinds of singalong.",
       "features": [
         "Brewery",
         "Live music",
@@ -100,7 +146,7 @@
       "name": "Hotel Vin Lobby Lounge",
       "address": "215 East Dallas Road, Grapevine, TX 76051",
       "url": "https://www.hotelvin.com/",
-      "description": "The lobby lounge at Hotel Vin, next to Grapevine Main Station and Harvest Hall.",
+      "description": "Meet in the Living Room at Hotel Vin for a set before dinner or a last drink after a walk down Main Street.",
       "features": [
         "Hotel lounge",
         "Live music",
@@ -112,7 +158,7 @@
       "name": "Rock & Brews Grapevine",
       "address": "520 West State Highway 114, Grapevine, TX 76051",
       "url": "https://www.rockandbrews.com/grapevine",
-      "description": "A rock-themed restaurant and sports bar whose official site promotes regular live music.",
+      "description": "Look up from the guitars and rock memorabilia for the live band. This is the Grapevine spot for a loud dinner and a big chorus.",
       "features": [
         "Live music",
         "Restaurant",
@@ -124,7 +170,7 @@
       "name": "Chez Fabien Bistro",
       "address": "316 South Main Street, Grapevine, TX 76051",
       "url": "https://chezfabienbistro.com/",
-      "description": "A French-inspired Main Street bistro with an official live-music calendar.",
+      "description": "Settle into the bistro on Main for French cooking and a close-up view of the musicians. A good stop for an unhurried dinner set.",
       "features": [
         "Live music",
         "Bistro",
@@ -136,7 +182,7 @@
       "name": "PIAF Kitchen + Wine + Bar",
       "address": "129 South Main Street, Suite 130, Grapevine, TX 76051",
       "url": "https://piafkitchen.com/the-perch-rooftop-patio/",
-      "description": "A Mediterranean restaurant whose rooftop Perch publishes a live-music calendar.",
+      "description": "Head upstairs to the Perch at PIAF for music above Main Street. The rooftop is part of the draw, especially around sunset.",
       "features": [
         "Live music",
         "Rooftop",
@@ -148,7 +194,7 @@
       "name": "Grapevine Elks Lodge #2483",
       "address": "909 Bushong Road, Grapevine, TX 76051",
       "url": "https://www.grapevineelks.org/",
-      "description": "The Grapevine lodge of the Benevolent and Protective Order of Elks.",
+      "description": "Expect community dinners and dancing at the lodge. Check guest access and reservations before making the trip.",
       "features": [
         "Lodge",
         "Community",
@@ -160,7 +206,7 @@
       "name": "Airport Cities VFW Post 10454",
       "address": "221 North Main Street, Grapevine, TX 76051",
       "url": "https://www.vfw10454.net/",
-      "description": "A VFW post and public canteen on North Main Street.",
+      "description": "Bring an instrument for the open jam or put your name down for karaoke. Find the canteen on the north end of Main Street.",
       "features": [
         "VFW post",
         "Open to public",
@@ -172,7 +218,7 @@
       "name": "Chill Bar & Grill",
       "address": "814 South Main Street, Grapevine, TX 76051",
       "url": "https://chilldfw.com/",
-      "description": "A late-night Main Street bar and restaurant whose official site promotes DJs, live music and themed events.",
+      "description": "When dinner winds down, the DJs and karaoke hosts take over at Chill. Look for the patio across from the station on South Main.",
       "features": [
         "DJ",
         "Karaoke",
@@ -184,7 +230,7 @@
       "name": "Bohemian Bull Grapevine",
       "address": "1112 West Northwest Highway, Grapevine, TX 76051",
       "url": "https://www.bohemianbull.com/locations/grapevine-tx.html",
-      "description": "A neighborhood restaurant and beer garden with live-music programming.",
+      "description": "Make a Sunday of it with a burger and Blues at the Bull. Look for GRL’s coverage of Mister Fantastic Blues Band here.",
       "features": [
         "Live music",
         "Open jam",
@@ -196,7 +242,7 @@
       "name": "Grape Vine Springs Winery",
       "address": "409 South Main Street, Grapevine, TX 76051",
       "url": "https://www.grapevinespringswinery.com/",
-      "description": "A Main Street winery with an official calendar for upcoming events.",
+      "description": "Take a break from the Main Street bustle for a Texas wine tasting and a set in the tasting room.",
       "features": [
         "Winery",
         "Live music",
@@ -208,7 +254,7 @@
       "name": "Palace Theatre",
       "address": "300 South Main Street, Grapevine, TX 76051",
       "url": "https://www.grapevinetexasusa.com/palace-arts-center/",
-      "description": "The restored historic theater at the Palace Arts Center, presenting concerts, films, and special performances on Main Street.",
+      "description": "Look for the marquee on Main. The Palace brings touring acts, tribute shows and films to a historic theater. Pick up tickets in advance.",
       "features": [
         "Live entertainment",
         "Historic theater",
@@ -221,11 +267,23 @@
       "name": "R&J’s Bar & Grill",
       "address": "451 East Northwest Highway, Grapevine, TX 76051",
       "url": "https://randjsbargrill.com/",
-      "description": "A Grapevine bar and grill with recurring music bingo and local entertainment.",
+      "description": "Turn the songs you know by heart into a music bingo card at R&J’s on Northwest Highway.",
       "features": [
         "Music bingo",
         "Food + bar",
         "Local entertainment"
+      ],
+      "partner": false
+    },
+    {
+      "id": "cross-timbers",
+      "name": "Cross Timbers Winery",
+      "address": "805 North Main Street, Grapevine, TX 76051",
+      "url": "https://crosstimberswinery.com/",
+      "description": "Head up Main to the historic farmhouse near Dove Loop for a glass of wine and an afternoon set.",
+      "features": [
+        "Wine tasting",
+        "Afternoon music"
       ],
       "partner": false
     }
@@ -2813,32 +2871,40 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Tolbert’s official calendar",
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chill-2026-12-28-2000",
       "venueId": "chill",
       "date": "2026-12-28",
-      "title": "Karaoke & Trivia Night",
-      "artist": "Karaoke",
-      "time": "20:00",
+      "title": "Sing with Shag Karaoke",
+      "artist": "Shag",
+      "time": "22:00",
       "endTime": "",
       "genres": "Karaoke",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Chill’s event calendar",
           "url": "https://chilldfw.com/google-business"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-third-rail-2026-12-29-1900",
@@ -2853,18 +2919,22 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Harvest Hall official events",
           "url": "https://www.harvesthall.com/events/grapevine/name-that-tune-music-trivia-13335309"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-hop-and-sting-2026-12-29-1900",
       "venueId": "hop-and-sting",
       "date": "2026-12-29",
-      "title": "MUSIC BINGO",
+      "title": "Music Bingo",
       "artist": "Music Bingo",
       "time": "19:00",
       "endTime": "21:00",
@@ -2873,12 +2943,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Hop & Sting public events",
           "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-tolberts-2026-12-29-2000",
@@ -2893,52 +2967,64 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Tolbert’s official calendar",
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-willhoites-2026-12-29-2000",
       "venueId": "willhoites",
       "date": "2026-12-29",
-      "title": "Karaoke",
-      "artist": "Karaoke",
+      "title": "Karaoke with DJ Mike Wilson",
+      "artist": "DJ Mike Wilson",
       "time": "20:00",
-      "endTime": "",
+      "endTime": "00:00",
       "genres": "Karaoke",
       "cover": "Not listed",
       "summary": "",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Willhoite’s official entertainment calendar",
           "url": "https://www.willhoites.com/calendar/karaoke/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chill-2026-12-29-2000",
       "venueId": "chill",
       "date": "2026-12-29",
-      "title": "Karaoke & B$ Bingo",
-      "artist": "Karaoke",
-      "time": "20:00",
+      "title": "Taco Tuesday Karaoke with DJ T Strict",
+      "artist": "DJ T Strict",
+      "time": "22:00",
       "endTime": "",
       "genres": "Karaoke",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Chill’s event calendar",
           "url": "https://chilldfw.com/google-business"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-third-rail-2026-12-30-1900",
@@ -2947,18 +3033,22 @@
       "title": "Music Bingo",
       "artist": "Music Bingo",
       "time": "19:00",
-      "endTime": "21:00",
+      "endTime": "",
       "genres": "Music bingo",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Harvest Hall official events",
           "url": "https://www.harvesthall.com/events/grapevine/music-bingo-13335302"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-tolberts-2026-12-30-2030",
@@ -2973,19 +3063,23 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Tolbert’s official calendar",
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chill-2026-12-30-2200",
       "venueId": "chill",
       "date": "2026-12-30",
-      "title": "Karaoke Night",
-      "artist": "Karaoke",
+      "title": "Karaoke with Dan Castiel",
+      "artist": "Dan Castiel",
       "time": "22:00",
       "endTime": "",
       "genres": "Karaoke",
@@ -2993,12 +3087,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Chill’s event calendar",
           "url": "https://chilldfw.com/google-business"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-tolberts-2026-12-31-1500",
@@ -3013,12 +3111,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Tolbert’s official calendar",
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-hop-and-sting-2026-12-31-1700",
@@ -3044,21 +3146,25 @@
       "id": "grl-third-rail-2026-12-31-1800",
       "venueId": "third-rail",
       "date": "2026-12-31",
-      "title": "Midnight on Main: NYE at Harvest Hall",
-      "artist": "Midnight on Main: NYE at Harvest Hall",
+      "title": "Midnight on Main · Zak Webb Band",
+      "artist": "Zak Webb Band",
       "time": "18:00",
       "endTime": "23:59",
       "genres": "Live music",
-      "cover": "Not listed",
-      "summary": "",
+      "cover": "VIP tickets required",
+      "summary": "Festivities begin at 6 PM. Zak Webb Band plays the VIP event from 7 to 10 PM.",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Harvest Hall official events",
           "url": "https://www.harvesthall.com/events/grapevine/midnight-on-main-nye-at-harvest-hall"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chez-fabien-2026-12-31-1930",
@@ -3066,52 +3172,64 @@
       "date": "2026-12-31",
       "title": "George Miadis",
       "artist": "George Miadis",
-      "time": "19:30",
-      "endTime": "21:30",
+      "time": "19:00",
+      "endTime": "",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Chez Fabien official events",
           "url": "https://chezfabienbistro.com/events/george-miadis-15/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-piaf-2026-12-31-1930",
       "venueId": "piaf",
       "date": "2026-12-31",
-      "title": "Sylvester Jones",
-      "artist": "Sylvester Jones",
-      "time": "19:30",
-      "endTime": "21:30",
+      "title": "Sylvester Jones Jr.",
+      "artist": "Sylvester Jones Jr.",
+      "time": "19:00",
+      "endTime": "",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "PIAF official events",
           "url": "https://piafkitchen.com/events/sylvester-jones-296/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-rock-and-brews-2026-12-31-2000",
       "venueId": "rock-and-brews",
       "date": "2026-12-31",
-      "title": "New Year’s Eve Bash",
-      "artist": "New Year’s Eve Bash",
+      "title": "Dimestore Diablos · New Year’s Eve",
+      "artist": "Dimestore Diablos",
       "time": "20:00",
       "endTime": "00:30",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Rock & Brews",
           "url": "https://www.rockandbrews.com/events/new-years-eve-bash-22f459ce"
@@ -3121,21 +3239,25 @@
           "url": "https://www.grapevinetexasusa.com/blog/post/celebrate-new-years-eve-in-the-christmas-capital-of-texas/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-willhoites-2026-12-31-2100",
       "venueId": "willhoites",
       "date": "2026-12-31",
-      "title": "Texas Turmoil",
+      "title": "Texas Turmoil · NYE Party",
       "artist": "Texas Turmoil",
       "time": "21:00",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Willhoite’s monthly poster",
           "url": "https://www.willhoites.com/wp-content/uploads/2026/12/Willhoites-Dec-2026-posts.jpg"
@@ -3145,28 +3267,32 @@
           "url": "https://www.grapevinetexasusa.com/blog/post/celebrate-new-years-eve-in-the-christmas-capital-of-texas/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-glass-cactus-2026-12-31-2100",
       "venueId": "glass-cactus",
       "date": "2026-12-31",
-      "title": "New Year’s Eve with Elevation by Emerald City",
+      "title": "Elevation by Emerald City",
       "artist": "Elevation by Emerald City",
       "time": "21:00",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
-      "summary": "",
+      "cover": "Tickets required · 21+",
+      "summary": "Doors at 9 PM. Midnight champagne toast.",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Visit Grapevine",
           "url": "https://www.grapevinetexasusa.com/event/new-years-eve-at-glass-cactus-featuring-elevation-by-emerald-city/42648/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-tolberts-2026-12-31-2130",
@@ -3181,25 +3307,33 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Tolbert’s official calendar",
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chill-2026-12-31-2200",
       "venueId": "chill",
       "date": "2026-12-31",
-      "title": "New Year's Eve Party",
-      "artist": "DJ Night",
+      "title": "DJ Junior in the Mix",
+      "artist": "DJ Junior",
       "time": "22:00",
       "endTime": "",
       "genres": "DJ",
       "cover": "Not listed",
-      "summary": "",
+      "summary": "Complimentary midnight champagne toast.",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Chill’s event calendar",
           "url": "https://chilldfw.com/google-business"
@@ -3209,8 +3343,8 @@
           "url": "https://www.grapevinetexasusa.com/blog/post/celebrate-new-years-eve-in-the-christmas-capital-of-texas/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-randjs-bar-and-grill-2027-01-01-1800",
@@ -3236,8 +3370,8 @@
       "id": "grl-hotel-vin-lobby-2027-01-01-1900",
       "venueId": "hotel-vin-lobby",
       "date": "2027-01-01",
-      "title": "Boddy Dade | Live in the Living Room",
-      "artist": "Boddy Dade",
+      "title": "Bobby Dade · Live in the Living Room",
+      "artist": "Bobby Dade",
       "time": "19:00",
       "endTime": "22:00",
       "genres": "Live music",
@@ -3245,12 +3379,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Hotel Vin official events",
           "url": "https://www.hotelvin.com/events/grapevine/boddy-dade--live-in-the-living-room"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-third-rail-2027-01-01-1900",
@@ -3265,19 +3403,23 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Harvest Hall official events",
           "url": "https://www.harvesthall.com/events/tarrant-county/js-dueling-pianos-13864728"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chill-2027-01-01-2200",
       "venueId": "chill",
       "date": "2027-01-01",
-      "title": "Friday DJ Night",
-      "artist": "DJ Night",
+      "title": "DJ Mike B",
+      "artist": "DJ Mike B",
       "time": "22:00",
       "endTime": "",
       "genres": "DJ",
@@ -3285,12 +3427,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Chill’s event calendar",
           "url": "https://chilldfw.com/google-business"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-hotel-vin-lobby-2027-01-02-1900",
@@ -3305,12 +3451,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Hotel Vin official events",
           "url": "https://www.hotelvin.com/events/grapevine/the-hattons--live-in-the-living-room"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-third-rail-2027-01-02-1900",
@@ -3325,19 +3475,23 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Harvest Hall official events",
           "url": "https://www.harvesthall.com/events/tarrant-county/vinylize--live-at-third-rail"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chez-fabien-2027-01-02-1930",
       "venueId": "chez-fabien",
       "date": "2027-01-02",
-      "title": "Sylvester Jones",
-      "artist": "Sylvester Jones",
+      "title": "Sylvester Jones Jr.",
+      "artist": "Sylvester Jones Jr.",
       "time": "19:30",
       "endTime": "22:30",
       "genres": "Live music",
@@ -3345,12 +3499,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Chez Fabien official events",
           "url": "https://chezfabienbistro.com/events/sylvester-jones-146/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-tolberts-2027-01-02-2100",
@@ -3359,25 +3517,29 @@
       "title": "The Alternatives",
       "artist": "The Alternatives",
       "time": "21:00",
-      "endTime": "23:59",
+      "endTime": "00:00",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Tolbert’s official calendar",
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chill-2027-01-02-2200",
       "venueId": "chill",
       "date": "2027-01-02",
-      "title": "Saturday DJ Night",
-      "artist": "DJ Night",
+      "title": "DJ Junior in the Mix",
+      "artist": "DJ Junior",
       "time": "22:00",
       "endTime": "",
       "genres": "DJ",
@@ -3385,12 +3547,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Chill’s event calendar",
           "url": "https://chilldfw.com/google-business"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-tolberts-2027-01-03-1900",
@@ -3405,19 +3571,23 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Tolbert’s official calendar",
           "url": "https://tolbertsrestaurant.com/calendar/"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chill-2027-01-03-2200",
       "venueId": "chill",
       "date": "2027-01-03",
-      "title": "Sunday Karaoke Night",
-      "artist": "Karaoke",
+      "title": "Sing with Shag Karaoke",
+      "artist": "Shag",
       "time": "22:00",
       "endTime": "",
       "genres": "Karaoke",
@@ -3425,12 +3595,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Chill’s event calendar",
           "url": "https://chilldfw.com/google-business"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-tolberts-2027-01-04-1900",
@@ -4582,7 +4756,7 @@
       "time": "15:00",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -4622,7 +4796,7 @@
       "time": "19:30",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -4702,7 +4876,7 @@
       "time": "15:00",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -4722,7 +4896,7 @@
       "time": "19:30",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -4742,7 +4916,7 @@
       "time": "15:00",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -4762,7 +4936,7 @@
       "time": "19:30",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -4786,25 +4960,35 @@
       "summary": "Check with the post for guest access and schedule changes.",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Sonora open jam calendar",
           "url": "https://www.learnwithsonora.com/jams/fort-worth-tx/open-jams"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-28",
+      "status": "cancelled",
+      "statusNote": "No open jam tonight."
     },
     {
       "id": "grl-willhoites-2026-12-30-2000",
       "venueId": "willhoites",
       "date": "2026-12-30",
-      "title": "Tom Loris",
-      "artist": "Tom Loris",
-      "time": "20:00",
+      "title": "DJ Tom Loris",
+      "artist": "DJ Tom Loris",
+      "time": "21:00",
       "endTime": "",
-      "genres": "Live music",
+      "genres": "DJ",
       "cover": "Not listed",
       "summary": "",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Official calendar",
           "url": "https://www.willhoites.com/wp-content/uploads/2026/12/Willhoites-Dec-2026-posts.jpg"
@@ -4814,21 +4998,25 @@
           "url": "https://happeningnext.com/event/tom-loris-at-willhoites-eid3a0edlwkgg"
         }
       ],
-      "sourceStatus": "Venue calendar",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-grapevine-elks-2026-12-31-2030",
       "venueId": "grapevine-elks",
       "date": "2026-12-31",
-      "title": "New Year’s Eve with 2:Fourteen",
-      "artist": "2:Fourteen Band",
-      "time": "20:30",
+      "title": "New Year’s Eve with 2-Fourteen",
+      "artist": "2-Fourteen",
+      "time": "18:00",
       "endTime": "00:30",
       "genres": "Live music",
-      "cover": "Not listed",
-      "summary": "Check with the lodge for guest access and reservations.",
+      "cover": "Tickets required",
+      "summary": "Dinner, contests, prizes and a midnight toast. Party starts at 6 PM. The band starts at 8:30 PM.",
       "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
         {
           "label": "Official calendar",
           "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
@@ -4838,8 +5026,8 @@
           "url": "https://www.eventbrite.com/e/grapevine-elks-new-years-eve-party-tickets-2006848725561"
         }
       ],
-      "sourceStatus": "Venue calendar",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-bohemian-bull-2027-01-02-1900",
@@ -4848,18 +5036,22 @@
       "title": "Willie Lain",
       "artist": "Willie Lain",
       "time": "19:00",
-      "endTime": "",
+      "endTime": "22:00",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Official calendar",
           "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
         }
       ],
-      "sourceStatus": "Venue calendar",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-bohemian-bull-2027-01-03-1700",
@@ -4874,12 +5066,16 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "Official calendar",
           "url": "https://www.bohemianbull.com/locations/grapevine-tx.html#upcoming-events"
         }
       ],
-      "sourceStatus": "Venue calendar",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-willhoites-2027-01-03-1900",
@@ -4894,19 +5090,23 @@
       "summary": "",
       "sources": [
         {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        },
+        {
           "label": "HappeningNext · Grapevine",
           "url": "https://happeningnext.com/event/douglas-woodlane-live-at-willhoites-eid3a0egktpi8"
         }
       ],
-      "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-willhoites-2027-01-05-2000",
       "venueId": "willhoites",
       "date": "2027-01-05",
-      "title": "Karaoke",
-      "artist": "Karaoke",
+      "title": "Karaoke with DJ Mike Wilson",
+      "artist": "DJ Mike Wilson",
       "time": "20:00",
       "endTime": "",
       "genres": "Karaoke",
@@ -5073,8 +5273,8 @@
       "id": "grl-willhoites-2027-01-12-2000",
       "venueId": "willhoites",
       "date": "2027-01-12",
-      "title": "Karaoke",
-      "artist": "Karaoke",
+      "title": "Karaoke with DJ Mike Wilson",
+      "artist": "DJ Mike Wilson",
       "time": "20:00",
       "endTime": "",
       "genres": "Karaoke",
@@ -5261,8 +5461,8 @@
       "id": "grl-willhoites-2027-01-19-2000",
       "venueId": "willhoites",
       "date": "2027-01-19",
-      "title": "Karaoke",
-      "artist": "Karaoke",
+      "title": "Karaoke with DJ Mike Wilson",
+      "artist": "DJ Mike Wilson",
       "time": "20:00",
       "endTime": "",
       "genres": "Karaoke",
@@ -5834,7 +6034,7 @@
       "time": "19:30",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -5854,7 +6054,7 @@
       "time": "15:00",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -5874,7 +6074,7 @@
       "time": "19:30",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -5894,7 +6094,7 @@
       "time": "19:30",
       "endTime": "",
       "genres": "Live music",
-      "cover": "Not listed",
+      "cover": "Tickets required",
       "summary": "",
       "sources": [
         {
@@ -6163,6 +6363,166 @@
         }
       ],
       "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-randjs-bar-and-grill-2026-12-30-1800",
+      "date": "2026-12-30",
+      "venueId": "randjs-bar-and-grill",
+      "title": "Music Bingo",
+      "artist": "Music Bingo",
+      "time": "18:00",
+      "endTime": "",
+      "genres": "Music bingo",
+      "summary": "",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-ajs-on-main-2026-12-31-1900",
+      "date": "2026-12-31",
+      "venueId": "ajs-on-main",
+      "title": "Willie Lain · NYE Countdown Party",
+      "artist": "Willie Lain",
+      "time": "19:00",
+      "endTime": "",
+      "genres": "Live music",
+      "summary": "",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-hop-and-sting-2026-12-31-1200",
+      "date": "2026-12-31",
+      "venueId": "hop-and-sting",
+      "title": "London NYE",
+      "artist": "London NYE",
+      "time": "12:00",
+      "endTime": "18:00",
+      "genres": "New Year’s Eve",
+      "summary": "Ring in the new year on London time.",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-airport-cities-vfw-2026-12-31-2000",
+      "date": "2026-12-31",
+      "venueId": "airport-cities-vfw",
+      "title": "New Year’s Eve Karaoke with Danny Choate",
+      "artist": "Danny Choate",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "summary": "Complimentary food and a midnight champagne toast.",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-willhoites-2027-01-02-2100",
+      "date": "2027-01-02",
+      "venueId": "willhoites",
+      "title": "Division 80",
+      "artist": "Division 80",
+      "time": "21:00",
+      "endTime": "",
+      "genres": "Live music",
+      "summary": "",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-cross-timbers-2027-01-02-1330",
+      "date": "2027-01-02",
+      "venueId": "cross-timbers",
+      "title": "Teeter Twins",
+      "artist": "Teeter Twins",
+      "time": "13:30",
+      "endTime": "16:30",
+      "genres": "Live music",
+      "summary": "",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-cross-timbers-2027-01-03-1330",
+      "date": "2027-01-03",
+      "venueId": "cross-timbers",
+      "title": "Teeter Twins",
+      "artist": "Teeter Twins",
+      "time": "13:30",
+      "endTime": "16:30",
+      "genres": "Live music",
+      "summary": "",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "guide-piaf-2027-01-02-1930",
+      "date": "2027-01-02",
+      "venueId": "piaf",
+      "title": "Aautumn",
+      "artist": "Aautumn",
+      "time": "19:30",
+      "endTime": "",
+      "genres": "Live music",
+      "summary": "",
+      "cover": "Not listed",
+      "sources": [
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+        }
+      ],
+      "sourceStatus": "GRL guide",
       "verifiedAt": "2026-12-29"
     }
   ]
