@@ -40,9 +40,18 @@ function creatorPosts(html){
  }
  return posts;
 }
-async function creator(){
- const response=await fetch("https://www.tiktok.com/embed/@grapevinerockslive",{redirect:"error",signal:AbortSignal.timeout(14000)});
- return response.ok?creatorPosts(await response.text()):[];
+async function creator(read=fetch,pause=()=>new Promise(resolve=>setTimeout(resolve,3000))){
+ for(let attempt=0;attempt<2;attempt++){
+   if(attempt)await pause();
+   try{
+     const response=await read("https://www.tiktok.com/embed/@grapevinerockslive",{redirect:"error",signal:AbortSignal.timeout(14000)});
+     if(response.status>=400&&response.status<500)return [];
+     if(!response.ok)continue;
+     const videos=creatorPosts(await response.text());
+     if(videos.length)return videos;
+   }catch{}
+ }
+ return [];
 }
 async function timeline(browser,platform){
  const page=await browser.newPage();
@@ -125,5 +134,5 @@ async function deliver(data,key){
  if(!res.ok||(await res.json()).received!==data.posts.length)throw Error("No social feed receipt");
  console.log("Social feed updated · "+data.posts.length+" post links checked. "+data.channels.map(c=>c.platform+" "+c.state).join(", "));
 }
-module.exports={networks,format,post,publish,creatorPosts};
+module.exports={networks,format,post,publish,creatorPosts,creator};
 if(require.main===module)networks().then(r=>console.log(Object.keys(r).map(p=>[p,r[p].length,r[p][0]?.url])));

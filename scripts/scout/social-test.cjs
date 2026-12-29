@@ -1,7 +1,7 @@
 "use strict";
 const assert=require("node:assert/strict");
 const {api}=require("./post-feed.cjs");
-const {format,creatorPosts,publish}=require("./social.cjs");
+const {format,creatorPosts,publish,creator}=require("./social.cjs");
 (async()=>{
  const first={sourceURL:"https://www.instagram.com/p/DhgdbJXtkS1/",caption:{text:"Holiday guide"},timestamp:1798493044};
  const sample=format([first,first,{sourceURL:"https://example.org/p/DhgdbJXtkS1/"},{sourceURL:"https://www.instagram.com/reel/DheQi5KNTVV/"}],{YouTube:[]},false);
@@ -12,7 +12,12 @@ const {format,creatorPosts,publish}=require("./social.cjs");
  const item={id:"7724729074056170765",authorUniqueId:"grapevinerockslive",desc:"At the show",privateItem:false};
  const videoList=[item,{...item,privateItem:true},{...item,authorUniqueId:"another"},{...item,id:"7724469324596972813"}];
  const state={source:{data:{"/embed/@grapevinerockslive":{videoList}}}};
- const clips=creatorPosts('<script id="__FRONTITY_CONNECT_STATE__" type="application/json">'+JSON.stringify(state)+'</script><a href="https://www.tiktok.com/@grapevinerockslive/video/'+item.id+'?refer=creator_embed"></a>');
+ const html='<script id="__FRONTITY_CONNECT_STATE__" type="application/json">'+JSON.stringify(state)+'</script><a href="https://www.tiktok.com/@grapevinerockslive/video/'+item.id+'?refer=creator_embed"></a>';
+ const clips=creatorPosts(html);
+ let tries=0;
+ assert.deepEqual(await creator(async()=>++tries===1?new Response("",{status:503}):new Response(html),()=>{}),clips);
+ assert.equal(tries,2);
+ assert.deepEqual(await creator(async()=>new Response("",{status:429}),()=>{throw Error("Rate limit must stop reads")}),[]);
  assert.equal(clips.length,1);
  assert.equal(clips[0].label,item.desc);
  const many=format(Array.from({length:500},(_,i)=>({...first,sourceURL:"https://www.instagram.com/p/Example"+i+"/"})),{},true);
