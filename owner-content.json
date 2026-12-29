@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 11,
+  "revision": 12,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -6083,6 +6083,46 @@
       ],
       "sourceStatus": "Published schedule",
       "verifiedAt": "2026-12-28"
+    },
+    {
+      "id": "grl-chill-2027-02-01-2000",
+      "venueId": "chill",
+      "date": "2027-02-01",
+      "title": "Karaoke & Trivia Night",
+      "artist": "Karaoke",
+      "time": "20:00",
+      "endTime": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-02-09-1900",
+      "venueId": "hop-and-sting",
+      "date": "2027-02-09",
+      "title": "MUSIC BINGO",
+      "artist": "Music Bingo",
+      "time": "19:00",
+      "endTime": "21:00",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-29"
     }
   ]
 }
