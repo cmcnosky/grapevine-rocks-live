@@ -18,10 +18,9 @@ async function main(){
   const marker=path.join(app,inboxOnly?"last-inbox-check":"last-profile-check");
   const localRead=fs.statSync(marker,{throwIfNoEntry:false})?.mtimeMs/1000||0;
   const now=Date.now()/1000;
-  if(!process.argv.includes("--force") && scannedAt>now-12*60 && localRead>now-30*60 &&
-      (instagramAt>now-30*60 || localRead>now-12*60)) {
-    console.log("Recent inbox delivery. No retry needed.");return;
-  }
+  const calendarFresh=!flags.includes("--force") && scannedAt>now-12*60 && localRead>now-30*60 &&
+      (instagramAt>now-30*60 || localRead>now-12*60);
+  if(calendarFresh&&inboxOnly)return;
   const temp=fs.mkdtempSync(path.join(os.tmpdir(),"grl-retry-"));
   const report=path.join(temp,"scan.json");
   const env={PATH:"/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin",HOME:os.homedir(),TMPDIR:os.tmpdir(),
@@ -31,7 +30,23 @@ async function main(){
   try{
     const batch=path.join(temp,"grl-account.json");
     execFileSync(process.execPath,[path.join(__dirname,"instagram/fetch.cjs"),batch],{env:{...env,GRL_SCOUT_KEY:key},timeout:185000,stdio:"inherit"});
-    execFileSync(process.execPath,[path.join(__dirname,"collect.cjs"),report],{env:{...env,GRL_INSTAGRAM_BATCH:batch,
+    // Deliver the public feed independently, even when a recent calendar scan
+    // needs no retry or a venue later fails. The reader never sees a write key.
+    let delivered=false;
+    if(!inboxOnly){
+      try{
+        const output=path.join(temp,"posts.json");
+        const reader=path.join(__dirname,"post-feed.cjs");
+        execFileSync(process.execPath,[reader,"read",output,batch],{env,timeout:170000,stdio:"inherit"});
+        const schedule=fs.readFileSync(path.join(app,"schedule.key"),"utf8").trim();
+        execFileSync(process.execPath,[reader,"publish",output],{env:{...env,GRL_SCHEDULE_KEY:schedule},timeout:140000,stdio:"inherit"});
+        delivered=true;
+      }catch{
+        console.error("Social delivery failed. The calendar collector will retry it.");
+      }
+      if(delivered&&calendarFresh){console.log("Calendar already current.");return}
+    }
+    execFileSync(process.execPath,[path.join(__dirname,"collect.cjs"),report],{env:{...env,GRL_INSTAGRAM_BATCH:batch,GRL_SEPARATE_FEED:delivered||inboxOnly?"1":"",
       GRL_REVIEW_NOTES:fs.existsSync(notes)?fs.readFileSync(notes,"utf8"):"",
       GRL_POSTER_PROOF:fs.existsSync(read)?fs.readFileSync(read,"utf8"):""},timeout:420000,stdio:"inherit"});
     const result=JSON.parse(fs.readFileSync(report,"utf8"));

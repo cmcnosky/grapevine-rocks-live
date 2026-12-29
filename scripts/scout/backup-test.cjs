@@ -15,6 +15,11 @@ try{
   fs.copyFileSync(path.join(__dirname,"backup.cjs"),path.join(batch,"backup.cjs"));
   fs.writeFileSync(path.join(temp,"offline.cjs"),'global.fetch=async()=>Response.json({scannedAt:Date.now()/1000,instagramAt:Date.now()/1000});');
   fs.writeFileSync(path.join(app,"scout.key"),"test-inbox");
+  fs.writeFileSync(path.join(batch,"post-feed.cjs"),[
+    'const stage=process.argv[2];',
+    'if(process.env.GRL_SCOUT_KEY||!!process.env.GRL_SCHEDULE_KEY!==(stage==="publish"))process.exit(2);',
+    'console.log("child","social-"+stage);'
+  ].join("\n"));
   for(const name of ["instagram/fetch","collect","send","refresh","audit"]){
     fs.writeFileSync(path.join(batch,name+".cjs"),[
       'console.log("child",' + JSON.stringify(name) + ');',
@@ -31,8 +36,11 @@ try{
   fs.writeFileSync(path.join(app,"schedule.key"),"test-publishing");
   const published=run();
   assert.equal(published.status,0,published.stderr);
-  assert.deepEqual(launches(published),["instagram/fetch","collect","refresh","send","audit"]);
-  assert.deepEqual(launches(run()),[]);
+  const social=["instagram/fetch","social-read","social-publish"];
+  assert.deepEqual(launches(published),[...social,"collect","refresh","send","audit"]);
+  assert.deepEqual(launches(run()),social);
+  fs.writeFileSync(path.join(batch,"post-feed.cjs"),"process.exit(1);");
+  assert.deepEqual(launches(run()),["instagram/fetch","collect","refresh","send","audit"]);
   assert.notEqual(run("--inbox-onyl").status,0);
   fs.writeFileSync(path.join(batch,"send.cjs"),"process.exit(1);");
   assert.notEqual(run("--inbox-only","--force").status,0);

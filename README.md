@@ -16,6 +16,7 @@ Saving a form saves a private account draft. Sign in on another device to contin
 - `guide.js` validates and displays the current catalog, builds individual and full calendar downloads, and provides an embedded fallback.
 - `owner-content.json` is the GitHub copy of the published catalog. The scheduled **Mirror published catalog** workflow updates it and the legacy `calendar.ics` subscription. GitHub also allows a manual workflow run.
 - `media.js`, `archive-data.js` and `archive.js` supply the featured stories, social links and searchable Instagram archive.
+- The [recent post feed](https://cmcnosky.github.io/grapevine-rocks-live/#social) reads the latest 90 links from the publishing service. Homepage and TV each highlight three distinct headlines. Open **More posts** or search by network to see every recent cross-post.
 - `app.js` contains visitor routes and the contact-message forms. The visitor chooses where to send a prepared message.
 - `listing-photos.js` associates the standard performer and venue photographs with their public source, credit, description and local files under `assets/photos/`.
 - `show-media.js` maps credited photos and public links to performers. Use a venue ID and exact show title for rotating hosts, and an event ID for dated posters. The guide loads the full photo when a visitor opens a listing. Approved photo overrides take priority. Run `node scripts/test-show-media.cjs` to check local files, credits, link formats, and aliases.
@@ -40,6 +41,16 @@ Official ticket buttons link out rather than selling tickets in GRL. They do not
 
 Local browser checks: `node scripts/test-commercial.cjs` with Playwright and Chromium installed. They exercise fixture response data without modifying either live catalog.
 
+
+## Social refresh
+
+The **GRL social feed** GitHub workflow and the installed Mac backup both request checks at 15-minute intervals. GitHub can queue or skip scheduled runs and the Mac must be awake. A separate calendar job handles listings. A social post alone never creates a show. An authorized publishing integration can trigger an additional refresh with the repository dispatch event `grl-post-published`.
+
+Check **Social feeds** after logging in. A public read can miss posts. Each scan keeps links from earlier successful reads, including during outages. The publishing service retains the latest 500 links. It stores short captions and permalinks, with a sorting hint or first-seen time when the platform does not provide a posting time. Removing a post at its source does not automatically remove its link.
+
+Use **Run workflow** on **GRL social feed** for a manual retry. Check individual channel warnings in the last step even when the job passes. Confirm the expected link on the live page. For account access, use the publishing service’s Instagram connection or the optional GitHub Actions secrets `GRL_INSTAGRAM_TOKEN`, `GRL_FACEBOOK_PAGE_TOKEN`, `GRL_THREADS_TOKEN` and `GRL_TIKTOK_TOKEN`. Keep credentials out of website files. YouTube uses the channel’s public feed.
+
+After changing the collector, run `node scripts/scout/social-test.cjs` and `node scripts/scout/backup-test.cjs`. Keep the private installation of the reader and sender in sync with the repository. A run with `--inbox-only` never invokes a publishing step.
 
 ## December guide and operations
 
