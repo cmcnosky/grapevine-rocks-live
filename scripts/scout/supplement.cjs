@@ -26,22 +26,50 @@ function readBands(text, url, today) {
   return all;
 }
 
-async function poster(today) {
-  const fetchPage=async url=>{
-    const res=await fetch(url,{signal:AbortSignal.timeout(17000),redirect:"error"});
-    if(!res.ok)throw Error("Unavailable");
-    return res;
+function posterCandidates(page,today,shows){
+  const allowed=/^https:\/\/www\.willhoites\.com\/wp-content\/uploads\/(?:\d+\/)*[\w.-]+\.(jpg|png|webp)$/i;
+  const matches=[...page.matchAll(/<img\b[^>]*?\s(?:data-)?src=['"]([^'"]+)['"]/ig)].map(m=>m[1]).filter(x=>allowed.test(x));
+  // Re-read the actual venue poster when a cached index only links to an
+  // earlier month. Never take artist names or times from the old listing.
+  for(const event of shows){
+    if(event.venueId!=="willhoites"||event.date<today)continue;
+    for(const s of event.sources||[])if(allowed.test(s.url))matches.push(s.url);
+  }
+  const month=url=>{
+    const name=url.split("/").pop().toLowerCase();
+    const index=monthNames.findIndex(m=>name.includes(m.slice(0,3).toLowerCase()));
+    const year=name.match(/20\d\d/)?.[0];
+    return year&&index>=0?year+"-"+String(index+1).padStart(2,"0"):"";
   };
-  const page=await (await fetchPage(willURL)).text();
-  const links = new Set([...page.matchAll(/<img\b[^>]+?\ssrc=['"](https:\/\/www\.willhoites\.com\/wp-content\/uploads\/[^'"]+\.(?:jpg|png|webp))['"]/ig)].map(m=>m[1]));
+  return [...new Set(matches)].filter(url=>/willhoite|calendar|lineup/i.test(url.split("/").pop())&&month(url)>=today.slice(0,7))
+    .sort((a,b)=>month(a).localeCompare(month(b))).slice(0,4);
+}
+async function poster(today,shows=[]) {
+  const fetchPage=async url=>{
+    for(let n=0;n<2;n++){
+      try{
+        const res=await fetch(url,{signal:AbortSignal.timeout(15000),redirect:"error"});
+        if(res.ok)return res;
+        if(res.status<500)break;
+      }catch{}
+      if(n===0)await new Promise(r=>setTimeout(r,800));
+    }
+    throw Error("Unavailable");
+  };
+  const page=await fetchPage(willURL).then(r=>r.text()).catch(()=>"");
   const rows=[];
-  for(const url of [...links].filter(x=>/willhoite|calendar|lineup/i.test(x.split("/").pop())).slice(0,3)){
-    const image=await fetchPage(url);
-    if(!image.headers.get("content-type")?.startsWith("image/") || Number(image.headers.get("content-length"))>10000000) continue;
-    const input=Buffer.from(await image.arrayBuffer());
-    if(input.length>10000000) continue;
-    const text=execFileSync("tesseract",["stdin","stdout","--psm","6"],{input,encoding:"utf8",timeout:20000,stdio:["pipe","pipe","ignore"]});
-    rows.push(...readBands(text,url,today));
+  for(const url of posterCandidates(page,today,shows)){
+    try{
+      const image=await fetchPage(url);
+      if(!image.headers.get("content-type")?.startsWith("image/") || Number(image.headers.get("content-length"))>10000000)continue;
+      const input=Buffer.from(await image.arrayBuffer());
+      if(input.length>10000000)continue;
+      for(const mode of ["6","4","3"]){
+        const text=execFileSync("tesseract",["stdin","stdout","--psm",mode],{input,encoding:"utf8",timeout:20000,stdio:["pipe","pipe","ignore"]});
+        const pageRows=readBands(text,url,today);
+        if(pageRows.length){rows.push(...pageRows);break}
+      }
+    }catch{ /* A failed image must not discard the other months. */ }
   }
   if(!rows.length) throw Error("Check the monthly poster for missing acts.");
   return rows;
@@ -163,8 +191,8 @@ async function roomShows(report,today) {
   }finally{if(b)await b.close();}
 }
 
-async function enrich(report,today) {
-  const [bands,calendar]=await Promise.allSettled([poster(today),chill(today),roomShows(report,today)]);
+async function enrich(report,today,shows=[]) {
+  const [bands,calendar]=await Promise.allSettled([poster(today,shows),chill(today),roomShows(report,today)]);
   const will=report.checks.find(c=>c.url===willURL);
   if (bands.value?.length){
     report.items.push(...bands.value);
@@ -177,4 +205,4 @@ async function enrich(report,today) {
   } else if(check) Object.assign(check,{url:chillURL,status:"review",message:"Check Chill’s calendar by hand. No dated entries could be read."});
   return report;
 }
-module.exports={enrich,readBands,readChill,roomCard,roomShows};
+module.exports={enrich,poster,posterCandidates,readBands,readChill,roomCard,roomShows};

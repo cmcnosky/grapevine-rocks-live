@@ -78,7 +78,7 @@ async function run(out){
     const [social,networks,venues]=await Promise.allSettled([
       require("./instagram/index.cjs").collect(options),
       process.env.GRL_SEPARATE_FEED ? {} : require("./social.cjs").networks(),
-      require("./venues/index.cjs").collect({...options,cacheDir:path.join(dir,"venues")}).then(r=>enrich(r,today))
+      require("./venues/index.cjs").collect({...options,cacheDir:path.join(dir,"venues")}).then(r=>enrich(r,today,catalog.shows))
     ]);
     const feed=social.value||{items:[],checks:[{name:"GRL Instagram",status:"error",url:profile,message:"Instagram did not return listings. Open the latest guide."}]};
     const places=venues.value||{items:[],checks:catalog.venues.map(v=>({name:v.name,url:v.url,status:"error",message:"Calendar check failed. Check the venue directly."}))};

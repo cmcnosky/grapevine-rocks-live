@@ -98,3 +98,14 @@ for(const diff of [{id:"manual"},{time:"12:00"},{sources:[]},{title:"Unrelated s
 }
 assert.deepEqual(readEvents(calendar.replace("EXDATE:20270105T010000Z","EXDATE:20270106T010000Z"),"2026-12-28",initial.shows),beforeSkip);
 console.log("Recurring date exclusion, manual edit protection, cancellation read-back and replay passed.");
+
+{
+  const {posterCandidates}=require("./supplement.cjs");
+  const base="https://www.willhoites.com/wp-content/uploads/";
+  const dec=base+"2026/12/Willhoites-Dec-2026-posts.jpg";
+  const jan=base+"2027/01/Willhoites-Jan-2027-posts.webp";
+  const shows=[{date:"2026-12-30",venueId:"willhoites",sources:[{url:dec},{url:dec.replace("www.","other.")}]}];
+  const page='<img src="'+base+'2026/10/Willhoites-Oct-2026-posts.jpg"><img data-src="'+jan+'">';
+  assert.deepEqual(posterCandidates(page,"2026-12-29",shows),[dec,jan]);
+  assert.deepEqual(posterCandidates(page,"2027-01-01",shows),[jan]);
+}
