@@ -9,7 +9,7 @@ const hosts={
   "hotel-vin-lobby":"hotelvin.com","third-rail":"harvesthall.com","chez-fabien":"chezfabienbistro.com",
   "randjs-bar-and-grill":"randjsbargrill.com","hop-and-sting":"hopandsting.myshopify.com",
   piaf:"piafkitchen.com","rock-and-brews":"rockandbrews.com","glass-cactus":"glasscactus.gaylordtexan.com",
-  "ajs-on-main":"ajsonmaintx.com",napolis:"napolisgrapevine.com","grape-vine-springs":"grapevinespringswinery.com",
+  "ajs-on-main":"ajsonmaintx.com",napolis:"napolisgrapevine.com","cross-timbers":"crosstimberswinery.com","grape-vine-springs":"grapevinespringswinery.com",
   "palace-theatre":"grapevinetexasusa.com","bohemian-bull":"bohemianbull.com",
   "grapevine-elks":"elks.org","airport-cities-vfw":"vfw10454.net"
 };
@@ -25,23 +25,30 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
       if(u.protocol!=="https:"||u.username||u.password||u.port)return false;
       const domain=u.hostname.replace(/^www\./,"");
       if(x.evidence==="venue-address-date"&&domain==="happeningnext.com"&&
-         ["ajs-on-main","napolis","rock-and-brews","airport-cities-vfw","willhoites","third-rail","tolberts","grape-vine-springs","glass-cactus"].includes(x.venueId))
+         ["ajs-on-main","napolis","cross-timbers","rock-and-brews","airport-cities-vfw","willhoites","third-rail","tolberts","grape-vine-springs","glass-cactus"].includes(x.venueId))
         return /^\/event\/[\w-]+$/.test(u.pathname);
       if(x.venueId==="willhoites"&&x.evidence==="venue-address-date"&&u.href==="https://stayhappening.com/e/strangle-love-live-at-willhoites-E2IT083J1YA")return true;
       if(x.venueId==="napolis"&&x.evidence==="napolis-calendar"&&domain==="suumer.com"&&u.hostname===domain)
         return !u.search&&!u.hash&&/^\/e\/[a-z0-9_-]+$/.test(u.pathname)&&u.pathname.endsWith("-"+x.date);
+      if(x.evidence==="venue-post"){
+        const feed=x.venueId==="cross-timbers"?"https://www.evepla.com/US/Grapevine/151903308168638/Cross-Timbers-Winery":
+          x.venueId==="napolis"?"https://www.restaurants10.com/US/Grapevine/117200317567/Napoli%27s-Italian-Kitchen-%26-Market":"";
+        return u.href===feed && /^20\d\d-\d\d-\d\d$/.test(x.posted)&&x.posted<=today&&
+          Date.parse(today)-Date.parse(x.posted)<=31*86400000&&Date.parse(x.date)-Date.parse(x.posted)<=60*86400000;
+      }
       if(domain==="instagram.com")return ["grl-explicit","grl-exact-poster"].includes(x.evidence)&&/^\/(p|reel)\/[\w-]{5,20}\/$/.test(u.pathname);
       if(x.venueId==="airport-cities-vfw"&&domain==="learnwithsonora.com")
         return u.pathname==="/jams/fort-worth-tx/open-jams"&&x.title==="Monday Night Open Jam"&&x.time==="20:30"&&new Date(x.date+"T12:00Z").getUTCDay()===1;
       if(x.venueId==="palace-theatre"&&domain==="tickets.grapevineticketline.com")return /^\/(event|tickets)\/[\w-]+$/.test(u.pathname);
       if(x.venueId==="glass-cactus"&&domain==="grapevinetexasusa.com")return /^\/event\/[^/]*glass-cactus[^/]*\/\d+\/$/.test(u.pathname);
+      if(x.venueId==="cross-timbers")return domain===hosts[x.venueId]&&x.evidence==="winery-address";
       return domain===hosts[x.venueId];
     }catch{return false}
   };
   // A rescheduled event keeps its original link and calendar UID. Ambiguous
   // repeats, edited entries and reports without an exact source stay untouched.
   for(const x of report.items){
-    if(!verified(x)||!validText(x.artist)||!validText(x.title)||!clock.test(x.time)||x.date<today)continue;
+    if(x.evidence==="venue-post"||!verified(x)||!validText(x.artist)||!validText(x.title)||!clock.test(x.time)||x.date<today)continue;
     const officialCancel=/^Canceled on the (venue )?calendar\./i.test(x.notes||"");
     if(!officialCancel&&x.notes&&x.notes!=="Repeating calendar entry. Confirm any exceptions.")continue;
     if(!officialCancel&&/cancel|postpon|reschedul|private event|closed/i.test(x.title))continue;
@@ -77,9 +84,9 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
     if(conflict||!validText(artist)||!validText(title)||x.action||/cancel|closed|postpon|reschedul|private (party|event)|\btba\b|no live music/i.test(title+" "+artist+" "+(x.notes||"")))continue;
     if(x.notes&&!(venueId==="hop-and-sting"&&x.notes==="Repeating calendar entry. Confirm any exceptions."))continue;
     const url=new URL(sourceURL);
-    const isSocial=url.hostname==="www.instagram.com",isRegional=url.hostname==="suumer.com"||url.hostname==="happeningnext.com"||url.hostname==="stayhappening.com"||url.hostname==="www.learnwithsonora.com";
+    const isSocial=url.hostname==="www.instagram.com"||x.evidence==="venue-post",isRegional=url.hostname==="suumer.com"||url.hostname==="happeningnext.com"||url.hostname==="stayhappening.com"||url.hostname==="www.learnwithsonora.com";
     const boxOffice=url.hostname==="tickets.grapevineticketline.com";
-    const sourceLabel=isSocial?"Grapevine Rocks Live":boxOffice?"Palace Theatre box office":isRegional?
+    const sourceLabel=x.evidence==="venue-post"?(venueId==="napolis"?"Napoli’s · restaurant announcement":"Cross Timbers · winery announcement"):isSocial?"Grapevine Rocks Live":boxOffice?"Palace Theatre box office":isRegional?
       (url.hostname==="suumer.com"?"Suumer · Napoli’s calendar":url.hostname==="happeningnext.com"?"HappeningNext · Grapevine":url.hostname==="stayhappening.com"?"StayHappening · Grapevine":"Sonora open jam calendar"):url.hostname==="www.grapevinetexasusa.com"?"Visit Grapevine":"Official calendar";
     const sources=[{label:sourceLabel,url:url.href}];
     if(x.venueId==="grapevine-elks"&&/^https:\/\/www\.elks\.org\/lodges\/(?:home|lodgefacilities)\.cfm\?LodgeNumber=2483$/.test(x.supportURL))sources.push({label:"Lodge hours",url:x.supportURL});

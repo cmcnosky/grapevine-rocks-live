@@ -58,7 +58,7 @@ async function napolis(report,today,get){
   }));
   const updates=social(feed,today);
   if(updates)report.napoliRead={count:updates.length,latest:updates[0].date};
-  const recent=updates?.filter(x=>music.test(x.caption)&&!nearby.test(x.caption))||[];
+  const recent=require("./venue-posts.cjs").addAnnouncements(report,venue,posts,(updates||[]).filter(x=>!nearby.test(x.caption)),today);
   const note=updates?" "+updates.length+" public restaurant updates checked, latest "+updates[0].date+".":" Restaurant post mirror unavailable or stale.";
   const direct=check.status==="ok",previous=check.message;
   let rows;
@@ -72,14 +72,8 @@ async function napolis(report,today,get){
   for(const row of rows){
     if(!report.items.some(x=>x.venueId===venue.id&&x.date===row.date&&x.time===row.time&&!x.notes))report.items.push(row);
   }
-  // A post date is never the show date. Keep new music mentions visible if
-  // the dated calendar has no counterpart, including schedule changes.
-  if(recent.length){
-    report.items.push({venueId:venue.id,venueName:venue.name,title:"Restaurant music announcement",sourceURL:posts,
-      sourceLabel:"Napoli’s public posts",notes:"Check for a new date or change. "+recent[0].caption.slice(0,240)});
-  }
   if(!direct)check.url=place;
-  check.status=pending.length||recent.length||rows.some(x=>!x.evidence)?"review":"ok";
+  check.status=pending.length||recent.length||rows.some(x=>!x.evidence)||!direct&&!updates&&!rows.length?"review":"ok";
   check.message=(direct?"Direct or regional dates also found. ":"Restaurant widget unavailable. ")+
     "Suumer venue calendar and address verified. "+rows.length+" upcoming entries."+note+
     (recent.length?" Music announcement detected.":"");

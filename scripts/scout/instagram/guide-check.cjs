@@ -48,10 +48,34 @@ async function recheckGuide(edition,today,read){
   const result={name:"instagram-guide-"+url.split("/")[4],url,status:"review"};
   try {
     const bytes=await read(url);
-    if(knownPoster(edition,url,bytes))return {...result,status:"ok",message:"Current GRL guide verified from its original post."};
+    if(knownPoster(edition,url,bytes))return {...result,status:"ok",posterVerified:true,message:"Current GRL guide verified from its original post."};
     return {...result,message:"Current guide image differs from the saved copy. Check the original post."};
   }catch{
     return {...result,message:"Current guide not in the sample and the original image could not be checked."};
   }
 }
-module.exports={compareGuide,knownPoster,recheckGuide};
+// Record the secondary source and its actual date range. Do not manufacture
+// a new show from the printed guide or override a later correction.
+function venueCoverage(report,catalog,today,guide){
+  for(const id of ["cross-timbers","napolis"]){
+    const venue=catalog.venues.find(v=>v.id===id);
+    const check=report.checks.find(c=>c.name===venue?.name);
+    if(!check||report.items.some(x=>x.venueId===id&&(x.notes||x.action)))continue;
+    const explicit=report.items.filter(x=>x.venueId===id&&x.time&&x.date>=today&&
+      ["grl-explicit","grl-exact-poster"].includes(x.evidence));
+    if(explicit.length&&check.status!=="ok"){
+      check.message=explicit.length+" timed GRL listings found. "+check.message;
+      check.url=explicit[0].sourceURL;
+      continue;
+    }
+    if(!guide||guide.differences.length||!report.checks.some(c=>c.url===reference.url&&c.posterVerified&&c.status==="ok"))continue;
+    const slots=Object.entries(reference.days).flatMap(([date,entries])=>date<today?[]:entries.filter(
+      ([v,time])=>v===id&&time.includes(":")).map(([,time])=>date+" "+time));
+    if(!slots.length||check.status==="ok")continue;
+    const source=check.message;
+    check.status="ok";
+    check.url=reference.url;
+    check.message="GRL flyer verified through "+reference.through+". "+slots.length+" matched: "+slots.join(", ")+". "+source;
+  }
+}
+module.exports={compareGuide,knownPoster,recheckGuide,venueCoverage};

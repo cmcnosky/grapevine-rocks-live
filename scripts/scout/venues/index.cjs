@@ -8,7 +8,7 @@ const CHICAGO = 'America/Chicago';
 const USER_AGENT = 'GRLCalendarScout/1.0 (+https://cmcnosky.github.io/grapevine-rocks-live/)';
 
 const SOURCE_REGISTRY = [
-  { id: 'cross-timbers', name: 'Cross Timbers Winery', url: 'https://crosstimberswinery.com/services/', label: 'Cross Timbers Winery events', adapter: 'jsonld', include: entertainmentEvent },
+  { id: 'cross-timbers', name: 'Cross Timbers Winery', url: 'https://crosstimberswinery.com/services/', label: 'Cross Timbers Winery events', adapter: 'jsonld', include: wineryEvent },
   { id: 'tolberts', name: 'Tolbert’s Restaurant & Chili Parlor', url: 'https://tolbertsrestaurant.com/calendar/', label: 'Tolbert’s official calendar', adapter: 'jsonld', include: event => !/^(?:closed\b|private (?:party|event)\b|no (?:live )?music\b)/i.test(cleanText(event.name)) },
   { id: 'willhoites', name: 'Willhoite’s Restaurant', url: 'https://www.willhoites.com/entertainment-calendar/', label: 'Willhoite’s official entertainment calendar', adapter: 'willhoites' },
   { id: 'ajs-on-main', name: 'AJ’s on Main', url: 'https://www.ajsonmaintx.com/', label: 'AJ’s official site', adapter: 'manual', message: 'Official site has no machine-readable public entertainment calendar. Review its social links or obtain a first-party feed.' },
@@ -123,7 +123,11 @@ const ADAPTERS = {
     const page = await fetchPage(source.url, context.cacheDir);
     const events = extractJsonLdEvents(page.text)
       .filter((event) => source.include(event))
-      .map((event) => jsonLdToItem(event, source, page.finalUrl))
+      .map((event) => {
+        const row=jsonLdToItem(event, source, page.finalUrl);
+        if(row&&source.id==="cross-timbers"&&row.time)row.evidence="winery-address";
+        return row;
+      })
       .filter((item) => item && item.date >= context.today);
     return { items: events, fromCache: page.fromCache, cachedAt: page.cachedAt };
   },
@@ -521,6 +525,13 @@ function normalizeClock(value) {
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
 }
 
+function wineryEvent(event){
+  const loc=event.location,addr=loc?.address;
+  return entertainmentEvent(event)&&/^cross timbers winery(?: llc)?$/i.test(cleanText(loc?.name||""))&&
+    /^805 N(?:orth)?\.? Main St(?:reet)?\.?$/i.test(addr?.streetAddress||"")&&
+    /^grapevine$/i.test(addr.addressLocality)&&/^(?:TX|texas)$/i.test(addr.addressRegion)&&
+    (!addr.postalCode||String(addr.postalCode)==="76051")&&/T\d\d:\d\d/.test(event.startDate||"");
+}
 function entertainmentEvent(event) {
   const text = `${event && event.name || ''} ${event && event.description || ''}`;
   if (/\b(?:closed|closure|private event)\b/i.test(text)) return false;

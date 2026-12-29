@@ -92,6 +92,7 @@ async function run(out){
     addReview(data,catalog,today,process.env.GRL_REVIEW_NOTES);
     data.items=reconcile(data.items);
     const guide=require("./instagram/guide-check.cjs").compareGuide(catalog,today);
+    require("./instagram/guide-check.cjs").venueCoverage(data,catalog,today,guide);
     if(guide) data.checks.push({
       name:"Published guide comparison",url:catalog.edition.guideURL,
       status:guide.differences.length?"review":"ok",

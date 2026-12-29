@@ -8,6 +8,7 @@ const clean=s=>decodeHtml(s||"").replace(/\s+/g," ").trim();
 const norm=s=>clean(s).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
 const rooms={
   "ajs-on-main":[/^ajsonmain$/, /^651s(?:outh)?main/],
+  "cross-timbers":[/^crosstimberswinery(?:llc)?$/, /^805n(?:orth)?mainst(?:reet)?$/],
   napolis:[/^napolis(?:italian(?:kitchen(?:andmarket)?|restaurant|cafe))?(?:grapevine)?$/, /^309s(?:outh)?main/],
   "rock-and-brews":[/^rockandbrewsgrapevine$/, /^520w(?:est)?(?:state)?(?:hwy|highway)114/],
   "airport-cities-vfw":[/^airportcitiesvfw(?:post)?(?:10454)?$/, /^221n(?:orth)?main/],
@@ -33,7 +34,7 @@ function detail(index,event,today){
   const title=clean(event.name);
   if(!/\b(?:live|duo|band|tribute|concert|music|karaoke|blues|acoustic|dj|jam|texas flood)\b/i.test(title)||
     /cancel|postpon|rescheduled|giving machine|private event|\bnear\b|\btba\b/i.test(title+" "+event.description))return;
-  const artist=title.replace(/\s*\|?\s+(?:live )?(?:at|in) (?:third rail|aj['’]?s on main|rock and brews|willhoite|tolbert|napoli).*$/i,"")
+  const artist=title.replace(/\s*\|?\s+(?:live )?(?:at|in) (?:third rail|aj['’]?s on main|rock and brews|willhoite|tolbert|napoli|cross timbers winery).*$/i,"")
     .replace(/^GRAPEVINE \| LIVE YACHT ROCK \| VFW \| /,"").trim();
   if(!artist||artist.length>110)return;
   return {venueId:id,venueName:SOURCE_REGISTRY.find(v=>v.id===id).name,sourceURL:event.url,
@@ -51,7 +52,9 @@ async function regional(report,today,get){
     found.set(e.url,e);
   }
   const unresolved=new Set(),rows=[];
-  const candidates=[...found.values()].sort((a,b)=>Number(identify(b)==="napolis")-Number(identify(a)==="napolis")).slice(0,55);
+  const priority=e=>Number(["napolis","cross-timbers"].includes(identify(e)));
+  const ranked=[...found.values()].sort((a,b)=>priority(b)-priority(a));
+  const candidates=ranked.filter((e,i)=>i<55||priority(e));
   for(let i=0;i<candidates.length;i+=4){
     await Promise.all(candidates.slice(i,i+4).map(async e=>{
       const id=identify(e);
@@ -77,9 +80,9 @@ async function regional(report,today,get){
     const extra=rows.filter(x=>x.venueId===id);
     if(!check)continue;
     if(extra.length){
-      const previous=check.status==="ok"||!["ajs-on-main","rock-and-brews","airport-cities-vfw","napolis"].includes(id)?check.message+" ":"";
+      const previous=check.status==="ok"||!["ajs-on-main","rock-and-brews","airport-cities-vfw","napolis","cross-timbers"].includes(id)?check.message+" ":"";
       check.message=previous+extra.length+" additional regional listings matched by venue, address, date and time.";
-      if(["ajs-on-main","rock-and-brews","airport-cities-vfw","napolis"].includes(id)){
+      if(["ajs-on-main","rock-and-brews","airport-cities-vfw","napolis","cross-timbers"].includes(id)){
         check.status="ok";check.url=extra[0].sourceURL;
         check.message+=" Direct schedule limited. Using alternate listings.";
       }

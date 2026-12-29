@@ -5,6 +5,7 @@ const {centralDay,proofread}=require("./collect.cjs");
 const {readBands,readChill}=require("./supplement.cjs");
 require("./venues/test.cjs");
 require("./instagram/test.cjs");
+require("./venue-posts-test.cjs");
 assert.equal(centralDay(new Date("2027-01-01T05:59Z")),"2026-12-31");
 assert.equal(centralDay(new Date("2027-01-01T06:01Z")),"2027-01-01");
 assert.equal(centralDay(new Date("2027-06-02T04:59Z")),"2027-06-01");

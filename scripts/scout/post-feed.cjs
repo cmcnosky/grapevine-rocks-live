@@ -3,7 +3,7 @@
 // Only GRL account URLs reach the public feed. Browser contexts have no tokens.
 const fs=require("node:fs");
 const {accountMedia,readEmbed,merged}=require("./instagram/feed.cjs");
-const {readPublicPosts}=require("./instagram/index.cjs");
+const {readPublicPosts,recheckPublic}=require("./instagram/index.cjs");
 const {networks,format,post,publish}=require("./social.cjs");
 const account="grapevinerockslive";
 async function api(platform,token,read=fetch){
@@ -61,7 +61,8 @@ async function readInstagram(batch){
     if(!r.ok)throw Error();return r.text();
  }).catch(()=>[]);
  const [latest,grid]=await Promise.all([embed,readPublicPosts().catch(()=>[])]);
- return {nodes:merged([batch?.posts,latest,grid]),connected:false};
+ const direct=merged([batch?.posts,latest,grid]);
+ return {nodes:merged([direct,await recheckPublic(direct)]),connected:false};
 }
 async function collect(batch){
  const accounts={};

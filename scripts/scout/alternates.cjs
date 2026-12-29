@@ -39,6 +39,7 @@ function localMatch(x){
   const id=identify({location:{name:v.name}});
   if(!id)return;
   if(id==="napolis"&&(v.id!==napId||!/^309 S(?:outh)?\.? Main St/i.test(address.street)))return;
+  if(id==="cross-timbers"&&!/^805 N(?:orth)?\.? Main St(?:reet)?\.?$/i.test(address.street))return;
   const house=sources.get(id);
   if(!house||!/^https:\/\/suumer\.com\/e\/[a-z\d_-]+$/i.test(x.links?.suumer)||!/^https:\/\//.test(x.links?.source))return;
   return id;

@@ -8,6 +8,7 @@ const { promisify } = require("node:util");
 
 const execFileAsync = promisify(execFile);
 const {readEmbed,accountMedia,merged}=require("./feed.cjs");
+const {recover,confirm}=require("./recover.cjs");
 const {knownPoster,recheckGuide}=require("./guide-check.cjs");
 const PROFILE_URL = "https://www.instagram.com/grapevinerockslive/";
 const SOURCE_LABEL = "GRL Instagram";
@@ -186,6 +187,9 @@ async function readGuideImage(url) {
 
 function loadPlaywright() { return require("playwright-core"); }
 
+async function recheckPublic(nodes){
+  return recover(nodes,get,extractEmbed);
+}
 async function discoverPublicPosts() {
   const { chromium } = loadPlaywright();
   const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || "chrome", args:["--disable-quic"], headless: true, env: {PATH:process.env.PATH, HOME:os.homedir(), TMPDIR:os.tmpdir()} });
@@ -242,13 +246,9 @@ async function discoverPublicPosts() {
     for(let i=0;i<posts.length;i+=4){
       const batch=await Promise.all(posts.slice(i,i+4).map(async post=>{
         if(post.caption?.text&&post.timestamp)return post;
-        try{
-          const html=await get(post.sourceURL+"embed/captioned/",{timeout:8000});
-          const stamp=Date.parse(html.match(/<time\b[^>]*\bdatetime=["']([^"']+)/i)?.[1]);
-          return {...extractEmbed(html,post),timestamp:Number.isFinite(stamp)?stamp/1000:undefined};
-        }catch{return {...post,caption:{text:post.accessibilityCaption||""},embedError:true}}
+        return confirm(post,get,extractEmbed).catch(()=>null);
       }));
-      enriched.push(...batch);
+      enriched.push(...batch.filter(Boolean));
     }
     return enriched;
   } finally {
@@ -378,6 +378,7 @@ function venueIndex(catalog) {
     willhoites: ["willhoites", "willhoite s"],
     "ajs-on-main": ["ajs on main", "a j s on main"],
     "third-rail": ["third rail"],
+    "cross-timbers": ["cross timbers","cross timbers winery","crosstimbers winery"],
     "hop-and-sting": ["hop sting", "hop and sting"],
     "palace-theatre": ["palace theatre"],
     "rock-and-brews": ["rock brews", "rock and brews"],
@@ -647,12 +648,17 @@ async function collect({ catalog, today, cacheDir }) {
   }
   const api=batch?.posts?.length?batch.posts:token?await accountMedia(token).catch(()=>null):null;
   const [embed,grid]=api&&!batch?.incomplete?[[],[]]:await Promise.all([readEmbed(get).catch(()=>[]),discoverPublicPosts().catch(()=>[])]);
-  const nodes=merged([api,embed,grid]);
+  const direct=merged([api,embed,grid]);
+  const extra=api&&!batch?.incomplete?[]:await recheckPublic(direct);
+  const nodes=merged([direct,extra]);
   const readable=nodes.filter(n=>n.caption?.text||n.imageURL);
-  const sources=[api&&"account feed",embed.length&&"public embed",grid.length&&"public profile tabs"].filter(Boolean);
+  const sources=[api&&"account feed",embed.length&&"public embed",grid.length&&"public profile tabs",extra.length&&"rechecked Instagram links"].filter(Boolean);
   checks.push({name:"instagram-public-profile",url:PROFILE_URL,status:readable.length?"ok":"error",
     message:readable.length?"Read "+readable.length+" distinct GRL posts via "+sources.join(" and ")+". "+
       (batch?.pages?batch.pages+" account pages read.":api?"":"Public sample only."):"No readable GRL posts. Retrying on the next scan."});
+  if(!direct.length&&extra.length){
+    checks[0].status="review";checks[0].message="Rechecked "+extra.length+" known posts. Profile unavailable for new posts. Retrying.";
+  }
   if(token&&!api||batch?.failed||batch?.renewalPending||batch?.incomplete){
     checks.push({name:"Instagram account connection",url:PROFILE_URL,status:"review",message:batch?.renewalPending?
       "Account renewal pending. Retrying next scan.":batch?.incomplete?"Some account media was incomplete. Also checked public posts.":"Account feed unavailable. Retrying next scan."});
@@ -680,7 +686,7 @@ async function collect({ catalog, today, cacheDir }) {
   // Inspect the artwork even when the caption is only a holiday greeting.
   // Text from the poster is used for discovery, never as unverified changes.
   const scans=new Map();
-  for(const node of nodes.filter(n=>n.timestamp&&recent(n)&&n.sourceURL.includes("/p/")&&!range(n).length).slice(0,10)){
+  for(const node of nodes.filter(n=>n.timestamp&&recent(n)&&n.sourceURL.includes("/p/")&&!range(n).length)){
     const src=candidateImage(node);
     if(!src)continue;
     try{
@@ -705,7 +711,7 @@ async function collect({ catalog, today, cacheDir }) {
     }
     if(catalog.edition?.guideURL===url&&catalog.edition?.guideThrough===dates.at(-1)&&scans.has(node)&&!node.images?.length&&
       knownPoster(catalog.edition,url,fs.readFileSync(scans.get(node).file))){
-      checks.push({name:"instagram-guide-"+shortcodeFor(node),url,status:"ok",message:"Poster matches the reconciled GRL guide."});
+      checks.push({name:"instagram-guide-"+shortcodeFor(node),url,status:"ok",posterVerified:true,message:"Poster matches the reconciled GRL guide."});
       continue;
     }
     const pages=node.images?.length?node.images:[imageURL];
@@ -772,7 +778,7 @@ async function collect({ catalog, today, cacheDir }) {
 }
 
 module.exports = {
-  collect,readPublicPosts:discoverPublicPosts,
+  collect,readPublicPosts:discoverPublicPosts,recheckPublic,
   _test: {
     captionRows,captionFallback,readGuideImage,
     extractProfileNodes,
