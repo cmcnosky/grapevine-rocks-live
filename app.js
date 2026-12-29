@@ -339,10 +339,17 @@
       if(all&&stream.length)section.innerHTML='<p role="status">No recent posts match. Try another network or search term.</p>';
       return;
     }
-    const records=(moreFeed||all)?list:list.slice(0,3);
+    // One story can be posted to multiple networks. Keep all originals in
+    // the archive and expanded view, but give each headline one front slot.
+    const seen=new Set();
+    const records=(moreFeed||all)?list:list.filter(p=>{
+      const key=(p.label||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"").slice(0,56)||p.url;
+      if(seen.has(key))return false;
+      seen.add(key);return true;
+    }).slice(0,3);
     const html=(all?'':'<div class="scene-line"><h2>From the crew</h2><a href="#social">Search recent posts →</a></div>')+
       '<div class="ed-wire">'+records.map(p=>'<a href="'+esc(p.url)+'" rel="noreferrer" target="_blank"><small data-social-slot>'+esc(p.platform)+'</small><strong>'+esc(p.label||"View GRL on "+p.platform+" ↗")+'</strong></a>').join("")+'</div>'+
-      (!all&&list.length>3?'<button type="button" class="ed-more" data-more-feed aria-expanded="'+moreFeed+'">'+(moreFeed?"Show fewer posts":"More posts")+'</button>':"");
+      (!all&&(moreFeed||list.length>records.length)?'<button type="button" class="ed-more" data-more-feed aria-expanded="'+moreFeed+'">'+(moreFeed?"Show fewer posts":"More posts")+'</button>':"");
     if(section.lastView!==html){section.innerHTML=html;section.lastView=html}
     section.hidden=false;
   }
