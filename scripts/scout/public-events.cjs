@@ -9,12 +9,12 @@ const elks="https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalend
 const plus=(day,days)=>new Date(Date.parse(day+"T12:00Z")+days*86400000).toISOString().slice(0,10);
 const central=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago',dateStyle:'short',timeStyle:'short',hourCycle:'h23'});
 const local=t=>t.zone===ICAL.Timezone.utcTimezone ? central.format(t.toJSDate()).split(' ') : t.toString().slice(0,16).split("T");
-function readEvents(ics,today) {
+function readEvents(ics,today,published=[]) {
   const cal=new ICAL.Component(ICAL.parse(ics));
   if (cal.getFirstPropertyValue('x-wr-calname')!=='Public Events' ||
       cal.getFirstPropertyValue('x-wr-timezone')!=='America/Chicago') return null;
   const through=plus(today,42),rows=[],events=cal.getAllSubcomponents('vevent');
-  const exceptions=new Map();
+  const exceptions=new Map(),skipped=[];
   for (const ev of events) if(ev.hasProperty('recurrence-id')){
     const id=ev.getFirstPropertyValue('uid');if(!exceptions.has(id)) exceptions.set(id,[]);
     exceptions.get(id).push(ev);
@@ -26,6 +26,20 @@ function readEvents(ics,today) {
     const event=new ICAL.Event(ev,{exceptions:exceptions.get(ev.getFirstPropertyValue('uid'))||[]});
     if(event.startDate.isDate||!['UTC','America/Chicago','floating'].includes(event.startDate.zone.tzid))continue;
     const recurring=event.isRecurring(),it=recurring&&event.iterator();
+    // The recurrence iterator omits EXDATEs entirely. A date that was
+    // previously posted must also be withdrawn from the published guide.
+    if(recurring)for(const prop of ev.getAllProperties("exdate")){
+      for(const stamp of prop.getValues()){
+        if(stamp.isDate||!["UTC","America/Chicago","floating"].includes(stamp.zone.tzid))continue;
+        const [date,time]=local(stamp);
+        if(date<today||date>through)continue;
+        const original=published.find(s=>s.venueId==="hop-and-sting"&&s.date===date&&s.time===time&&
+          s.id==="grl-hop-and-sting-"+date+"-"+time.replace(":","")&&s.title===title&&
+          (!s.status||s.status==="scheduled")&&s.sources?.some(src=>src.url===hop)&&
+          ["Published schedule","Venue calendar"].includes(s.sourceStatus));
+        if(original)skipped.push(original);
+      }
+    }
     for(let i=0;i<(recurring?2000:1);i++){
       const stamp=recurring?it.next():event.startDate;
       if(!stamp||local(stamp)[0]>through)break;
@@ -41,6 +55,13 @@ function readEvents(ics,today) {
         venueId:"hop-and-sting",venueName:"Hop & Sting Brewing Co.",sourceURL:hop,sourceLabel:"Hop & Sting public events"});
     }
   }
+  for(const s of new Set(skipped)){
+    // A replacement or moved performance takes precedence over a skipped date.
+    if(rows.some(r=>r.date===s.date&&(r.time===s.time||r.title===s.title)))continue;
+    rows.push({venueId:s.venueId,venueName:"Hop & Sting Brewing Co.",date:s.date,time:s.time,
+      endTime:s.endTime||"",artist:s.artist,title:s.title,sourceURL:hop,sourceLabel:"Hop & Sting public events",
+      notes:"Canceled on the venue calendar. The brewery excluded this date from the recurring event."});
+  }
   return rows;
 }
 async function get(url,limit){
@@ -50,7 +71,7 @@ async function get(url,limit){
   if(data.length>limit)throw Error("Large source");
   return data;
 }
-async function hopEvents(today){
+async function hopEvents(today,published){
   const html=(await get(hop,2000000)).toString();
   const ids=new Set();
   for(const m of html.matchAll(/<iframe[^>]*?\bsrc="(https:\/\/calendar\.google\.com\/calendar\/embed\?[^"]+)"/gi)){
@@ -61,7 +82,7 @@ async function hopEvents(today){
   }
   for(const id of [...ids].slice(0,4).reverse()){
     const data=await get('https://calendar.google.com/calendar/ical/'+encodeURIComponent(id)+'/public/basic.ics',5000000);
-    const rows=readEvents(data.toString(),today);
+    const rows=readEvents(data.toString(),today,published);
     if(rows)return rows;
   }
   throw Error('No confirmed public calendar');
@@ -73,8 +94,8 @@ async function elksEvents(today,dir){
   return JSON.parse(stdout).map(x=>({...x,time:"",endTime:"",venueId:"grapevine-elks",venueName:"Grapevine Elks Lodge #2483",
     sourceURL:elks,sourceLabel:"Lodge calendar",notes:"Confirm the start time and guest access with the lodge."}));
 }
-async function addCalendars(report,today,dir){
-  await Promise.all([[hop,()=>hopEvents(today),/hopandsting/],[elks,()=>elksEvents(today,dir),/elks\.org/]].map(async ([url,read,pattern])=>{
+async function addCalendars(report,today,dir,published){
+  await Promise.all([[hop,()=>hopEvents(today,published),/hopandsting/],[elks,()=>elksEvents(today,dir),/elks\.org/]].map(async ([url,read,pattern])=>{
     const check=report.checks.find(c=>pattern.test(c.url)); if(!check)return;
     check.url=url;
     try{

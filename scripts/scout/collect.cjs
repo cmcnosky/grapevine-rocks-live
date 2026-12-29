@@ -82,7 +82,7 @@ async function run(out){
     const feed=social.value||{items:[],checks:[{name:"GRL Instagram",status:"error",url:profile,message:"Instagram did not return listings. Open the latest guide."}]};
     const places=venues.value||{items:[],checks:catalog.venues.map(v=>({name:v.name,url:v.url,status:"error",message:"Calendar check failed. Check the venue directly."}))};
     if(process.env.GRL_POSTER_PROOF) proofread(feed,options.cacheDir,JSON.parse(process.env.GRL_POSTER_PROOF),catalog);
-    await addCalendars(places,today,dir);
+    await addCalendars(places,today,dir,catalog.shows);
     await require("./coverage.cjs").extend(places,catalog,today);
     const data=combine([places,feed],catalog,today);
     data.publicCodes=feed.publicCodes||[];

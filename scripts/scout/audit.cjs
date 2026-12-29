@@ -16,7 +16,13 @@ function audit(report,catalog,today){
     byTime.add(key(e));
   }
   const next=update(catalog,report,today);
-  const residual=next?.shows.filter(s=>!stored.has(key(s)))||[];
+  // The time slot stays the same after a cancellation. Verify the status
+  // and end time too, so an unapplied correction cannot pass this check.
+  const current=new Map(catalog.shows.map(s=>[s.id,s]));
+  const residual=next?.shows.filter(s=>{
+    const before=current.get(s.id);
+    return !before||key(before)!==key(s)||before.status!==s.status||before.endTime!==s.endTime;
+  })||[];
   const rows=SOURCE_REGISTRY.map(v=>{
     const check=report.checks.find(x=>x.name===v.name);
     const shows=upcoming.filter(x=>x.venueId===v.id);
@@ -42,7 +48,11 @@ async function verify(file){
     await new Promise(r=>setTimeout(r,2000));
   }
   if(!a||!a.upcoming)throw Error("No upcoming catalog");
-  console.log("Public calendar read back: "+a.upcoming+" upcoming, "+a.repeated.length+" overlapping slots, "+a.residual.length+" unmatched publishable slots.");
+  console.log("Public calendar read back: "+a.upcoming+" upcoming, "+a.repeated.length+" overlapping slots, "+a.residual.length+" pending schedule changes.");
+  for(const event of a.residual){
+    const venue=SOURCE_REGISTRY.find(v=>v.id===event.venueId)?.name||"Venue";
+    console.error(venue+" on "+event.date+" at "+event.time+" — "+(event.status==="cancelled"?"cancellation missing":"listing missing or time differs")+".");
+  }
   const summary=["","## Published calendar coverage","", "Venue | Scan | Upcoming | Last date | Unmatched readings","---|---|---:|---|---:"];
   for(const r of a.rows){
     summary.push([r.name,r.source,r.published,r.last,r.gaps].join(" | "));

@@ -6,13 +6,16 @@ const {execFileSync}=require("node:child_process");
 const app=path.join(os.homedir(),"Library","Application Support","Grapevine Rocks Live");
 const endpoint="https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site/imports/status";
 async function main(){
+  const flags=process.argv.slice(2);
+  if(flags.some(f=>!["--force","--inbox-only"].includes(f)))throw Error("Unsupported backup option");
+  const inboxOnly=flags.includes("--inbox-only");
   const key=fs.readFileSync(path.join(app,"scout.key"),"utf8").trim();
   const status=await fetch(endpoint,{method:"POST",headers:{Authorization:"Bearer "+key},
     redirect:"error",signal:AbortSignal.timeout(20000)}).catch(()=>null);
   const {instagramAt,scannedAt}=status?.ok?await status.json().catch(()=>({})):{};
   // A recent cloud delivery can still have missed Instagram. Keep an independent
   // timestamp of public profile reads here, including reads with no new flyer.
-  const marker=path.join(app,"last-profile-check");
+  const marker=path.join(app,inboxOnly?"last-inbox-check":"last-profile-check");
   const localRead=fs.statSync(marker,{throwIfNoEntry:false})?.mtimeMs/1000||0;
   const now=Date.now()/1000;
   if(!process.argv.includes("--force") && scannedAt>now-12*60 && localRead>now-30*60 &&
@@ -33,14 +36,21 @@ async function main(){
       GRL_POSTER_PROOF:fs.existsSync(read)?fs.readFileSync(read,"utf8"):""},timeout:420000,stdio:"inherit"});
     const result=JSON.parse(fs.readFileSync(report,"utf8"));
     if(!result.items.length)throw Error("No data");
-    const schedule=fs.readFileSync(path.join(app,"schedule.key"),"utf8").trim();
+    // A private scan can discover a show before a publisher runs. Its
+    // success criterion is the inbox receipt, never the public catalog.
+    const steps=[["send.cjs",{GRL_SCOUT_KEY:key}]];
+    if(!inboxOnly){
+      const schedule=fs.readFileSync(path.join(app,"schedule.key"),"utf8").trim();
+      steps.unshift(["refresh.cjs",{GRL_SCHEDULE_KEY:schedule}]);
+      steps.push(["audit.cjs",{}]);
+    }
     const failed=[];
-    for(const [script,secret] of [["refresh.cjs",{GRL_SCHEDULE_KEY:schedule}],["send.cjs",{GRL_SCOUT_KEY:key}],["audit.cjs",{}]]){
+    for(const [script,secret] of steps){
       try{execFileSync(process.execPath,[path.join(__dirname,script),report],{env:{...env,...secret},timeout:140000,stdio:"inherit"});}
       catch{failed.push(script);}
     }
     if(failed.length){console.error("Check source or delivery status for "+failed.join(", "));process.exitCode=1;}
-    if(result.checks.some(c=>c.name==="GRL Instagram"&&c.status!=="error"))
+    if(!failed.length&&result.checks.some(c=>c.name==="GRL Instagram"&&c.status!=="error"))
       fs.writeFileSync(marker,new Date().toISOString(),{mode:0o600});
 
   }finally{fs.rmSync(temp,{recursive:true,force:true});}

@@ -75,3 +75,25 @@ for(const change of [{notes:"Unconfirmed"},{sourceURL:"https://example.org"},{ti
   assert.equal(stage([{...act,...change}]),null);
 assert.equal(stage([act,{...act,artist:"Conflict"}]),null);
 console.log("Automatic publication, duplicate, source and conflict checks passed.");
+
+// The publisher previously left already announced dates in place when a
+// venue added an EXDATE later. A skipped date is not a new listing.
+const hopBase={...base,venues:[{id:"hop-and-sting"}]};
+const {audit}=require("./audit.cjs");
+const beforeSkip=readEvents(calendar.replace("EXDATE:20270105T010000Z\r\n",""),"2026-12-28");
+const initial=stage(beforeSkip,hopBase);
+const skipped=initial.shows.find(x=>x.date==="2027-01-04");
+assert(skipped);
+const afterSkip=readEvents(calendar,"2026-12-28",initial.shows);
+const changed=stage(afterSkip,initial);
+assert.equal(changed.shows.find(x=>x.id===skipped.id).status,"cancelled");
+assert.equal(changed.shows.find(x=>x.date==="2026-12-28").status,undefined);
+assert.equal(stage(afterSkip,changed),null);
+const checkSkip=c=>audit({items:afterSkip,checks:[]},c,"2026-12-28").residual.length;
+assert.equal(checkSkip(initial),1);
+assert.equal(checkSkip(changed),0);
+for(const diff of [{id:"manual"},{time:"12:00"},{sources:[]},{title:"Unrelated show"},{status:"cancelled"}]){
+  assert.deepEqual(readEvents(calendar,"2026-12-28",[{...skipped,...diff}]),gigs);
+}
+assert.deepEqual(readEvents(calendar.replace("EXDATE:20270105T010000Z","EXDATE:20270106T010000Z"),"2026-12-28",initial.shows),beforeSkip);
+console.log("Recurring date exclusion, manual edit protection, cancellation read-back and replay passed.");
