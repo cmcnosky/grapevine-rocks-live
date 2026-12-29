@@ -361,8 +361,8 @@ html body #main .ed-dispatch button.ed-more{padding:.35rem 0}
   html body #main .ed-bill header .ed-kicker{grid-area:date;align-self:end;display:block;font-size:clamp(.8rem,3.32vw,1rem);margin:.25rem 0;line-height:1.38}
   .ed-bill header .ed-kicker span{display:block}
   .ed-bill header .ed-kicker span:before{content:none}
-  html body #main .ed-lead .ed-shot{grid-area:photo;align-self:stretch}
-  html body #main .ed-lead .ed-shot img{position:absolute;height:100%;width:100%;inset:0;object-position:9% 32%}
+  html body #main .ed-lead .ed-shot{grid-area:photo;align-self:stretch;min-height:46vw}
+  html body #main .ed-lead .ed-shot img{position:absolute;height:100%;width:100%;inset:0;object-position:left center}
   html body #main .ed-lead .ed-shot .grl-social-icon,html body #main .ed-lead .ed-shot>svg{top:.35rem;right:.32rem}
   html body #main .ed-lead .ed-shot>span:last-child{font-size:.78rem;padding:.22rem .4rem;background:#08080ae8}
   html body #main .ed-lead .ed-shot>span i{display:none}
