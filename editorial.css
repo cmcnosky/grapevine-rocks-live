@@ -275,7 +275,10 @@ html body .footer .ed-name::before{float:left;width:1.8em;height:2.1em}
 html body .footer{border-top:1px solid var(--ed-rule)!important}
 html body .footer .return-top{background:#202025!important;border:1px solid #59595d!important;color:white!important}
 /* Lead and schedule. Reserve the feature space independently of the list length. */
-html body #main .ed-opening{padding-block:clamp(1.5rem,3vw,3.25rem);gap:clamp(1.6rem,4vw,3.4rem)}
+html body #main .ed-opening{padding-block:clamp(1.1rem,1.8vw,1.7rem);gap:clamp(.75rem,1.2vw,1.15rem)}
+@media(min-width:871px){
+  html body #main .ed-opening{grid-template-columns:minmax(0,1.07fr) minmax(0,1fr)}
+}
 html body #main .ed-bill header .ed-kicker{display:flex;align-items:center;gap:.7rem}
 .ed-bill header .ed-kicker span{color:var(--ed-note);letter-spacing:.065em}
 .ed-bill header .ed-kicker span:before{content:"/";margin-right:.7rem;color:#79767f}
@@ -284,9 +287,14 @@ html body #main .ed-opening h1 em{font-style:normal;letter-spacing:inherit}
 html body #main .ed-opening h1:after{content:"";display:inline-block!important;background:#ff427f;width:.26em;height:.26em;clip-path:polygon(50% 0,61% 37%,100% 37%,69% 59%,79% 97%,50% 74%,18% 97%,30% 59%,0 37%,38% 37%);margin-left:.11em;vertical-align:top;transform:rotate(11deg)}
 html body #main .ed-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#242427;border-radius:7px;padding:4px;border:none}
 html body #main .ed-tabs button{border:0!important;border-radius:4px!important;color:#e4e4e7!important;line-height:1.2;padding:.6rem .2rem}
-html body #main .ed-tabs button:hover{background:#38383b!important}
-html body #main .ed-tabs button[aria-pressed=true]{color:#111!important;background:#faf9f5!important}
-html body #main .ed-lead .ed-shot img{object-position:50% 32%;filter:none;height:clamp(400px,39vw,535px)}
+html body #main .ed-tabs button[aria-pressed=true]{color:#111!important;background:var(--ed-show-time)!important}
+@layer grl-button-feedback{
+  @media (any-hover:hover) and (forced-colors:none){
+    html body #main .ed-tabs button:hover{color:#111!important;background:#ff963f!important}
+  }
+}
+html body #main .ed-tabs button:focus-visible{color:#111!important;background:#ff963f!important;outline:2px solid #111;outline-offset:-4px}
+html body #main .ed-lead .ed-shot img{object-position:9% 34%;filter:none;height:clamp(465px,44vw,606px)}
 html body #main .ed-lead .ed-shot:hover img{filter:none}
 html body #main .ed-lead .ed-shot>span:last-child{position:absolute;background:#0e0e0f;color:#fff;font-weight:650;line-height:1.25;padding:.48rem .72rem .3rem 0}
 .ed-shot i{font-style:normal}
@@ -345,7 +353,7 @@ html body #main .ed-dispatch button.ed-more{padding:.35rem 0}
   html body .mast .mast-shortcuts a{font-size:.95rem}
   html body .mast .brand .ed-name{font-size:clamp(1.31rem,6vw,1.8rem)}
   html body .mast .menu-toggle{font-size:.97rem;padding:.4rem .65rem!important}
-  html body #main .ed-opening{display:grid;grid-template-columns:minmax(0,1fr) 51%;grid-template-areas:"date photo" "heading photo" "feature feature" "tabs tabs" "bill bill" "tools tools";gap:0;padding-block:1rem 1.5rem;align-items:center}
+  html body #main .ed-opening{display:grid;grid-template-columns:minmax(0,1fr) 55%;grid-template-areas:"date photo" "heading photo" "feature feature" "tabs tabs" "bill bill" "tools tools";gap:0;padding-block:1rem 1.5rem;align-items:center}
   .ed-bill,.ed-bill header,.ed-lead{display:contents}
   html body #main .ed-opening h1{grid-area:heading;align-self:start;font-size:clamp(3rem,13vw,5.4rem);margin:.45rem 0;line-height:.89}
   html body #main .ed-opening h1 em{display:block}
@@ -354,7 +362,7 @@ html body #main .ed-dispatch button.ed-more{padding:.35rem 0}
   .ed-bill header .ed-kicker span{display:block}
   .ed-bill header .ed-kicker span:before{content:none}
   html body #main .ed-lead .ed-shot{grid-area:photo;align-self:stretch}
-  html body #main .ed-lead .ed-shot img{position:absolute;height:100%;width:100%;inset:0;object-position:50% 32%}
+  html body #main .ed-lead .ed-shot img{position:absolute;height:100%;width:100%;inset:0;object-position:9% 32%}
   html body #main .ed-lead .ed-shot .grl-social-icon,html body #main .ed-lead .ed-shot>svg{top:.35rem;right:.32rem}
   html body #main .ed-lead .ed-shot>span:last-child{font-size:.78rem;padding:.22rem .4rem;background:#08080ae8}
   html body #main .ed-lead .ed-shot>span i{display:none}
@@ -386,7 +394,6 @@ html body #main .ed-dispatch button.ed-more{padding:.35rem 0}
 @font-face{font-family:"Barlow Condensed";src:url(assets/barlow-condensed-black.woff2) format("woff2");font-weight:900;font-display:swap}
 html body #main .ed-tabs{grid-template-columns:.8fr 1fr 1.27fr}
 html body #main .ed-tabs button{min-height:44px}
-html body #main .ed-tabs button[aria-pressed=true]{background:#fff0d3!important}
 @media(max-width:650px){
   html body #main .ed-lead figcaption strong{font-size:clamp(1.12rem,5.15vw,1.55rem)!important}
   html body #main .ed-tabs button{font-size:clamp(.86rem,3.87vw,1.07rem)}

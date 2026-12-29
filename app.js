@@ -263,7 +263,7 @@
   const featuredShows = () => `<div class="tv-spotlights">${flagships.map(featuredSeries).join("")}</div>`;
   const edition=()=>window.GRLGuide.getCatalog().edition;
   const desk=()=>edition().editorial||{};
-  const concert="assets/photos/artists/the-alternatives.webp";
+  const concert="assets/photos/artists/jordan-whitmore.webp";
   let firstLoaded=false;
   window.GRLGuide.ready.then(()=>{firstLoaded=true;const panel=main.querySelector(".home-guide");if(panel?.querySelector("[role=status]"))panel.innerHTML=frontRows()});
   let frontMode="tonight",frontExpanded=false;
@@ -290,7 +290,7 @@
   }
   function leadPhoto(schedule){
     const [label,title,href]=feature(schedule.local.date);
-    return '<figure class="ed-lead"><a class="ed-shot" title="The Alternatives at Tolbert’s · Gary for Grapevine Rocks Live" target="_blank" rel="noreferrer" aria-label="Watch The Alternatives at Tolbert’s on Instagram" href="https://www.instagram.com/reel/DbNA6WHtFmB/"><img src="'+concert+'" width="1012" height="1800" alt="Three guitarists from The Alternatives performing under the stage lights at Tolbert’s" fetchpriority="high"><span>The Alternatives <i>· Tolbert’s</i></span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
+    return '<figure class="ed-lead"><a class="ed-shot" href="#artist/Jordan%20Whitmore" aria-label="Jordan Whitmore · Artist profile" title="Jordan Whitmore · Photo from her press kit"><img src="'+concert+'" width="1024" height="683" alt="Jordan Whitmore in a white cowboy hat singing and playing acoustic guitar" fetchpriority="high"><span>Jordan Whitmore <i>· Artist profile</i> →</span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
   }
   main.addEventListener("click",e=>{
     const choice=e.target.closest("[data-front-mode]"),more=e.target.closest("[data-more-shows]");
