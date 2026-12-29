@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 16,
+  "revision": 17,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -3013,7 +3013,7 @@
       "endTime": "",
       "genres": "Karaoke",
       "cover": "Not listed",
-      "summary": "",
+      "summary": "Chill lists karaoke and bingo from 8 PM. The GRL guide lists DJ T Strict at 10 PM.",
       "sources": [
         {
           "label": "GRL • December 28 – January 3",
@@ -3034,7 +3034,7 @@
       "title": "Music Bingo",
       "artist": "Music Bingo",
       "time": "19:00",
-      "endTime": "",
+      "endTime": "21:00",
       "genres": "Music bingo",
       "cover": "Not listed",
       "summary": "",
@@ -3188,8 +3188,9 @@
           "url": "https://chezfabienbistro.com/events/george-miadis-15/"
         }
       ],
-      "sourceStatus": "GRL guide",
-      "verifiedAt": "2026-12-29"
+      "sourceStatus": "Times differ — recheck",
+      "verifiedAt": "2026-12-29",
+      "sourceNote": "GRL lists 7 PM. Chez Fabien lists the performance from 7:30 to 9:30 PM."
     },
     {
       "id": "grl-piaf-2026-12-31-1930",
@@ -3212,8 +3213,9 @@
           "url": "https://piafkitchen.com/events/sylvester-jones-296/"
         }
       ],
-      "sourceStatus": "GRL guide",
-      "verifiedAt": "2026-12-29"
+      "sourceStatus": "Times differ — recheck",
+      "verifiedAt": "2026-12-29",
+      "sourceNote": "GRL lists 7 PM. PIAF lists the performance from 7:30 to 9:30 PM."
     },
     {
       "id": "grl-rock-and-brews-2026-12-31-2000",
@@ -3835,7 +3837,7 @@
       "title": "Chasing Texas Band",
       "artist": "Chasing Texas Band",
       "time": "19:00",
-      "endTime": "",
+      "endTime": "21:00",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
@@ -3846,7 +3848,7 @@
         }
       ],
       "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chez-fabien-2027-01-08-1930",
@@ -4135,7 +4137,7 @@
       "title": "Live Band Karaoke: Sing for the Win!",
       "artist": "Live Band Karaoke: Sing for the Win!",
       "time": "19:00",
-      "endTime": "",
+      "endTime": "22:00",
       "genres": "Karaoke",
       "cover": "Not listed",
       "summary": "",
@@ -4143,10 +4145,14 @@
         {
           "label": "Harvest Hall on Eventbrite",
           "url": "https://www.eventbrite.com/e/live-band-karaoke-sing-for-the-win-tickets-1984566609151"
+        },
+        {
+          "label": "Third Rail karaoke · January 14",
+          "url": "https://suumer.com/e/listing-b1f329c5d1763209c2878012-2027-01-14"
         }
       ],
       "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chez-fabien-2027-01-14-1930",
@@ -4215,7 +4221,7 @@
       "title": "Triple Lindy",
       "artist": "Triple Lindy",
       "time": "19:00",
-      "endTime": "",
+      "endTime": "21:00",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
@@ -4226,7 +4232,7 @@
         }
       ],
       "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-chez-fabien-2027-01-15-1930",
@@ -4999,8 +5005,9 @@
           "url": "https://happeningnext.com/event/tom-loris-at-willhoites-eid3a0edlwkgg"
         }
       ],
-      "sourceStatus": "GRL guide",
-      "verifiedAt": "2026-12-29"
+      "sourceStatus": "Times differ — recheck",
+      "verifiedAt": "2026-12-29",
+      "sourceNote": "GRL lists DJ Tom Loris at 9 PM. A separate event listing says 8 PM. Willhoite’s confirms the date but gives no start time on its poster."
     },
     {
       "id": "grl-grapevine-elks-2026-12-31-2030",
@@ -5485,18 +5492,22 @@
       "title": "Jimmy Cole Duo",
       "artist": "Jimmy Cole Duo",
       "time": "20:00",
-      "endTime": "",
+      "endTime": "23:59",
       "genres": "Live music",
       "cover": "Not listed",
-      "summary": "",
+      "summary": "With special guest Steve Gentry.",
       "sources": [
         {
           "label": "HappeningNext · Grapevine",
           "url": "https://happeningnext.com/event/jimmy-cole-duo-live-at-willhoites-eid3a0egktpl6"
+        },
+        {
+          "label": "Jimmy Cole Duo with Steve Gentry · event listing",
+          "url": "https://happeningnext.com/event/jimmy-cole-duo-with-special-guest-steve-gentry-willhoites-grapevine-tx-eid3a0ehntxoi"
         }
       ],
       "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29"
     },
     {
       "id": "grl-grapevine-elks-2027-01-21-1900",
