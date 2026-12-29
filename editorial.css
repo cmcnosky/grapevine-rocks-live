@@ -419,7 +419,7 @@ html body #main article.grl-event-row.bill-show .grl-event-copy{
   grid-template-columns:11.3rem minmax(0,1.3fr) minmax(0,1fr)!important
 }
 html body #main article.grl-event-row.bill-show.grl-at-venue .grl-event-copy{grid-template-columns:12rem minmax(0,1fr)!important}
-html body #main article.bill-show.grl-event-row .grl-event-copy .grl-listing-schedule{display:block!important;grid-area:1 / 1!important;text-align:left}
+html body #main article.bill-show.grl-event-row .grl-event-copy .grl-listing-schedule{display:block!important;grid-area:1 / 1!important;align-self:center;text-align:left}
 html body #main article.grl-event-row.bill-show .grl-event-copy .grl-listing-date time{
   display:block;font:700 1rem/1.3 var(--ed-body)!important;color:#f9f6f1!important
 }
@@ -494,7 +494,7 @@ html body #main .bill-day .ed-notes>span{padding:0!important;line-height:1.35}
   html body #main article.grl-event-row.bill-show{padding:.64rem .22rem .64rem .55rem!important;gap:0 .24rem!important}
 }
 @container lineup (max-width:31rem){
-  html body #main article.grl-event-row.bill-show{padding:.45rem 0!important;gap:0 .14rem!important}
+  html body #main article.grl-event-row.bill-show{padding:.37rem 0!important;gap:0 .14rem!important}
   html body #main article.bill-show.grl-event-row .grl-event-copy,html body #main article.grl-event-row.bill-show.grl-at-venue .grl-event-copy{
     grid-template-columns:6.2rem minmax(0,1fr)!important;gap:.18rem .43rem!important
   }
@@ -665,4 +665,82 @@ html body #main .ed-services article h2{margin:.32rem 0 .55rem}
   html body #main .crew-page .jump-links button{--grl-button-inset:.25rem;flex:1 0 21%;padding:.25rem!important;font-size:clamp(.84rem,3.75vw,1rem)!important}
   html body #main .tv-page .jump-links button{--grl-button-inset:.3rem .23rem;--grl-button-text:clamp(.8rem,3.7vw,1rem);font-size:clamp(.8rem,3.7vw,1rem)!important;padding:.3rem .23rem!important}
   html body #main .ed-bill .ed-quick{margin-top:.65rem}
+}
+
+/* Venue lettering is local to the compact schedule. Keep names selectable
+   and use the same two typefaces as the guide, including in fallback text. */
+html body #main article.bill-show.grl-event-row p.grl-event-venue a.venue-sign {
+  display:inline-flex;flex-direction:column;justify-content:center;align-items:center;
+  width:fit-content;min-height:2.4rem;position:relative;text-decoration:none!important;
+  line-height:1;text-align:center;gap:.13rem;overflow-wrap:normal;
+}
+#main .bill-show .venue-sign .sign-face {
+  color:inherit;font:700 var(--sign-size,1.29rem)/1.02 var(--ed-display)!important;
+  letter-spacing:var(--sign-track,.036em);text-transform:uppercase;
+}
+#main .bill-show .venue-sign .sign-detail {
+  color:inherit;font:750 .72rem/1.08 var(--ed-body)!important;
+  text-transform:uppercase;letter-spacing:.092em;
+}
+#main .bill-show .venue-sign:is(:hover,:focus-visible) .sign-detail{text-decoration:underline;text-underline-offset:.18em}
+#main .bill-show .venue-sign .sign-face i{font:inherit!important;letter-spacing:0}
+#main .bill-show .venue-sign:is([data-sign="glass-cactus"],[data-sign="grape-vine-springs"]){--sign-track:.135em;--sign-size:1.08rem}
+#main .bill-show .venue-sign:is([data-sign="napolis"],[data-sign="grapevine-elks"],[data-sign="chill"]) .sign-face{
+  font:italic 850 1.27rem/1.02 var(--ed-body)!important;letter-spacing:-.05em;text-transform:none
+}
+#main .bill-show .venue-sign[data-sign="chill"] .sign-face{font-size:1.51rem!important;letter-spacing:-.055em;transform:skew(-7deg)}
+#main .bill-show .venue-sign[data-sign="chill"] .sign-face:after{
+  content:"";display:inline-block;width:.48em;height:.84em;transform:translate(.24em,.04em);
+  background:currentColor;clip-path:polygon(54% 0,100% 0,58% 39%,89% 39%,5% 100%,35% 55%,4% 55%)
+}
+#main .bill-show .venue-sign[data-sign="hop-and-sting"]{--sign-track:.01em;--sign-size:1.42rem}
+#main .bill-show .venue-sign[data-sign="hop-and-sting"] .sign-face i{
+  display:inline-block;vertical-align:top;margin-inline:-.13em;font-size:.72em!important;border-bottom:.12em solid;
+}
+#main .bill-show .venue-sign[data-sign="hop-and-sting"] .sign-detail{letter-spacing:.17em}
+#main .bill-show .venue-sign:is([data-sign="rock-and-brews"],[data-sign="bohemian-bull"]){--sign-track:.012em}
+#main .bill-show .venue-sign[data-sign="rock-and-brews"] i{font-size:.84em!important;transform:skew(-12deg);display:inline-block}
+#main .bill-show .venue-sign[data-sign="chez-fabien"]{--sign-track:.1em}
+#main .bill-show .venue-sign:is([data-sign="piaf"],[data-sign="randjs-bar-and-grill"],[data-sign="hotel-vin-lobby"]) .sign-face{
+  font:550 1.14rem/1 var(--ed-body)!important;letter-spacing:.15em;
+}
+#main .bill-show .venue-sign[data-sign="piaf"] .sign-face{font-size:1.48rem!important;font-weight:450!important;letter-spacing:.24em}
+#main .bill-show .venue-sign[data-sign="piaf"] .sign-detail{letter-spacing:.035em}
+#main .bill-show .venue-sign[data-sign="third-rail"]{--sign-track:.113em;--sign-size:1.22rem}
+#main .bill-show .venue-sign[data-sign="third-rail"] .sign-face{border-block:1px solid;line-height:1.1!important}
+#main .bill-show .venue-sign[data-sign="third-rail"] .sign-detail{letter-spacing:.052em}
+#main .bill-show .venue-sign[data-sign="palace-theatre"]{--sign-track:.18em;--sign-size:1.48rem}
+#main .bill-show .venue-sign:is([data-sign="palace-theatre"],[data-sign="cross-timbers"],[data-sign="chez-fabien"],[data-sign="randjs-bar-and-grill"]) .sign-detail{
+  display:flex;align-items:center;gap:.38em;width:100%;justify-content:center
+}
+#main .bill-show .venue-sign .sign-detail:before,#main .bill-show .venue-sign .sign-detail:after{
+  content:"";flex:1;background:currentColor;height:1px
+}
+#main .bill-show .venue-sign[data-sign="airport-cities-vfw"] .sign-detail{font:700 1.18rem/1 var(--ed-display)!important;letter-spacing:.05em}
+#main .bill-show .venue-sign[data-sign="airport-cities-vfw"] .sign-face{font:800 .77rem/1 var(--ed-body)!important;letter-spacing:.08em}
+
+/* Reveal the single-color partner artwork only after the local file loads. */
+.sign-ready-tolberts .venue-sign[data-sign="tolberts"]{--sign-art:url("assets/venue-marks/tolberts.png")}
+html body #main article.bill-show.grl-event-row p.grl-event-venue a[data-sign="ajs-on-main"]{
+  flex-direction:row;align-items:flex-end;gap:0
+}
+#main .bill-show [data-sign="ajs-on-main"] .sign-face{position:relative}
+#main .bill-show [data-sign="ajs-on-main"] .aj-initials{display:block;width:3.1rem;height:2.8rem}
+#main .bill-show [data-sign="ajs-on-main"] .aj-name{position:absolute;clip-path:inset(50%);white-space:nowrap}
+#main .bill-show [data-sign="ajs-on-main"] .aj-s{position:absolute;right:-.52rem;top:12%;font:700 1.12rem/1 var(--ed-display)!important}
+#main .bill-show [data-sign="ajs-on-main"] .sign-detail{
+  font:700 1.04rem/1 var(--ed-display)!important;letter-spacing:.027em;
+  white-space:nowrap;padding-block:.09rem;margin:0 0 .12rem -.43rem;border-block:1px solid
+}
+.sign-ready-willhoites .venue-sign[data-sign="willhoites"]{--sign-art:url("assets/venue-marks/willhoites.png")}
+@media screen and (forced-colors:none) {
+  :is(.sign-ready-tolberts [data-sign="tolberts"],.sign-ready-willhoites [data-sign="willhoites"]) .sign-face{
+    display:block;width:6.5rem;height:3rem;background:currentColor;mask:var(--sign-art) left center/contain no-repeat;
+    overflow:hidden;white-space:nowrap;text-indent:-100vw;
+  }
+  @container lineup (max-width:56rem){
+    :is(.sign-ready-tolberts [data-sign="tolberts"],.sign-ready-willhoites [data-sign="willhoites"]) .sign-face{
+      width:5.52rem;height:2.52rem;
+    }
+  }
 }

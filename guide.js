@@ -1685,8 +1685,7 @@
       : hasEnded(event, local) ? '<span class="grl-archive-label">Past</span> ' : "";
     const liveMarkup = options.historical ? "" : liveNowMarkup(event, local);
     const title = '<h3>' + escapeHTML(event.title) + '</h3>' + flags(event);
-    const venueName = escapeHTML(venue ? compactVenueName(venue.name) : "Venue TBA");
-    const venueLink = '<a class="grl-venue-name" href="#venue/' + encodeURIComponent(event.venueId) + '">' + venueName + '</a>';
+    const venueLink = listingVenueLink(venue, event.venueId);
     const ink = window.GRLPoster?.accent(event.date) || "#ffb379";
     const setTime = continuingOvernight ? escapeHTML(time) : escapeHTML(formatTime(event.time)) +
       (event.endTime ? '<span class="bill-end"><span class="bill-to"> to </span><span class="bill-dash">–</span>' + escapeHTML(formatTime(event.endTime)) + '</span>' : "");
@@ -1788,6 +1787,62 @@
     if (label.textContent !== target.label) label.textContent = target.label;
     if (link.getAttribute("href") !== target.href) link.setAttribute("href", target.href);
   }
+
+  // Match the sign to the current catalog name. A new or renamed venue
+  // should always get its own live text, never the old tenant's artwork.
+  const listingSigns = new Map([
+    ["tolberts", ["Tolbert’s"]],
+    ["ajs-on-main", ["AJ’s", "on Main"]],
+    ["willhoites", ["Willhoite’s"]],
+    ["third-rail", ["Third Rail", "at Harvest Hall"]],
+    ["glass-cactus", ["Glass Cactus"]],
+    ["napolis", ["Napoli’s", "Italian Restaurant"]],
+    ["hop-and-sting", ["Hop & Sting", "Brewing Co."]],
+    ["hotel-vin-lobby", ["Hotel Vin", "Lobby Lounge"]],
+    ["rock-and-brews", ["Rock & Brews", "Grapevine"]],
+    ["chez-fabien", ["Chez Fabien", "Bistro"]],
+    ["piaf", ["PIAF", "Kitchen + Wine + Bar"]],
+    ["grapevine-elks", ["Grapevine Elks", "Lodge #2483"]],
+    ["airport-cities-vfw", ["Airport Cities", "VFW Post 10454"]],
+    ["chill", ["Chill", "Bar & Grill"]],
+    ["bohemian-bull", ["Bohemian Bull", "Grapevine"]],
+    ["grape-vine-springs", ["Grape Vine Springs", "Winery"]],
+    ["palace-theatre", ["Palace", "Theatre"]],
+    ["randjs-bar-and-grill", ["R&J’s", "Bar & Grill"]],
+    ["cross-timbers", ["Cross Timbers", "Winery"]],
+  ]);
+  const signsRequested = new Set();
+  function loadListingSign(id) {
+    if (signsRequested.has(id) || typeof Image === "undefined" ||
+        !window.CSS?.supports("mask-image", 'url("x")')) return;
+    signsRequested.add(id);
+    const image = new Image();
+    image.onload = () => document.documentElement.classList.add("sign-ready-" + id);
+    image.onerror = () => signsRequested.delete(id);
+    image.src = "assets/venue-marks/" + id + ".png";
+  }
+  function listingVenueLink(venue, id) {
+    const name = venue ? compactVenueName(venue.name) : "Venue TBA";
+    const sign = listingSigns.get(id);
+    const url = "#venue/" + encodeURIComponent(id);
+    if (!sign || sign.join(" ") !== name)
+      return '<a class="grl-venue-name" href="' + url + '">' + escapeHTML(name) + '</a>';
+
+    if (id === "tolberts" || id === "willhoites") loadListingSign(id);
+    // AJ’s multicolor badge loses its counters when reduced to a silhouette.
+    // Set the two western initials separately for this one-color link.
+    const type = id === "ajs-on-main" ?
+      '<svg class="aj-initials" viewBox="0 0 51 45" fill="currentColor" aria-hidden="true" focusable="false">' +
+      '<path fill-rule="evenodd" d="M7 2Q12 4 16 1Q19 4 24 2V6L22 7L28 27L31 29V33Q25 31 18 33V29L20 27L19 23H10L9 27L11 29V33Q7 31 1 33V29L4 27L10 7L7 6ZM11 19H18L14.5 7Z"/>' +
+      '<path d="M27 7Q31 9 35 6Q39 9 43 7V11L39 13V33Q39 44 27 44Q15 44 15 37L21 34Q20 40 26 40Q31 40 31 34V13L27 11Z"/>' +
+      '<path d="M45 9H50Q50 16 45 16L47 12H45Z"/></svg>' +
+      '<span class="aj-name">AJ’</span><span class="aj-s">s</span>' :
+      escapeHTML(sign[0]).replace(" &amp; ", ' <i>&amp;</i> ');
+    return '<a class="grl-venue-name venue-sign" data-sign="' + id + '" href="' + url +
+      '" aria-label="' + escapeHTML(name) + '"><span class="sign-face">' + type + '</span>' +
+      (sign[1] ? ' <span class="sign-detail">' + escapeHTML(sign[1]) + '</span>' : '') + '</a>';
+  }
+
 
   function compactVenueName(name) {
     return name.replace(/^(Tolbert’s|Willhoite’s) Restaurant(?: & Chili Parlor)?$/, "$1");

@@ -32,7 +32,7 @@ const guidePath = path.join(__dirname, "../guide.js");
 const source = fs.readFileSync(guidePath, "utf8").replace(/\n\}\)\(\);\s*$/, `
   window.__GRLVenueOrderTest = Object.freeze({
     compareVenuePriority, compareEventsWithinDate, compareGuideEvents, daySections,
-    directoryVenues, guideFilters, guideView, mapView, nextSetLink
+    directoryVenues, guideFilters, guideView, mapView, nextSetLink, listingVenueLink
   });
 })();`);
 vm.runInContext(source, context);
@@ -53,6 +53,19 @@ function venueIdsFromFilter(html) {
   await window.GRLGuide.ready;
   const hooks = window.__GRLVenueOrderTest;
   const venues = window.GRLGuide.getVenues();
+
+  // Test the sign layouts without relying on an image download or a DOM.
+  for (const venue of venues) {
+    const html = hooks.listingVenueLink(venue, venue.id);
+    assert(html.includes('href="#venue/' + venue.id + '"'));
+    if (html.includes('venue-sign')) assert(html.includes('aria-label="'));
+  }
+  const sign = hooks.listingVenueLink({ name: "Hop & Sting Brewing Co." }, "hop-and-sting");
+  assert(sign.includes('aria-label="Hop &amp; Sting Brewing Co."'));
+  assert(sign.includes('data-sign="hop-and-sting"'));
+  const renamed = hooks.listingVenueLink({ name: "New <Hall> & Pub" }, "tolberts");
+  assert(!renamed.includes('data-sign'));
+  assert(renamed.includes("New &lt;Hall&gt; &amp; Pub"));
 
   window.GRLPhotos = { artists: {}, venues: {} };
   context.document = { addEventListener() {} };
