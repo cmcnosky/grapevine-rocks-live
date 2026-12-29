@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 15,
+  "revision": 16,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -51,7 +51,8 @@
         "title": "No live music",
         "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
       }
-    ]
+    ],
+    "posterHash": "c0c0f952eb1a6398763b644a48392986eed52bf20ef979f9a964cc5dc02f6c90"
   },
   "venues": [
     {
