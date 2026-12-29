@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 13,
+  "revision": 14,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -3490,7 +3490,8 @@
         }
       ],
       "sourceStatus": "Published schedule",
-      "verifiedAt": "2026-12-28"
+      "verifiedAt": "2026-12-29",
+      "status": "cancelled"
     },
     {
       "id": "grl-tolberts-2027-01-05-1930",
@@ -6142,6 +6143,26 @@
         }
       ],
       "sourceStatus": "Published schedule",
+      "verifiedAt": "2026-12-29"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-01-17-1200",
+      "venueId": "hop-and-sting",
+      "date": "2027-01-17",
+      "title": "Hop & Strings Bluegrass Jam",
+      "artist": "Hop & Strings Bluegrass Jam",
+      "time": "12:00",
+      "endTime": "15:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
       "verifiedAt": "2026-12-29"
     }
   ]
