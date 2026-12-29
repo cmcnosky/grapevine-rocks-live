@@ -226,8 +226,13 @@
       ? `<a href="#inquiry/${service}${program}">${label} →</a>` : "";
   }
   const channel=(id, placement="home")=>{
-    if(id==="band-of-the-month")return '<a href="#series/band-of-the-month" class="channel ed-month"><div class="screen"><strong>'+esc(desk().band||"The Halftones")+'</strong></div><div class="channel-info"><h3>Band of the Month</h3><p>'+esc(desk().bandMonth||"January 2027")+'</p><b>Explore the series</b></div></a>';
-    const count=placement==="tv"?window.GRLArchive.count(id):0;
+    if(id==="band-of-the-month"){
+      const name=desk().band||"The Halftones";
+      const art=window.GRLPhotos?.artists?.[name];
+      const cover=art?.thumb ? '<img loading="lazy" src="'+esc(art.thumb)+'" alt="'+esc(art.alt)+'"><strong>'+esc(name)+'</strong>' : '<strong>'+esc(name)+'</strong>';
+      return '<a href="#series/band-of-the-month" class="channel ed-month"><div class="screen">'+cover+' </div><div class="channel-info"><h3>Band of the Month</h3><p>'+esc(desk().bandMonth||"January 2027")+'</p><b>Explore the series</b></div></a>';
+    }
+    const count=window.GRLArchive.count(id);
     const s=series.find(show=>show.id===id);
     let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
     const first = orderedGroups(social.programs?.[id]?.groups)[0]?.picks[0];
@@ -242,21 +247,17 @@
     // The first collection is the episode archive. A later field clip or
     // missing thumbnail should never displace a published full episode.
     const playable = item => item.title && tvPosts.get(item.code)?.[2] === "Video";
-    const reels = groups.flatMap(group => group.picks).filter(playable)
-      .sort((a,b) => tvPosts.get(b.code)[1].localeCompare(tvPosts.get(a.code)[1]));
+    const reels = groups.flatMap(group => group.picks).filter(playable);
     const manual=desk().episodes?.[id];
     const saved=manual?.title&&reel(manual.url,manual.title);
-    const pick = groups[0]?.picks.find(playable) || reels[0];
+    const newest = items => items.filter(playable).sort((a,b) => tvPosts.get(b.code)[1].localeCompare(tvPosts.get(a.code)[1]))[0];
+    const pick = newest(groups[0]?.picks||[]) || newest(reels);
     if (!pick) return channel(id, "tv");
-    const [, date] = tvPosts.get(pick.code);
     const name = program.title.join(" ");
     const art = pick.image || (id === "late-night-lauren" ? "dispatch/DeV2YqUtEEp.jpg" : "bartenders.webp");
-    const moreLinks = reels.filter(reel => reel.code !== pick.code).slice(0,2).map(more =>
-      `<a class="tv-spotlight-more" href="https://www.instagram.com/reel/${esc(more.code)}/" target="_blank" rel="noopener noreferrer">Also watch ${esc(more.title)} ↗</a>`).join("");
-    const posted = displayDate(date, {month:"short", day:"numeric", year:"numeric"});
     const title=saved?manual.title:pick.title;
     const link=saved?manual.url:"https://www.instagram.com/reel/"+pick.code+"/";
-    return '<article class="ed-video" data-post="'+esc(link.split("/").filter(Boolean).at(-1))+'">'+reel(link,title,art)+'<div><a class="ed-kicker ed-episode-name" href="#series/'+id+'">'+esc(name)+'</a>'+
+    return '<article class="ed-video '+id+'" data-post="'+esc(link.split("/").filter(Boolean).at(-1))+'">'+reel(link,title,art)+'<div><a class="ed-kicker ed-episode-name" href="#series/'+id+'">'+esc(name)+'</a>'+
       '<h3>'+esc(title)+'</h3><a href="#series/'+id+'">All episodes</a></div></article>';
   }
   const featuredShows = () => `<div class="tv-spotlights">${flagships.map(featuredSeries).join("")}</div>`;
@@ -279,18 +280,17 @@
     const data=window.GRLGuide.editorialRows(frontMode,frontExpanded?Infinity:6);
     const label=frontMode==="tonight"?"tonight":frontMode==="week"?"this week":"this weekend";
     return '<div class="ed-list">'+(data.html||'<p>No more shows listed '+label+'. <a href="#guide/all">Browse upcoming dates</a></p>'+data.fallback)+'</div>'+
-      (data.count>6?'<button type="button" class="ed-more" data-more-shows aria-expanded="'+frontExpanded+'">'+(frontExpanded?"Show fewer":"See all "+data.count+" shows "+label)+'</button>':"")+
-      (frontExpanded||data.count<=6?data.notes:"");
+      (frontExpanded||data.hasMore?'<button type="button" class="ed-more" data-more-shows aria-expanded="'+frontExpanded+'">'+(frontExpanded?"Show fewer":"See all "+data.count+" shows "+label)+'</button>':"");
   }
   function frontHeader(schedule){
     const date=schedule.local.date;
-    return '<p class="ed-kicker">'+displayDate(date,{weekday:"long",month:"long",day:"numeric"})+' · Grapevine, TX</p>'+
-      '<h1>Live music</h1><div class="ed-tabs" role="group" aria-label="Show dates">'+
+    return '<p class="ed-kicker"><time datetime="'+date+'">'+displayDate(date,{weekday:"short",month:"short",day:"numeric"})+'</time> <span>Grapevine, TX</span></p>'+
+      '<h1>Live <em>music</em></h1><div class="ed-tabs" role="group" aria-label="Show dates">'+
       [["tonight","Tonight"],["week","This week"],["weekend","This weekend"]].map(([key,label])=>'<button type="button" aria-pressed="'+(frontMode===key)+'" data-front-mode="'+key+'">'+label+'</button>').join("")+'</div>';
   }
   function leadPhoto(schedule){
     const [label,title,href]=feature(schedule.local.date);
-    return '<figure class="ed-lead"><a class="ed-shot" aria-label="Watch The Alternatives at Tolbert’s on Instagram" href="https://www.instagram.com/reel/DgA-wErNvYo/"><img src="'+concert+'" width="941" height="1672" alt="The Alternatives on stage at Tolbert’s" fetchpriority="high"><span>The Alternatives · Tolbert’s</span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
+    return '<figure class="ed-lead"><a class="ed-shot" target="_blank" rel="noreferrer" aria-label="Watch The Alternatives at Tolbert’s on Instagram" href="https://www.instagram.com/reel/DgA-wErNvYo/"><img src="'+concert+'" width="941" height="1672" alt="The Alternatives on stage at Tolbert’s" fetchpriority="high"><span>The Alternatives <i>· Tolbert’s</i></span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
   }
   main.addEventListener("click",e=>{
     const choice=e.target.closest("[data-front-mode]"),more=e.target.closest("[data-more-shows]");
@@ -305,7 +305,7 @@
   function home() {
     const schedule=window.GRLGuide.homeSchedule();
     homeClockKey=homeClockSignature(schedule);
-    return '<div class="wrap ed-opening"><section class="ed-bill"><header>'+frontHeader(schedule)+'</header><div class="home-guide" aria-live="polite">'+frontRows()+'</div><nav class="ed-quick"><a href="#guide">Full music guide</a><a href="#map">Venue map</a><a href="#submit">Submit a show</a></nav></section>'+leadPhoto(schedule)+'</div>'+window.GRLGuide.homeSponsor()+
+    return '<div class="wrap ed-opening"><section class="ed-bill"><header>'+frontHeader(schedule)+'</header><div class="home-guide" aria-live="polite">'+frontRows()+'</div><nav class="ed-quick"><a class="ed-guide-link" href="#guide">Full guide →</a><a href="#map">Venue map</a><a href="#submit">Submit a show</a></nav></section>'+leadPhoto(schedule)+'</div>'+window.GRLGuide.homeSponsor()+
       '<section class="transmission"><div class="wrap"><div class="scene-line"><h2>GRL TV</h2><a href="#tv">All series</a></div>'+featuredShows()+cardsFor([...liveCoverage,...originals])+'</div></section>'+
       '<section class="wrap ed-dispatch" data-dispatch hidden></section>'+window.GRLScene.partnerStrip()+
       '<div class="wrap email-slot">'+window.GRLEmail.form("home")+'</div>'+

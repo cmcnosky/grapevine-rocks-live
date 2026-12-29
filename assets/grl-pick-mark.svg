@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 62 796 822" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Grapevine Rocks Live</title>
+  <!-- The original pick outline, star and horns, simplified for small displays. -->
+  <path stroke="#ff427f" stroke-width="56" d="M754 464 C795 350 791 236 718 174 C599 78 354 78 220 166 C114 236 121 357 177 495 C229 621 392 829 460 829 C518 829 644 660 691 589"/>
+  <g transform="translate(460 429) rotate(-10) scale(2.22) translate(-467 -689)" stroke="#faf9f5" stroke-width="17.5">
+    <path d="M421 785 L421 760 Q381 710 409 693 L401 623 C398 599 426 597 430 617 L436 659 Q444 628 465 650 Q489 629 498 651 L506 608 C511 586 537 590 534 611 L521 677 Q526 728 505 750 L505 783"/>
+    <path d="M409 693 Q426 673 447 676 H459 C475 676 475 702 453 706 H437 Q469 704 472 739 M436 657 L437 675 M465 651 V675 M498 651 L497 684 Q496 710 470 696"/>
+  </g>
+  <path fill="#ff427f" stroke="#09090a" stroke-width="18" transform="translate(739 531) scale(1.34) translate(-710 -510)" d="M727 426 L739 486 L801 503 L742 529 L743 594 L698 550 L638 571 L666 514 L626 466 L690 476 Z"/>
+</svg>

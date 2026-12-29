@@ -1222,11 +1222,16 @@
     if(/\bno live music\b/i.test(note))labels.push("No live music");
     return labels.map(label=>'<b class="ed-flag">'+label+'</b>').join("");
   }
-  function notices(mode,venueId="",date=""){
+  function scheduleNotes(mode,venueId="",date=""){
     const d=chicagoDateKey(),weekend=weekendDates(d);
-    const rows=(catalog.edition.notices||[]).filter(n=>n.date>=d&&(!date||n.date===date)&&(!venueId||venueId===n.venueId)&&getVenue(n.venueId)&&
+    return (catalog.edition.notices||[]).filter(n=>n.date>=d&&(!date||n.date===date)&&(!venueId||venueId===n.venueId)&&getVenue(n.venueId)&&
       (mode==="upcoming"||mode==="week"&&n.date<=weekEnd(d)||mode==="weekend"&&weekend.includes(n.date)||mode==="tonight"&&n.date===d||mode==="tomorrow"&&n.date===nextDate(d)));
-    return rows.length?'<aside class="ed-notes" aria-label="Schedule exceptions">'+rows.map(n=>'<span><time>'+escapeHTML(formatDate(n.date))+'</time> <a href="#venue/'+encodeURIComponent(n.venueId)+'">'+escapeHTML(compactVenueName(getVenue(n.venueId).name))+'</a> · <b>'+escapeHTML(n.title)+'</b></span>').join("")+'</aside>':"";
+  }
+  function notices(mode,venueId="",date=""){
+    return renderNotes(scheduleNotes(mode,venueId,date));
+  }
+  function renderNotes(rows, grouped=false) {
+    return rows.length?'<aside class="ed-notes" aria-label="Schedule exceptions">'+rows.map(n=>'<span>'+(grouped?'':'<time>'+escapeHTML(formatDate(n.date))+'</time> ')+'<a href="#venue/'+encodeURIComponent(n.venueId)+'">'+escapeHTML(compactVenueName(getVenue(n.venueId).name))+'</a> · <b>'+escapeHTML(n.title)+'</b></span>').join("")+'</aside>':"";
   }
   function discoveryEvents(mode) {
     const local = chicagoTimeKey();
@@ -1653,7 +1658,7 @@
       '</dl>' + (portrait ? '' : links) + showShortcuts(event, venue, local) +
       '<div class="grl-inline-actions">' + favoriteButton("show", event.id, event.title, true) + ticketAction(event) +
       '<a class="grl-inline-primary" href="' + href + '">Full show page</a>' +
-      (options.omitProfile || !profile ? '' : '<a href="' + escapeHTML(artistRoute(profile?.artist || event.artist)) + '">Artist profile</a>') +
+      (options.omitProfile || !isArtistDirectoryEvent(event) || !event.artist ? '' : '<a href="' + escapeHTML(artistRoute(profile?.artist || event.artist)) + '">Artist profile</a>') +
       (!options.atVenue && venue && !venue.description ? venueLink : '') +
       changeLink(event) +
       '</div></div></div>';
@@ -1667,8 +1672,7 @@
   function eventRow(event, options = {}) {
     const venue = getVenue(event.venueId);
     const href = "#show/" + encodeURIComponent(event.id);
-    const media = "";
-    const local = options.homeLocal || chicagoTimeKey();
+    const local = options.homeLocal || options.local || chicagoTimeKey();
     const playing = isPlayingNow(event, local);
     const continuingOvernight = playing && event.date < local.date;
     const time = continuingOvernight ? "Until " + formatTime(event.endTime)
@@ -1679,25 +1683,26 @@
       ? '<span class="grl-cancelled-label">Cancelled</span> '
       : hasEnded(event, local) ? '<span class="grl-archive-label">Past</span> ' : "";
     const liveMarkup = options.historical ? "" : liveNowMarkup(event, local);
-    const profile = !options.omitProfile && (getBandProfile(event.artist) || { artist: event.artist });
-    const namedInTitle = event.artist === event.title || (!options.atVenue && event.title.includes(event.artist));
-    const sub = profile && (options.atVenue || !namedInTitle) ? '<p class="grl-performer">' + artistLink(profile, namedInTitle ? "Artist profile" : event.artist) + '</p>' : "";
     const title = '<h3><a href="' + href + '">' + escapeHTML(event.title) + '</a></h3>' + flags(event);
-    const save = favoriteButton("show", event.id, event.title, true);
-    const venueName = escapeHTML(venue ? venue.name : "Venue TBA")
-      .replace(/^(Tolbert’s|Willhoite’s)( Restaurant(?: &amp; Chili Parlor)?)$/, '$1<span class="grl-long-name">$2</span>');
+    const mark = {tolberts:"tolberts.png",willhoites:"willhoites.png","ajs-on-main":"ajs-on-main.webp"}[event.venueId];
+    const venueName = escapeHTML(venue ? compactVenueName(venue.name) : "Venue TBA");
+    const venueLink = '<a class="grl-venue-name" href="#venue/' + encodeURIComponent(event.venueId) + '">' +
+      (mark && !options.atVenue ? '<img class="bill-mark" src="assets/venue-marks/'+ mark +'" alt="'+ venueName +'">' : venueName) + '</a>';
+    const ink = window.GRLPoster?.style(event.date,event.venueId) || "";
+    const motif = /karaoke|jam|open mic/i.test(event.title) ? "mic" :
+      /bingo|trivia|dj/i.test(event.title) ? "record" : mark ? "guitar" : "bolt";
     const schedule = '<div class="grl-listing-schedule"><p class="grl-listing-date' +
         (showToday ? ' grl-date-today' : '') + '"><time datetime="' +
         escapeHTML(event.date) + '">' + escapeHTML(date) + '</time></p><p class="grl-listing-time">' +
         status + startedTimeMarkup(event, time, local, { historical: options.historical, continuingOvernight }) + liveMarkup +
         (event.sourceNote ? ' <span class="grl-time-note">' + (/times differ/i.test(event.sourceStatus) ? 'Times differ' : 'Check details') + '</span>' : '') + '</p></div>';
-    return '<article class="grl-event-row' + (options.compact ? ' grl-event-row--compact' : '') +
+    return '<article data-art="'+motif+'" style="'+ink+'" class="grl-event-row bill-show' + (options.grouped ? ' bill-grouped' : '') + (options.compact ? ' grl-event-row--compact' : '') +
       (options.atVenue ? ' grl-at-venue' : '') +
-      (media ? ' with-media' : '') + '" data-event-id="' + escapeHTML(event.id) + '" data-venue-id="' +
-      escapeHTML(event.venueId) + '">' + media +
+      '" data-event-id="' + escapeHTML(event.id) + '" data-venue-id="' +
+      escapeHTML(event.venueId) + '">' +
       '<div class="grl-event-copy">' + schedule +
       '<div class="grl-listing-heading">' + title + '</div>' +
-      (options.atVenue ? '' : '<p class="grl-event-venue"><a class="grl-venue-name" href="#venue/' + encodeURIComponent(event.venueId) + '">' + venueName + '</a>' + partnerBadge(venue) + '</p>') + '</div>' +
+      (options.atVenue ? '' : '<p class="grl-event-venue">' + venueLink + partnerBadge(venue) + '</p>') + '</div>' +
       '<div class="grl-listing-tools"><button class="grl-details-toggle" id="grl-details-toggle-' + escapeHTML(event.id) +
           '" type="button" aria-expanded="false" aria-controls="grl-inline-details-' +
           escapeHTML(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) +
@@ -1707,20 +1712,33 @@
 
   function daySections(events, options = {}) {
     const days = new Map();
+    const local = chicagoTimeKey();
     for (const event of events) {
       if (!days.has(event.date)) days.set(event.date, []);
       days.get(event.date).push(event);
     }
-    return Array.from(days, ([date, listings]) =>
-      '<section class="grl-day" aria-labelledby="day-' + date +
-      '"><div class="grl-day-heading"><h2 id="day-' + date + '">' + escapeHTML(new Intl.DateTimeFormat("en-US", {
-        weekday: "long", month: "long", day: "numeric", timeZone: CALENDAR_TIMEZONE
-      }).format(new Date(date + "T12:00:00Z"))) + '</h2><span class="grl-day-count">' +
-      listings.length + (listings.length === 1 ? ' show' : ' shows') + '</span></div>' +
-      listings.slice().sort(compareEventsWithinDate).map(event => eventRow(event, {
-        historical: options.historical,
-      })).join("") + '</section>'
-    ).join("");
+    const notes = options.notes || [];
+    for (const note of notes) if (!days.has(note.date)) days.set(note.date, []);
+    const dates = [...days.keys()].sort();
+    if (options.historical) dates.reverse();
+    return dates.map(date => {
+      const listings = days.get(date);
+      const rows = listings.slice().sort(compareEventsWithinDate).map(event =>
+        eventRow(event, {historical:options.historical, grouped:true, local})).join("");
+      return posterDay(date, rows, listings.filter(e => !cancelled(e)).length, notes.filter(n => n.date === date));
+    }).join("");
+  }
+
+  function posterDay(date, rows, count, notes) {
+    const day = new Date(date + "T12:00:00Z");
+    const weekday = day.toLocaleDateString("en-US", {weekday:"long",timeZone:CALENDAR_TIMEZONE});
+    const numeric = (day.getUTCMonth()+1) + "/" + day.getUTCDate();
+    const label = day.toLocaleDateString("en-US", {dateStyle:"full",timeZone:CALENDAR_TIMEZONE});
+    return '<section class="grl-day bill-day" style="'+(window.GRLPoster?.style(date)||"")+'" aria-labelledby="day-'+date+'">' +
+      '<div class="grl-day-heading"><h2 id="day-'+date+'"><time datetime="'+date+'" aria-label="'+escapeHTML(label)+'">'+
+      weekday+' <b>'+numeric+'</b>' + (day.getUTCFullYear() !== Number(chicagoDateKey().slice(0,4)) ? '<small> '+day.getUTCFullYear()+'</small>' : '') +
+      '</time></h2>'+(count ? '<span class="grl-day-count">'+count+(count===1?' show':' shows')+'</span>' : '')+'</div>' +
+      (rows ? '<div class="bill-grid">'+rows+'</div>' : '') + renderNotes(notes,true) + '</section>';
   }
 
   function emptyState(title, copy, headingLevel) {
@@ -1990,7 +2008,7 @@
 
   function guideFilters(events, mode = "upcoming") {
     const venues = catalog.venues.slice().sort(compareVenuePriority);
-    const dates = [...new Set(events.map(event => event.date))].sort();
+    const dates = [...new Set([...events,...scheduleNotes(mode)].map(event => event.date))].sort();
     if (mode === "archive") dates.reverse();
     return [
       '<div class="grl-filter-disclosure">',
@@ -2032,7 +2050,7 @@
       : [mode === "tomorrow" ? nextDate(local.date) : local.date];
     const postedGuide = events.length ? "" :
       (postedGuideLink(dates[0], dates.at(-1)) || latestGuideLink());
-    const calendarEmpty = !events.length && !listingEvents("upcoming").length;
+    const calendarEmpty = !events.length && !listingEvents("upcoming").length && !scheduleNotes(mode).length;
     const lastDate = calendarEmpty ? lastListingNote(local) : "";
     const weekendSource = events.some(function (event) {
       return eventSources(event).some(function (source) {
@@ -2073,11 +2091,11 @@
       postedGuide,
       '<div class="grl-card-actions">',
       !events.length ? '<a href="#venues">Venue schedules</a><a href="#submit">Submit a show</a>' : '',
-      '<a href="#shows-archive">Past shows</a><a href="#artists">Artists</a><a href="#map">Map</a><a href="#saved">Saved</a>', weekendSource, '</div></header>',
+      '<a href="#shows-archive">Past shows</a><a href="#artists">Artists</a><a href="#saved">Saved</a><a href="#updates">Subscribe</a>', weekendSource, '</div></header>',
       calendarEmpty ? venueSources() : discoveryNav(mode) + (mode==="now"?nowStatusPanel():""),
       '<details class="guide-sources"><summary>Where do listings come from?</summary><p>GRL checks venue calendars, artist announcements, and tips from bands and venues. Open a listing’s details for its sources and last check. Times are local to Grapevine.</p><a href="#submit">Send a show or correction →</a></details>',
       ["upcoming","week"].includes(mode) ? featuredPlacements(events) : '',
-      '<div id="ed-guide-notices"></div>', calendarEmpty ? "" : guideFilters(events, mode),
+      calendarEmpty ? "" : guideFilters(events, mode),
       window.GRLEmail.form("guide"),
       '<section class="grl-calendar-panel" aria-labelledby="calendar-title"><div>',
       '<p class="grl-eyebrow">Take the guide with you</p><h2 id="calendar-title">Add this guide to your calendar.</h2>',
@@ -2256,16 +2274,13 @@
           (!venueId || event.venueId === venueId)
         );
       });
-      const info=document.getElementById("ed-guide-notices");
-      if(info) info.innerHTML=queryInput.value.trim()?"":notices(mode,venueId,date);
+      const notes = queryInput.value.trim() ? [] : scheduleNotes(mode,venueId,date);
       if (archive) matches.reverse();
-      summary.textContent =
-        "Showing " +
-        matches.length +
-        " " +
-        (matches.length === 1 ? "listing" : "listings");
-      results.innerHTML = matches.length
-        ? daySections(matches, { historical: archive })
+      const cancelledCount = matches.filter(cancelled).length;
+      summary.textContent = "Showing " + matches.length + (matches.length === 1 ? " listing" : " listings") +
+        (cancelledCount ? " · " + cancelledCount + " cancelled" : "");
+      results.innerHTML = matches.length || notes.length
+        ? daySections(matches, { historical: archive, notes })
         : emptyState(
             queryInput.value || date || venueId ? "No listings match" : archive ? "No past shows yet" :
               mode === "now" ? "Nothing confirmed as playing now" :
@@ -3235,6 +3250,10 @@
   if (typeof document !== "undefined") {
     document.addEventListener("error", function (event) {
       if (event.target.tagName !== "IMG") return;
+      if (event.target.classList.contains("bill-mark")) {
+        event.target.replaceWith(document.createTextNode(event.target.alt));
+        return;
+      }
       const holder = event.target.closest(".grl-detail-shot, .grl-photo, .grl-listing-images figure, .grl-directory-image, .grl-tonight-photo");
       if (!holder) return;
       const parent = holder.parentElement;
@@ -3275,7 +3294,11 @@
       }
       const details = event.target.closest(".grl-details-toggle");
       if (details) {
+        const y = details.getBoundingClientRect().top;
         setInlineDetailsExpanded(details, details.getAttribute("aria-expanded") !== "true");
+        // A grid item may move to a new line when its details need the full width.
+        const offset = details.getBoundingClientRect().top - y;
+        if (Math.abs(offset) > 1) window.scrollBy({top:offset,behavior:"instant"});
         return;
       }
       const favorite = event.target.closest("[data-grl-favorite-kind][data-grl-favorite-id]");
@@ -3320,12 +3343,19 @@
   window.GRLGuide = Object.freeze({
     render: render,
     homeRows: homeRows,
-    editorialRows(mode,limit) {
+    editorialRows(mode,limit=Infinity) {
       const items=discoveryEvents(mode).slice().sort(compareGuideEvents);
-      const visible=items.slice(0,limit);
+      // A poster represents a complete date, even when the homepage is collapsed.
+      const visible = mode === "tonight" || items.length <= limit ? items :
+        items.filter(show => show.date <= items[limit - 1].date);
       const local=chicagoTimeKey();
       const fallback=mode==="tonight"&&!items.length?(discoveryEvents("upcoming").length?"":'<p>'+escapeHTML(lastListingNote(local))+'</p>')+postedGuideLink(local.date):"";
-      return {count:items.length,fallback,html:(mode==="tonight"?visible.map(e=>eventRow(e,{homeLocal:chicagoTimeKey()})).join(""):daySections(visible)),notes:notices(mode)};
+      const hasMore = items.length > visible.length;
+      const notes = scheduleNotes(mode).filter(n => !hasMore || n.date <= visible.at(-1)?.date);
+      const html = mode === "tonight" && visible.length
+        ? posterDay(local.date, visible.map(e=>eventRow(e,{homeLocal:local,grouped:true})).join(""), visible.length, notes)
+        : daySections(visible,{notes});
+      return {count:items.length, fallback, html, hasMore};
     },
     openShows,
     restoreOpenShows,

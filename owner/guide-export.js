@@ -4,15 +4,6 @@
   const PARTNERS = ["tolberts", "ajs-on-main", "willhoites"];
   const PARTNER_RANK = new Map(PARTNERS.map((id, index) => [id, index]));
   const CHILL_VENUE_ID = "chill";
-  const COLORS = Object.freeze({
-    ink: "#171318",
-    paper: "#fff5e6",
-    white: "#ffffff",
-    pink: "#ff2f82",
-    orange: "#ff8a2d",
-    purple: "#4c246e",
-    lavender: "#eadcf4",
-  });
   const BASE_WIDTH = 1080;
   const BASE_HEIGHT = 1350;
   const EXPORT_SCALE = 2;
@@ -163,36 +154,12 @@
     return pages;
   };
 
-  const truncate = (context, text, maxWidth) => {
-    let value = String(text || "");
-    if (context.measureText(value).width <= maxWidth) return value;
-    while (value.length > 2 && context.measureText(value + "…").width > maxWidth) value = value.slice(0, -1);
-    return value.trimEnd() + "…";
-  };
-
   const displayFamily = '"Barlow Condensed", Impact, sans-serif';
   const sans = '"DM Sans", Arial, sans-serif';
   // Canvas needs the same spacing as display.css during measurement and drawing.
   const setType = (context, size, weight = 700, family = displayFamily) => {
     context.font = `${weight} ${size}px ${family}`;
     context.letterSpacing = family === displayFamily ? size * .032 + "px" : "0px";
-  };
-
-  const drawFittedText = (context, text, x, y, {
-    maxWidth,
-    maxSize,
-    minSize,
-    weight,
-    family,
-  }) => {
-    const value = String(text || "");
-    let size = maxSize;
-    setType(context, size, weight, family);
-    while (size > minSize && context.measureText(value).width > maxWidth) {
-      size--;
-      setType(context, size, weight, family);
-    }
-    context.fillText(truncate(context, value, maxWidth), x, y);
   };
 
   const roundedRect = (context, x, y, width, height, radius = 14) => {
@@ -226,7 +193,7 @@
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
     // Use the vector artwork so the logo remains crisp in the 2x PNG export.
-    image.src = new URL("../assets/grl-pick-neon.svg#bright", window.location.href).href;
+    image.src = new URL("../assets/grl-pick-mark.svg", window.location.href).href;
   });
 
   const loadRoom = async (page, featuredRooms) => {
@@ -241,154 +208,174 @@
     catch { return null; }
   };
 
-  const drawSlide = (canvas, page, pageNumber, totalPages, catalog, batch, logo, room) => {
+  const loadMarks = async () => {
+    const marks = new Map();
+    await Promise.all([...PARTNERS,"guitar"].map(async id => {
+      const img = new Image();
+      img.src = new URL(id==="guitar" ? "../assets/bill-guitar.svg" :
+        "../assets/venue-marks/"+id+(id === "ajs-on-main"?".webp":".png"),location.href);
+      try { await img.decode(); marks.set(id,img); } catch { /* Use the venue's printed name. */ }
+    }));
+    return marks;
+  };
+
+  // Fit the complete billing. Shrink and wrap first, then condense only a
+  // particularly long word. Never clip a second act or a restriction.
+  function printLines(ctx, value, cx, cy, width, height, cap, color, weight = 900) {
+    const words = value.trim().split(/\s+/);
+    let size = Math.floor(cap), lines;
+    do {
+      setType(ctx,size,weight);
+      lines = [words[0]];
+      for (const word of words.slice(1)) {
+        const next = lines.at(-1) + " " + word;
+        if (ctx.measureText(next).width <= width) lines[lines.length-1] = next;
+        else lines.push(word);
+      }
+      if (size * lines.length <= height && lines.every(line => ctx.measureText(line).width <= width * 1.12)) break;
+      size -= 1;
+    } while (size > 12);
+    const step = Math.min(size,height/lines.length);
+    setType(ctx,step,weight);
+    ctx.fillStyle = color;
+    lines.forEach((line,i) => ctx.fillText(line,cx,cy + (i-(lines.length-1)/2)*step,width));
+  }
+
+  const drawSlide = (canvas, page, pageNumber, totalPages, catalog, batch, logo, room, marks = new Map()) => {
     canvas.width = BASE_WIDTH * EXPORT_SCALE;
     canvas.height = BASE_HEIGHT * EXPORT_SCALE;
-    const context = canvas.getContext("2d");
-    context.scale(EXPORT_SCALE, EXPORT_SCALE);
-    context.textBaseline = "alphabetic";
-    context.imageSmoothingEnabled = true;
-    context.imageSmoothingQuality = "high";
-
-    context.fillStyle = COLORS.ink;
-    context.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
-    context.fillStyle = COLORS.pink;
-    context.fillRect(0, 0, 24, BASE_HEIGHT);
-    context.fillStyle = COLORS.orange;
-    context.fillRect(BASE_WIDTH - 18, 0, 18, BASE_HEIGHT);
-
-    for (const [x, y, color] of [[72, 62, COLORS.orange], [1000, 72, COLORS.pink], [1010, 1260, COLORS.orange]]) {
-      context.fillStyle = color;
-      star(context, x, y, 20, 8);
-      context.fill();
-    }
-
-    if (logo) {
-      context.save();
-      roundedRect(context, 58, 42, 118, 118, 16);
-      context.clip();
-      coverImage(context, logo, 58, 42, 118, 118);
-      context.restore();
-      context.lineWidth = 6;
-      for (const [offset, color] of [[10, COLORS.pink], [5, COLORS.orange], [0, COLORS.paper]]) {
-        context.strokeStyle = color;
-        roundedRect(context, 58 - offset, 42 - offset, 118 + 2 * offset, 118 + 2 * offset, 16 + offset);
-        context.stroke();
-      }
-    } else {
-      context.fillStyle = COLORS.pink;
-      setType(context, 88);
-      context.fillText("GRL", 58, 128);
-    }
-
-    context.fillStyle = COLORS.paper;
-    setType(context, 45);
-    context.fillText("GRAPEVINE ROCKS LIVE", 195, 87);
-    context.fillStyle = COLORS.orange;
-    setType(context, 21, 800, sans);
-    context.fillText("YOUR ULTIMATE GUIDE FOR LIVE MUSIC IN GRAPEVINE, TEXAS", 198, 126);
-
-    context.lineWidth = 3;
-    context.strokeStyle = COLORS.pink;
-    context.fillStyle = COLORS.paper;
-    setType(context, 81);
-    const guideTitle = batch === "weekend" ? "WEEKEND LIVE MUSIC GUIDE" : "WEEKDAY LIVE MUSIC GUIDE";
-    context.strokeText(guideTitle, 56, 248, 968);
-    context.fillText(guideTitle, 56, 248, 968);
-    context.fillStyle = COLORS.orange;
-    context.fillRect(58, 257, 520, 5);
-    context.fillStyle = COLORS.paper;
-    setType(context, 52);
-    context.fillText(longDate(page.date).toUpperCase(), 58, 315);
-    if (page.parts > 1) {
-      context.fillStyle = COLORS.orange;
-      setType(context, 31, 900, sans);
-      context.textAlign = "right";
-      context.fillText("PART " + page.part + " OF " + page.parts, 1020, 311);
-      context.textAlign = "left";
-    }
-
+    const ctx = canvas.getContext("2d");
+    ctx.scale(EXPORT_SCALE, EXPORT_SCALE);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.imageSmoothingQuality = "high";
     const venues = venueMap(catalog);
-    const rowTop = 340;
-    const rowHeight = room ? (page.shows.length === 3 ? 160 : 203) : Math.floor(846/page.shows.length);
-    page.shows.forEach((show, index) => {
-      const venue = venues.get(show.venueId);
-      const partner = partnerVenue(show.venueId);
-      const y = rowTop + index * rowHeight;
-      context.fillStyle = index % 2 ? COLORS.white : COLORS.paper;
-      roundedRect(context, 54, y, 972, rowHeight - 7, 12);
-      context.fill();
-      if (partner) {
-        context.save();
-        roundedRect(context, 54, y, 972, rowHeight - 7, 12);
-        context.clip();
-        context.fillStyle = PARTNER_RANK.get(show.venueId) % 2 ? COLORS.orange : COLORS.pink;
-        context.fillRect(54, y, 12, rowHeight - 7);
-        context.restore();
-      }
+    const ink = "#0b0a0b", paper = "#fff0ce";
+    const theme = window.GRLPoster.theme(page.date);
+    const text = (value,x,y,color,size,width,weight=900,family=displayFamily) => {
+      ctx.fillStyle=color;
+      setType(ctx,size,weight,family);
+      ctx.fillText(value,x,y,width);
+    };
+    const spark = (x,y,r,color) => {
+      ctx.fillStyle = color;
+      star(ctx,x,y,r,r*.424);
+      ctx.fill();
+    };
+    ctx.fillStyle = paper;
+    ctx.fillRect(0,0,1080,1350);
+    ctx.fillStyle = ink;
+    ctx.fillRect(14,14,1052,1322);
+    for (const side of [-1,1]) {
+      spark(540+side*455,78,48,theme.red);
+      spark(540+side*375,78,41,theme.blue);
+      spark(540+side*415,121,21,theme.gold);
+    }
+    const date = parseDate(page.date);
+    const weekday = date.toLocaleDateString("en-US",{weekday:"long",timeZone:"UTC"}).toUpperCase();
+    const number = (date.getUTCMonth()+1)+"/"+date.getUTCDate();
+    setType(ctx,115,900);
+    const dayWidth=Math.min(420,ctx.measureText(weekday).width);
+    const numWidth=Math.min(230,ctx.measureText(number).width);
+    text(weekday,540-numWidth/2-10,82,paper,115,dayWidth);
+    text(number,540+dayWidth/2+10,82,theme.gold,115,numWidth);
+    const header = batch === "weekend" ? "WEEKEND LIVE MUSIC GUIDE" : "WEEKDAY LIVE MUSIC GUIDE";
+    const part = page.parts > 1 ? "   •   PART "+page.part+" OF "+page.parts : "";
+    text(header+"   •   "+date.getUTCFullYear()+part,540,163,paper,30,955,850,sans);
 
-      const mid = y + (rowHeight - 7) / 2;
-      const size = Math.min(1.7, rowHeight / 100);
-      context.fillStyle = COLORS.ink;
-      if (partner) {
-        context.fillStyle = PARTNER_RANK.get(show.venueId) % 2 ? COLORS.orange : COLORS.pink;
-        roundedRect(context, 74, mid - (show.endTime ? 48 : 37)*size, 106, 27, 8);
-        context.fill();
-        context.fillStyle = COLORS.ink;
-        star(context, 87, mid - (show.endTime ? 35 : 24)*size, 9, 4);
-        context.fill();
-        setType(context, 15, 900, sans);
-        context.fillText("PARTNER", 101, mid - (show.endTime ? 35 : 24)*size + 5);
+    const drawShow = (show,x,y,w,h) => {
+      const venue = venues.get(show.venueId);
+      const colors = window.GRLPoster.theme(show.date,show.venueId);
+      const mid = x+w/2;
+      const pos = i => y+h*i;
+      ctx.save();
+      roundedRect(ctx,x,y,w,h,18);
+      ctx.clip();
+      ctx.fillStyle=ink;
+      ctx.fillRect(x,y,w,h);
+      ctx.fillStyle=colors.frame;
+      ctx.globalAlpha=.23;
+      for (let i=0;i<11;i++) for(let j=0;j<11-i;j++){
+        const radius=2.4-.16*(i+j);
+        ctx.beginPath();
+        ctx.arc(x+i*9,y+j*9,radius,0,Math.PI*2);
+        ctx.moveTo(x+w-i*9+radius,y+h-j*9);
+        ctx.arc(x+w-i*9,y+h-j*9,radius,0,Math.PI*2);
+        ctx.fill();
       }
-      drawFittedText(context, show.isNotice?"Notice":displayTime(show.time), 75, mid + (partner ? (show.endTime ? 9 : 21) : (show.endTime ? 0 : 11))*size, {
-        maxWidth:212, maxSize:Math.floor(34*size), minSize:24, weight:900, family:sans,
-      });
-      if (show.endTime) drawFittedText(context, "to " + displayTime(show.endTime), 75, mid + (partner ? 33 : 28)*size, {
-        maxWidth:212, maxSize:Math.floor(22*size), minSize:20, weight:800, family:sans,
-      });
-      const billing = showName(show).split(" | ")[0]
-        .replace(/^The Texas Tenors: Deep in the Heart of Christmas$/i, "The Texas Tenors")
-        .replace(/^Monday Night Open Jam hosted by /i, "Open Jam with ")
-        .replace(/^(?:Tuesday|Thursday) Night Karaoke with /i, "Karaoke with ");
-      drawFittedText(context, billing.toUpperCase(), 310, mid + size*2, {
-        maxWidth:690, maxSize:Math.floor(44*size), minSize:24, family:displayFamily,
-      });
-      const price = /^(?:free|no cover|\$\d+(?:\.\d{2})?)$/i.test(show.cover) ? " · " + show.cover : "";
-      drawFittedText(context, (venue?.name || "Venue TBA") + restrictions(show) + price, 310, mid + size*32, {
-        maxWidth:690, maxSize:Math.floor(25*size), minSize:19, weight:800, family:sans,
-      });
+      ctx.globalAlpha=1;
+      for(const [inset,lineWidth,color] of [[0,10,colors.frame],[9,2,colors.title]]){
+        ctx.strokeStyle=color;
+        ctx.lineWidth=lineWidth;
+        roundedRect(ctx,x+inset,y+inset,w-2*inset,h-2*inset,18-inset);
+        ctx.stroke();
+      }
+      const isPartner = partnerVenue(show.venueId);
+      const mark=marks.get(show.venueId);
+      const name = (venue?.name||"Venue TBA").replace(/ Restaurant(?: & Chili Parlor)?$/,"").toUpperCase();
+      const markHeight = Math.min(h*.20,115);
+      if (mark) {
+        const scale=Math.min((w-95)/mark.naturalWidth,markHeight/mark.naturalHeight);
+        const mw=scale*mark.naturalWidth, mh=scale*mark.naturalHeight;
+        ctx.drawImage(mark,mid-mw/2,pos(.155)-mh/2,mw,mh);
+      } else {
+        printLines(ctx,name,mid,pos(.16),w-86,markHeight,Math.min(59,h*.14),paper);
+      }
+      if (isPartner && marks.has("guitar")) {
+        const icon=marks.get("guitar");
+        ctx.drawImage(icon,x+19,y+12,Math.min(59,h*.15),h*.24);
+        spark(x+w-41,pos(.139),22,colors.frame);
+        spark(x+w-66,pos(.196),12,theme.gold);
+      } else {
+        for(const side of [-1,1]) spark(mid+side*(w/2-29),pos(.155),16,colors.frame);
+      }
+      if(isPartner) text("GRL PARTNER",mid,pos(.303),theme.gold,Math.min(26,h*.072),w-60,900,sans);
+      const price = /^(?:free|no cover|\$\d+(?:\.\d{2})?)$/i.test(show.cover) ? " · "+show.cover : "";
+      const tags = (restrictions(show)+price).replace(/^ · /,"").toUpperCase();
+      const from = isPartner ? .36 : .28;
+      const to = show.isNotice ? .91 : tags ? .68 : .75;
+      printLines(ctx,showName(show).toUpperCase(),mid,pos((from+to)/2),w-43,h*(to-from),Math.min(88,h*.24),colors.title);
+      if (!show.isNotice) {
+        if(tags) text(tags,mid,pos(.748),paper,Math.min(30,h*.077),w-40,900,sans);
+        const time = displayTime(show.time) + (show.endTime ? "–"+displayTime(show.endTime) : "");
+        const height=Math.min(h*.16,77);
+        setType(ctx,height*.83,700);
+        const width=Math.min(w-58,ctx.measureText(time).width+36);
+        ctx.translate(mid,pos(tags ? .882 : .857));
+        ctx.rotate(-.025);
+        ctx.fillStyle="#bd201d";
+        ctx.fillRect(-width/2,-height/2,width,height);
+        text(time,0,1,"#fff9ee",height*.83,width-18,700);
+      }
+      ctx.restore();
+    };
+    // One balanced block per row, preserving venue priority across rows and pages.
+    const counts = [[],[1],[2],[1,2],[2,2],[2,3],[3,3],[2,2,3]][page.shows.length];
+    const bottom = room ? (counts.length === 1 ? 684 : 872) : 1152;
+    const rowHeight = (bottom-198-(counts.length-1)*10)/counts.length;
+    let idx=0;
+    counts.forEach((n,row)=>{
+      const w = (1024-(n-1)*10)/n;
+      for(let col=0;col<n;col++) drawShow(page.shows[idx++],28+(w+10)*col,198+row*(rowHeight+10),w,rowHeight);
     });
     if (room) {
-      const y = rowTop + page.shows.length * rowHeight + 7;
-      const height = 1182 - y;
-      context.save();
-      roundedRect(context,54,y,972,height,10);
-      context.clip();
-      // Keep the venue photo in its original color. Darken only the credit strip.
-      coverImage(context,room.image,54,y,972,height);
-      context.fillStyle = "#100b15e8";
-      context.fillRect(54,y+height-58,972,58);
-      context.fillStyle = COLORS.white;
-      const venueName = venues.get(room.venueId)?.name;
-      const label = room.credit && (room.credit === venueName || room.credit.endsWith(": " + venueName) || room.credit.replaceAll("'", "’").endsWith(venueName?.replaceAll("'", "’"))) ? room.credit : [venueName,room.credit].filter(Boolean).join("  •  ");
-      drawFittedText(context,label,78,y+height-20,{maxWidth:920,maxSize:24,minSize:18,weight:850,family:sans});
-      context.restore();
+      const y=bottom+12;
+      coverImage(ctx,room.image,28,y,1024,1152-y);
+      ctx.fillStyle="#0c0b0be8";
+      ctx.fillRect(28,1100,1024,52);
+      const venue=venues.get(room.venueId)?.name;
+      const tidy = str => String(str||"").replaceAll("'","’").trim();
+      const credit = room.credit && tidy(room.credit).endsWith(tidy(venue)) ? room.credit :
+        [venue,room.credit].filter(Boolean).join(" • ");
+      text(credit,540,1126,paper,25,985,800,sans);
     }
-
-    const footerTop = 1198;
-    context.fillStyle = COLORS.purple;
-    roundedRect(context, 54, footerTop, 972, 95, 14);
-    context.fill();
-    context.fillStyle = COLORS.white;
-    setType(context, 38);
-    context.fillText("LIKE, SHARE, FOLLOW & ROCK ON!", 82, footerTop + 45);
-    context.fillStyle = COLORS.orange;
-    setType(context, 19, 800, sans);
-    context.fillText("@GRAPEVINEROCKSLIVE", 82, footerTop + 74);
-    context.textAlign = "right";
-    context.fillStyle = COLORS.paper;
-    context.fillText(`${pageNumber} OF ${totalPages}`, 997, footerTop + 70);
-    context.textAlign = "left";
+    ctx.fillStyle=paper;
+    ctx.fillRect(28,1167,1024,5);
+    if(logo) ctx.drawImage(logo,44,1185,125,125);
+    text("GRAPEVINE ROCKS LIVE",542,1231,paper,78,702);
+    text("@GRAPEVINEROCKSLIVE    •    LIKE, SHARE, FOLLOW & ROCK ON!",542,1292,theme.gold,24,745,850,sans);
+    spark(982,1212,28,theme.red);
+    text(pageNumber+" / "+totalPages,982,1276,theme.blue,37,104);
   };
 
   const canvasBlob = canvas => new Promise((resolve, reject) => {
@@ -483,7 +470,7 @@
       publishedInRange,
       splitPages,
       captionText,
-      loadLogo,
+      loadLogo, loadMarks, loadRoom,
       drawSlide,
     });
   }
@@ -819,9 +806,11 @@
         return;
       }
 
-      logoPromise ||= loadLogo();
-      const logo = await logoPromise;
+      logoPromise ||= Promise.all([loadLogo(),loadMarks()]);
+      const [logo,marks] = await logoPromise;
       if (version !== renderVersion || !dialog.open) return;
+      await Promise.allSettled(['900 42px "Barlow Condensed"','700 42px "Barlow Condensed"','850 26px "DM Sans"']
+        .map(font => document.fonts?.load(font)));
       await document.fonts?.ready;
       const featuredRooms = new Set();
       for (let index = 0; index < pages.length; index++) {
@@ -830,7 +819,7 @@
         const figure = element("figure", "grl-guide-slide");
         const canvas = element("canvas");
         const previewLabel = `${batch.value === "weekend" ? "Weekend" : "Weekday"} live guide for ${longDate(page.date)}`;
-        drawSlide(canvas, page, index + 1, pages.length, activeCatalog, batch.value, logo, await loadRoom(page, featuredRooms));
+        drawSlide(canvas, page, index + 1, pages.length, activeCatalog, batch.value, logo, await loadRoom(page, featuredRooms), marks);
         const blob = await canvasBlob(canvas);
         if (version !== renderVersion || !dialog.open) return;
         const url = URL.createObjectURL(blob);
