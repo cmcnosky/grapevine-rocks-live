@@ -9,7 +9,22 @@ const key=x=>[x.venueId,x.date,x.time].join("|");
 const normalize=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 function audit(report,catalog,today){
   const upcoming=catalog.shows.filter(x=>x.date>=today&&x.status!=="cancelled");
-  const stored=new Set(catalog.shows.map(key));
+  const stored=new Map(catalog.shows.map(e=>[key(e),e]));
+  const endDifferences=new Set();
+  const cancelledSlots=new Set();
+  for(const x of report.items){
+    if(!x.venueId||!x.time||x.date<today)continue;
+    const match=stored.get(key(x));
+    if(!match)continue;
+    if(match.status==="cancelled"){
+      if(!/cancel|postpon/i.test([x.notes,x.action,x.title].join(" ")))cancelledSlots.add(key(x));
+      continue;
+    }
+    if(!x.endTime||x.endTime===match.endTime)continue;
+    // Some calendars express midnight as the last minute of the night.
+    if([x.endTime,match.endTime].sort().join("-")==="00:00-23:59")continue;
+    endDifferences.add(key(x));
+  }
   const byTime=new Set(),repeated=[];
   for(const e of upcoming){
     if(byTime.has(key(e)))repeated.push(key(e));
@@ -29,10 +44,12 @@ function audit(report,catalog,today){
     const unresolved=new Set(report.items.filter(x=>x.venueId===v.id&&x.date>=today&&
       !stored.has(key(x))&&!shows.some(s=>s.date===x.date&&normalize(s.artist)===normalize(x.artist)&&!x.time))
       .map(x=>[x.date,x.time,normalize(x.artist||x.title)].join("|")));
-    return {name:v.name,source:check?.status||"missing",published:shows.length,
+    const endGaps=[...endDifferences].filter(k=>k.startsWith(v.id+"|")).length;
+    return {name:v.name,endGaps,source:check?.status||"missing",published:shows.length,
       last:shows.map(x=>x.date).sort().pop()||"—",gaps:unresolved.size};
   });
-  return {rows,repeated,upcoming:upcoming.length,residual};
+  const flyer=require("./instagram/guide-check.cjs").compareGuide(catalog,today);
+  return {rows,repeated,upcoming:upcoming.length,residual,endDifferences,flyer,cancelledSlots};
 }
 async function verify(file){
   const data=JSON.parse(fs.readFileSync(file,"utf8"));
@@ -53,13 +70,27 @@ async function verify(file){
     const venue=SOURCE_REGISTRY.find(v=>v.id===event.venueId)?.name||"Venue";
     console.error(venue+" on "+event.date+" at "+event.time+" — "+(event.status==="cancelled"?"cancellation missing":"listing missing or time differs")+".");
   }
-  const summary=["","## Published calendar coverage","", "Venue | Scan | Upcoming | Last date | Unmatched readings","---|---|---:|---|---:"];
+  const summary=["","## Published calendar coverage","", "Venue | Scan | Upcoming | Last date | Unmatched readings | End times to check","---|---|---:|---|---:|---:"];
   for(const r of a.rows){
-    summary.push([r.name,r.source,r.published,r.last,r.gaps].join(" | "));
+    summary.push([r.name,r.source,r.published,r.last,r.gaps,r.endGaps].join(" | "));
     if(r.gaps||r.source!=="ok")
       console.warn("::warning::"+r.name+" — "+r.source+", "+r.published+" upcoming, "+r.gaps+" unmatched readings.");
     else if(!r.published)console.log(r.name+" — calendar checked, no upcoming dates listed.");
 
+  }
+  // Flag source disagreements separately from delivery failures. A new
+  // listing from a venue must never override a cancellation by the editor.
+  for(const [slots,reason] of [[a.endDifferences,"End time missing or different"],[a.cancelledSlots,"Source still lists a cancelled show"]]){
+    for(const slot of slots){
+      const [id,date,time]=slot.split("|");
+      const venue=SOURCE_REGISTRY.find(v=>v.id===id);
+      if(venue&&/^\d{4}-\d\d-\d\d$/.test(date)&&/^\d\d:\d\d$/.test(time))
+        console.warn("::warning::"+venue.name+" "+date+" "+time+" — "+reason+".");
+    }
+  }
+  if(a.flyer){
+    summary.push("",a.flyer.listings+" listings and "+a.flyer.exceptions+" notices checked against the printed GRL guide. Differences: "+a.flyer.differences.length+".");
+    for(const d of a.flyer.differences)console.warn("::warning::Check schedule change against GRL guide: "+d);
   }
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.join("\n")+"\n");
   if(a.residual.length||a.repeated.length||a.rows.some(r=>r.source==="missing"))throw Error("Coverage does not reconcile");

@@ -1,7 +1,7 @@
 /* A common type scale and quiet surfaces for the guide, profiles and newsroom. */
 @font-face{font-family:"Barlow Condensed";src:url(assets/barlow-condensed-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(assets/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-:root{--ed-bg:#0e0e0f;--ed-type:#faf9f5;--ed-rule:#38383b;--ed-note:#c5c4c9;--ed-pink:#ff6594;--ed-amber:#ffae68;--ed-panel:#19191b;--ed-display:"Barlow Condensed",sans-serif;--ed-body:"DM Sans",sans-serif}
+:root{--ed-bg:#0e0e0f;--ed-type:#faf9f5;--ed-rule:#38383b;--ed-note:#c5c4c9;--ed-pink:#ff6594;--ed-show-time:#86ff50;--ed-show-venue:#ff92bc;--ed-amber:#ffae68;--ed-panel:#19191b;--ed-display:"Barlow Condensed",sans-serif;--ed-body:"DM Sans",sans-serif}
 html body,html body #main,html body .footer{--display:var(--ed-display);--grl-canvas:var(--ed-bg);--grl-page-background:var(--ed-bg);--green:#fff;--lime:#fff;--accent:#ff6594;--hot:#ff6594;--control-size:1rem;--label-size:.92rem;--reading-size:1.07rem;background:var(--ed-bg);color:var(--ed-type);font-family:var(--ed-body)}
 html body :where(main,header,footer,dialog) *{text-shadow:none!important;-webkit-text-stroke-width:0!important;box-shadow:none!important;font-family:var(--ed-body)!important}
 html body :is(main,header,footer,dialog) :is(h1,h2,h3,h4,.ed-name,.ed-initial),html body :is(main,header,footer,dialog) :is(h1,h2,h3,h4,.ed-name) *{font-family:var(--ed-display)!important;font-weight:700!important;letter-spacing:.007em}
@@ -428,11 +428,16 @@ html body #main article.bill-show.grl-event-row .grl-event-copy .grl-listing-tim
   display:flex!important;align-items:start;flex-direction:column;gap:.18rem;white-space:normal;line-height:1.2
 }
 html body #main article.bill-show .grl-event-copy .grl-listing-time .grl-start-time{
-  font:800 1.05rem/1.32 var(--ed-body)!important;color:var(--issue)!important;
+  font:800 1.05rem/1.32 var(--ed-body)!important;color:var(--ed-show-time)!important;
   white-space:nowrap;letter-spacing:-.016em;font-variant-numeric:tabular-nums
 }
-html body #main article.bill-show .grl-event-copy .grl-listing-time .bill-end{color:#cac7ce;font-weight:550}
-html body #main article.bill-show .grl-event-copy .grl-listing-time .grl-time-started{color:#7de3b0!important}
+html body #main article.bill-show .grl-event-copy .grl-listing-time .bill-end{color:inherit;font-weight:550}
+html body #main article.bill-show .grl-listing-time .grl-time-note{
+  padding:0;border:0;font:650 .87rem/1.25 var(--ed-body)!important;color:#ffbb80
+}
+@container lineup (width > 56rem){
+  html body #main article.bill-show .grl-event-copy :is(.grl-listing-heading,.grl-event-venue){align-self:center}
+}
 html body #main article.bill-show.grl-event-row .grl-event-copy .grl-listing-heading{grid-area:1 / 2!important;display:flex!important;align-items:center;flex-wrap:wrap;gap:.2rem .46rem}
 html body #main article.bill-show.grl-event-row .grl-event-copy .grl-listing-heading h3{
   display:block;text-align:left;font:700 clamp(1.38rem,3.2cqi,1.68rem)/1.07 var(--ed-display)!important;
@@ -448,7 +453,7 @@ html body #main article.bill-show.grl-event-row .grl-event-copy p.grl-event-venu
 }
 html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-name{
   display:inline;font:600 1rem/1.29 var(--ed-body)!important;max-width:100%;overflow-wrap:anywhere;
-  color:#d2d1d4!important;text-decoration-color:#68676b;text-underline-offset:.16em
+  color:var(--ed-show-venue)!important;text-decoration-color:#ac6383;text-underline-offset:.16em
 }
 html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-name:is(:hover,:focus-visible){color:white!important;text-decoration-color:var(--ed-pink)}
 html body #main article.bill-show .grl-event-venue .grl-partner-badge{
@@ -495,6 +500,7 @@ html body #main .bill-day .ed-notes>span{padding:0!important;line-height:1.35}
   }
   html body #main article.grl-event-row.bill-show.bill-grouped .grl-event-copy{grid-template-columns:5.36rem minmax(0,1fr)!important}
   html body #main article.bill-show .grl-event-copy .grl-listing-time .grl-start-time{font-size:1rem!important}
+  html body #main article.bill-show .grl-live-now:not([hidden]){letter-spacing:0;gap:.2rem;padding-inline:.27rem}
   html body #main article.bill-show.grl-event-row .grl-event-copy .grl-listing-heading h3{font-size:1.35rem!important}
   html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-name{font-size:.95rem!important}
   html body #main article.bill-show.grl-event-row .grl-event-copy p.grl-event-venue{gap:.13rem .34rem}
@@ -505,7 +511,7 @@ html body #main .bill-day .ed-notes>span{padding:0!important;line-height:1.35}
 }
 body.grl-venue-widget main{background:#111114;border:0;color:var(--ed-type)}
 body.grl-venue-widget main li:nth-child(n){background:transparent;border:0;border-bottom:1px solid #444;align-items:center;padding:.6rem 0}
-body.grl-venue-widget main li time{color:var(--issue);font-weight:750}
+body.grl-venue-widget main li time{color:var(--ed-show-time);font-weight:750}
 body.grl-venue-widget main li a{font:700 1.44rem/1.04 var(--ed-display)!important;color:var(--ed-type)}
 body.grl-venue-widget main .grl-paid-label{color:#ff709c}
 

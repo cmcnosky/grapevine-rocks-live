@@ -91,6 +91,14 @@ async function run(out){
     if(places.napoliRead)data.napoliRead=places.napoliRead;
     addReview(data,catalog,today,process.env.GRL_REVIEW_NOTES);
     data.items=reconcile(data.items);
+    const guide=require("./instagram/guide-check.cjs").compareGuide(catalog,today);
+    if(guide) data.checks.push({
+      name:"Published guide comparison",url:catalog.edition.guideURL,
+      status:guide.differences.length?"review":"ok",
+      message:guide.differences.length
+        ? "Calendar differs from the printed guide. Check for subsequent changes: "+guide.differences.slice(0,6).join(", ")
+        : guide.listings+" listings and "+guide.exceptions+" notices match the guide from today onward."
+    });
     fs.writeFileSync(out,JSON.stringify(data),{mode:0o600});
     console.log("Checks completed: %d. Findings: %d. Source alerts: %d.",data.checks.length,data.items.length,data.checks.filter(c=>c.status!=="ok").length);
   } finally {fs.rmSync(dir,{recursive:true,force:true});}

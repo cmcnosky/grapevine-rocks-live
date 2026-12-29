@@ -1,0 +1,73 @@
+{
+  "url": "https://www.instagram.com/p/DhgdbJXtkS1/",
+  "through": "2027-01-03",
+  "hashes": [
+    "c0c0f952eb1a6398763b644a48392986eed52bf20ef979f9a964cc5dc02f6c90",
+    "dd13ad1a5ee39cc9d7de89b29c1dd7612ad6439a64466e63de70e8d6152248c8"
+  ],
+  "days": {
+    "2026-12-28": [
+      ["tolberts","20:00","22:30","Jerry Don Branch","Mike Morgan"],
+      ["airport-cities-vfw","No open jam"],
+      ["chill","22:00","","Shag"]
+    ],
+    "2026-12-29": [
+      ["tolberts","20:00","23:00","Honcho"],
+      ["willhoites","20:00","00:00","Mike Wilson"],
+      ["hop-and-sting","19:00","","Music Bingo"],
+      ["third-rail","19:00","21:00","Name That Tune"],
+      ["chill","22:00","","DJ T Strict"]
+    ],
+    "2026-12-30": [
+      ["tolberts","20:30","23:30","Incognito"],
+      ["ajs-on-main","No live music"],
+      ["willhoites","21:00","","Tom Loris"],
+      ["randjs-bar-and-grill","18:00","","Music Bingo"],
+      ["third-rail","19:00","21:00","Music Bingo"],
+      ["chill","22:00","","Dan Castiel"]
+    ],
+    "2026-12-31": [
+      ["tolberts","15:00","18:00","Babylon Brothers"],
+      ["tolberts","21:30","00:30","Big Mike's Box of Rock"],
+      ["ajs-on-main","19:00","","Willie Lain"],
+      ["willhoites","21:00","","Texas Turmoil","Tickets required"],
+      ["hop-and-sting","12:00","18:00","London NYE"],
+      ["grapevine-elks","18:00","","2-Fourteen"],
+      ["third-rail","18:00","","Midnight on Main","Zak Webb Band","7 to 10 PM","VIP tickets required"],
+      ["piaf","19:00","","Sylvester Jones Jr"],
+      ["chez-fabien","19:00","","George Miadis"],
+      ["airport-cities-vfw","20:00","","Danny Choate"],
+      ["rock-and-brews","20:00","00:30","Dimestore Diablos"],
+      ["glass-cactus","21:00","","Elevation by Emerald City","Tickets required","21+"],
+      ["chill","22:00","","DJ Junior"]
+    ],
+    "2027-01-01": [
+      ["tolberts","Closed"],
+      ["ajs-on-main","Closed"],
+      ["willhoites","Closed"],
+      ["hotel-vin-lobby","19:00","22:00","Bobby Dade"],
+      ["third-rail","19:00","22:00","J's Dueling Pianos"],
+      ["chill","22:00","","DJ Mike B"]
+    ],
+    "2027-01-02": [
+      ["tolberts","21:00","00:00","The Alternatives"],
+      ["ajs-on-main","Closed"],
+      ["willhoites","21:00","","Division 80"],
+      ["cross-timbers","13:30","16:30","Teeter Twins"],
+      ["hotel-vin-lobby","19:00","22:00","The Hattons"],
+      ["third-rail","19:00","21:00","Sleigher"],
+      ["bohemian-bull","19:00","22:00","Willie Lain"],
+      ["chez-fabien","19:30","","Sylvester Jones Jr"],
+      ["piaf","19:30","","Aautumn"],
+      ["chill","22:00","","DJ Junior"]
+    ],
+    "2027-01-03": [
+      ["tolberts","19:00","21:00","David Carr Jr"],
+      ["ajs-on-main","No live music"],
+      ["willhoites","19:00","","Douglas Woodlane"],
+      ["cross-timbers","13:30","16:30","Teeter Twins"],
+      ["bohemian-bull","17:00","20:00","Blues at the Bull"],
+      ["chill","22:00","","Shag"]
+    ]
+  }
+}

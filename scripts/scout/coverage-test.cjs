@@ -56,3 +56,44 @@ assert.deepEqual(vinIndex("<loc>"+vin+"</loc><loc>"+vin+"</loc><loc>"+vin.replac
 const nap={venue:{id:"venue-c31b084c6004ea0b7536",name:"Napolis Italian Kitchen & Market",address:{city:"Grapevine",region:"TX",street:"309 S Main St",postalCode:"76051"}},links:{suumer:"https://suumer.com/e/test",source:"https://www.napolisgrapevine.com/events/"}};
 assert.equal(localMatch(nap),"napolis");
 assert.equal(localMatch({...nap,venue:{...nap.venue,name:"Historic Grapevine near Napoli's"}}),undefined);
+
+// A successful import receipt cannot stand in for a calendar read-back.
+{
+  const {compareGuide,knownPoster,recheckGuide}=require("./instagram/guide-check.cjs");
+  const ref=require("./instagram/guide-reference.json");
+  const calendar={shows:[],edition:{guideURL:ref.url,notices:[],posterHash:ref.hashes[0],guideThrough:ref.through}};
+  for(const [date,rows] of Object.entries(ref.days)){
+    for(const [venueId,time,endTime,...names] of rows){
+      if(time.includes(":"))calendar.shows.push({date,venueId,time,endTime,title:names.join(" ")});
+      else calendar.edition.notices.push({date,venueId,title:time});
+    }
+  }
+  assert.deepEqual(compareGuide(calendar,today),{listings:42,exceptions:7,differences:[]});
+  calendar.shows[0].endTime="";
+  calendar.shows[1].time="23:00";
+  calendar.shows[2].status="cancelled";
+  calendar.shows[3].title="Wrong act";
+  calendar.edition.notices.pop();
+  assert.equal(compareGuide(calendar,today).differences.length,5);
+  assert.equal(compareGuide(calendar,"2027-01-04"),null);
+  assert.equal(knownPoster(calendar.edition,ref.url,Buffer.from("new photo")),false);
+  assert.equal(compareGuide({...calendar,edition:{...calendar.edition,guideURL:"https://www.instagram.com/p/other1/"}},today),null);
+  const post=Buffer.from("test fixture");
+  const edition={guideURL:ref.url,guideThrough:ref.through,posterHash:require("node:crypto").createHash("sha256").update(post).digest("hex")};
+  const source={...direct[0],endTime:"22:00"};
+  const check=s=>audit({items:[source],checks:[]},{...base,shows:[{...source,id:"fixture",...s}]},today);
+  assert.equal(check({}).endDifferences.size,0);
+  assert.equal(check({endTime:""}).endDifferences.size,1);
+  assert.equal(check({endTime:"21:00"}).endDifferences.size,1);
+  assert.equal(check({status:"cancelled"}).cancelledSlots.size,1);
+  source.endTime="23:59";
+  assert.equal(check({endTime:"00:00"}).endDifferences.size,0);
+  (async()=>{
+    assert.equal((await recheckGuide(edition,today,async()=>post)).status,"ok");
+    assert.equal((await recheckGuide(edition,today,async()=>Buffer.from("changed"))).status,"review");
+    assert.equal((await recheckGuide(edition,today,async()=>{throw Error("unavailable")})).status,"review");
+    assert.equal(await recheckGuide({...edition,guideURL:"https://example.com/p/other1/"},today,()=>assert.fail()),null);
+    assert.equal(await recheckGuide(edition,"2027-01-04",()=>assert.fail()),null);
+    console.log("Flyer comparison, direct post fallback and published time checks passed.");
+  })().catch(error=>{console.error(error);process.exitCode=1});
+}

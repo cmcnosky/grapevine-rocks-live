@@ -8,6 +8,7 @@ const { promisify } = require("node:util");
 
 const execFileAsync = promisify(execFile);
 const {readEmbed,accountMedia,merged}=require("./feed.cjs");
+const {knownPoster,recheckGuide}=require("./guide-check.cjs");
 const PROFILE_URL = "https://www.instagram.com/grapevinerockslive/";
 const SOURCE_LABEL = "GRL Instagram";
 const SCOUT_UA = "GRLCalendarScout/1.0 (+https://cmcnosky.github.io/grapevine-rocks-live/)";
@@ -174,6 +175,13 @@ function extractEmbed(html, fallback) {
     caption: { text: captionMatch ? stripMarkup(captionMatch[1]) : fallback.accessibilityCaption || "" },
     imageURL: imageMatch ? decodeEntities(imageMatch[1]) : fallback.imageURL,
   };
+}
+
+async function readGuideImage(url) {
+  const html=await get(url+"embed/captioned/",{timeout:9000});
+  if(!html.includes(url)||!/<span class=["']UsernameText["']>grapevinerockslive<\/span>/i.test(html))
+    throw Error("Unverified guide post");
+  return poster(extractEmbed(html,{}).imageURL);
 }
 
 function loadPlaywright() { return require("playwright-core"); }
@@ -649,7 +657,14 @@ async function collect({ catalog, today, cacheDir }) {
     checks.push({name:"Instagram account connection",url:PROFILE_URL,status:"review",message:batch?.renewalPending?
       "Account renewal pending. Retrying next scan.":batch?.incomplete?"Some account media was incomplete. Also checked public posts.":"Account feed unavailable. Retrying next scan."});
   }
-  if(!readable.length)return {items,checks};
+  // A weekly flyer can drop off the public grid well before the weekend.
+  // Keep its independent check even when the profile itself fails to load.
+  const checkOriginal=async()=>{
+    if(checks.some(c=>c.url===catalog.edition?.guideURL&&c.status==="ok"))return;
+    const result=await recheckGuide(catalog.edition,today,readGuideImage);
+    if(result&&!checks.some(c=>c.url===result.url))checks.push(result);
+  };
+  if(!readable.length){await checkOriginal();return {items,checks}}
   // Resolve month/day references against the post's own year, never the
   // scan year. Old flyers from the same week in another year must stay old.
   const posted=node=>node.timestamp&&Number.isFinite(node.timestamp)?
@@ -659,7 +674,7 @@ async function collect({ catalog, today, cacheDir }) {
   const guideNodes=nodes.filter(n=>/\b(?:(?:live\s+)?music\s+(?:guide|lineup|calendar|schedule)|(?:weekend|weekday|weekly)\s+(?:guide|lineup|music)|grlguide|livemusicguide)\b/i.test((n.caption?.text||"")+" "+(n.accessibilityCaption||""))
     || (n.sourceURL.includes("/p/") && range(n).length>1));
   if(readable.length<nodes.length) {
-    checks[0].status="review";checks[0].message+=" "+(nodes.length-readable.length)+" posts unreadable.";
+    checks[0].status="review";checks[0].message+=" "+(nodes.length-readable.length)+(nodes.length-readable.length===1?" post unreadable.":" posts unreadable.");
   }
   console.log("Instagram: "+checks[0].message);
   // Inspect the artwork even when the caption is only a holiday greeting.
@@ -688,8 +703,8 @@ async function collect({ catalog, today, cacheDir }) {
       checks.push({ name: `instagram-guide-${shortcodeFor(node)}`, url, status: "review", message: "Guide post found, but its date range or image needs manual review." });
       continue;
     }
-    if(catalog.edition?.guideURL===url&&catalog.edition?.guideThrough===dates.at(-1)&&catalog.edition?.posterHash&&scans.has(node)&&
-      require("node:crypto").createHash("sha256").update(fs.readFileSync(scans.get(node).file)).digest("hex")===catalog.edition.posterHash){
+    if(catalog.edition?.guideURL===url&&catalog.edition?.guideThrough===dates.at(-1)&&scans.has(node)&&!node.images?.length&&
+      knownPoster(catalog.edition,url,fs.readFileSync(scans.get(node).file))){
       checks.push({name:"instagram-guide-"+shortcodeFor(node),url,status:"ok",message:"Poster matches the reconciled GRL guide."});
       continue;
     }
@@ -721,6 +736,7 @@ async function collect({ catalog, today, cacheDir }) {
     }
   }
 
+  await checkOriginal();
   if (!checks.some(c=>c.name.startsWith("instagram-guide-"))) {
     checks[0].message+=" No current guide in these posts.";
   }
@@ -758,7 +774,7 @@ async function collect({ catalog, today, cacheDir }) {
 module.exports = {
   collect,readPublicPosts:discoverPublicPosts,
   _test: {
-    captionRows,captionFallback,
+    captionRows,captionFallback,readGuideImage,
     extractProfileNodes,
     guideDates,
     matchVenue,
