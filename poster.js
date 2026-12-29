@@ -30,5 +30,7 @@
     const t = theme(date,venueId);
     return "--bill-title:"+t.title+";--bill-frame:"+t.frame+";--bill-gold:"+t.gold+";--bill-blue:"+t.blue+";--bill-red:"+t.red;
   }
-  window.GRLPoster = Object.freeze({ theme, style });
+  // One ink per weekly edition keeps the interactive listings easy to scan.
+  const accent = date => ["#ffb26c","#66e0c2","#87d3ff","#ff86a5"][theme(date).edition];
+  window.GRLPoster = Object.freeze({ theme, style, accent });
 })();

@@ -263,7 +263,7 @@
   const featuredShows = () => `<div class="tv-spotlights">${flagships.map(featuredSeries).join("")}</div>`;
   const edition=()=>window.GRLGuide.getCatalog().edition;
   const desk=()=>edition().editorial||{};
-  const concert="assets/dispatch/the-alternatives-tolberts-33s21.webp";
+  const concert="assets/photos/artists/the-alternatives.webp";
   let firstLoaded=false;
   window.GRLGuide.ready.then(()=>{firstLoaded=true;const panel=main.querySelector(".home-guide");if(panel?.querySelector("[role=status]"))panel.innerHTML=frontRows()});
   let frontMode="tonight",frontExpanded=false;
@@ -290,7 +290,7 @@
   }
   function leadPhoto(schedule){
     const [label,title,href]=feature(schedule.local.date);
-    return '<figure class="ed-lead"><a class="ed-shot" target="_blank" rel="noreferrer" aria-label="Watch The Alternatives at Tolbert’s on Instagram" href="https://www.instagram.com/reel/DgA-wErNvYo/"><img src="'+concert+'" width="941" height="1672" alt="The Alternatives on stage at Tolbert’s" fetchpriority="high"><span>The Alternatives <i>· Tolbert’s</i></span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
+    return '<figure class="ed-lead"><a class="ed-shot" title="The Alternatives at Tolbert’s · Gary for Grapevine Rocks Live" target="_blank" rel="noreferrer" aria-label="Watch The Alternatives at Tolbert’s on Instagram" href="https://www.instagram.com/reel/DbNA6WHtFmB/"><img src="'+concert+'" width="1012" height="1800" alt="Three guitarists from The Alternatives performing under the stage lights at Tolbert’s" fetchpriority="high"><span>The Alternatives <i>· Tolbert’s</i></span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
   }
   main.addEventListener("click",e=>{
     const choice=e.target.closest("[data-front-mode]"),more=e.target.closest("[data-more-shows]");
@@ -299,8 +299,14 @@
       frontMode=choice.dataset.frontMode;frontExpanded=false;
       main.querySelectorAll("[data-front-mode]").forEach(b=>b.setAttribute("aria-pressed",b===choice));
     }else frontExpanded=!frontExpanded;
-    main.querySelector(".home-guide").innerHTML=frontRows();
-    if(more)main.querySelector("[data-more-shows]")?.focus({preventScroll:true});
+    const target=main.querySelector(".home-guide");
+    const shown=target.querySelectorAll(".bill-day").length;
+    target.innerHTML=frontRows();
+    window.GRLGuide.refreshTimeStates();
+    if(more){
+      const focus=frontExpanded ? target.querySelectorAll(".bill-day h2")[shown] : main.querySelector("[data-front-mode][aria-pressed=true]");
+      if(focus){focus.tabIndex=frontExpanded?-1:0;focus.focus({preventScroll:true});focus.scrollIntoView({block:"start"});}
+    }
   });
   function home() {
     const schedule=window.GRLGuide.homeSchedule();
@@ -402,11 +408,11 @@
   function television(){
     return `<div class="transmission tv-page"><div class="wrap">
       <div class="tv-headline"><h1>${tvBadge}</h1><p>Pull up a stool with The Real Bartenders of Grapevine or join Lauren Jackson on the dance floor.</p><a href="#crew">Meet the GRL Crew →</a></div>
-      <div class="jump-links"><button type="button" data-jump="tv-originals">GRL Originals ↓</button><button type="button" data-jump="tv-live">Live From Grapevine ↓</button><a href="#archive">Post archive →</a>${pitch("sponsorship","Sponsor an episode or series")}</div>
+      <div class="jump-links"><button type="button" data-jump="tv-originals">GRL Originals ↓</button><button type="button" data-jump="tv-live">Live From Grapevine ↓</button></div>
       <section><h2 id="tv-originals" tabindex="-1">GRL Originals</h2>${featuredShows()}</section>
       <section><h2 id="tv-live" tabindex="-1">Live From Grapevine</h2>${cardsFor(liveCoverage,"tv")}</section>
       <section><h2>More GRL Originals</h2>${cardsFor(originals,"tv")}</section>
-      <section class="ed-dispatch" data-dispatch hidden></section><nav class="show-tools" aria-label="More from GRL"><a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
+      <section class="ed-dispatch" data-dispatch hidden></section><nav class="show-tools" aria-label="More from GRL">${pitch("sponsorship","Sponsor an episode or series")}<a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
     </div></div>`;
   }
   main.addEventListener("click", event => {
@@ -429,7 +435,7 @@
     ];
     const shows=window.GRLGuide.getCatalog().shows;
     return `<div class="wrap crew-page"><div class="scene-line"><h1>Meet the GRL Crew</h1><a href="#tv">Watch GRL TV →</a></div>
-      <div class="jump-links crew-index">${people.map(([name], i) => `<button type="button" data-jump="crew-${i}">${name.split(" ")[0]} ↓</button>`).join("")}</div><div class="crew-grid">${people.map(([name,role,bio,image,href,link],i)=>`<article id="crew-${i}" tabindex="-1"><div class="portrait portrait-${i}">${image}</div><div><span class="scene-label">${role}</span><h2>${name}</h2><p>${bio}</p><a href="${href}">${link} →</a></div></article>`).join("")}</div>
+      <div class="jump-links crew-index">${people.map(([name], i) => `<button type="button" data-jump="crew-${i}">${name.split(" ")[0]}</button>`).join("")}</div><div class="crew-grid">${people.map(([name,role,bio,image,href,link],i)=>`<article id="crew-${i}" tabindex="-1"><div class="portrait portrait-${i}">${image}</div><div><span class="scene-label">${role}</span><h2>${name}</h2><p>${bio}</p><a href="${href}">${link} →</a></div></article>`).join("")}</div>
       <section class="ed-thanks"><h2>Behind the coverage</h2><p>Thanks to the musicians, venues and regular contributors who send in set times, photos and last-minute changes.</p></section>
       ${["Gary","Melissa","Kelly","Lauren","Jaime","Chris"].map(crew=>window.GRLScene.rail({crew,shows,title:"From "+crew})).join("")}</div>`;
   }
@@ -1428,7 +1434,7 @@
     };
     const filters = main.querySelector("#grl-guide-filters");
     if (filters) listing.filters = {
-      query: filters.querySelector("#grl-filter-query").value,
+      query: main.querySelector("#grl-filter-query").value,
       date: filters.querySelector("#grl-filter-date").value,
       venue: filters.querySelector("#grl-filter-venue").value,
     };

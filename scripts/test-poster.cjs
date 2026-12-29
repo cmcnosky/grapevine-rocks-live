@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const context = vm.createContext({window:{}});
 vm.runInContext(fs.readFileSync(path.join(__dirname, "../poster.js"),"utf8"), context);
-const {theme, style} = context.window.GRLPoster;
+const {theme, style, accent} = context.window.GRLPoster;
 
 // Edition boundaries are Grapevine civil dates, including DST and the New Year.
 for (const [monday, sunday, next] of [
@@ -14,6 +14,8 @@ for (const [monday, sunday, next] of [
   ["2027-03-08","2027-03-14","2027-03-15"],
   ["2027-11-01","2027-11-07","2027-11-08"]
 ]) {
+  assert.equal(accent(monday), accent(sunday));
+  assert.notEqual(accent(sunday), accent(next));
   assert.equal(theme(monday).edition, theme(sunday).edition);
   assert.notEqual(theme(sunday).edition, theme(next).edition);
   assert.notEqual(theme(monday,"willhoites").title,theme(next,"willhoites").title);
@@ -27,6 +29,9 @@ function lightness(hex) {
 const colors = new Set();
 for (let i = 0; i < 28; i++) {
   const date = new Date(Date.UTC(2026,11,28+i)).toISOString().slice(0,10);
+  for (const surface of ["#101012", "#222225", "#1b1b1e"]) {
+    assert.ok(lightness(accent(date))/lightness(surface)>=4.5);
+  }
   for (const id of ["tolberts","ajs-on-main","willhoites","unknown-venue","chill"]) {
     const {title, frame} = theme(date,id);
     colors.add(title);

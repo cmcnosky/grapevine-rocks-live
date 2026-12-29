@@ -68,7 +68,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
     async function layout(view) {
       await page.evaluate(async () => {
         await document.fonts.ready;
-        await Promise.all(Array.from(document.querySelectorAll(".ed-video img, .tv-cut img"), image => {
+        await Promise.all(Array.from(document.querySelectorAll(".ed-shot img, .ed-video img, .tv-cut img"), image => {
           image.loading = "eager";
           return image.decode();
         }));

@@ -122,7 +122,8 @@
 
   const restrictions=show=>{
     const text=[show.cover,show.summary,show.title,show.genres].join(" "),tags=[];
-    if(show.venueId==="palace-theatre"||/tickets? required|ticketed event|advance tickets only/i.test(text))tags.push("Tickets required");
+    if(/\bVIP tickets? required/i.test(show.cover || ""))tags.push("VIP tickets required");
+    else if(show.venueId==="palace-theatre"||/tickets? required|ticketed event|advance tickets only/i.test(text))tags.push("Tickets required");
     if(/\b21\s*\+|\b21 and (?:over|up|older)/i.test(text))tags.push("21+");
     return tags.length?" · "+tags.join(" · "):"";
   };

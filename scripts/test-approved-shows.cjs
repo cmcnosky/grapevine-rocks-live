@@ -22,7 +22,7 @@ function listing(id, extra = {}) {
   };
 }
 catalog.shows = [
-  listing("legacy"), listing("current", { status: "scheduled" }),
+  listing("legacy"), listing("current", { status: "scheduled", cover: "VIP tickets required · 21+" }),
   listing("called-off", { status: "cancelled" }), listing("previous", { date: "2026-12-14" }),
   listing("private-draft", { status: "draft" }), listing("private-unconfirmed", { status: "unconfirmed" }),
   listing("private-tentative", { status: "Tentative" }), listing("private-pending", { status: "pending" }),
@@ -84,6 +84,25 @@ function checkFeed(calendar) {
     await checkView(".ed-list article.grl-event-row");
     await main.locator('a[href="#guide"]:visible').first().click();
     await checkView('#grl-guide-results [data-event-id="legacy"]');
+    const query = main.locator("#grl-filter-query");
+    assert.ok(await query.isVisible(), "Search stays available with mobile filters collapsed");
+    assert.ok(await main.locator("#grl-filter-date").isHidden());
+    await query.fill("current");
+    const row = main.locator("#grl-guide-results article");
+    assert.equal(await row.count(), 1);
+    assert.deepEqual(await row.locator(".ed-flag").allTextContents(), ["VIP tickets required", "21+"]);
+    await row.locator("h3").click();
+    const disclosure = row.locator(".grl-details-toggle");
+    assert.equal(await disclosure.getAttribute("aria-expanded"), "true");
+    await page.keyboard.press("Escape");
+    assert.equal(await disclosure.getAttribute("aria-expanded"), "false");
+    await row.locator(".grl-start-time").click();
+    assert.equal(await disclosure.getAttribute("aria-expanded"), "true");
+    await disclosure.click();
+    await main.locator("#grl-filter-toggle").click();
+    await main.locator("#grl-guide-filters button[type=reset]").click();
+    await checkView('#grl-guide-results [data-event-id="called-off"]');
+    assert.equal(await query.inputValue(), "");
     const [download] = await Promise.all([
       page.waitForEvent("download"), main.locator("[data-grl-calendar-download]").click(),
     ]);

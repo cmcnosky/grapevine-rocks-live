@@ -25,7 +25,7 @@
     full.textContent = "More about this venue";
     for (const event of guide.upcomingForVenue(venueId).slice(0, 8)) {
       const row = document.createElement("li");
-      row.style.cssText = window.GRLPoster?.style(event.date,event.venueId) || "";
+      row.style.setProperty("--issue", window.GRLPoster?.accent(event.date) || "#ffb26c");
       const title = document.createElement("a");
       title.href = "./#show/" + encodeURIComponent(event.id);
       title.textContent = event.title;
