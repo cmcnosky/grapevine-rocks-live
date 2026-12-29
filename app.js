@@ -226,6 +226,7 @@
       ? `<a href="#inquiry/${service}${program}">${label} →</a>` : "";
   }
   const channel=(id, placement="home")=>{
+    if(id==="band-of-the-month")return '<a href="#series/band-of-the-month" class="channel ed-month"><div class="screen"><strong>'+esc(desk().band||"The Halftones")+'</strong></div><div class="channel-info"><h3>Band of the Month</h3><p>'+esc(desk().bandMonth||"January 2027")+'</p><b>Explore the series</b></div></a>';
     const count=placement==="tv"?window.GRLArchive.count(id):0;
     const s=series.find(show=>show.id===id);
     let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
@@ -243,6 +244,8 @@
     const playable = item => item.title && tvPosts.get(item.code)?.[2] === "Video";
     const reels = groups.flatMap(group => group.picks).filter(playable)
       .sort((a,b) => tvPosts.get(b.code)[1].localeCompare(tvPosts.get(a.code)[1]));
+    const manual=desk().episodes?.[id];
+    const saved=manual?.title&&reel(manual.url,manual.title);
     const pick = groups[0]?.picks.find(playable) || reels[0];
     if (!pick) return channel(id, "tv");
     const [, date] = tvPosts.get(pick.code);
@@ -251,71 +254,143 @@
     const moreLinks = reels.filter(reel => reel.code !== pick.code).slice(0,2).map(more =>
       `<a class="tv-spotlight-more" href="https://www.instagram.com/reel/${esc(more.code)}/" target="_blank" rel="noopener noreferrer">Also watch ${esc(more.title)} ↗</a>`).join("");
     const posted = displayDate(date, {month:"short", day:"numeric", year:"numeric"});
-    return `<article class="tv-spotlight" data-post="${esc(pick.code)}">
-      <div class="tv-spotlight-art"><img src="assets/${esc(art)}" alt="" width="640" height="1136" loading="lazy"></div>
-      <div class="tv-spotlight-copy">
-        <a class="tv-spotlight-name" href="#series/${id}">${esc(name)} →</a>
-        <h3>${esc(pick.title)}</h3>
-        <p>${esc(pick.note)}</p>
-        <time datetime="${date}">Posted ${posted}</time>
-        <a class="tv-spotlight-watch" href="https://www.instagram.com/reel/${esc(pick.code)}/" target="_blank" rel="noopener noreferrer"
-          aria-label="Watch reel ↗ ${esc(pick.title)} on Instagram (opens in a new tab)">Watch reel ↗</a>
-        ${moreLinks}
-      </div>
-    </article>`;
+    const title=saved?manual.title:pick.title;
+    const link=saved?manual.url:"https://www.instagram.com/reel/"+pick.code+"/";
+    return '<article class="ed-video" data-post="'+esc(link.split("/").filter(Boolean).at(-1))+'">'+reel(link,title,art)+'<div><a class="ed-kicker ed-episode-name" href="#series/'+id+'">'+esc(name)+'</a>'+
+      '<h3>'+esc(title)+'</h3><a href="#series/'+id+'">All episodes</a></div></article>';
   }
   const featuredShows = () => `<div class="tv-spotlights">${flagships.map(featuredSeries).join("")}</div>`;
-  const scheduleTitle = schedule => schedule.tonight.length || schedule.next.length ? "Next shows" : "Plan a night out";
-
+  const edition=()=>window.GRLGuide.getCatalog().edition;
+  const desk=()=>edition().editorial||{};
+  const concert="assets/dispatch/the-alternatives-tolberts-33s21.webp";
+  let firstLoaded=false;
+  window.GRLGuide.ready.then(()=>{firstLoaded=true;const panel=main.querySelector(".home-guide");if(panel?.querySelector("[role=status]"))panel.innerHTML=frontRows()});
+  let frontMode="tonight",frontExpanded=false;
+  function feature(date){
+    const custom=desk();
+    if(custom.featureTitle && (!custom.through || custom.through>=date) && /^#(?:show|venue|series|guide|artist|tv|events|map|partners)(?:\/[\w%.-]+)?$/.test(custom.featureLink))
+      return [custom.featureLabel||"This week",custom.featureTitle,custom.featureLink];
+    if(date>="2026-12-28"&&date<="2026-12-31")return ["December 31","New Year’s Eve on Main","#guide/2026-12-31"];
+    if(date<="2027-01-31")return ["Band of the Month · January",custom.band||"The Halftones","#series/band-of-the-month"];
+    return ["GRL Originals","The Real Bartenders of Grapevine","#series/real-bartenders"];
+  }
+  function frontRows(){
+    if(window.GRLGuide.catalogStatus().source==="embedded"&&!firstLoaded)return '<p role="status">Loading show times…</p>';
+    const data=window.GRLGuide.editorialRows(frontMode,frontExpanded?Infinity:6);
+    const label=frontMode==="tonight"?"tonight":frontMode==="week"?"this week":"this weekend";
+    return '<div class="ed-list">'+(data.html||'<p>No more shows listed '+label+'. <a href="#guide/all">Browse upcoming dates</a></p>'+data.fallback)+'</div>'+
+      (data.count>6?'<button type="button" class="ed-more" data-more-shows aria-expanded="'+frontExpanded+'">'+(frontExpanded?"Show fewer":"See all "+data.count+" shows "+label)+'</button>':"")+
+      (frontExpanded||data.count<=6?data.notes:"");
+  }
+  function frontHeader(schedule){
+    const date=schedule.local.date;
+    return '<p class="ed-kicker">'+displayDate(date,{weekday:"long",month:"long",day:"numeric"})+' · Grapevine, TX</p>'+
+      '<h1>Live music</h1><div class="ed-tabs" role="group" aria-label="Show dates">'+
+      [["tonight","Tonight"],["week","This week"],["weekend","This weekend"]].map(([key,label])=>'<button type="button" aria-pressed="'+(frontMode===key)+'" data-front-mode="'+key+'">'+label+'</button>').join("")+'</div>';
+  }
+  function leadPhoto(schedule){
+    const [label,title,href]=feature(schedule.local.date);
+    return '<figure class="ed-lead"><a class="ed-shot" aria-label="Watch The Alternatives at Tolbert’s on Instagram" href="https://www.instagram.com/reel/DgA-wErNvYo/"><img src="'+concert+'" width="941" height="1672" alt="The Alternatives on stage at Tolbert’s" fetchpriority="high"><span>The Alternatives · Tolbert’s</span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
+  }
+  main.addEventListener("click",e=>{
+    const choice=e.target.closest("[data-front-mode]"),more=e.target.closest("[data-more-shows]");
+    if(!choice&&!more)return;
+    if(choice){
+      frontMode=choice.dataset.frontMode;frontExpanded=false;
+      main.querySelectorAll("[data-front-mode]").forEach(b=>b.setAttribute("aria-pressed",b===choice));
+    }else frontExpanded=!frontExpanded;
+    main.querySelector(".home-guide").innerHTML=frontRows();
+    if(more)main.querySelector("[data-more-shows]")?.focus({preventScroll:true});
+  });
   function home() {
     const schedule=window.GRLGuide.homeSchedule();
     homeClockKey=homeClockSignature(schedule);
-    return `<div class="home-opening night-opening">
-      ${window.GRLGuide.tonightView(schedule)}
-      <section class="handbill" aria-labelledby="cover-title">
-        <div class="wrap handbill-inner">
-          <div class="handbill-copy">
-            <h1 id="cover-title"><span>Grapevine</span> <span>Rocks <span class="brand-live">Live</span><span class="cover-star" aria-hidden="true">★</span></span></h1>
-            <p>Your ultimate guide for live music in Grapevine, Texas</p>
-            <div class="handbill-links"><a href="#guide">Live Music Guide →</a><a href="#tv">Watch GRL TV</a></div>
-          </div>
-          <div class="spread">
-            <a href="https://www.instagram.com/reel/DgA-wErNvYo/" target="_blank" rel="noreferrer" aria-label="The Alternatives Tolbert’s ↗ Watch on Instagram (opens in a new tab)">
-              <div class="spread-frame"><img src="assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp"
-                   srcset="assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-240.webp 240w,
-                           assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-480.webp 480w,
-                           assets/dispatch/the-alternatives-tolberts-33s21-restored-v1-680.webp 680w,
-                           assets/dispatch/the-alternatives-tolberts-33s21-restored-v1.webp 941w"
-                   sizes="(max-width: 49rem) min(43vw, 14rem), min(23vw, 340px)"
-                   width="941" height="1672" fetchpriority="high" alt="The Alternatives’ guitarists lean into a riff in front of the drum kit at Tolbert’s"></div>
-              <span><b>The Alternatives</b> <i data-social-slot aria-hidden="true"></i>Tolbert’s ↗</span>
-            </a>
-            <div class="singer-card">
-              <a class="spread-frame" href="#artist/Cherry%20Bomb" aria-label="Cherry Bomb artist profile">
-                <img src="assets/dispatch/cherry-bomb-lime-portrait-v1.webp"
-                     srcset="assets/dispatch/cherry-bomb-lime-portrait-v1-600.webp 600w, assets/dispatch/cherry-bomb-lime-portrait-v1.webp 1122w"
-                     sizes="(max-width: 49rem) min(57vw, 19rem), min(31vw, 454px)"
-                     width="1122" height="1402" fetchpriority="high"
-                     alt="Jennifer Bangs of Cherry Bomb smiles and raises a glass">
-              </a>
-              <a class="singer-reel" href="https://www.instagram.com/reel/Dc5eMZAljoj/" target="_blank" rel="noreferrer" aria-label="Cherry Bomb Tolbert’s reel ↗ Watch on Instagram (opens in a new tab)">
-                <b>Cherry Bomb</b> <i data-social-slot aria-hidden="true"></i>Tolbert’s reel ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-    <section class="band setlist"><div class="wrap"><div class="scene-line"><h2 id="home-schedule-title">${scheduleTitle(schedule)}</h2><a href="#guide">Full guide →</a></div><div class="home-guide">${window.GRLGuide.homeRows(schedule)}</div>
-      <nav class="show-tools" aria-label="Explore the schedule"><a href="#venues">Venue schedules</a><a href="#map">Venue map</a><a href="#shows-archive">Past shows</a><a href="#submit">Submit a show</a></nav></div>
-    </section>
-    <section class="transmission"><div class="wrap"><div class="scene-line"><h2>GRL TV</h2><a href="#tv">All series →</a></div>
-      ${featuredShows()}
-      ${cardsFor([...liveCoverage, ...originals])}
-      <nav class="show-tools" aria-label="Explore GRL TV">${pitch("sponsorship","Sponsor GRL TV")}<a href="#crew">Meet the GRL Crew</a><a href="photos/">GRL in photos</a><a href="#archive">Post archive</a></nav></div></section>
-    <div class="wrap email-slot">${window.GRLEmail.form("home")}</div>
-    ${window.GRLScene.partnerStrip()}
-    <section class="night-out"><div class="wrap"><a href="#local">Around town ↗</a><a href="shop/">GRL merch ↗</a><a href="#partners">Work with GRL ↗</a></div></section>`;
+    return '<div class="wrap ed-opening"><section class="ed-bill"><header>'+frontHeader(schedule)+'</header><div class="home-guide" aria-live="polite">'+frontRows()+'</div><nav class="ed-quick"><a href="#guide">Full music guide</a><a href="#map">Venue map</a><a href="#submit">Submit a show</a></nav></section>'+leadPhoto(schedule)+'</div>'+window.GRLGuide.homeSponsor()+
+      '<section class="transmission"><div class="wrap"><div class="scene-line"><h2>GRL TV</h2><a href="#tv">All series</a></div>'+featuredShows()+cardsFor([...liveCoverage,...originals])+'</div></section>'+
+      '<section class="wrap ed-dispatch" data-dispatch hidden></section>'+window.GRLScene.partnerStrip()+
+      '<div class="wrap email-slot">'+window.GRLEmail.form("home")+'</div>'+
+      '<nav class="ed-footer wrap"><a href="#local">Around town</a><a href="shop/">GRL merch</a><a href="#partners">Work with GRL</a></nav>';
+  }
+
+  const socialSites=["instagram.com","facebook.com","youtube.com","threads.com","tiktok.com"];
+  let stream=[],moreFeed=false,readingFeed;
+  function socialPage(){
+    return '<div class="wrap ed-social-page"><div class="scene-line"><h1>From the crew</h1><a href="#archive">Post archive</a></div>'+
+      '<div class="ed-social-controls"><label>Search posts<input type="search" id="ed-search" placeholder="Artist, venue or topic"></label>'+
+      '<label>Network<select id="ed-network"><option value="">All networks</option>'+
+      ["Instagram","Facebook","Threads","TikTok","YouTube"].map(n=>'<option>'+n+'</option>').join("")+
+      '</select></label></div><section data-dispatch="all" aria-label="Recent social posts"><p role="status">Loading the latest posts…</p></section>'+
+      '<div class="ed-quick"><a href="#tv">GRL TV</a><a href="#guide">Live Music Guide</a></div></div>';
+  }
+  function setFeed(){
+    const section=main.querySelector("[data-dispatch]");
+    if(!section||section.contains(document.activeElement))return;
+    const all=section.dataset.dispatch==="all";
+    const filter=document.getElementById("ed-network")?.value;
+    const query=document.getElementById("ed-search")?.value.trim().toLowerCase()||"";
+    const list=stream.filter(p=>{
+      try{
+        const u=new URL(p.url);
+        return u.protocol==="https:"&&socialSites.includes(u.hostname.replace(/^www\./,""))&&
+          (!filter||filter===p.platform)&&(!query||(p.label||"").toLowerCase().includes(query));
+      }catch{return false}
+    }).sort((a,b)=>b.published-a.published);
+    if(!list.length){
+      if(all&&stream.length)section.innerHTML='<p role="status">No recent posts match. Try another network or search term.</p>';
+      return;
+    }
+    const records=(moreFeed||all)?list:list.slice(0,3);
+    const html=(all?'':'<div class="scene-line"><h2>From the crew</h2><a href="#social">Search recent posts →</a></div>')+
+      '<div class="ed-wire">'+records.map(p=>'<a href="'+esc(p.url)+'" rel="noreferrer" target="_blank"><small data-social-slot>'+esc(p.platform)+'</small><strong>'+esc(p.label||"View GRL on "+p.platform+" ↗")+'</strong></a>').join("")+'</div>'+
+      (!all&&list.length>3?'<button type="button" class="ed-more" data-more-feed aria-expanded="'+moreFeed+'">'+(moreFeed?"Show fewer posts":"More posts")+'</button>':"");
+    if(section.lastView!==html){section.innerHTML=html;section.lastView=html}
+    section.hidden=false;
+  }
+  function syncFeed(){
+    if(document.hidden||!main.querySelector("[data-dispatch]"))return;
+    setFeed();if(readingFeed)return;
+    readingFeed=fetch(new URL("dispatch.json",window.GRL_CATALOG_URL),{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(12000)})
+      .then(r=>r.ok?r.json():null).then(data=>{if(data?.posts?.length){stream=data.posts;setFeed()}}).catch(()=>{}).finally(()=>{
+        readingFeed=null;
+        const el=main.querySelector('[data-dispatch="all"]');
+        if(el&&!stream.length)el.innerHTML='<p>Recent posts are unavailable. <a href="#archive">Browse the GRL archive</a> or <button type="button" class="ed-more" data-reload-feed>retry</button>.</p>';
+      });
+  }
+  main.addEventListener("input",e=>{if(e.target.matches("#ed-network,#ed-search")){const el=main.querySelector("[data-dispatch]");if(el)el.lastView=null;setFeed()}});
+  main.addEventListener("click",e=>{
+    if(e.target.closest("[data-more-feed]")){moreFeed=!moreFeed;e.target.blur();setFeed();main.querySelector("[data-more-feed]")?.focus({preventScroll:true})}
+    if(e.target.closest("[data-reload-feed]")){e.target.blur();syncFeed()}
+  });
+  setInterval(syncFeed,120000);document.addEventListener("visibilitychange",syncFeed);window.addEventListener("online",syncFeed);
+  function reel(url,title,art=""){
+    if(!/^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]{5,24}\/?$/.test(url))return "";
+    return '<button type="button" data-reel="'+esc(url)+'" data-caption="'+esc(title)+'" class="ed-play'+(art?' has-art':'')+'" aria-label="Play '+esc(title)+'">'+(art?'<img src="assets/'+esc(art)+'" loading="lazy" alt="">':'')+'<span aria-hidden="true">▶</span>'+(art?"":" Play video")+'</button>';
+  }
+  main.addEventListener("click",e=>{
+    const btn=e.target.closest("[data-reel]");
+    if(!btn)return;
+    const dialog=document.createElement("dialog");
+    dialog.className="ed-player";dialog.setAttribute("aria-label",btn.dataset.caption);
+    dialog.innerHTML='<form method="dialog"><strong>'+esc(btn.dataset.caption)+'</strong><button>Close</button></form><iframe allowfullscreen allow="fullscreen; encrypted-media; picture-in-picture" title="'+esc(btn.dataset.caption)+'" src="'+esc(btn.dataset.reel.replace(/\/$/,""))+'/embed/"></iframe><a rel="noreferrer" href="'+esc(btn.dataset.reel)+'" target="_blank">Open on Instagram</a>';
+    document.body.append(dialog);dialog.addEventListener("close",()=>{dialog.remove();btn.focus({preventScroll:true})},{once:true});dialog.showModal();
+  });
+  function spotlight(){
+    const d=desk();
+    const name=d.band||"The Halftones";
+    return '<section class="ed-spot"><p class="ed-kicker">'+esc(d.bandMonth||"January 2027")+' · Band of the Month</p><h2>'+esc(name)+'</h2>'+(reel(d.bandUrl||"",name)||'<p>First up in our monthly series on the bands playing Grapevine.</p>')+'</section>';
+  }
+  function packagePage(){
+    const d=desk();
+    const figures=d.monthlyViews>0&&d.monthlyReach>0&&d.period?
+      '<section class="ed-metrics"><h2>'+esc(d.period)+'</h2><p><b>'+Number(d.monthlyViews).toLocaleString("en-US")+'</b> monthly views</p><p><b>'+Number(d.monthlyReach).toLocaleString("en-US")+'</b> accounts reached</p></section>':
+      '<p><a href="#inquiry/sponsorship">Request monthly views, reach and audience details</a></p>';
+    return '<div class="wrap ed-business"><p class="ed-kicker">Grapevine, Texas</p><h1>Work with GRL</h1><p>Reach people choosing a show, a dinner spot or a night out on Main Street.</p>'+figures+
+      '<div class="ed-services">'+[
+        ["custom","Venue partnerships","Highlight your stage, weekly lineup and special events in the music guide."],
+        ["sponsorship","Advertising & sponsorships","Sponsor one episode, back a series or introduce your business to the people following GRL."],
+        ["production","Custom content production","Bring the crew to your business for an interview, a short video or on-location event coverage."]
+      ].map(([id,title,copy])=>'<article><h2>'+title+'</h2><p>'+copy+'</p>'+pitch(id,"Contact GRL")+'</article>').join("")+'</div>'+
+      audienceSnapshot()+'<h2>Original programming</h2>'+featuredShows()+'<p><a href="#local">Local business spotlights</a> · <a href="#inquiry">Tell us about your business</a></p></div>'+window.GRLScene.partnerStrip(false);
   }
   function television(){
     return `<div class="transmission tv-page"><div class="wrap">
@@ -324,7 +399,7 @@
       <section><h2 id="tv-originals" tabindex="-1">GRL Originals</h2>${featuredShows()}</section>
       <section><h2 id="tv-live" tabindex="-1">Live From Grapevine</h2>${cardsFor(liveCoverage,"tv")}</section>
       <section><h2>More GRL Originals</h2>${cardsFor(originals,"tv")}</section>
-      <nav class="show-tools" aria-label="More from GRL"><a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
+      <section class="ed-dispatch" data-dispatch hidden></section><nav class="show-tools" aria-label="More from GRL"><a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
     </div></div>`;
   }
   main.addEventListener("click", event => {
@@ -342,11 +417,13 @@
       ["Lauren Jackson","Late Night Lauren","Lauren’s first stops with GRL included Willhoite’s and Chill. Her beat starts when the lights go down.",shot("DeV2YqUtEEp","Lauren Jackson’s introduction on GRL"),"#series/late-night-lauren","Late Night Lauren"],
       ["Gary","Gary’s Rock Run","You may know Gary from the door at Tolbert’s. You’ve probably seen a show through his lens, too.",seriesImage(series.find(s=>s.id==="garys-rock-run"),"crew"),"#series/garys-rock-run","Gary’s Rock Run"],
       ["Melissa","Melissa on Main","Melissa takes us into the crowd, from Mission 5 at Willhoite’s to Ashmore at Tolbert’s.",seriesImage(series.find(s=>s.id==="melissa-on-main"),"crew"),"#series/melissa-on-main","Melissa on Main"],
-      ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<picture class="grl-pick crew-mark"><img loading="lazy" src="assets/grl-pick-neon.svg?v=f8786ff72a" alt="Grapevine Rocks Live"></picture>',"#guide","Explore the guide"]
+      ["Elexis Rice","Live music coverage","Elexis brings us into the crowd for Blues at the Bull and the bands playing around town.",'<span class="ed-initial">E</span>',"https://www.instagram.com/reel/DheQi5KNTVV/","Blues at the Bull"],
+      ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<span class="ed-initial">CM</span>',"#guide","Explore the guide"]
     ];
     const shows=window.GRLGuide.getCatalog().shows;
     return `<div class="wrap crew-page"><div class="scene-line"><h1>Meet the GRL Crew</h1><a href="#tv">Watch GRL TV →</a></div>
       <div class="jump-links crew-index">${people.map(([name], i) => `<button type="button" data-jump="crew-${i}">${name.split(" ")[0]} ↓</button>`).join("")}</div><div class="crew-grid">${people.map(([name,role,bio,image,href,link],i)=>`<article id="crew-${i}" tabindex="-1"><div class="portrait portrait-${i}">${image}</div><div><span class="scene-label">${role}</span><h2>${name}</h2><p>${bio}</p><a href="${href}">${link} →</a></div></article>`).join("")}</div>
+      <section class="ed-thanks"><h2>Behind the coverage</h2><p>Thanks to the musicians, venues and regular contributors who send in set times, photos and last-minute changes.</p></section>
       ${["Gary","Melissa","Kelly","Lauren","Jaime","Chris"].map(crew=>window.GRLScene.rail({crew,shows,title:"From "+crew})).join("")}</div>`;
   }
   function audienceSnapshot() {
@@ -364,38 +441,7 @@
         <strong>${followers[label].toLocaleString("en-US")}</strong><span data-social-slot>${esc(label)} ↗</span></a></li>`).join("")}</ul>
     </section>`;
   }
-  function partnerPage(){
-    const rooms = window.GRLGuide.getCatalog().venues.length;
-    return `<div class="transmission work-intro"><div class="wrap"><h1>Work with GRL</h1>
-      <p>People planning a night on Main Street want to know where to eat, who’s playing and where to go after the encore. Put your business on their route.</p>
-      ${pitch("custom","Become a GRL Partner Venue")}
-      <div class="shop-steps">${pitch("production","Plan a feature")}${pitch("sponsorship","Ask about sponsorship")}</div></div></div>
-      ${audienceSnapshot()}
-      <div class="wrap reach-strip">
-        ${rooms ? `<a href="#venues"><strong>${rooms}</strong> venues in the guide</a>` : ""}
-        <a href="#archive"><strong>${window.GRLPostIndex.length}</strong> posts in the GRL archive</a>
-      </div>
-      ${window.GRLScene.partnerStrip(false)}
-      <section class="wrap work-examples"><h2>Original shows</h2>
-        ${cardsFor(flagships)}
-        <div class="business-outro"><h3>Sponsor an episode or a series</h3>
-          <p>Choose a story that fits your business. Put your name behind one bartender’s interview, a night out with Lauren or a full run of episodes.</p>
-          <div class="show-tools">${pitch("sponsorship","Talk about sponsorship")}<a href="#tv">Watch GRL TV →</a></div>
-        </div>
-        <h2>Get your business seen</h2>
-        <div class="channels">
-          <a class="channel" href="#guide"><div class="screen"><img src="${esc(window.GRLPhotos.venues["ajs-on-main"].src)}" loading="lazy" alt="AJ’s on Main"></div>
-            <div class="channel-info"><h3>Venue partnerships</h3><p>Give regular sets and special events a home in the guide. Partner venues get priority placement, a partner badge and links to their schedules.</p><b>Explore the guide →</b></div></a>
-          <a class="channel" href="#local"><div class="screen">${shot("Dd7zZY7NKOb","Guitar Joe at Grapevine Guitar Loft")}</div>
-            <div class="channel-info"><h3>Local spotlights</h3><p>Show what goes on behind your counter. See how Guitar Joe takes us inside Grapevine Guitar Loft.</p><b>Meet Guitar Joe →</b></div></a>
-          <a class="channel" href="https://www.instagram.com/reel/DfxKCfYNUvn/"><div class="screen">${shot("DfxKCfYNUvn","Mission 5 playing at Willhoite’s")}</div>
-            <div class="channel-info"><h3>Video production</h3><p>Bring GRL to your opening, festival or live set. Watch Melissa catch Mission 5’s encore at Willhoite’s.</p><b data-social-slot>Watch the reel ↗</b></div></a>
-        </div>
-        <div class="business-outro"><h2>What’s coming up at your place?</h2>
-          <p>Tell us the date, who you want to reach and what a good turnout looks like. We’ll plan coverage around your budget. Ask for current monthly views and audience figures for the channels you’re considering.</p>
-          <div class="show-tools">${pitch("production","Plan a video")}${pitch("sponsorship","Ask about advertising")}<a href="#inquiry">Contact GRL →</a></div></div></section>`;
-  }
-
+  function partnerPage(){return packagePage()}
   const tvPosts = new Map(window.GRLPostIndex.map(row => [row[0],row]));
   const tvCurated = new Map(social.episodes.map(e => [e.url.split("/").filter(Boolean).at(-1),e]));
   const roomLabels = {
@@ -523,6 +569,8 @@
         <p>${esc(program.intro)}</p>
         <div class="tv-actions">${action}${archive}${guide || band ? "" : pitch("sponsorship","Sponsor an episode or series",id)}${guide?'<a href="#updates">Get the guide by email</a>':band?'<a href="#artists">Browse local artists →</a>':""}</div>
       </header>
+      ${band?spotlight():""}
+      ${desk().episodes?.[id]?.title?'<section class="ed-spot"><h2>'+esc(desk().episodes[id].title)+'</h2>'+reel(desk().episodes[id].url,desk().episodes[id].title)+'</section>':""}
       ${band?`<section class="tv-send"><h2>What to send</h2>
         <ol><li><b>The band</b> Name the act and link to its official site or social profile.</li>
         <li><b>The sound</b> Add a track or a live clip in the Listen link field. Tell us where you caught the band in the short bio.</li>
@@ -1269,6 +1317,7 @@
     events,
     archive: () => window.GRLArchive.render(tvBadge),
     tv: television,
+    social: socialPage,
     series: seriesView,
     local,
     business,
@@ -1325,7 +1374,7 @@
   const returnNames = new Map([
     ["home", "home"], ["guide", "the music guide"], ["guide/now", "live shows"],
     ["guide/tonight", "tonight’s lineup"], ["guide/tomorrow", "tomorrow’s lineup"],
-    ["guide/weekend", "the weekend guide"], ["shows-archive", "past shows"],
+    ["guide/all", "all dates"], ["guide/weekend", "the weekend guide"], ["shows-archive", "past shows"],
     ["artists", "artists"], ["venues", "venues"], ["map", "the venue map"],
     ["tv", "GRL TV"], ["local", "local businesses"], ["crew", "the crew"],
     ["partners", "partnerships"], ["show", "show details"],
@@ -1470,6 +1519,7 @@
       back.dataset.returnToList = "";
     }
     window.GRLShop?.connect();
+    syncFeed();
     const heading = main.querySelector("h1"),
       title = (heading?.innerText || heading?.textContent || "Music guide")
         .replace(/\s+/g, " ")
@@ -1497,37 +1547,16 @@
   function refreshHomeClock() {
     const route = location.hash.slice(1);
     if (document.hidden || (route && route !== "home")) return;
-    const tonight = main.querySelector(".home-opening .grl-tonight");
-    const next = main.querySelector(".home-guide");
-    if (!tonight || !next) return;
-    const schedule = window.GRLGuide.homeSchedule();
-    // Keep the countdown current even when the lineup is unchanged or a link has focus.
-    window.GRLGuide.refreshNextSet(tonight, schedule);
-    const key = homeClockSignature(schedule);
-    if (key === homeClockKey) return;
-    const control = document.activeElement;
-    if (control && (tonight.contains(control) || next.contains(control))) {
-      if (deferredClockControl !== control) {
-        deferredClockControl = control;
-        control.addEventListener("blur", () => {
-          if (deferredClockControl === control) deferredClockControl = undefined;
-          window.setTimeout(refreshHomeClock, 0);
-        }, { once: true });
-      }
-      return;
-    }
-    const template = document.createElement("template");
-    template.innerHTML = window.GRLGuide.tonightView(schedule);
-    const freshTonight = template.content.querySelector(".grl-tonight");
-    if (!freshTonight) return;
-    const lineupDate = expandedLineupDate();
-    tonight.replaceWith(freshTonight);
-    restoreLineup(lineupDate);
-    const openRows = window.GRLGuide.openShows(next);
-    main.querySelector("#home-schedule-title").textContent = scheduleTitle(schedule);
-    next.innerHTML = window.GRLGuide.homeRows(schedule);
-    window.GRLGuide.restoreOpenShows(openRows);
-    homeClockKey = key;
+    const panel=main.querySelector(".home-guide");
+    if(!panel)return;
+    const schedule=window.GRLGuide.homeSchedule(),key=homeClockSignature(schedule);
+    if(key===homeClockKey||panel.contains(document.activeElement))return;
+    const expanded=window.GRLGuide.openShows(panel);
+    panel.innerHTML=frontRows();
+    main.querySelector(".ed-bill header").innerHTML=frontHeader(schedule);
+    main.querySelector(".ed-lead").outerHTML=leadPhoto(schedule);
+    window.GRLGuide.restoreOpenShows(expanded);
+    homeClockKey=key;
   }
   // A tab left open through a cancellation, a set ending, or midnight must catch up.
   const catalogNote = document.createElement("div");
@@ -1587,12 +1616,12 @@
   function refreshPublicGuide(event) {
     const hash = location.hash;
     const route = hash.slice(1).split("/")[0];
-    if (route === "series") {
+    if (route === "series" && !["band-of-the-month","late-night-lauren","real-bartenders"].includes(hash.split("/")[1])) {
       if (event?.type === "grl:catalog-ready") syncSeriesLinks();
       return;
     }
-    if (route === "tv" || route === "archive") return;
-    if (event?.type === "grl:catalog-ready" && !scheduleRoute()) return;
+    if (route === "archive") return;
+    if (event?.type === "grl:catalog-ready" && !scheduleRoute() && !["tv","series","partners","crew","local"].includes(route)) return;
     // Keep navigation focus and form drafts intact when the music catalog refreshes.
     if (["inquiry", "submit-band", "submit"].includes(route)) return;
     const email = main.querySelector(".grl-email");

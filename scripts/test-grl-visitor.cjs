@@ -37,6 +37,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
     await page.route("**/*", route => {
       const request = route.request();
       const url = new URL(request.url());
+      if (url.origin === api && url.pathname === "/public/dispatch.json") return route.fulfill({json:{posts:[]}});
       if (url.origin === api && url.pathname === "/public/catalog.json") return route.fulfill({json: catalog});
       if (url.origin === api && url.pathname === "/public/monetization.json") {
         return route.fulfill({json: {version:0, sponsor:null, features:[], venues:[], tickets:[], intake:{}}});
@@ -67,7 +68,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
     async function layout(view) {
       await page.evaluate(async () => {
         await document.fonts.ready;
-        await Promise.all(Array.from(document.querySelectorAll(".tv-spotlight img, .tv-cut img"), image => {
+        await Promise.all(Array.from(document.querySelectorAll(".ed-video img, .tv-cut img"), image => {
           image.loading = "eager";
           return image.decode();
         }));
@@ -82,11 +83,11 @@ const previews = process.env.GRL_PREVIEW_DIR;
     // The published guide stops on the 20th. In Grapevine it is still Sunday
     // the 27th, despite the visitor being a day ahead.
     await page.clock.setFixedTime(new Date("2026-12-28T05:59:00Z"));
-    await open("home", ".handbill");
+    await open("home", ".ed-opening");
     assert.equal(await find(".grl-posted-guide").getAttribute("href"), weekly);
     assert.match(await find(".home-guide").innerText(), /Dec 20, 2026/);
-    assert.equal(await find("#grl-tonight-list").count(), 0);
-    await find('.handbill-links a[href="#guide"]').click();
+    assert.equal(await find(".ed-list article").count(), 0);
+    await find('.ed-quick a[href="#guide"]').click();
     await find(".grl-last-date").waitFor();
     assert.equal(await find(".grl-posted-guide").getAttribute("href"), weekly);
     assert.equal(await find("[data-event-id]").count(), 0);
@@ -112,23 +113,23 @@ const previews = process.env.GRL_PREVIEW_DIR;
       assert.equal(new Set(accounts).size, networks);
     }
     await find(".brand").click();
-    await find(".handbill").waitFor();
+    await find(".ed-opening").waitFor();
     assert.equal(await find(".grl-posted-guide").count(), 0);
     const verifyEpisodes = async () => assert.deepEqual(
-      await find(".tv-spotlight").evaluateAll(cards => cards.map(card => card.dataset.post)),
+      await find(".ed-video").evaluateAll(cards => cards.map(card => card.dataset.post)),
       ["DhZazeiNezO", "DhRZGXNt2tD"], "Full episodes lead even when a newer clip has a thumbnail");
     await verifyEpisodes();
     assert.equal(await page.evaluate(() => window.GRLGuide.getShows().length), catalog.shows.length);
     console.log("PASS Local midnight, dated social guide, no invented dates, venue fallback.");
-    await find('.handbill-links a[href="#tv"]').click();
+    await find('.mast-shortcuts a[href="#tv"]').click();
     await find(".tv-page").waitFor();
     await verifyEpisodes();
-    assert.equal(await find(".tv-page a[href^='#series/']").count(), 7);
+    assert.equal(await find(".tv-page .ed-episode-name,.tv-page a.channel").count(), 6);
     for (const [series, code, venue, date] of posts) {
       await open("tv",".tv-page");
-      const feature = find(".tv-spotlight").filter({has:find('[href="#series/'+series+'"]')});
-      assert.equal(await feature.locator('a[href="'+reel(code)+'"]').count(), 1);
-      await feature.locator(".tv-spotlight-name").click();
+      const feature = find(".ed-video").filter({has:find('[href="#series/'+series+'"]')});
+      assert.equal(await feature.locator("[data-reel]").count(), 1);
+      await feature.locator(".ed-episode-name").click();
       const card = find('.tv-cut[data-post="'+code+'"]');
       await card.waitFor();
       assert.equal(await card.locator(".tv-original").getAttribute("href"), reel(code));
@@ -157,14 +158,14 @@ const previews = process.env.GRL_PREVIEW_DIR;
     assert.equal(await find("a[href*='stripe.com']").count(), 0);
     await page.evaluate(() => { window.GRLSocial.audience.date = ""; });
     await open("tv", ".tv-page");
-    await open("partners", ".work-intro");
+    await open("partners", ".ed-business");
     assert.equal(await find(".grl-audience").count(), 0, "No undated counts");
     await page.reload();
     await find(".grl-audience").waitFor();
     console.log("PASS Linked platform counts, date requirement and no checkout.");
     for (const width of [320,390,768,980,1280,1536]) {
       await page.setViewportSize({width, height:width<600 ? 844 : 960});
-      for (const [hash,selector] of [["home",".handbill"],["tv",".tv-page"],["guide",".grl-guide-page"],
+      for (const [hash,selector] of [["home",".ed-opening"],["tv",".tv-page"],["guide",".grl-guide-page"],
         ["partners",".grl-audience"],["series/late-night-lauren",".tv-late-night-lauren"],
         ["series/real-bartenders",".tv-real-bartenders"]]) {
         await open(hash,selector);

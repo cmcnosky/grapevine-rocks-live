@@ -39,8 +39,8 @@ async function run() {
     const errors = [], writes = [], inquiries = [];
     let saved = { version: 2, draft: null };
     const fixtures = {
-      "/public/catalog.json": catalog, "/public/monetization.json": commerce, "/public/storefront.json": storefront,
-      "/owner/catalog": { revision: catalog.revision, catalog }, "/owner/scout": scout,
+      "/public/dispatch.json": {posts:[]}, "/public/catalog.json": catalog, "/public/monetization.json": commerce, "/public/storefront.json": storefront,
+      "/owner/catalog": { revision: catalog.revision, catalog }, "/owner/scout": scout, "/owner/channels": {channels:[{platform:"Instagram",state:"public",checked:scannedAt}]}, "/owner/proposals": {proposals:[]},
       "/owner/submissions": { submissions: [] }, "/owner/commerce-requests": { requests: [] },
       "/owner/commerce": commerce, "/owner/storefront": storefront,
     };
@@ -103,11 +103,11 @@ async function run() {
     await noCheckout();
     assert.equal(await find("#sponsor-interest").isVisible(), false);
     await find('.mast-shortcuts a[href="#tv"]').click();
-    await find(".tv-spotlight-name").first().waitFor();
-    assert.deepEqual(await find(".tv-spotlight-name, .tv-page .channel").evaluateAll(nodes => nodes.map(a => a.hash)),
+    await find(".ed-episode-name").first().waitFor();
+    assert.deepEqual(await find(".ed-episode-name, .tv-page .channel").evaluateAll(nodes => nodes.map(a => a.hash)),
       ["#series/real-bartenders", "#series/late-night-lauren", "#series/garys-rock-run", "#series/melissa-on-main",
         "#series/party-like-kelly", "#series/band-of-the-month"]);
-    await find('.tv-spotlight-name[href="#series/late-night-lauren"]').click();
+    await find('.ed-episode-name[href="#series/late-night-lauren"]').click();
     await find('a[href="#inquiry/sponsorship/late-night-lauren"]').click();
     await find("#sponsor-show").waitFor();
     assert.equal(await find("#sponsor-show").inputValue(), "Late Night Lauren");
@@ -149,6 +149,11 @@ async function run() {
       assert.equal(await find("#password").inputValue(), "");
     }
     await signIn();
+    for(const [name,copy] of [["Homepage & TV","Homepage feature"],["Social feeds","Public feed"],["Private packages","Package title"],["Quick start","Change a show"]]){
+      await page.getByRole("button",{name,exact:true}).click();
+      await find(".ed-desk").getByText(copy,{exact:false}).first().waitFor();
+      await find(".ed-desk").getByRole("button",{name:"Close"}).click();
+    }
     assert.ok(await find("#publish").isDisabled());
     for (const tab of ["shows", "venues", "edition", "operations", "overview"]) {
       await find("#" + tab + "-tab").click();

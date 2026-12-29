@@ -129,11 +129,18 @@
     String(a.date).localeCompare(String(b.date))
     || graphicOrder(a, b, venues);
 
+  const restrictions=show=>{
+    const text=[show.cover,show.summary,show.title,show.genres].join(" "),tags=[];
+    if(show.venueId==="palace-theatre"||/tickets? required|ticketed event|advance tickets only/i.test(text))tags.push("Tickets required");
+    if(/\b21\s*\+|\b21 and (?:over|up|older)/i.test(text))tags.push("21+");
+    return tags.length?" · "+tags.join(" · "):"";
+  };
   const publishedInRange = (catalog, dates) => {
     const wanted = new Set(dates);
     const venues = venueMap(catalog);
     return records(catalog)
       .filter(show => eligibleForGuide(show) && wanted.has(show.date) && venues.has(show.venueId))
+      .concat((catalog.edition?.notices||[]).filter(n=>wanted.has(n.date)&&venues.has(n.venueId)).map(n=>({...n,isNotice:true,time:""})))
       .sort((a, b) => guideOrder(a, b, venues));
   };
 
@@ -333,7 +340,7 @@
         setType(context, 15, 900, sans);
         context.fillText("PARTNER", 101, mid - (show.endTime ? 35 : 24)*size + 5);
       }
-      drawFittedText(context, displayTime(show.time), 75, mid + (partner ? (show.endTime ? 9 : 21) : (show.endTime ? 0 : 11))*size, {
+      drawFittedText(context, show.isNotice?"Notice":displayTime(show.time), 75, mid + (partner ? (show.endTime ? 9 : 21) : (show.endTime ? 0 : 11))*size, {
         maxWidth:212, maxSize:Math.floor(34*size), minSize:24, weight:900, family:sans,
       });
       if (show.endTime) drawFittedText(context, "to " + displayTime(show.endTime), 75, mid + (partner ? 33 : 28)*size, {
@@ -347,7 +354,7 @@
         maxWidth:690, maxSize:Math.floor(44*size), minSize:24, family:displayFamily,
       });
       const price = /^(?:free|no cover|\$\d+(?:\.\d{2})?)$/i.test(show.cover) ? " · " + show.cover : "";
-      drawFittedText(context, (venue?.name || "Venue TBA") + price, 310, mid + size*32, {
+      drawFittedText(context, (venue?.name || "Venue TBA") + restrictions(show) + price, 310, mid + size*32, {
         maxWidth:690, maxSize:Math.floor(25*size), minSize:19, weight:800, family:sans,
       });
     });
@@ -408,7 +415,7 @@
       lines.push(longDate(date).toUpperCase());
       for (const show of dayShows) {
         const partner = partnerVenue(show.venueId) ? "★ " : "";
-        lines.push(`${displayTime(show.time)} · ${showName(show)} · ${partner}${venues.get(show.venueId)?.name || "Venue TBA"}`);
+        lines.push(`${show.isNotice?"Notice":displayTime(show.time)} · ${showName(show)} · ${partner}${venues.get(show.venueId)?.name || "Venue TBA"}${restrictions(show)}`);
       }
       lines.push("");
     }

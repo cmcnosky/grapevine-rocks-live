@@ -81,7 +81,7 @@ function checkFeed(calendar) {
       await main.locator(selector).first().waitFor();
       assert.doesNotMatch(await main.innerHTML(), /private-/);
     }
-    await checkView("#grl-tonight-list");
+    await checkView(".ed-list article.grl-event-row");
     await main.locator('a[href="#guide"]:visible').first().click();
     await checkView('#grl-guide-results [data-event-id="legacy"]');
     const [download] = await Promise.all([

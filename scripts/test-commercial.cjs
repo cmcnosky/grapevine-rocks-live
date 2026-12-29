@@ -80,12 +80,13 @@ async function run() {
     }
     await page.setViewportSize({ width: 390, height: 840 });
     await load("");
-    await check(page.locator(".grl-tonight").waitFor(), "Tonight’s home lineup");
+    await check(page.locator(".ed-opening").waitFor(), "Tonight’s home lineup");
     assert.equal(await page.locator(".grl-sponsor").count(), 0);
-    await load("#guide");
+    await load("#guide/all");
     assert.equal(await page.locator(".grl-paid-feature").count(), 0);
     let getRow = id => page.locator('[data-event-id="' + id + '"]');
     for (const [id, num] of [[ticketId, "2005309364290"], [reanimateId, "2003930752826"], [justinId, "2003931174086"]]) {
+      await getRow(id).getByRole("button", { name: /show details/i }).click();
       const button = getRow(id).getByRole("link", {name: /^View tickets for .+/i});
       await check(button.waitFor(), "Upcoming row ticket button " + num);
       assert.match(await button.getAttribute("href"), new RegExp("eventbrite\\.com/e/.+-" + num + "$"));
@@ -105,10 +106,10 @@ async function run() {
     currentCatalog = {...catalog, shows: catalog.shows.map(show => show.id === ticketId
       ? {...show, artistBio: "A fixture band bio."} : show)};
     await load("");
-    await check(page.locator(".grl-tonight + .grl-sponsor-wrap").getByText("Fixture Sponsor").waitFor(), "Paid sponsor directly follows, never precedes, tonight’s lineup");
+    await check(page.locator(".ed-opening + .grl-sponsor-wrap").getByText("Fixture Sponsor").waitFor(), "Paid sponsor directly follows, never precedes, tonight’s lineup");
     await check(page.locator(".grl-sponsor").getByText("Paid advertisement").waitFor(), "Visible sponsor disclosure");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await load("#guide");
+    await load("#guide/all");
     await check(page.locator(".grl-paid-feature").getByRole("link", { name: /Graceland Ninjaz/ }).first().waitFor(), "Date-bound labeled feature renders");
     assert.equal(await page.locator(".grl-paid-feature li").count(), 1);
     assert.equal(await getRow(ticketId).count(), 1);
@@ -127,7 +128,7 @@ async function run() {
       ? {...show, status: "cancelled"} : show)};
     await load("#show/" + ticketId);
     assert.equal(await page.locator(".grl-ticket-action").count(), 0);
-    await load("#guide");
+    await load("#guide/all");
     assert.equal(await page.locator(".grl-paid-feature").count(), 0);
     await page.clock.setFixedTime(new Date("2026-12-20T21:15:00Z"));
     await load("#show/" + justinId);

@@ -585,6 +585,7 @@
       const actions = make("div", "operations-form-actions"); actions.append(note, cancel, save);
       form.append(template.wrap, start.wrap, repeat.wrap, occurrences.wrap, preview, actions); ui.body.append(form);
       let plan = [];
+      const skipped=new Set();
       function calculate() {
         previewList.replaceChildren(); plan = [];
         const source = shows.find((show) => show.id === template.input.value), count = Number(occurrences.input.value);
@@ -594,12 +595,24 @@
         for (let index = 0; index < count; index++) {
           const date = repeat.input.value === "monthly" ? addMonths(start.input.value, index) : addDays(start.input.value, index * (repeat.input.value === "biweekly" ? 14 : 7));
           const duplicate = catalogShows().find((show) => show.date === date && show.time === source.time && show.venueId === source.venueId && api.normalizeName(show.artist) === api.normalizeName(source.artist));
-          plan.push({ date, source, duplicate });
+          plan.push({ date, source, duplicate:duplicate||skipped.has(date) });
           const row = make("li");
-          row.append(make("span", "", api.formatDate(date)), make("strong", "", duplicate ? "Already listed" : "Ready")); previewList.append(row);
+          row.append(make("span", "", api.formatDate(date)));
+          if(duplicate) row.append(make("strong", "", "Already listed"));
+          else {
+            const skip=button(skipped.has(date)?"Include":"Skip");
+            skip.type="button";
+            skip.setAttribute("aria-label",skip.textContent+" "+api.formatDate(date));
+            skip.addEventListener("click",()=>{
+              if(skipped.has(date))skipped.delete(date);else skipped.add(date);
+              calculate();previewList.children[index].querySelector("button")?.focus({preventScroll:true});
+            });
+            row.append(skip);
+          }
+          previewList.append(row);
         }
         const ready = plan.filter((item) => !item.duplicate).length;
-        previewCopy.textContent = ready + (ready === 1 ? " new show is ready." : " new shows are ready.") + (ready < plan.length ? " Existing duplicates will be skipped." : "");
+        previewCopy.textContent = ready + (ready === 1 ? " new show is ready." : " new shows are ready.") + (ready < plan.length ? " Skipped dates and duplicates are excluded." : "");
         save.disabled = ready === 0;
       }
       template.input.addEventListener("change", () => {
