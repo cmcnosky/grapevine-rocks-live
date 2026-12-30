@@ -139,6 +139,9 @@ const previews = process.env.GRL_PREVIEW_DIR;
     await find(".tv-page").waitFor();
     await verifyEpisodes();
     assert.equal(await find(".tv-page .ed-episode-name,.tv-page a.channel").count(), 6);
+    assert.equal(await find(".channels .tv-cover img").count(),4);
+    assert.equal(await find(".channels .tv-lettering").count(),4);
+    assert.ok(!(await find(".channel.melissa-on-main .tv-latest").textContent()).includes("Melissa’s Saturday picks"),"Order dates across networks");
     for (const [code, runtime] of features) {
       const button = find('.ed-video[data-post="'+code+'"] [data-reel]');
       await button.scrollIntoViewIfNeeded();

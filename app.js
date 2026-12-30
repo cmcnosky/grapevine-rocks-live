@@ -209,12 +209,12 @@
   const originals = ["party-like-kelly", "band-of-the-month"];
   const programming = [...flagships, ...liveCoverage, ...originals];
   const lineup = {
-    "party-like-kelly":"Kelly takes the mic to Main Street for street interviews, special events, and the occasional public service announcement.",
+    "party-like-kelly":"Kelly takes the mic to Main Street for interviews and special events.",
     "real-bartenders":"Meet the people behind the bar, one shift at a time.",
     "band-of-the-month":"Who should we put in the spotlight next? Send us a band profile and a song to start with.",
     "late-night-lauren":"Lauren Jackson checks in from the dance floor and the last stops of the night.",
     "garys-rock-run":"Follow Gary from stage to stage with his camera.",
-    "melissa-on-main":"Catch the bands, the crowd, and the Main Street moments Melissa brings home."
+    "melissa-on-main":"Catch the bands and the crowd on Main Street with Melissa."
   };
   const shot=(code,alt="",eager=false,grade="soft")=>`<img src="assets/dispatch/${code}.jpg" alt="${esc(alt)}" data-photo-grade="${esc(grade)}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
   function cardsFor(ids) {
@@ -240,10 +240,10 @@
     const s=series.find(show=>show.id===id);
     const band=id==="band-of-the-month";
     const latest=orderedGroups([{picks:social.programs[id].groups.flatMap(g=>g.picks)}])[0].picks[0];
-    const cover=seriesCover(id);
+    const cover=band&&latest?.still?{id,image:latest.still,y:latest.y}:seriesCover(id);
     const name=band?"Band of the Month":s.name;
-    const line=band?(desk().band||"The Halftones")+" · "+(desk().bandMonth||"January 2027"):lineup[id];
-    const label=latest?.title||latest?.artist;
+    const line=band?(latest?.title||(desk().band||"The Halftones")+" · "+(desk().bandMonth||"January 2027")):lineup[id];
+    const label=!band&&(latest?.title||latest?.artist);
     return '<a class="channel '+id+'" href="#series/'+id+'"><div class="screen tv-cover">'+
       coverArt(cover,false)+'</div><div class="channel-info"><h3>'+esc(name)+'</h3><p>'+esc(line)+'</p>'+
       (label?'<span class="tv-latest">Latest · '+esc(label)+'</span>':'')+
@@ -465,6 +465,8 @@
   function spotlight(){
     const d=desk();
     const name=d.band||"The Halftones";
+    const bandPosts=social.programs["band-of-the-month"].groups.flatMap(g=>g.picks);
+    if(bandPosts.length&&(!d.bandUrl||bandPosts.some(p=>d.bandUrl.split("/").includes(p.code))))return "";
     return '<section class="ed-spot"><p class="ed-kicker">'+esc(d.bandMonth||"January 2027")+' · Band of the Month</p><h2>'+esc(name)+'</h2>'+(reel(d.bandUrl||"",name)||'<p>First up in our monthly series on the bands playing Grapevine.</p>')+'</section>';
   }
   function packagePage(){
@@ -632,13 +634,19 @@
     if(!e.target.matches(".tv-cut .post-reader"))return;
     const button=e.target.closest(".tv-cut").querySelector("[data-tv-open]");
     button?.setAttribute("aria-expanded",String(e.target.open));
-    if(e.target.open&&button===document.activeElement)e.target.scrollIntoView({block:"nearest"});
+    if(e.target.open&&button===document.activeElement)requestAnimationFrame(()=>e.target.scrollIntoView({block:"nearest"}));
   },true);
 
   // Preserve editorial groupings (episodes, field coverage, nights out).
   // Use publication dates within each, without changing the source archive.
   function orderedGroups(groups = []) {
-    const dateOf = item => tvPosts.get(item.code)?.[1] || tvCurated.get(item.code)?.date || "";
+    const dateOf = item => {
+      const iso=tvPosts.get(item.code)?.[1];
+      if(iso)return iso;
+      // TikTok entries in the legacy collection have English display dates.
+      const value=Date.parse(tvCurated.get(item.code)?.date+" 12:00 UTC");
+      return Number.isFinite(value)?new Date(value).toISOString().slice(0,10):"";
+    };
     return groups.map(group => ({...group,
       picks: [...group.picks].sort((a,b) => dateOf(b).localeCompare(dateOf(a))||(b.published||0)-(a.published||0))
     }));
@@ -657,6 +665,9 @@
     const program = social.programs?.[id];
     if (!s || !program) return missing();
     const guide = id==="live-music-guide", band = id==="band-of-the-month";
+    const manual=desk().episodes?.[id];
+    const pinned=manual?.url?.split("/").filter(Boolean).at(-1);
+    const unlisted=manual?.title&&!program.groups.some(g=>g.picks.some(p=>p.code===pinned));
     const catalog = tvCatalog();
     const count = window.GRLArchive.count(id);
     const category = s.broadcast ? "Live From Grapevine" : guide ? "Guide editions" : "GRL Originals";
@@ -675,7 +686,7 @@
         <div class="tv-actions">${action}${archive}${guide || band ? "" : pitch("sponsorship","Sponsor an episode or series",id)}${guide?'<a href="#updates">Get the guide by email</a>':band?'<a href="#artists">Browse local artists →</a>':""}</div>
       </header>
       ${band?spotlight():""}
-      ${desk().episodes?.[id]?.title&&!program.groups.some(g=>g.picks.some(p=>desk().episodes[id].url?.includes("/"+p.code+"/")))?'<section class="ed-spot"><h2>'+esc(desk().episodes[id].title)+'</h2>'+reel(desk().episodes[id].url,desk().episodes[id].title)+'</section>':""}
+      ${unlisted?'<section class="ed-spot"><h2>'+esc(manual.title)+'</h2>'+reel(manual.url,manual.title)+'</section>':""}
       ${orderedGroups(program.groups).map((g,i)=>tvSection(g,catalog,i,id)).join("")}
       ${band?`<section class="tv-send"><h2>What to send</h2>
         <ol><li><b>The band</b> Name the act and link to its official site or social profile.</li>
