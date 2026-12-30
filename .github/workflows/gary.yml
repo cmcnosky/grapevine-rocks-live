@@ -1,0 +1,53 @@
+name: Gary’s music posts
+on:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [gary-post-published]
+permissions:
+  contents: read
+concurrency:
+  group: gary-music-posts
+  cancel-in-progress: false
+jobs:
+  read:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --prefix scripts/scout --ignore-scripts --no-fund --no-audit
+      - run: node scripts/scout/gary-test.cjs
+      - run: node scripts/scout/gary.cjs collect "$RUNNER_TEMP/public-links.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gary-links
+          path: ${{ runner.temp }}/public-links.json
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: gary-links
+          path: ${{ runner.temp }}/incoming
+      - name: Publish only new verified links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/scout/gary-publish.cjs "$RUNNER_TEMP/incoming/public-links.json"

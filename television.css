@@ -278,3 +278,96 @@
   .tv-spotlight, #main .tv-spotlight-watch {border:2px solid ButtonText}
   .tv-spotlight-art {transform:none; box-shadow:none}
 }
+
+/* Gary’s field coverage. Numbered frames stay in the order of the night. */
+#main .tv-garys-rock-run .gary-tagline {display:block;font-weight:850;color:#ffbb77;margin-bottom:.24rem}
+#main .gary-follow {padding:.5rem 0 0}
+#main .gary-follow nav {display:flex;align-items:center;gap:.1rem 1.3rem;flex-wrap:wrap}
+#main .gary-follow nav strong {font:700 1.4rem/1 var(--display);text-transform:uppercase;color:#ffbb77}
+#main .gary-follow nav a {font:750 1rem/1.2 var(--body);display:inline-flex;align-items:center;min-height:44px;color:#fff}
+.gary-posts:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+#main .gary-posts a {display:flex;flex-direction:column;gap:.24rem;color:#fff;background:#1d1c22;border-left:3px solid #ff8ab4;border-radius:.28rem;padding:.45rem .75rem;text-decoration:none;overflow-wrap:anywhere}
+#main .gary-posts span {font:700 .86rem/1.2 var(--body);color:#d7cedc}
+#main .gary-posts b {font:750 1rem/1.22 var(--body)}
+.gary-posts details {grid-column:1/-1}
+.gary-posts details a {margin-top:.3rem}
+#main .gary-posts summary {cursor:pointer;font:700 .96rem/1.4 var(--body);text-decoration:underline;padding:.6rem 0}
+.gary-stops {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;align-items:start}
+#main .gary-stops .gary-stop {display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;overflow:hidden;padding:0;background:#19181d;color:white;border:1px solid #56535b}
+#main .gary-scene {position:relative;display:block;width:100%;aspect-ratio:1.4;padding:0;background:#100c13;border:none;border-radius:0;overflow:hidden;cursor:pointer}
+#main .gary-scene img {display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#main .gary-scene span,#main .gary-scene b {position:absolute;font:800 .87rem/1 var(--body);color:#fff;background:#09090aeb;padding:.4rem .5rem;border-radius:.2rem}
+#main .gary-scene span {top:.42rem;left:.42rem;color:#101014;background:#ffae6b}
+#main .gary-scene b {right:.4rem;bottom:.4rem}
+#main .gary-scene:is(:hover,:focus-visible) b {color:black;background:var(--grl-hover)}
+#main .gary-stops h3 {padding:.55rem .62rem .15rem;margin:0;font:700 clamp(1.35rem,2.2vw,1.8rem)/1.05 var(--display);text-transform:uppercase;color:white}
+#main .gary-stops .tv-related {display:flex;gap:0 .65rem;padding:.05rem .62rem .35rem}
+#main .gary-stops .tv-related a {color:#ff9fc0;font-size:.95rem;min-height:36px}
+#main .gary-stops .tv-related a+a {color:#d0c6d8}
+#main .gary-stops .tv-play {display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid #504958;margin:.15rem .55rem;padding:.16rem 0}
+#main .gary-stops .tv-play summary {box-shadow:none;position:static;max-width:none;white-space:nowrap;width:auto;min-width:0;padding:.26rem .58rem;background:#423555;font-size:.95rem}
+#main .gary-stops .tv-play .tv-original {position:static;width:auto;font-size:.9rem;margin:0 0 0 auto;color:white;transform:none}
+#main .gary-stops .tv-play summary:is(:hover,:focus-visible){background:var(--grl-hover);color:#111}
+#main .gary-stops .gary-stop:has(details[open]) {grid-column:1/-1}
+#main .gary-stops .gary-stop:has(details[open]) .gary-scene {display:none}
+#main .gary-stops .post-reader[open] {width:100%}
+#main .gary-stops .post-reader[open] iframe {max-width:100%}
+#main .gary-stops .post-reader[open] small {color:#ddd}
+#main .gary-dates {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem;padding:.5rem 0;border-block:1px solid #5e555c}
+#main .gary-dates>div {display:flex;flex-direction:column;padding:.3rem .62rem;border-left:3px solid #9557c6}
+#main .gary-dates a {display:flex;gap:.3rem;font:650 .95rem/1.22 var(--body);color:#fff;min-height:40px;align-items:center}
+#main .gary-dates a:first-child {color:#ff9dbe;font:700 1.44rem/1 var(--display);text-transform:uppercase;text-decoration:none}
+#main .gary-dates time {color:#a3ff79;white-space:nowrap;font-weight:800}
+#main .gary-follow a:is(:hover,:focus-visible),#main .gary-dates a:is(:hover,:focus-visible),#main .gary-stops a:is(:hover,:focus-visible){color:var(--grl-hover);text-decoration:underline}
+@media(max-width:68rem){
+  .gary-stops {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main .gary-dates {grid-template-columns:1fr 1fr}
+  #main .gary-dates>div:last-child:nth-child(odd) {grid-column:1/-1}
+}
+@media(max-width:39rem){
+  #main .gary-follow nav {column-gap:.85rem}
+  #main .gary-follow nav strong {font-size:1.25rem}
+  #main .gary-follow nav a {font-size:.94rem}
+  .gary-posts:not([hidden]) {grid-template-columns:1fr;gap:.35rem}
+  #main .gary-posts a {gap:.1rem}
+  .gary-stops {gap:.48rem}
+  #main .gary-scene {aspect-ratio:1.08}
+  #main .gary-scene span,#main .gary-scene b {font-size:.78rem;padding:.32rem}
+  #main .gary-stops .tv-play {margin:.1rem .38rem;flex-wrap:nowrap}
+  #main .gary-stops .tv-play:has([open]) {flex-wrap:wrap}
+  #main .gary-stops .tv-play .tv-original {font-size:0;width:38px;min-width:34px;gap:0}
+  #main .gary-stops .tv-play .tv-original svg {width:1.4rem;height:1.4rem}
+  #main .gary-stops .tv-related {flex-direction:column}
+  #main .gary-stops h3 {font-size:clamp(1.13rem,5.3vw,1.4rem)}
+  #main .gary-dates a+a {display:block}
+  #main .gary-dates time {display:block}
+}
+#main .gary-stops .post-reader:not([open]) {margin:0;flex-shrink:0}
+#main .gary-next {color:#a3ff79;font:750 1rem/1.25 var(--body)}
+#main .gary-dates a:first-child {text-wrap:balance}
+#main .gary-stops .post-reader {scroll-margin-top:1.2rem}
+@media(max-width:46rem){
+  #main .tv-garys-rock-run .tv-actions {gap:0 .85rem}
+  #main .tv-garys-rock-run .tv-actions :is(button,a){font-size:.95rem}
+  #main .gary-stops .tv-play summary {padding:.25rem .38rem;min-height:42px}
+  #main .gary-stops .tv-play .tv-open {white-space:nowrap}
+  #main .gary-stops .tv-play .tv-original {font-size:0;width:38px;min-width:34px;gap:0}
+  #main .gary-stops .tv-play .tv-original svg {height:1.32rem;width:1.32rem}
+  #main .gary-follow nav {display:grid;grid-template-columns:max-content 1fr;gap:0 .72rem}
+  #main .gary-follow nav strong {display:none}
+  #main .gary-follow nav a:last-child {grid-column:1/-1}
+}
+@media(max-width:23rem){
+  #main .gary-follow nav {grid-template-columns:1fr}
+  #main .gary-stops .tv-play summary {font-size:.86rem;padding:.25rem}
+  #main .gary-stops .tv-play .tv-original {min-width:29px;width:29px}
+  #main .gary-stops .tv-play {margin:.12rem .23rem}
+}
+#main .gary-history {font:520 1rem/1.45 var(--body);max-width:86ch;margin:.35rem 0 .85rem}
+#main .gary-history a {font-weight:750;color:#ffb36c}
+#main .tv-garys-rock-run .tv-actions button:not(:first-child):is(:hover,:focus-visible) {color:var(--grl-hover)}
+@media(min-width:23rem) and (max-width:46rem){
+  #main .gary-follow nav {grid-template-columns:1fr 1fr;gap:0 .6rem}
+  #main .gary-follow nav a:nth-of-type(2){grid-row:2;grid-column:1/-1}
+  #main .gary-follow nav a:last-child{grid-row:1;grid-column:2}
+}

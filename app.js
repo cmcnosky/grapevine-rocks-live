@@ -505,7 +505,7 @@
       ["Jaime Paxton","Founder","Jaime brings more than 20 years in television production and creative development to GRL. She puts the guide together and tells the stories behind Grapevine’s stages.",shot("DcsJi0btzxQ","Jaime Paxton"),"https://www.instagram.com/reel/DcsJi0btzxQ/","Meet Jaime"],
       ["Kelly Wheeler","Party Like Kelly","From a lakeside concert to a Halloween dispatch, Kelly takes the mic wherever Grapevine is celebrating.",shot("DeXfdHstnIH","Kelly Wheeler reporting from the lake"),"#series/party-like-kelly","Party Like Kelly"],
       ["Lauren Jackson","Late Night Lauren","Lauren’s first stops with GRL included Willhoite’s and Chill. Her beat starts when the lights go down.",shot("DeV2YqUtEEp","Lauren Jackson’s introduction on GRL"),"#series/late-night-lauren","Late Night Lauren"],
-      ["Gary","Gary’s Rock Run","You may know Gary from the door at Tolbert’s. You’ve probably seen a show through his lens, too.",seriesImage(series.find(s=>s.id==="garys-rock-run"),"crew"),"#series/garys-rock-run","Gary’s Rock Run"],
+      ["Gary","Gary’s Rock Run","Gary welcomes you at the door at Tolbert’s. On a Rock Run, he takes his camera from stage to stage so you can catch the bands you missed.",seriesImage(series.find(s=>s.id==="garys-rock-run"),"crew"),"#series/garys-rock-run","Gary’s Rock Run"],
       ["Melissa","Melissa on Main","Melissa takes us into the crowd, from Mission 5 at Willhoite’s to Ashmore at Tolbert’s.",seriesImage(series.find(s=>s.id==="melissa-on-main"),"crew"),"#series/melissa-on-main","Melissa on Main"],
       ["Elexis Rice","Live music coverage","Elexis brings us into the crowd for Blues at the Bull and the bands playing around town.",'<span class="ed-initial">E</span>',"https://www.instagram.com/reel/DheQi5KNTVV/","Blues at the Bull"],
       ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<span class="ed-initial">CM</span>',"#guide","Explore the guide"]
@@ -579,6 +579,7 @@
     const groups = social.programs?.[id]?.groups;
     if (!groups) return;
     const catalog = tvCatalog();
+    if (id==="garys-rock-run") updateGaryRooms();
     const picks = new Map(groups.flatMap(group => group.picks).map(p => [p.code,p]));
     for (const card of main.querySelectorAll(".tv-cut[data-post]")) {
       const target = card.querySelector(".tv-related");
@@ -603,7 +604,7 @@
     const mark = partnerMarks[venue];
     const thumb = photo ? `<img src="${esc(photo)}" alt="" loading="lazy">`
       : mark ? `<img class="tv-room-mark" src="assets/venue-marks/${mark}" alt="${esc(venueName)}" loading="lazy">`
-      : venue ? `<img src="${esc(window.GRLPhotos.venues[venue]?.thumb || `assets/photos/thumbs/venues/${venue}.webp`)}" alt="${esc(venueName)}" loading="lazy">`
+      : venue ? `<img src="${esc(window.GRLPhotos?.venues?.[venue]?.thumb || `assets/photos/thumbs/venues/${venue}.webp`)}" alt="${esc(venueName)}" loading="lazy">`
       : `<span class="tv-dateprint" aria-hidden="true">${esc(posted.slice(0,3))}<b>${esc(posted.match(/\d+/)[0])}</b></span>`;
     const video=id!=="live-music-guide" && (kind==="Video"||platform==="TikTok");
     const art={id,image:pick.still||pick.image||seriesCover(id).image,runtime:pick.runtime,y:pick.y};
@@ -647,14 +648,109 @@
       const value=Date.parse(tvCurated.get(item.code)?.date+" 12:00 UTC");
       return Number.isFinite(value)?new Date(value).toISOString().slice(0,10):"";
     };
-    return groups.map(group => ({...group,
+    return groups.map(group => group.sequence ? group : ({...group,
       picks: [...group.picks].sort((a,b) => dateOf(b).localeCompare(dateOf(a))||(b.published||0)-(a.published||0))
     }));
   }
+  function garyLinks(){
+    if(!window.GRLGary)return "";
+    const links=Object.values(window.GRLGary.accounts).map(({name,url})=>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>`).join("");
+    return `<aside class="gary-follow" aria-label="Gary’s social posts">
+      <nav aria-label="Follow Gary"><strong>Follow Gary</strong>${links}</nav>
+      </aside>`;
+  }
+
+  let garyChecked=0, garySaved=[];
+  async function refreshGary(){
+    const target=main.querySelector(".gary-posts");
+    if(!target||!window.GRLGary||document.hidden)return;
+    function paint(){
+      const shown=new Set(social.programs["garys-rock-run"].groups.flatMap(g=>g.picks.map(p=>p.code)));
+      const rows=garySaved.filter(p=>p.source!=="instagram"||!shown.has(p.code));
+      const stamp=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",year:"numeric"});
+      const html=rows.slice(0,24).map(p=>
+        `<a href="${esc(window.GRLGary.link(p))}" target="_blank" rel="noopener noreferrer"><span data-social-slot>${esc(window.GRLGary.accounts[p.source].name)} · ${stamp.format(p.published*1000)}</span><b>${esc(p.title)} ↗</b></a>`);
+      const next=html.slice(0,2).join("")+(html.length>2?`<details><summary>More from Gary</summary>${html.slice(2).join("")}</details>`:"");
+      if(target._garyHTML===next||target.contains(document.activeElement)||target.querySelector("details[open]"))return;
+      target._garyHTML=next;
+      target.innerHTML=next;
+      const section=target.closest("section");
+      section.hidden=!next;
+      const hero=main.querySelector(".tv-garys-rock-run .gary-follow");
+      if(rows[0]?.published>Date.now()/1000-7*86400&&hero&&hero!==section)hero.after(section);
+    }
+    paint();
+    if(Date.now()-garyChecked<60000)return;
+    garyChecked=Date.now();
+    try{
+      const res=await fetch("gary-posts.json",{cache:"no-cache",signal:AbortSignal.timeout(9000)});
+      if(!res.ok)throw Error();
+      const rows=window.GRLGary.merge([],await res.json());
+      if(rows.length)garySaved=rows;
+      if(target.isConnected)paint();
+      else if(main.querySelector(".gary-posts"))refreshGary();
+    }catch{ /* Keep the last working links and the three direct profiles. */ }
+  }
+
+  function garyNight(section,catalog){
+    const when=displayDate(section.night,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+    const stops=section.picks.map((pick,i)=>{
+      const {artist,code,still,y,runtime,venue}=pick;
+      const url="https://www.instagram.com/reel/"+code+"/";
+      return `<article class="tv-cut gary-stop" data-post="${code}">
+        <button type="button" class="gary-scene" data-tv-open aria-label="Watch ${esc(artist)} at ${esc(roomLabels[venue])}" aria-expanded="false">
+          <img src="assets/${esc(still)}" loading="lazy" alt="" style="object-position:50% ${y}%">
+          <span>0${i+1}</span><b>▶ &nbsp;${runtime}</b>
+        </button>
+        <h3>${esc(artist)}</h3><div class="tv-related">${tvLinks(pick,catalog)}</div>
+        <div class="tv-play">${reader({platform:"Instagram",url,title:artist,kind:"Video"})}
+        <a class="tv-original" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(artist)} on Instagram">Instagram ↗</a></div>
+      </article>`;
+    });
+    return `<section aria-labelledby="gary-night">
+      <div class="tv-section-line"><h2 tabindex="-1" id="gary-night">${section.name}</h2><time datetime="${section.night}">${when}</time></div>
+      <div class="gary-stops">${stops.join("")}</div></section>`;
+  }
+  function garyDates(){
+    const places=new Set();
+    for(const g of social.programs["garys-rock-run"].groups)
+      for(const p of g.picks)if(p.venue&&roomLabels[p.venue])places.add(p.venue);
+    return [...places].map(id=>{
+      const next=window.GRLGuide.upcomingForVenue(id).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+      const act=next?.artist||next?.title;
+      return `<div><a href="#venue/${id}">${esc(roomLabels[id])} →</a>${next?
+        `<a href="#show/${encodeURIComponent(next.id)}"><time datetime="${esc(next.date)}">${displayDate(next.date,{month:"short",day:"numeric"})}</time> ${esc(act)}</a>`:
+        `<span>See venue profile</span>`}</div>`;
+    }).join("");
+  }
+  function garyRooms(){
+    return `<section aria-labelledby="gary-venues"><div class="tv-section-line"><h2 id="gary-venues" tabindex="-1">Where Gary’s been</h2><span class="gary-next">Next shows</span></div>
+      <div class="gary-dates">${garyDates()}</div></section>
+      <section class="gary-follow" hidden aria-labelledby="gary-originals"><div class="tv-section-line"><h2 id="gary-originals">From Gary’s pages</h2></div><div class="gary-posts"></div></section>`;
+  }
+  function updateGaryRooms(){
+    const list=main.querySelector(".gary-dates");
+    if(!list||list.contains(document.activeElement))return;
+    const html=garyDates();
+    if(list.innerHTML!==html)list.innerHTML=html;
+  }
+  main.addEventListener("click",event=>{
+    if(!event.target.closest("[data-meet-gary]"))return;
+    const details=main.querySelector('.tv-cut[data-post="DcHfKxExSq5"] .post-reader');
+    if(!details)return;
+    details.open=true;
+    details.querySelector("summary").focus({preventScroll:true});
+    details.scrollIntoView({block:"start"});
+  });
+
   function tvSection(section, catalog, number,id) {
+    if (section.sequence && id==="garys-rock-run") return garyNight(section,catalog);
     const when = section.night ? displayDate(section.night,{weekday:"short",month:"short",day:"numeric",year:"numeric"}) : "";
     return `<section class="tv-collection" aria-labelledby="collection-${number}">
       <div class="tv-section-line"><h2 tabindex="-1" id="collection-${number}">${esc(section.name)}</h2>${when?`<time datetime="${section.night}">${when}</time>`:""}</div>
+      ${id==="garys-rock-run"&&section.name==="At Tolbert’s"?
+        '<p class="gary-history">Before Gary caught these sets on Main Street, Stevie Ray Vaughan, Jimmie Vaughan and Lou Ann Barton played the original Tolbert’s in Dallas. The Grapevine location opened in 2006. <a href="https://360westmagazine.com/tolberts-a-texas-tale/" target="_blank" rel="noopener noreferrer">Kathleen Tolbert Ryan tells the story ↗</a></p>':""}
       <div class="tv-cuts">${section.picks.map(pick=>tvPick(pick,catalog,id)).join("")}</div>
     </section>`;
   }
@@ -663,6 +759,7 @@
   function seriesView(id) {
     const s = series.find(item=>item.id===id);
     const program = social.programs?.[id];
+    const gary = id==="garys-rock-run";
     if (!s || !program) return missing();
     const guide = id==="live-music-guide", band = id==="band-of-the-month";
     const manual=desk().episodes?.[id];
@@ -672,7 +769,7 @@
     const count = window.GRLArchive.count(id);
     const category = s.broadcast ? "Live From Grapevine" : guide ? "Guide editions" : "GRL Originals";
     const archive = count ? `<a href="#archive/${id}">Archive · ${count} posts <span aria-hidden="true">→</span></a>` : "";
-    const action = band ? '<a href="#submit-band">Send a band profile →</a>' : guide ? '<a href="#guide">Current music guide →</a>' :
+    const action = gary ? '<button type="button" data-jump="gary-night">One night ↓</button>' : band ? '<a href="#submit-band">Send a band profile →</a>' : guide ? '<a href="#guide">Current music guide →</a>' :
       `<button type="button" data-jump="collection-0">${s.broadcast?"See stops":"Browse videos"} ↓</button>`;
     const next = s.broadcast ? (id==="garys-rock-run"?"melissa-on-main":"garys-rock-run") : null;
     const related = next ? [next] : [...flagships,...originals].filter(n=>n!==id);
@@ -682,12 +779,13 @@
         <div class="tv-id"><a href="#tv" aria-label="All GRL TV series">${tvBadge}</a><span>${category}</span></div>
         <h1>${band?'<small>Grapevine Rocks Live: </small>':""}${program.title[0]} <em>${program.title[1]}</em></h1>
         ${tvArtwork(s)}
-        <p>${esc(program.intro)}</p>
-        <div class="tv-actions">${action}${archive}${guide || band ? "" : pitch("sponsorship","Sponsor an episode or series",id)}${guide?'<a href="#updates">Get the guide by email</a>':band?'<a href="#artists">Browse local artists →</a>':""}</div>
+        <p>${gary?'<strong class="gary-tagline">From the front door to the front row.</strong>':""}${esc(program.intro)}</p>
+        <div class="tv-actions">${action}${gary?'<button type="button" data-meet-gary>Meet Gary ▸</button><button type="button" data-jump="gary-venues">Venues ↓</button>':""}${archive}${guide || band ? "" : pitch("sponsorship","Sponsor an episode or series",id)}${guide?'<a href="#updates">Get the guide by email</a>':band?'<a href="#artists">Browse local artists →</a>':""}</div>
       </header>
+      ${gary?garyLinks():""}
       ${band?spotlight():""}
       ${unlisted?'<section class="ed-spot"><h2>'+esc(manual.title)+'</h2>'+reel(manual.url,manual.title)+'</section>':""}
-      ${orderedGroups(program.groups).map((g,i)=>tvSection(g,catalog,i,id)).join("")}
+      ${orderedGroups(program.groups).map((g,i)=>tvSection(g,catalog,i,id)+(gary&&g.sequence?garyRooms():"")).join("")}
       ${band?`<section class="tv-send"><h2>What to send</h2>
         <ol><li><b>The band</b> Name the act and link to its official site or social profile.</li>
         <li><b>The sound</b> Add a track or a live clip in the Listen link field. Tell us where you caught the band in the short bio.</li>
@@ -1622,6 +1720,7 @@
         bindShowSubmission(id);
         bindBandSubmission();
         bindReaders();
+        if (route==="series" && id==="garys-rock-run") refreshGary();
         window.GRLArchive.bind(id);
       }
     } else {
@@ -1687,7 +1786,7 @@
   catalogNote.append(noteCopy, retry);
   main.before(catalogNote);
   let stale = false, guideClockKey = "";
-  const scheduleRoute = () => /^(?:home|guide|venues?|artists?|saved|show|shows-archive|map|updates)$/.test(location.hash.slice(1).split("/")[0] || "home");
+  const scheduleRoute = () => location.hash==="#series/garys-rock-run" || /^(?:home|guide|venues?|artists?|saved|show|shows-archive|map|updates)$/.test(location.hash.slice(1).split("/")[0] || "home");
   function showCatalogStatus(result) {
     stale = Boolean(result.stale);
     noteCopy.textContent = result.source === "embedded" ? "The latest guide is unavailable. Check with the venue before heading out." : "Showing the last available schedule. Recent changes may be missing.";
@@ -1704,6 +1803,7 @@
       if (guideClockKey && guideClockKey !== key) refreshPublicGuide();
       guideClockKey = key;
     }
+    if (route==="series") { updateGaryRooms(); refreshGary(); }
     await window.GRLGuide.refresh(force);
   }
   retry.addEventListener("click", async () => {

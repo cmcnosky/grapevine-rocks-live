@@ -71,3 +71,11 @@ After changing the collector, run `node scripts/scout/social-test.cjs` and `node
 Open the guide on a phone and choose **Report a change** on an upcoming listing. The original time and venue travel with the note to the private inbox. Review the source and open the matching record in Operations. For a called-off show, mark it canceled and publish so shared links and subscribed calendars can reflect the change. Reserve removal for errors and duplicates.
 
 Open schedule views check the publishing service every minute while visible and when the tab returns. A newer revision replaces the displayed guide. A failed request shows a retry option and keeps the last valid schedule. Run `node scripts/test-guide-refresh.cjs` to check these cases with local data. The Instagram archive is a curated snapshot. Review the post tags and credit before refreshing it.
+
+### Gary’s Rock Run
+
+The Gary’s music posts workflow checks @shotsfromgary on Instagram and the Shots From Gary and Tolberts Music By Gary Facebook pages every 15 minutes. A manual run or a `gary-post-published` repository dispatch starts the same check. Scheduled runs can be delayed. The independent Mac backup runs `scripts/scout/gary-backup.cjs` while the Mac is awake.
+
+The reader accepts dated public posts from those accounts, skips profile and cover changes and links to the original. It cannot see every post behind a login. The publisher merges into `gary-posts.json` only. Existing posts survive source outages. The page filters out Instagram links already featured as episodes and lists the latest shows from the guide. Jaime’s catalog and the GRL TV episode importer stay independent.
+
+Run `node scripts/scout/gary-test.cjs` to check source matching, link validation, repeat scans and concurrent updates. To preview links without publishing, run `node scripts/scout/gary.cjs collect /tmp/gary-preview.json` with Chrome and the scout dependencies installed. Use a fresh output path.

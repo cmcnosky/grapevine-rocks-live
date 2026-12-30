@@ -32,7 +32,7 @@
     if(!list.length) return "";
     return `<section class="scene-partners wrap"><div class="scene-line"><h2>GRL Partner Venues</h2><a href="#venues">All venues →</a></div>
       <div class="scene-trio">${list.map(v=>{
-        const image = window.GRLManagedPhoto?.("venues",v) || window.GRLPhotos.venues[v.id];
+        const image = window.GRLManagedPhoto?.("venues",v) || window.GRLPhotos?.venues?.[v.id];
         const mark = venueMarks.get(v.id);
         const name = esc(locations[v.id] || v.name);
         return `<a href="#venue/${encodeURIComponent(v.id)}" data-venue="${esc(v.id)}">
@@ -60,7 +60,7 @@
   ]);
   const photoMap = new Map();
   const railGrades = new Map();
-  for(const [name,photo] of Object.entries(window.GRLPhotos.artists)){
+  for(const [name,photo] of Object.entries(window.GRLPhotos?.artists||{})){
     const code = photo.source?.match(/instagram\.com\/(?:[^/]+\/)?(?:p|reel)\/([\w-]+)/)?.[1];
     railGrades.set(photo.thumb || photo.src,photo.grade);
     if(code) photoMap.set(code,{...photo,name});

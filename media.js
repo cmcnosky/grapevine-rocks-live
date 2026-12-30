@@ -160,8 +160,15 @@ const littleQueenAtTolberts = {
 window.GRLSocial.programs = {
   "garys-rock-run": {
     title: ["Gary’s", "Rock Run"],
-    intro: "You might know Gary from the door at Tolbert’s. Follow his camera from bluegrass in the Hop & Sting beer garden to ’70s rock back at Tolbert’s.",
+    intro: "If you’ve walked into Tolbert’s, Gary may have been the first to say hello. Give him a camera and a Friday night and he’ll take you from the beer garden at Hop & Sting to the dance floor on Main Street. Missed a show? Gary might’ve caught it for you.",
     groups: [
+      // The last clip was posted just after midnight. Keep the stops in run order.
+      { name: "One night with Gary", night: "2026-12-18", sequence: true, picks: [
+        { code: "DhHK0E8tnaf", artist: "Jacob Furr", venue: "hop-and-sting" },
+        { code: "DhHkzgmNOiI", artist: "Reanimate 1988", venue: "third-rail" },
+        { code: "DhHm8PKt9NI", artist: "Brendon Preece", venue: "ajs-on-main" },
+        { code: "DhHpbhItK5D", artist: "The Songs Remain", venue: "tolberts" },
+      ] },
       { name: "At Tolbert’s", picks: [
         littleQueenAtTolberts,
         { code: "DhPiISJtbo3", artist: "Trinity River Ramblers", venue: "tolberts", note: "Gary caught the Trinity River Ramblers at Tolbert’s during Christmas week." },
