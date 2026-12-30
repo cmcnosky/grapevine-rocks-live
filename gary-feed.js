@@ -11,7 +11,11 @@
     if(typeof code!=="string"||!Object.hasOwn(accounts,source))return "";
     if(source==="instagram")return /^[\w-]{5,20}$/.test(code)&&["p","reel"].includes(kind)
       ?"https://www.instagram.com/"+kind+"/"+code+"/":"";
-    return /^\d{10,21}$/.test(code) && kind==="post"
+    if(kind==="video"&&/^\d{10,21}$/.test(code))
+      return "https://www.facebook.com/"+accounts[source].id+"/videos/"+code+"/";
+    if(kind==="postPath"&&/^(?:\d{10,21}|pfbid[A-Za-z0-9]{10,120})$/.test(code))
+      return "https://www.facebook.com/"+accounts[source].id+"/posts/"+code+"/";
+    return /^(?:\d{10,21}|pfbid[A-Za-z0-9]{10,120})$/.test(code) && kind==="post"
       ?"https://www.facebook.com/permalink.php?story_fbid="+code+"&id="+accounts[source].id:"";
   }
   function merge(saved,fresh,now=Date.now()/1000){

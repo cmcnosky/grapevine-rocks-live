@@ -26,6 +26,11 @@ for (const source of ["shots","tolberts"]){
   const valid=facebook(source,[story]);
   assert.equal(link(valid[0]),href);
   assert.equal(valid[0].published,Date.parse("2027-02-10T01:10:00Z")/1000);
+  for(const path of ["posts/pfbid02rD4iZL0AbCdEfg", "videos/123456788888121"]){
+    const url="https://www.facebook.com/"+id+"/"+path+"/";
+    assert.equal(link(facebook(source,[{...story,href:url+"?tracking=ignore"}])[0]),url);
+    assert.deepEqual(facebook(source,[{...story,href:url.replace(id,"55555")}]),[]);
+  }
   valid[0].published=now-90;
   records.push(...valid);
   for(const bad of [{href:href.replace(id,"123")},{href:href.replace(".com/",".com.bad/")},{heading:name+" updated their profile picture."},{stamp:"unknown"}]){

@@ -9,7 +9,7 @@ const {PATH,NODE_PATH,HOME,TMPDIR}=process.env;
 console.log(new Date().toISOString(),"Checking Gary’s public posts");
 try{
   execFileSync(process.execPath,[path.join(__dirname,"gary.cjs"),"collect",batch],
-    {timeout:125000,stdio:"inherit",env:{PATH,NODE_PATH,HOME,TMPDIR}});
+    {timeout:230000,stdio:"inherit",env:{PATH,NODE_PATH,HOME,TMPDIR}});
   execFileSync(process.execPath,[path.join(__dirname,"gary-publish.cjs"),batch],
     {timeout:125000,stdio:"inherit"});
 }catch{
