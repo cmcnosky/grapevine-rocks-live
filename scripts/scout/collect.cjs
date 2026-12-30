@@ -68,7 +68,7 @@ async function run(out){
   if(!out) throw Error("Supply an output path outside the repository.");
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),"grl-import-"));
   try{
-    const today=centralDay();
+    const readAt=Date.now(), today=centralDay();
     const res=await fetch(site+"/public/catalog.json",{redirect:"error",signal:AbortSignal.timeout(18000)});
     if(!res.ok)throw Error("Catalog unavailable");
     const catalog=await res.json();
@@ -86,6 +86,7 @@ async function run(out){
     await addCalendars(places,today,dir,catalog.shows);
     await require("./coverage.cjs").extend(places,catalog,today);
     const data=combine([places,feed],catalog,today);
+    data.readAt=readAt;
     data.publicCodes=feed.publicCodes||[];
     if(!process.env.GRL_SEPARATE_FEED)data.dispatch=require("./social.cjs").format(feed.posts||[],networks.value||{},feed.connected);
     if(places.napoliRead)data.napoliRead=places.napoliRead;

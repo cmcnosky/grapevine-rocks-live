@@ -10,10 +10,16 @@ const normalize=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 function audit(report,catalog,today){
   const upcoming=catalog.shows.filter(x=>x.date>=today&&x.status!=="cancelled");
   const stored=new Map(catalog.shows.map(e=>[key(e),e]));
+  const decisions=[];
+  const next=update(catalog,report,today,decisions);
+  const act=x=>normalize((x.artist||"").replace(/^dj\s+/i,"").replace(/\s+jr\.?$/i,"")).replace(/band$/,"");
+  const resolved=x=>!x.action&&!x.notes&&decisions.some(d=>d.kind!=="editor"&&d.venueId===x.venueId&&d.date===x.date&&
+    d.other.includes(x.time+(x.endTime?"–"+x.endTime:""))&&upcoming.some(s=>s.id===d.id&&s.time===d.time&&
+      (s.endTime||"")===d.endTime&&act(x)&&act(s)===act(x)));
   const endDifferences=new Set();
   const cancelledSlots=new Set();
   for(const x of report.items){
-    if(!x.venueId||!x.time||x.date<today)continue;
+    if(!x.venueId||!x.time||x.date<today||resolved(x))continue;
     const match=stored.get(key(x));
     if(!match)continue;
     if(match.status==="cancelled"){
@@ -30,7 +36,6 @@ function audit(report,catalog,today){
     if(byTime.has(key(e)))repeated.push(key(e));
     byTime.add(key(e));
   }
-  const next=update(catalog,report,today);
   // The time slot stays the same after a cancellation. Verify the status
   // and end time too, so an unapplied correction cannot pass this check.
   const current=new Map(catalog.shows.map(s=>[s.id,s]));
@@ -42,7 +47,7 @@ function audit(report,catalog,today){
     const check=report.checks.find(x=>x.name===v.name);
     const shows=upcoming.filter(x=>x.venueId===v.id);
     const unresolved=new Set(report.items.filter(x=>x.venueId===v.id&&x.date>=today&&
-      !stored.has(key(x))&&!shows.some(s=>s.date===x.date&&normalize(s.artist)===normalize(x.artist)&&!x.time))
+      !stored.has(key(x))&&!resolved(x)&&!shows.some(s=>s.date===x.date&&normalize(s.artist)===normalize(x.artist)&&!x.time))
       .map(x=>[x.date,x.time,normalize(x.artist||x.title)].join("|")));
     const endGaps=[...endDifferences].filter(k=>k.startsWith(v.id+"|")).length;
     return {name:v.name,endGaps,source:check?.status||"missing",published:shows.length,

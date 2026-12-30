@@ -554,7 +554,9 @@ function captionRows(node,catalog,today){
     const times=parseTimes(m[4]);
     if(times.length!==1||!times[0].time)continue;
     const {venueId,venueName}=matches[0];
-    out.push({date,artist,title:artist,venueId,venueName,...times[0],sourceURL,sourceLabel:SOURCE_LABEL,notes:"",evidence:"grl-explicit"});
+    const posted=Number.isFinite(node.timestamp)&&node.timestamp>0&&node.timestamp<1e10?
+      new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago"}).format(new Date(node.timestamp*1000)):"";
+    out.push({date,artist,title:artist,venueId,venueName,...times[0],sourceURL,sourceLabel:SOURCE_LABEL,notes:"",evidence:"grl-explicit",...(posted?{posted}:{})});
   }
   return out;
 }

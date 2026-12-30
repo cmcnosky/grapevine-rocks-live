@@ -109,3 +109,4 @@ console.log("Recurring date exclusion, manual edit protection, cancellation read
   assert.deepEqual(posterCandidates(page,"2026-12-29",shows),[dec,jan]);
   assert.deepEqual(posterCandidates(page,"2027-01-01",shows),[jan]);
 }
+require("./time-test.cjs");

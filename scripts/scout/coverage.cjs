@@ -41,7 +41,7 @@ function bull(html,today){
       for(let n=0;n<28;n++){
         const d=plus(today,n);
         if(day(d)===0&&!cards.some(([s])=>s.includes('data-date="'+d+'"')&&!safe(text(s))))
-          rows.push(row(id,d,"17:00","Blues at the Bull",null,{endTime:"20:00"}));
+          rows.push(row(id,d,"17:00","Blues at the Bull",null,{endTime:"20:00",recurring:true}));
       }
     }
     if(!date||date<today||date>plus(today,120))continue;
@@ -58,7 +58,7 @@ function series(id,today,html){
   if(!/Karaoke every Tuesday at 8\s*pm/i.test(text(html)))return rows;
   for(let n=0;n<28;n++){
     const d=plus(today,n);
-    if(day(d)===2)rows.push(row(id,d,"20:00","Karaoke"));
+    if(day(d)===2)rows.push({...row(id,d,"20:00","Karaoke"),recurring:true});
   }
   return rows;
 }

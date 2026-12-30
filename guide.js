@@ -831,8 +831,8 @@
         genres: requiredString(rawShow.genres, field + ".genres"),
         cover: requiredString(rawShow.cover, field + ".cover"),
         summary: optionalString(rawShow.summary),
-        sourceStatus: optionalString(rawShow.sourceStatus),
-        sourceNote: optionalString(rawShow.sourceNote),
+        sourceStatus: /times differ/i.test(rawShow.sourceStatus) ? "Published schedule" : optionalString(rawShow.sourceStatus),
+        sourceNote: /times differ/i.test(rawShow.sourceStatus) ? "" : optionalString(rawShow.sourceNote),
         verifiedAt: verifiedAt,
         sources: sources,
       });
@@ -1693,7 +1693,7 @@
         (showToday ? ' grl-date-today' : '') + '"><time datetime="' +
         escapeHTML(event.date) + '">' + escapeHTML(date) + '</time></p><p class="grl-listing-time">' +
         status + startedTimeMarkup(event, time, local, { historical: options.historical, continuingOvernight, html:setTime }) + liveMarkup +
-        (event.sourceNote ? ' <span class="grl-time-note">' + (/times differ/i.test(event.sourceStatus) ? 'Times differ' : 'Check details') + '</span>' : '') + '</p></div>';
+        (event.sourceNote ? ' <span class="grl-time-note">Check details</span>' : '') + '</p></div>';
     return '<article style="--issue:'+ink+'" class="grl-event-row bill-show' + (options.grouped ? ' bill-grouped' : '') + (options.compact ? ' grl-event-row--compact' : '') +
       (options.atVenue ? ' grl-at-venue' : '') +
       '" data-event-id="' + escapeHTML(event.id) + '" data-venue-id="' +

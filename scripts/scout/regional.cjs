@@ -32,14 +32,15 @@ function detail(index,event,today){
   if(!s?.time||s.date<today||s.date+"T"+s.time!==event.startDate.slice(0,16)||
     end&&Date.parse(event.endDate)-Date.parse(event.startDate)>14*3600000)return;
   const title=clean(event.name);
-  if(!/\b(?:live|duo|band|tribute|concert|music|karaoke|blues|acoustic|dj|jam|texas flood)\b/i.test(title)||
+  const booked=id==="willhoites"&&norm(event.organizer?.name)==="kenranproductions"&&/ at Willhoite[’']?s$/i.test(title);
+  if(!booked&&!/\b(?:live|duo|band|tribute|concert|music|karaoke|blues|acoustic|dj|jam|texas flood)\b/i.test(title)||
     /cancel|postpon|rescheduled|giving machine|private event|\bnear\b|\btba\b/i.test(title+" "+event.description))return;
   const artist=title.replace(/\s*\|?\s+(?:live )?(?:at|in) (?:third rail|aj['’]?s on main|rock and brews|willhoite|tolbert|napoli|cross timbers winery).*$/i,"")
     .replace(/^GRAPEVINE \| LIVE YACHT ROCK \| VFW \| /,"").trim();
   if(!artist||artist.length>110)return;
   return {venueId:id,venueName:SOURCE_REGISTRY.find(v=>v.id===id).name,sourceURL:event.url,
     sourceLabel:event.url===willEncore?"StayHappening · Grapevine":"HappeningNext · Grapevine",date:s.date,time:s.time,endTime:end?.time||"",
-    title:artist,artist,notes:"",evidence:"venue-address-date"};
+    title:artist,artist,notes:"",evidence:"venue-address-date",...(booked?{booking:"KenRan Productions"}:{})};
 }
 async function regional(report,today,get){
   const lists=await Promise.all(["music","live-music","concerts","nightlife","this-weekend","performances"].map(async suffix=>{
@@ -58,7 +59,6 @@ async function regional(report,today,get){
   for(let i=0;i<candidates.length;i+=4){
     await Promise.all(candidates.slice(i,i+4).map(async e=>{
       const id=identify(e);
-      if(report.items.some(x=>x.venueId===id&&x.date===e.startDate&&x.time&&(norm(e.name).startsWith(norm(x.artist))||norm(e.name)===norm(x.title))&&x.artist))return;
       try{
         const event=extractJsonLdEvents(await get(e.url)).find(x=>x.url===e.url);
         let item=detail(e,event,today);
@@ -69,6 +69,10 @@ async function regional(report,today,get){
         }
         if(item){rows.push(item);return;}
       }catch{}
+      // A second index entry without a usable time is not a new gap when
+      // the identical event is already covered by a dated source.
+      if(report.items.some(x=>x.venueId===id&&x.date===e.startDate.slice(0,10)&&x.time&&
+        !x.notes&&!x.action&&norm(e.name)===norm(x.title)))return;
       unresolved.add(id);
       report.items.push({title:clean(e.name),artist:"",date:e.startDate.slice(0,10),time:"",venueId:id,
         venueName:SOURCE_REGISTRY.find(v=>v.id===id).name,sourceURL:e.url,sourceLabel:"Grapevine regional calendar",notes:"Index and event detail could not be matched. Retry automatically."});

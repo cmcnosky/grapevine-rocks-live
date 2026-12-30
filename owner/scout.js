@@ -68,7 +68,7 @@
     const note = el("div","sc-note");
     const submissions = button("Band & venue submissions",()=>document.getElementById("owner-submission-inbox-trigger").click());
     submissions.setAttribute("aria-haspopup","dialog");
-    const cadence = el("p","","Approve for draft saves a show privately. Check details flags gaps or conflicts. Only Publish changes makes it public.");
+    const cadence = el("p","","Verified listings update automatically. Open Source checks to see how times were chosen. Your own edits stay in draft until you publish them.");
     note.append(cadence,submissions);
     const status = el("p","sc-status");
     status.setAttribute("role","status");
@@ -128,6 +128,14 @@
       const venue = catalog.venues.find(v=>v.id===item.venueId);
       const found = matches(item,catalog);
       const published = matches(item,live);
+      if(!found&&venue&&!item.action&&!item.notes&&item.artist){
+        const choice=(box.timeDecisions||[]).find(d=>d.date===item.date&&d.venueId===item.venueId&&
+          d.other.includes(item.time+(item.endTime?"–"+item.endTime:"")));
+        const selected=choice&&live.shows.find(s=>s.id===choice.id&&s.time===choice.time&&
+          (s.endTime||"")===choice.endTime&&s.status!=="cancelled"&&equalAct(s,item));
+        if(selected&&catalog.shows.some(s=>s.id===selected.id&&s.time===selected.time&&s.status!=="cancelled"))
+          return {item,venue,found:selected,kind:"saved",reason:"Published time selected · See Source checks"};
+      }
       const complete = venue && item.date && item.time && item.artist && !item.action;
       const concerns=[];
       const others = catalog.shows.filter(s=>s.date===item.date && s.venueId===item.venueId &&
@@ -189,6 +197,29 @@
       checks.classList.toggle("sc-warning",!!(stale||warnings));
       const summary=el("summary","",warnings?"Source checks · "+warnings+" need review":"Source checks ("+box.checks.length+")");
       checks.replaceChildren(summary);
+      const choices=(box.timeDecisions||[]).map(d=>[d,live.shows.find(s=>s.id===d.id&&s.date===d.date&&s.venueId===d.venueId&&
+        s.date>=today&&s.time===d.time&&(s.endTime||"")===d.endTime&&s.status!=="cancelled")]).filter(([,s])=>s);
+      if(choices.length){
+        checks.hidden=false;
+        const log=el("details","sc-history");
+        log.append(el("summary","","Automatic time decisions ("+choices.length+")"));
+        const basis={tickets:"Box office",performance:"Performance schedule",venue:"Venue listing",booking:"Booking agency",
+          guide:"GRL guide",regional:"Local calendar",repeat:"Recurring schedule",editor:"Your published time"};
+        for(const [d,s] of choices){
+          const other=d.other.map(x=>x.split("–").map(t=>api.formatTime(t)).join("–")).join(", ");
+          const note=d.reason==="confirmed"?"Multiple sources agree":d.reason==="editor"?"Kept your edit":
+            d.reason==="retained"?"Kept the published time":"Best available source";
+          const entry=el("p","");
+          entry.append(el("strong","",s.title+" · "+(live.venues.find(v=>v.id===d.venueId)?.name||d.venueId)),
+            el("br"),when(s),el("br"),note+" · "+(basis[d.kind]||"Schedule")+(other?" · Also listed at "+other:""));
+          if(s.sources?.length){
+            const ref=s.sources.find(r=>r.label==="Performance schedule"||r.label==="Performance time")||s.sources[0];
+            entry.append(" · ",link(ref.url,"Source"));
+          }
+          log.append(entry);
+        }
+        checks.append(log);
+      }
       const prior=box.items.filter(x=>!x.hidden && !box.current.includes(x));
       if(prior.length){
         const more=el("details","sc-history");

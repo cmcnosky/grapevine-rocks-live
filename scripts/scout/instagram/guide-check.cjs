@@ -25,11 +25,17 @@ function compareGuide(catalog,today) {
         // Preserve the printed times. Count an editorial correction only when the
         // named act, date, performance interval and evidence all still match.
         const fix=reference.corrections?.find(x=>matches(x)&&x.printed===start);
-        const slots=events.filter(e=>e.time===start||e.time===fix?.time);
+        // A newer, sourced set time can supersede a printed party or doors
+        // time. Match a single act and preserve warnings for other changes.
+        const resolved=events.filter(e=>["venue","performance","booking","tickets"].includes(e.timeBasis)&&
+          e.sources?.some(s=>/^https:\/\//.test(s.url)&&s.url!==guideURL)&&words.length&&
+          words.every(w=>clean([e.title,e.artist,e.cover,e.summary].join(" ")).includes(clean(w))));
+        const slots=events.filter(e=>e.time===start||e.time===fix?.time||resolved.includes(e));
         const entry=slots[0];
         const copy=entry&&clean([entry.title,entry.cover,entry.summary].join(" "));
         const key=date+" "+venueId+" "+start;
         if(slots.length!==1||!words.every(w=>copy.includes(clean(w))))differences.push(key);
+        else if(resolved.length===1&&(entry.time!==start||end&&entry.endTime!==end))corrections.push(key+" → "+entry.time+(entry.endTime?"–"+entry.endTime:""));
         else if(fix){
           if(entry.time===fix.time&&(entry.endTime||"")===fix.endTime&&entry.sources?.some(s=>s.url===fix.source))
             corrections.push(key+" → "+fix.time);

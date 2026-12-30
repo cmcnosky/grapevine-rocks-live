@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 20,
+  "revision": 21,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -5008,16 +5008,12 @@
       "date": "2026-12-31",
       "title": "New Year’s Eve with 2-Fourteen",
       "artist": "2-Fourteen",
-      "time": "18:00",
+      "time": "20:30",
       "endTime": "00:30",
       "genres": "Live music",
       "cover": "Tickets required",
       "summary": "Dinner, contests, prizes and a midnight toast. Party starts at 6 PM. The band starts at 8:30 PM.",
       "sources": [
-        {
-          "label": "GRL • December 28 – January 3",
-          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
-        },
         {
           "label": "Official calendar",
           "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
@@ -5025,10 +5021,16 @@
         {
           "label": "Performance schedule",
           "url": "https://www.eventbrite.com/e/grapevine-elks-new-years-eve-party-tickets-2006848725561"
+        },
+        {
+          "label": "GRL • December 28 – January 3",
+          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
         }
       ],
-      "sourceStatus": "GRL guide",
-      "verifiedAt": "2026-12-29"
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-30",
+      "timeBasis": "performance",
+      "timePosted": ""
     },
     {
       "id": "grl-bohemian-bull-2027-01-02-1900",
