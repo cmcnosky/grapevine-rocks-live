@@ -228,7 +228,8 @@ window.GRLSocial.programs = {
     intro: "Donaven Richie of Willhoite’s wanted the people who hear everyone else’s stories to get a turn behind the microphone. His coworkers started with him.",
     groups: [
       { name: "Episodes", picks: [
-        { code: "DhZazeiNezO", title: "James C. of Chez Fabien", venue: "chez-fabien", image: "series/DhZazeiNezO.jpg", note: "The Christmas Day episode introduces James C. of Chez Fabien." },
+        // GRL original, 00:49.55. Runtime rounded to the nearest second.
+        { code: "DhZazeiNezO", still: "series/james-chez-fabien-DhZazeiNezO.jpg", runtime: "2:55", title: "James C. of Chez Fabien", venue: "chez-fabien", image: "series/DhZazeiNezO.jpg", note: "The Christmas Day episode introduces James C. of Chez Fabien." },
         { code: "Df3BniVt2Sc", title: "Alister King", venue: "airport-cities-vfw", also: "grapevine-elks", image: "series/Df3BniVt2Sc.webp", note: "Meet the Grapevine dad and soccer coach who makes people feel at home at both the VFW and the Elks Lodge." },
         { code: "De-TDy1N-Iy", title: "Donaven Richie", venue: "willhoites", image: "series/real-bartenders-v1.webp", note: "In the premiere, Sarah, Jess, and Dawn tell us what makes Donaven special." },
       ] },
@@ -242,7 +243,8 @@ window.GRLSocial.programs = {
     intro: "Lauren Jackson is a Grapevine mom, business owner, and live music fan. She takes the mic into the crowd to find out who’s singing, who’s dancing, and who’s giving back.",
     groups: [
       { name: "Episodes and features", picks: [
-        { code: "DhRZGXNt2tD", title: "The Christmas Episode", note: "Lauren Jackson takes the mic to Main Street in search of live music and Christmas cheer." },
+        // GRL original, 00:03.69.
+        { code: "DhRZGXNt2tD", still: "series/lauren-main-street-DhRZGXNt2tD.jpg", runtime: "2:36", title: "The Christmas Episode", note: "Lauren Jackson takes the mic to Main Street in search of live music and Christmas cheer." },
         { code: "DgxkU5WNjxr", title: "Elevate Our City", note: "Kathleen Bryant talks with Lauren about raising money to pay off local students’ lunch debt." },
         { code: "DgOsee7NEvl", title: "Thanksgiving on Main", venue: "tolberts", also: "chill", additional: "ajs-on-main", note: "Lauren catches up with Andy Pearce at Tolbert’s, Darron Williams at AJ’s, and DJ Junior at Chill." },
         { code: "DfG8YTAtmhG", title: "Karaoke with DJ Mike", venue: "ajs-on-main", note: "Rylee Burk and Chris McPike join Lauren for karaoke." },

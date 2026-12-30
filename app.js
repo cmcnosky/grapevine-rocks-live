@@ -240,6 +240,28 @@
     const feature = latest && flagships.includes(id) ? `<span class="series-feature">Watch · ${esc(latest)}</span>` : "";
     return `<a class="channel ${id}" href="#series/${id}"><div class="screen">${art}</div><div class="channel-info"><h3>${s.name}</h3><p>${lineup[id]}</p>${feature}<b>${id==="band-of-the-month"?"Suggest a band":count?`Explore ${count} posts`:"See coverage"} <span aria-hidden="true">→</span></b></div></a>`;
   };
+  // Keep the lettering separate from the reel so it's sharp at any pixel density.
+  // Both lockups use the same 640 x 360 stage with the face on the right.
+  function showLettering(id) {
+    const art = id === "real-bartenders" ?
+      `<g transform="rotate(-5 170 143)" text-anchor="middle">
+        <path fill="#ffd15a" d="M36 78h45v3H36z M259 78h45v3h-45z M50 87h31v2H50z M259 87h31v2h-31z"/>
+        <text x="170" y="96" textLength="153" lengthAdjust="spacingAndGlyphs" class="tv-block" font-size="44" letter-spacing="2" fill="#fff4da">THE REAL</text>
+        <text x="170" y="166" textLength="294" lengthAdjust="spacingAndGlyphs" class="tv-block" font-size="88" fill="#ffd150">BARTENDERS</text>
+        <text x="170" y="211" textLength="219" lengthAdjust="spacingAndGlyphs" class="tv-script" font-size="48" fill="#fff4da">of Grapevine</text>
+        <path fill="#ffd15a" d="m40 183 3 9 10 .4-8 6 3 9-8-5.7-8 5.7 3-9-8-6 10-.4z m260 0 3 9 10 .4-8 6 3 9-8-5.7-8 5.7 3-9-8-6 10-.4z"/>
+      </g>` :
+      `<g transform="rotate(-6 173 151)" text-anchor="middle">
+        <path fill="#ff76b5" d="m40 64 3.5 17L59 85l-15.5 4-3.5 17-4-17-15-4 15-4z M297 40l5 25 20 5-20 5-5 25-5-25-20-5 20-5z"/>
+        <text x="173" y="106" textLength="218" lengthAdjust="spacingAndGlyphs" class="tv-serif" font-size="37" letter-spacing="3" fill="#fff2fa">LATE NIGHT</text>
+        <g class="tv-neon" fill="#ff74b5">
+          <text x="168" y="199" textLength="286" lengthAdjust="spacingAndGlyphs" class="tv-script" font-size="122">Lauren</text>
+          <path d="M43 224Q157 193 291 219Q167 208 44 231Z"/>
+        </g>
+        <path fill="#fff3e7" d="m284 83 2 8 8 2-8 2-2 8-2-8-8-2 8-2zM299 192l3 15 14 3-14 3-3 15-3-15-14-3 14-3z"/>
+      </g>`;
+    return `<svg class="tv-lettering" viewBox="0 0 640 360" aria-hidden="true" focusable="false">${art}</svg>`;
+  }
   // Link series artwork to the collection and the dated episode to its original.
   function featuredSeries(id) {
     const program = social.programs?.[id];
@@ -254,10 +276,13 @@
     const pick = newest(groups[0]?.picks||[]) || newest(reels);
     if (!pick) return channel(id, "tv");
     const name = program.title.join(" ");
-    const art = pick.image || (id === "late-night-lauren" ? "dispatch/DeV2YqUtEEp.jpg" : "bartenders.webp");
     const title=saved?manual.title:pick.title;
     const link=saved?manual.url:"https://www.instagram.com/reel/"+pick.code+"/";
-    return '<article class="ed-video '+id+'" data-post="'+esc(link.split("/").filter(Boolean).at(-1))+'">'+reel(link,title,art)+'<div><a class="ed-kicker ed-episode-name" href="#series/'+id+'">'+esc(name)+'</a>'+
+    const code=link.split("/").filter(Boolean).at(-1);
+    // An editor can replace the episode. Don't borrow a guest or runtime from a different reel.
+    const clip=groups.flatMap(group=>group.picks).find(item=>item.code===code);
+    const cover={id, name, image:clip?.still, runtime:clip?.runtime};
+    return '<article class="ed-video '+id+'" data-post="'+esc(code)+'">'+reel(link,title,cover)+'<div><a class="ed-kicker ed-episode-name" href="#series/'+id+'">'+esc(name)+'</a>'+
       '<h3>'+esc(title)+'</h3><a href="#series/'+id+'">All episodes</a></div></article>';
   }
   const featuredShows = () => `<div class="tv-spotlights">${flagships.map(featuredSeries).join("")}</div>`;
@@ -375,10 +400,18 @@
     if(e.target.closest("[data-reload-feed]")){e.target.blur();syncFeed()}
   });
   setInterval(syncFeed,120000);document.addEventListener("visibilitychange",syncFeed);window.addEventListener("online",syncFeed);
-  function reel(url,title,art=""){
+  function reel(url,title,cover){
     if(!/^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]{5,24}\/?$/.test(url))return "";
-    return '<button type="button" data-reel="'+esc(url)+'" data-caption="'+esc(title)+'" class="ed-play'+(art?' has-art':'')+'" aria-label="Play '+esc(title)+'">'+(art?'<img src="assets/'+esc(art)+'" loading="lazy" alt="">':'')+'<span aria-hidden="true">▶</span>'+(art?"":" Play video")+'</button>';
+    const label=cover?cover.name+" · "+title:title;
+    const photo=cover?.image?`<img class="tv-still" src="assets/${esc(cover.image)}" alt="" loading="lazy" decoding="async">`:"";
+    const face=cover?photo+showLettering(cover.id)+
+      `<span class="tv-playmark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path d="M16 11.5 29 20 16 28.5Z" fill="#101012"/></svg>${esc(cover.runtime||"Play")}</span>`:"▶ Play video";
+    return `<button type="button" data-reel="${esc(url)}" data-caption="${esc(title)}" class="ed-play${cover?" has-art":""}" aria-label="Play ${esc(label)}">${face}</button>`;
   }
+  // Keep the centered title and play control usable if a still fails to load.
+  main.addEventListener("error",e=>{
+    if(e.target.matches?.(".ed-video img.tv-still"))e.target.remove();
+  },true);
   main.addEventListener("click",e=>{
     const btn=e.target.closest("[data-reel]");
     if(!btn)return;
@@ -467,7 +500,7 @@
   function tvArtwork(s) {
     const covers = {
       "party-like-kelly": ["dispatch/DeXfdHstnIH.jpg", "Kelly Wheeler with the GRL microphone at Lake Grapevine"],
-      "late-night-lauren": ["dispatch/DeV2YqUtEEp.jpg", "Late Night Lauren opening reel artwork"],
+      "late-night-lauren": ["series/lauren-main-street-DhRZGXNt2tD.jpg", "Lauren Jackson with her GRL microphone on Main Street"],
       "live-music-guide": ["series/DeQ9vHUtQfw.webp", "GRL’s illustrated Friday, October 9 music guide"],
       "band-of-the-month": ["rock-run.webp", "Illustration of a microphone and lightning bolt"],
     };
@@ -475,7 +508,7 @@
       "garys-rock-run": ["dispatch/the-alternatives-tolberts-33s21-restored-v1-480.webp", "The Alternatives at Tolbert’s"],
       "melissa-on-main": ["series/incognito-tolberts-v1.webp", "Incognito at Tolbert’s"],
       "party-like-kelly": ["series/DbjkgazNVc4.webp","Kelly in GRL’s first mini rock documentary"],
-      "real-bartenders": ["series/DhZazeiNezO.jpg", "GRL’s James C. episode cover"],
+      "real-bartenders": ["series/james-chez-fabien-DhZazeiNezO.jpg", "James C. behind the bar at Chez Fabien"],
       "late-night-lauren": ["series/Dhdkr1gtEaL.jpg", "Sylvester Jones Jr. at PIAF"],
     };
     const photo = ([file, alt]) => `<img src="assets/${file}" alt="${esc(alt)}" decoding="async">`;
@@ -522,7 +555,7 @@
     const venueName = roomLabels[venue];
     const media = artist && window.GRLShowMedia?.artists?.[artist.toLowerCase().replace(/\./g,"")]?.photo;
     const exact = media?.source?.includes("/"+code+"/");
-    const photo = pick.image ? "assets/"+pick.image : exact ? media.src : "";
+    const photo = pick.still || pick.image ? "assets/"+(pick.still || pick.image) : exact ? media.src : "";
     const mark = partnerMarks[venue];
     const thumb = photo ? `<img src="${esc(photo)}" alt="" loading="lazy">`
       : mark ? `<img class="tv-room-mark" src="assets/venue-marks/${mark}" alt="${esc(venueName)}" loading="lazy">`

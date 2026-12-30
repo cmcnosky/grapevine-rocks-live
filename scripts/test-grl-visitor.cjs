@@ -22,6 +22,7 @@ const posts = [
   ["real-bartenders", "DhZazeiNezO", "chez-fabien", "2026-12-25"],
 ];
 const reel = code => "https://www.instagram.com/reel/" + code + "/";
+const features = [["DhZazeiNezO","2:55"],["DhRZGXNt2tD","2:36"]];
 const weekly = "https://www.instagram.com/p/DhOdaT2tWqr/";
 const previews = process.env.GRL_PREVIEW_DIR;
 
@@ -45,7 +46,8 @@ const previews = process.env.GRL_PREVIEW_DIR;
       if (url.origin === api && url.pathname === "/public/storefront.json") {
         return route.fulfill({json: {version:0, merch:{products:[]}}});
       }
-      if (posts.some(([, code]) => url.href === reel(code) + "embed/")) {
+      if (posts.some(([, code]) => url.href === reel(code) + "embed/") ||
+          features.some(([code]) => url.href === reel(code) + "embed/")) {
         frames.push(url.href);
         return route.fulfill({contentType:"text/html",body:"<p>Offline embed</p>"});
       }
@@ -117,7 +119,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
     assert.equal(await find(".grl-posted-guide").count(), 0);
     const verifyEpisodes = async () => assert.deepEqual(
       await find(".ed-video").evaluateAll(cards => cards.map(card => card.dataset.post)),
-      ["DhZazeiNezO", "DhRZGXNt2tD"], "Full episodes lead even when a newer clip has a thumbnail");
+      features.map(([code]) => code), "Full episodes lead even when a newer clip has a thumbnail");
     await verifyEpisodes();
     assert.equal(await page.evaluate(() => window.GRLGuide.getShows().length), catalog.shows.length);
     console.log("PASS Local midnight, dated social guide, no invented dates, venue fallback.");
@@ -125,6 +127,25 @@ const previews = process.env.GRL_PREVIEW_DIR;
     await find(".tv-page").waitFor();
     await verifyEpisodes();
     assert.equal(await find(".tv-page .ed-episode-name,.tv-page a.channel").count(), 6);
+    for (const [code, runtime] of features) {
+      const button = find('.ed-video[data-post="'+code+'"] [data-reel]');
+      await button.scrollIntoViewIfNeeded();
+      const still = button.locator(".tv-still");
+      assert.ok((await still.getAttribute("src")).includes(code));
+      assert.ok(await still.evaluate(async img => { await img.decode(); return img.naturalWidth >= 640; }));
+      assert.ok(await button.locator(".tv-lettering").isVisible());
+      assert.equal(await button.locator(".tv-playmark").textContent(), runtime);
+      await button.press("Enter");
+      const player = find("dialog.ed-player");
+      await player.locator("iframe").waitFor();
+      assert.equal(await player.locator("iframe").getAttribute("src"), reel(code)+"embed/");
+      assert.equal(await player.locator("a").getAttribute("href"), reel(code));
+      await page.keyboard.press("Escape");
+      await player.waitFor({state:"detached"});
+      assert.ok(await button.evaluate(el => document.activeElement === el));
+    }
+    assert.deepEqual(frames.splice(0), features.map(([code]) => reel(code)+"embed/"));
+    console.log("PASS Episode stills, durations, keyboard playback links and focus return.");
     for (const [series, code, venue, date] of posts) {
       await open("tv",".tv-page");
       const feature = find(".ed-video").filter({has:find('[href="#series/'+series+'"]')});
