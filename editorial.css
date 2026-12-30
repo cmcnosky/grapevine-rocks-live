@@ -319,32 +319,37 @@ html body #main .grl-guide-page .grl-page-head .grl-card-actions{flex-wrap:wrap}
 html body #main .grl-day .grl-event-row .grl-listing-heading{border:none!important;background:none!important}
 html body #main .grl-day .grl-event-row .grl-listing-heading::after{display:none!important}
 html body #main .grl-day .grl-event-row .grl-listing-schedule::before{display:none!important}
-/* Keep the source cards, including all of the original series title, in frame. */
 /* GRL Originals. Leave the right side open for the guest or host. */
-html body #main .ed-video .ed-play.has-art{
+html body #main :is(.ed-play,.screen,.tv-thumb>*).tv-cover{
   --show-accent:#ffd150;--show-glow:#b66119;--show-night:#15100c;
-  isolation:isolate;container-type:inline-size;border-radius:.5rem;
+  position:relative;display:block;overflow:hidden;width:100%;aspect-ratio:16/9;cursor:pointer;
+  height:auto;min-height:0;isolation:isolate;padding:0;border:0;container-type:inline-size;border-radius:.5rem;
   background:radial-gradient(ellipse at 32% 105%,#48230581,transparent 66%),var(--show-night)!important;
   outline:1px solid #ffffff30;outline-offset:-1px;
 }
-html body #main .late-night-lauren .ed-play.has-art{
+html body #main .late-night-lauren :is(.ed-play,.screen,.tv-thumb>*).tv-cover{
   --show-accent:#ff74b5;--show-glow:#bb1d83;--show-night:#140b1b;
   background:radial-gradient(ellipse at 40% 90%,#431036,transparent 75%),var(--show-night)!important;
 }
-html body #main .ed-video .ed-play.has-art::before{
+html body #main .garys-rock-run .tv-cover{--show-accent:#ff993f;--show-glow:#ee5d16}
+html body #main .melissa-on-main .tv-cover{--show-night:#082321;--show-accent:#73f7e2;--show-glow:#20b99c}
+html body #main .party-like-kelly .tv-cover{--show-night:#1d0a30;--show-accent:#dc9bff;--show-glow:#bc50e3}
+html body #main .band-of-the-month .tv-cover{--show-night:#100f21;--show-accent:#d8ff67;--show-glow:#aacc28}
+html body #main .tv-cover::before{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(circle at 0 0,var(--show-glow),transparent 68%);
   mask-image:radial-gradient(#000 22%,transparent 29%);mask-size:5px 5px;opacity:.44;
 }
-html body #main .ed-video .ed-play.has-art .tv-still{
-  inset:0 auto 0 39%;width:64%;height:100%;object-fit:cover;object-position:50% 40%;
+html body #main :is(.ed-play,.screen,.tv-thumb>*).tv-cover .tv-still{
+  position:absolute;display:block;
+  inset:0 auto 0 39%;width:64%;height:100%;object-fit:cover;object-position:50% var(--frame-y,40%);
   mask-image:linear-gradient(99deg,transparent 4%,#0002 12%,#000 35%);
   transform-origin:50% 50%;
 }
-html body #main .late-night-lauren .ed-play.has-art .tv-still{
+html body #main .late-night-lauren [data-reel*="DhRZGXNt2tD"] .tv-still{
   left:40%;width:77%;object-position:50% 59%;
 }
-html body #main .ed-video .tv-lettering{
+html body #main .tv-cover .tv-lettering{
   position:absolute;width:100%;height:100%;inset:0;fill:currentColor;
   filter:drop-shadow(0 2px 1px #0a050888);pointer-events:none;text-transform:none;
 }
@@ -352,31 +357,45 @@ html body #main .tv-lettering .tv-block{font-family:var(--ed-display)!important;
 html body #main .tv-lettering .tv-script{font-family:"Lobster",cursive!important;font-weight:400}
 html body #main .tv-lettering .tv-serif{font-family:"Bitter",serif!important;font-weight:800}
 html body #main .tv-lettering .tv-neon{filter:drop-shadow(0 0 9px #ff1976a1)}
-html body #main .ed-video .ed-play.has-art .tv-playmark{
+html body #main .tv-cover .tv-playmark{
   position:absolute;left:5%;bottom:8%;display:flex;align-items:center;gap:.5em;
   width:auto;height:auto;padding:0;margin:0;background:none;color:#fff;
   font-size:clamp(.9rem,3.75cqw,1.25rem);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;
 }
-html body #main .ed-video .tv-playmark svg{
+html body #main .tv-cover .tv-playmark svg{
   width:clamp(2rem,8.5cqw,3.2rem);height:auto;fill:#fff;transition:fill .18s ease;
 }
-html body #main .ed-video .ed-play.has-art:is(:hover,:focus-visible){outline:2px solid var(--show-accent)}
-html body #main .ed-video .ed-play:is(:hover,:focus-visible) .tv-playmark svg{fill:var(--show-accent)}
-html body #main .ed-video .ed-play.has-art:focus-visible{outline-offset:4px}
-html body #main .ed-play.has-art:not(:has(.tv-still)) .tv-lettering{transform:translateX(23%)}
+html body #main .tv-cover:is(:hover,:focus-visible){outline:2px solid var(--show-accent)}
+html body #main .tv-cover:is(:hover,:focus-visible) .tv-playmark svg{fill:var(--show-accent)}
+html body #main .tv-cover:focus-visible{outline-offset:4px}
+html body #main .tv-cover:not(:has(.tv-still)) .tv-lettering{transform:translateX(23%)}
 @media (prefers-reduced-motion:reduce){
-  html body #main .ed-video .ed-play.has-art .tv-still{transition:none;transform:none}
+  html body #main .tv-cover .tv-still{transition:none;transform:none}
 }
 html body #main .channels .channel .screen::after{content:none!important}
-html body #main .channels .channel .screen img.garys-rock-run-cover{object-position:50% 22%}
-html body #main .channels .channel .screen img.melissa-on-main-cover{object-position:50% 48%}
-html body #main .channels .channel .screen img.garys-rock-run-host{width:70%;object-position:50% 32%}
-html body #main .channels .channel .screen img.melissa-on-main-host{width:55%;object-position:50% 28%}
-html body #main .channels .channel .screen img.melissa-on-main-band{object-position:50% 24%}
-html body #main .channels .channel.party-like-kelly .screen img{object-position:50% 47%}
-html body #main .channels .channel .screen .stage-cut{inset:0 0 0 50%;clip-path:none;border-left:2px solid var(--ed-bg)}
-html body #main .channels .channel .screen .stage-cut img{clip-path:none}
-html body #main .channels .ed-month .screen img+strong{position:absolute;bottom:0;left:0;background:#101013;color:white;transform:none;font:700 clamp(1.1rem,1.5vw,1.55rem)/1.1 var(--ed-display)!important;padding:.32rem .56rem}
+
+html body #main .channels .channel .tv-cover.screen{aspect-ratio:16/9}
+html body #main .channel.party-like-kelly .tv-cover img.tv-still{left:31%;width:79%;mask-image:linear-gradient(97deg,transparent 10%,#000 37%)}
+html body #main .channel.band-of-the-month .tv-cover img.tv-still{object-position:70% 50%}
+html body #main .channel:is(:hover,:focus-visible) .tv-cover{outline:2px solid var(--show-accent)}
+html body #main .channel .tv-latest{display:block;font-weight:700;font-size:.98rem;line-height:1.3;margin-top:.5rem;color:#f6f0ee}
+html body #main .tv-cut.has-poster{grid-template-columns:clamp(12.5rem,25vw,18rem) minmax(0,1fr) 9.35rem;align-items:center}
+html body #main .tv-cut.has-poster .tv-thumb{min-height:0;max-height:none;align-self:center;overflow:visible}
+html body #main .tv-cut[data-post="DfX5C0ItDbp"] .tv-still{left:50%}
+html body #main .tv-cut[data-post="DhWHe66tsPY"] .tv-still{left:44%}
+@media(min-width:46.01rem){html body #main .tv-cut.has-poster:not(:has(.tv-note)) .tv-info{grid-row:1/3;align-self:center}}
+html body #main .tv-cut .tv-playmark svg{width:clamp(1.3rem,9cqw,2.1rem)}
+html body #main .tv-cut .tv-playmark{font-size:clamp(.78rem,5cqw,1rem);bottom:6%}
+html body #main .tv-cut.garys-rock-run .tv-lettering{transform:translateY(-7%)}
+html body #main .tv-cut.has-poster .tv-cover:is(:hover,:focus-visible){outline:2px solid var(--show-accent)}
+@media(max-width:46rem){
+  html body #main .tv-cut.has-poster{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:37rem){
+  html body #main .channels.four{grid-template-columns:minmax(0,1fr)}
+  html body #main .tv-cut.has-poster{grid-template-columns:minmax(0,1fr);grid-template-areas:"shot" "info" "note" "play"}
+  html body #main .tv-cut.has-poster .post-reader{grid-row:5}
+}
 html body #main .ed-dispatch .ed-wire a{display:flex;flex-direction:column;gap:.14rem;padding-top:1rem;border-top:1px solid var(--ed-rule)!important}
 html body #main .ed-dispatch .ed-wire{margin-bottom:.2rem}
 html body #main .ed-dispatch .ed-wire a small{font-size:.86rem;gap:.55rem}

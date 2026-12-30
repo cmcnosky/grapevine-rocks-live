@@ -64,7 +64,7 @@ async function readInstagram(batch){
  const direct=merged([batch?.posts,latest,grid]);
  return {nodes:merged([direct,await recheckPublic(direct)]),connected:false};
 }
-async function collect(batch){
+async function collect(batch,tvFile){
  const accounts={};
  const provided=[["Facebook","GRL_FACEBOOK_PAGE_TOKEN"],["Threads","GRL_THREADS_TOKEN"],["TikTok","GRL_TIKTOK_TOKEN"]].filter(([,key])=>process.env[key]);
  const [ig,other]=await Promise.all([readInstagram(batch),networks(),
@@ -72,6 +72,14 @@ async function collect(batch){
      try{accounts[platform]=await api(platform,process.env[key])}catch{console.warn("::warning::"+platform+" account could not be read. Checking public posts.")}
    })
  ]);
+ // The public wire truncates headlines. Preserve full TV tags only in the
+ // temporary input, without media URLs, account tokens or private records.
+ if(tvFile){
+   const reels=ig.nodes.filter(n=>n.sourceURL?.includes("/reel/")).map(n=>({
+     url:n.sourceURL,published:n.timestamp,caption:n.caption?.text||""
+   }));
+   fs.writeFileSync(tvFile,JSON.stringify(reels),{mode:0o600,flag:"wx"});
+ }
  const data=format(ig.nodes,{...other,...accounts},ig.connected);
  for(const c of data.channels)if(accounts[c.platform])c.state="connected";
  return data;
@@ -80,7 +88,7 @@ if(require.main===module)(async()=>{
  const [mode,path,batchFile]=process.argv.slice(2);
  if(mode==="read"){
    const batch=batchFile&&fs.existsSync(batchFile)?JSON.parse(fs.readFileSync(batchFile,"utf8")):null;
-   const data=await collect(batch);
+   const data=await collect(batch,process.argv[5]);
    fs.writeFileSync(path,JSON.stringify(data),{mode:0o600,flag:"wx"});
  }else if(mode==="publish"){
    const key=process.env.GRL_SCHEDULE_KEY?.trim();

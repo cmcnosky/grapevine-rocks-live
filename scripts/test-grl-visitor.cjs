@@ -33,11 +33,23 @@ const previews = process.env.GRL_PREVIEW_DIR;
       serviceWorkers: "block", timezoneId: "Asia/Tokyo", viewport: {width: 390, height: 844},
     });
     const errors = [], frames = [];
+    let simulateEpisode=false;
     page.on("pageerror", error => errors.push(error.message));
     page.setDefaultTimeout(6000);
     await page.route("**/*", route => {
       const request = route.request();
       const url = new URL(request.url());
+      if (url.origin + "/" === base && url.pathname === "/tv-posts.js") {
+        const items = require("./scout/tv/library.cjs").read().filter(row => !row.series?.some(s=>["late-night-lauren","real-bartenders"].includes(s.id)));
+        if(simulateEpisode){
+          const example=items[0];
+          items.push({...example,code:"DemoLatest1",series:[{id:"late-night-lauren",extra:false}],title:"A new full episode",date:"2027-01-03",published:1799010000});
+          items.push({...example,code:"DemoClip123",series:[{id:"late-night-lauren",extra:true}],title:"An even newer preview",date:"2027-01-04",published:1799096400});
+        }
+        return route.fulfill({contentType:"text/javascript",body:"window.GRLTVPosts="+JSON.stringify(items)});
+      }
+      if (url.origin + "/" === base && /^\/assets\/series\/tv\/Demo/.test(url.pathname))
+        return route.fulfill({path:path.join(root,"assets/series/lauren-main-street-DhRZGXNt2tD.jpg")});
       if (url.origin === api && url.pathname === "/public/dispatch.json") return route.fulfill({json:{posts:[]}});
       if (url.origin === api && url.pathname === "/public/catalog.json") return route.fulfill({json: catalog});
       if (url.origin === api && url.pathname === "/public/monetization.json") {
@@ -157,8 +169,9 @@ const previews = process.env.GRL_PREVIEW_DIR;
       assert.equal(await card.locator('a[href="#venue/'+venue+'"]').count(), 1);
       assert.ok((await card.locator(".tv-meta").innerText()).toLowerCase().includes("dec "+date.slice(-2)+", 2026"));
       assert.equal(await find(".post-reader iframe").count(), 0);
-      await card.locator("summary").click();
+      await card.locator("[data-tv-open]").click();
       await card.locator("iframe").waitFor();
+      assert.equal(await card.locator("[data-tv-open]").getAttribute("aria-expanded"),"true");
       assert.equal(await card.locator("iframe").getAttribute("src"), reel(code) + "embed/");
       await card.locator("summary").click();
       await card.locator("iframe").waitFor({state:"detached"});
@@ -188,12 +201,26 @@ const previews = process.env.GRL_PREVIEW_DIR;
       await page.setViewportSize({width, height:width<600 ? 844 : 960});
       for (const [hash,selector] of [["home",".ed-opening"],["tv",".tv-page"],["guide",".grl-guide-page"],
         ["partners",".grl-audience"],["series/late-night-lauren",".tv-late-night-lauren"],
-        ["series/real-bartenders",".tv-real-bartenders"]]) {
+        ["series/real-bartenders",".tv-real-bartenders"],["series/melissa-on-main",".tv-melissa-on-main"],
+        ["series/garys-rock-run",".tv-garys-rock-run"],["series/party-like-kelly",".tv-party-like-kelly"],
+        ["series/band-of-the-month",".tv-band-of-the-month"]]) {
         await open(hash,selector);
         await layout(hash.replace("series/",""));
       }
     }
+    simulateEpisode=true;
+    await page.reload();
+    await open("tv",".tv-page");
+    const latest=find('.ed-video.late-night-lauren');
+    assert.equal(await latest.getAttribute("data-post"),"DemoLatest1");
+    assert.ok((await latest.locator("img").getAttribute("src")).includes("DemoLatest1"));
+    await open("series/late-night-lauren",".tv-late-night-lauren");
+    assert.equal(await find(".tv-cut").first().getAttribute("data-post"),"DemoLatest1");
+    assert.equal(await find('.tv-cut[data-post="DemoClip123"]').count(),1);
+    await open("archive/late-night-lauren","#archive-rows");
+    assert.equal(await find('#archive-rows a[href="'+reel("DemoLatest1")+'"]').count(),1);
     assert.deepEqual(errors,[]);
-    console.log("PASS Six views at six widths (320–1536 px), loadable art, no unexpected requests or script errors.");
+    console.log("PASS Fresh episode leads, later clips retained, archive updated.");
+    console.log("PASS Ten views at six widths (320–1536 px), loadable art, no unexpected requests or script errors.");
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

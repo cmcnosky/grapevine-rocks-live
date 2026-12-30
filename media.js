@@ -215,7 +215,7 @@ window.GRLSocial.programs = {
       { name: "Kelly on location", picks: [
         { code: "DhTYZFlt_Cc", title: "Willhoite’s Christmas bash", venue: "willhoites", note: "Kelly Wheeler hosts the ugly sweater contest during karaoke with DJ Mike Wilson, with birthday wishes for Laura and a send-off for Sarah’s last shift." },
         { code: "Dgx_B3dT7DG", title: "Parade of Lights", note: "Kelly catches the lights, the bubbles, and the crowd lining Main Street." },
-        { code: "DgTWY-XtAjK", title: "Sleigher at Carol of Lights", artist: "Sleigher", note: "Kelly and Nolin Wheeler cover the start of Sleigher’s holiday season." },
+        { code: "DgTWY-XtAjK", image: "photos/shows/sleigher-502552da.webp", title: "Sleigher at Carol of Lights", artist: "Sleigher", note: "Kelly and Nolin Wheeler cover the start of Sleigher’s holiday season." },
         { code: "Dg5pIB1NNqy", image: "series/Dg5pIB1NNqy.webp", title: "From karaoke to lead singer", artist: "Red Solo Cup Tx.", venue: "grapevine-elks", note: "Kelly helps capture Chris Eric’s Grapevine debut with Red Solo Cup Texas after his karaoke start at Willhoite’s." },
         { code: "DfFKxopN1Co", title: "Kelly’s Halloween dispatch", note: "Costumes on, ride home sorted. Kelly checks in with a Halloween safety message." },
         { code: "DbjkgazNVc4", title: "Meet Kelly Wheeler", image: "series/DbjkgazNVc4.webp", note: "GRL’s first mini rock documentary introduces the local real estate agent you’ll spot at shows all over town." },

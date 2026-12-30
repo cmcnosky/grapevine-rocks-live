@@ -217,40 +217,51 @@
     "melissa-on-main":"Catch the bands, the crowd, and the Main Street moments Melissa brings home."
   };
   const shot=(code,alt="",eager=false,grade="soft")=>`<img src="assets/dispatch/${code}.jpg" alt="${esc(alt)}" data-photo-grade="${esc(grade)}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
-  function cardsFor(ids, placement = "home") {
-    return `<div class="channels ${ids.length === 2 ? "duo" : "four"}">${ids.map(id=>channel(id,placement)).join("")}</div>`;
+  function cardsFor(ids) {
+    return `<div class="channels ${ids.length === 2 ? "duo" : "four"}">${ids.map(channel).join("")}</div>`;
   }
   function pitch(service, label, showId) {
     const program = service === "sponsorship" && programming.includes(showId) ? "/" + showId : "";
     return availableTracks().some(([id]) => id === service)
       ? `<a href="#inquiry/${service}${program}">${label} →</a>` : "";
   }
-  const channel=(id, placement="home")=>{
-    if(id==="band-of-the-month"){
-      const name=desk().band||"The Halftones";
-      const art=window.GRLPhotos?.artists?.[name];
-      const cover=art?.thumb ? '<img loading="lazy" src="'+esc(art.thumb)+'" alt="'+esc(art.alt)+'"><strong>'+esc(name)+'</strong>' : '<strong>'+esc(name)+'</strong>';
-      return '<a href="#series/band-of-the-month" class="channel ed-month"><div class="screen">'+cover+' </div><div class="channel-info"><h3>Band of the Month</h3><p>'+esc(desk().bandMonth||"January 2027")+'</p><b>Explore the series</b></div></a>';
-    }
+  function seriesCover(id){
+    const band=desk().band||"The Halftones";
+    const images={
+      "garys-rock-run":"series/gary-horns-v2.webp",
+      "melissa-on-main":"series/melissa-toast-v4.webp",
+      "party-like-kelly":"dispatch/DeXfdHstnIH.jpg",
+      "band-of-the-month":window.GRLPhotos?.artists?.[band]?.thumb?.replace(/^assets\//,""),
+    };
+    return {id,image:images[id],y:{"garys-rock-run":31,"melissa-on-main":25,"party-like-kelly":42}[id]};
+  }
+  const channel=id=>{
     const count=window.GRLArchive.count(id);
     const s=series.find(show=>show.id===id);
-    let art=s.art?seriesImage(s,placement):id==="party-like-kelly"?shot("DeXfdHstnIH","Kelly Wheeler at the lake"):id==="late-night-lauren"?shot("DeV2YqUtEEp","Late Night Lauren on GRL"):'<span class="electric-type">BAND<br>OF THE<br>MONTH<span>★</span></span>';
-    const first = orderedGroups(social.programs?.[id]?.groups)[0]?.picks[0];
-    const latest = first && (first.title || first.artist || tvCurated.get(first.code)?.title);
-    const feature = latest && flagships.includes(id) ? `<span class="series-feature">Watch · ${esc(latest)}</span>` : "";
-    return `<a class="channel ${id}" href="#series/${id}"><div class="screen">${art}</div><div class="channel-info"><h3>${s.name}</h3><p>${lineup[id]}</p>${feature}<b>${id==="band-of-the-month"?"Suggest a band":count?`Explore ${count} posts`:"See coverage"} <span aria-hidden="true">→</span></b></div></a>`;
+    const band=id==="band-of-the-month";
+    const latest=orderedGroups([{picks:social.programs[id].groups.flatMap(g=>g.picks)}])[0].picks[0];
+    const cover=seriesCover(id);
+    const name=band?"Band of the Month":s.name;
+    const line=band?(desk().band||"The Halftones")+" · "+(desk().bandMonth||"January 2027"):lineup[id];
+    const label=latest?.title||latest?.artist;
+    return '<a class="channel '+id+'" href="#series/'+id+'"><div class="screen tv-cover">'+
+      coverArt(cover,false)+'</div><div class="channel-info"><h3>'+esc(name)+'</h3><p>'+esc(line)+'</p>'+
+      (label?'<span class="tv-latest">Latest · '+esc(label)+'</span>':'')+
+      '<b>'+(count?"Explore "+count+" posts":"Explore the series")+' <span aria-hidden="true">→</span></b></div></a>';
   };
   // Keep the lettering separate from the reel so it's sharp at any pixel density.
   // Both lockups use the same 640 x 360 stage with the face on the right.
   function showLettering(id) {
-    const art = id === "real-bartenders" ?
+    const art = {
+      "real-bartenders":
       `<g transform="rotate(-5 170 143)" text-anchor="middle">
         <path fill="#ffd15a" d="M36 78h45v3H36z M259 78h45v3h-45z M50 87h31v2H50z M259 87h31v2h-31z"/>
         <text x="170" y="96" textLength="153" lengthAdjust="spacingAndGlyphs" class="tv-block" font-size="44" letter-spacing="2" fill="#fff4da">THE REAL</text>
         <text x="170" y="166" textLength="294" lengthAdjust="spacingAndGlyphs" class="tv-block" font-size="88" fill="#ffd150">BARTENDERS</text>
         <text x="170" y="211" textLength="219" lengthAdjust="spacingAndGlyphs" class="tv-script" font-size="48" fill="#fff4da">of Grapevine</text>
         <path fill="#ffd15a" d="m40 183 3 9 10 .4-8 6 3 9-8-5.7-8 5.7 3-9-8-6 10-.4z m260 0 3 9 10 .4-8 6 3 9-8-5.7-8 5.7 3-9-8-6 10-.4z"/>
-      </g>` :
+      </g>`,
+      "late-night-lauren":
       `<g transform="rotate(-6 173 151)" text-anchor="middle">
         <path fill="#ff76b5" d="m40 64 3.5 17L59 85l-15.5 4-3.5 17-4-17-15-4 15-4z M297 40l5 25 20 5-20 5-5 25-5-25-20-5 20-5z"/>
         <text x="173" y="106" textLength="218" lengthAdjust="spacingAndGlyphs" class="tv-serif" font-size="37" letter-spacing="3" fill="#fff2fa">LATE NIGHT</text>
@@ -259,7 +270,34 @@
           <path d="M43 224Q157 193 291 219Q167 208 44 231Z"/>
         </g>
         <path fill="#fff3e7" d="m284 83 2 8 8 2-8 2-2 8-2-8-8-2 8-2zM299 192l3 15 14 3-14 3-3 15-3-15-14-3 14-3z"/>
-      </g>`;
+      </g>`,
+      "garys-rock-run":`<g transform="rotate(-7 172 155)" text-anchor="middle">
+        <path fill="#ff8936" d="M21 84h43v5H21zm12 10h31v3H33zM279 84h42v5h-42zm0 10h30v3h-30z"/>
+        <text x="168" y="108" class="tv-script" font-size="87" textLength="190" lengthAdjust="spacingAndGlyphs" fill="#fff4d9">Gary’s</text>
+        <g class="tv-block" fill="#ff993f" font-size="124">
+          <text x="164" y="207" textLength="269" lengthAdjust="spacingAndGlyphs">ROCK</text>
+          <text x="204" y="286" textLength="191" lengthAdjust="spacingAndGlyphs" font-size="92" fill="#fff4d9">RUN</text>
+        </g>
+        <path fill="#ff993f" d="M50 216h48l-27 31h29l-75 53 23-42H23z"/>
+      </g>`,
+      "melissa-on-main":`<g transform="rotate(-6 161 155)" text-anchor="middle">
+        <path fill="#77f5df" d="m65 47 5 18 18 5-18 4-5 19-5-19-19-4 19-5zM270 61l4 12 12 4-12 3-4 14-4-14-13-3 13-4z"/>
+        <text x="157" y="170" class="tv-script" font-size="107" textLength="279" lengthAdjust="spacingAndGlyphs" fill="#73f7e2">Melissa</text>
+        <path d="M33 193Q160 170 297 191Q163 181 33 202Z" fill="#76f7df"/>
+        <text x="164" y="251" class="tv-block" font-size="67" letter-spacing="4" textLength="228" lengthAdjust="spacingAndGlyphs" fill="#fff6df">ON MAIN</text>
+      </g>`,
+      "party-like-kelly":`<g transform="rotate(-7 162 150)" text-anchor="middle">
+        <path fill="#ffc551" d="M246 38h6v26h-6zM267 69l13-24 6 4-14 23zM284 80l22-11 3 6-23 11z"/>
+        <text x="154" y="114" class="tv-block" font-size="63" textLength="232" lengthAdjust="spacingAndGlyphs" fill="#fff4df" letter-spacing="2">PARTY LIKE</text>
+        <text x="166" y="251" class="tv-script" font-size="167" textLength="242" lengthAdjust="spacingAndGlyphs" fill="#dc9bff">Kelly</text>
+      </g>`,
+      "band-of-the-month":`<g transform="rotate(-4 156 131)" class="tv-block" text-anchor="middle">
+        <text x="160" y="117" font-size="108" textLength="253" lengthAdjust="spacingAndGlyphs" fill="#d8ff67">BAND</text>
+        <path d="M35 138h57v5H35zm190 0h60v5h-60z" fill="#d8ff67"/>
+        <text x="160" y="158" font-size="43" textLength="113" lengthAdjust="spacingAndGlyphs" fill="#fff9dc" letter-spacing="2">OF THE</text>
+        <text x="160" y="241" font-size="95" textLength="263" lengthAdjust="spacingAndGlyphs" fill="#d8ff67">MONTH</text>
+      </g>`,
+    }[id]||"";
     return `<svg class="tv-lettering" viewBox="0 0 640 360" aria-hidden="true" focusable="false">${art}</svg>`;
   }
   // Link series artwork to the collection and the dated episode to its original.
@@ -272,16 +310,16 @@
     const reels = groups.flatMap(group => group.picks).filter(playable);
     const manual=desk().episodes?.[id];
     const saved=manual?.title&&reel(manual.url,manual.title);
-    const newest = items => items.filter(playable).sort((a,b) => tvPosts.get(b.code)[1].localeCompare(tvPosts.get(a.code)[1]))[0];
+    const newest = items => orderedGroups([{picks:items.filter(playable)}])[0].picks[0];
     const pick = newest(groups[0]?.picks||[]) || newest(reels);
-    if (!pick) return channel(id, "tv");
+    if (!pick) return channel(id);
     const name = program.title.join(" ");
     const title=saved?manual.title:pick.title;
     const link=saved?manual.url:"https://www.instagram.com/reel/"+pick.code+"/";
     const code=link.split("/").filter(Boolean).at(-1);
     // An editor can replace the episode. Don't borrow a guest or runtime from a different reel.
     const clip=groups.flatMap(group=>group.picks).find(item=>item.code===code);
-    const cover={id, name, image:clip?.still, runtime:clip?.runtime};
+    const cover={id,name,image:clip?.still,runtime:clip?.runtime,y:clip?.y};
     return '<article class="ed-video '+id+'" data-post="'+esc(code)+'">'+reel(link,title,cover)+'<div><a class="ed-kicker ed-episode-name" href="#series/'+id+'">'+esc(name)+'</a>'+
       '<h3>'+esc(title)+'</h3><a href="#series/'+id+'">All episodes</a></div></article>';
   }
@@ -403,14 +441,18 @@
   function reel(url,title,cover){
     if(!/^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]{5,24}\/?$/.test(url))return "";
     const label=cover?cover.name+" · "+title:title;
-    const photo=cover?.image?`<img class="tv-still" src="assets/${esc(cover.image)}" alt="" loading="lazy" decoding="async">`:"";
-    const face=cover?photo+showLettering(cover.id)+
-      `<span class="tv-playmark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path d="M16 11.5 29 20 16 28.5Z" fill="#101012"/></svg>${esc(cover.runtime||"Play")}</span>`:"▶ Play video";
-    return `<button type="button" data-reel="${esc(url)}" data-caption="${esc(title)}" class="ed-play${cover?" has-art":""}" aria-label="Play ${esc(label)}">${face}</button>`;
+    const face=cover?coverArt(cover,true):"▶ Play video";
+    return `<button type="button" data-reel="${esc(url)}" data-caption="${esc(title)}" class="ed-play${cover?" has-art tv-cover":""}" aria-label="Play ${esc(label)}">${face}</button>`;
+  }
+  function coverArt(cover,playable){
+    const align=Number.isFinite(cover.y)?' style="--frame-y:'+cover.y+'%"':"";
+    const photo=cover.image?`<img class="tv-still" src="assets/${esc(cover.image)}"${align} alt="" loading="lazy" decoding="async">`:"";
+    const play=playable?`<span class="tv-playmark" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path d="M16 11.5 29 20 16 28.5Z" fill="#101012"/></svg>${esc(cover.runtime||"Play")}</span>`:"";
+    return photo+showLettering(cover.id)+play;
   }
   // Keep the centered title and play control usable if a still fails to load.
   main.addEventListener("error",e=>{
-    if(e.target.matches?.(".ed-video img.tv-still"))e.target.remove();
+    if(e.target.matches?.(".tv-cover img.tv-still"))e.target.remove();
   },true);
   main.addEventListener("click",e=>{
     const btn=e.target.closest("[data-reel]");
@@ -443,8 +485,8 @@
       <div class="tv-headline"><h1>${tvBadge}</h1><p>Pull up a stool with The Real Bartenders of Grapevine or join Lauren Jackson on the dance floor.</p><a href="#crew">Meet the GRL Crew →</a></div>
       <div class="jump-links"><button type="button" data-jump="tv-originals">GRL Originals ↓</button><button type="button" data-jump="tv-live">Live From Grapevine ↓</button></div>
       <section><h2 id="tv-originals" tabindex="-1">GRL Originals</h2>${featuredShows()}</section>
-      <section><h2 id="tv-live" tabindex="-1">Live From Grapevine</h2>${cardsFor(liveCoverage,"tv")}</section>
-      <section><h2>More GRL Originals</h2>${cardsFor(originals,"tv")}</section>
+      <section><h2 id="tv-live" tabindex="-1">Live From Grapevine</h2>${cardsFor(liveCoverage)}</section>
+      <section><h2>More GRL Originals</h2>${cardsFor(originals)}</section>
       <section class="ed-dispatch" data-dispatch hidden></section><nav class="show-tools" aria-label="More from GRL">${pitch("sponsorship","Sponsor an episode or series")}<a href="#archive">Search the archive</a><a href="#series/live-music-guide">Guide editions</a><a href="photos/">GRL in photos</a></nav>
     </div></div>`;
   }
@@ -525,7 +567,7 @@
     const {venue, also, artist} = pick;
     const rooms = [venue,also,pick.additional].filter(id=>id && catalog.venues.has(id));
     const links = rooms.map(id=>`<a href="#venue/${id}">${esc(roomLabels[id])}</a>`);
-    if (artist && catalog.artists.has(artist)) links.push(`<a href="#artist/${encodeURIComponent(artist)}">${pick.title?esc(artist):"Artist profile"}</a>`);
+    if (artist && catalog.artists.has(artist)) links.push(`<a href="#artist/${encodeURIComponent(artist)}">${pick.title&&pick.title!==artist?esc(artist):"Artist profile"}</a>`);
     return links.join("");
   }
   // Direct series visits start with the bundled catalog. Update just the profile
@@ -542,7 +584,7 @@
       if (target.innerHTML !== html) target.innerHTML = html;
     }
   }
-  function tvPick(pick, catalog) {
+  function tvPick(pick, catalog, id) {
     const { code, artist, venue } = pick;
     const original = tvCurated.get(code);
     const [, date, kind] = tvPosts.get(code) || [];
@@ -561,10 +603,16 @@
       : mark ? `<img class="tv-room-mark" src="assets/venue-marks/${mark}" alt="${esc(venueName)}" loading="lazy">`
       : venue ? `<img src="${esc(window.GRLPhotos.venues[venue]?.thumb || `assets/photos/thumbs/venues/${venue}.webp`)}" alt="${esc(venueName)}" loading="lazy">`
       : `<span class="tv-dateprint" aria-hidden="true">${esc(posted.slice(0,3))}<b>${esc(posted.match(/\d+/)[0])}</b></span>`;
-    return `<article class="tv-cut${kind && kind!=="Video"?" tv-graphic":""}" data-post="${code}">
-      <div class="tv-thumb">${thumb}</div>
+    const video=id!=="live-music-guide" && (kind==="Video"||platform==="TikTok");
+    const art={id,image:pick.still||pick.image||seriesCover(id).image,runtime:pick.runtime,y:pick.y};
+    const poster=video?coverArt(art,true):"";
+    const button=platform==="TikTok"?
+      `<a class="tv-cover" aria-label="Watch ${esc(title)} on TikTok" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${poster}</a>`:
+      `<button type="button" class="tv-cover" data-tv-open aria-label="Watch ${esc(title)}" aria-expanded="false">${poster}</button>`;
+    return `<article class="tv-cut ${id}${video?" has-poster":""}${kind && kind!=="Video"?" tv-graphic":""}" data-post="${code}">
+      <div class="tv-thumb">${video?button:thumb}</div>
       <div class="tv-info">
-        <p class="tv-meta">${kind==="Video"||platform==="TikTok"?"Video":kind==="Carousel"?"Carousel":"Photo"} <span aria-hidden="true">/</span> Posted ${esc(posted)}</p>
+        <p class="tv-meta">${kind==="Video"||platform==="TikTok"?"Video":kind==="Carousel"?"Carousel":"Photo"} <span aria-hidden="true">/</span> ${pick.added?"Added":"Posted"} ${esc(posted)}</p>
         <h3>${esc(title)}</h3>
         <div class="tv-related">${tvLinks(pick,catalog)}</div>
       </div>
@@ -576,19 +624,30 @@
     </article>`;
   }
 
+  main.addEventListener("click",e=>{
+    const cover=e.target.closest("[data-tv-open]");
+    if(cover)cover.closest(".tv-cut").querySelector("summary")?.click();
+  });
+  main.addEventListener("toggle",e=>{
+    if(!e.target.matches(".tv-cut .post-reader"))return;
+    const button=e.target.closest(".tv-cut").querySelector("[data-tv-open]");
+    button?.setAttribute("aria-expanded",String(e.target.open));
+    if(e.target.open&&button===document.activeElement)e.target.scrollIntoView({block:"nearest"});
+  },true);
+
   // Preserve editorial groupings (episodes, field coverage, nights out).
   // Use publication dates within each, without changing the source archive.
   function orderedGroups(groups = []) {
     const dateOf = item => tvPosts.get(item.code)?.[1] || tvCurated.get(item.code)?.date || "";
     return groups.map(group => ({...group,
-      picks: [...group.picks].sort((a,b) => dateOf(b).localeCompare(dateOf(a)))
+      picks: [...group.picks].sort((a,b) => dateOf(b).localeCompare(dateOf(a))||(b.published||0)-(a.published||0))
     }));
   }
-  function tvSection(section, catalog, number) {
+  function tvSection(section, catalog, number,id) {
     const when = section.night ? displayDate(section.night,{weekday:"short",month:"short",day:"numeric",year:"numeric"}) : "";
     return `<section class="tv-collection" aria-labelledby="collection-${number}">
       <div class="tv-section-line"><h2 tabindex="-1" id="collection-${number}">${esc(section.name)}</h2>${when?`<time datetime="${section.night}">${when}</time>`:""}</div>
-      <div class="tv-cuts">${section.picks.map(pick=>tvPick(pick,catalog)).join("")}</div>
+      <div class="tv-cuts">${section.picks.map(pick=>tvPick(pick,catalog,id)).join("")}</div>
     </section>`;
   }
 
@@ -616,13 +675,14 @@
         <div class="tv-actions">${action}${archive}${guide || band ? "" : pitch("sponsorship","Sponsor an episode or series",id)}${guide?'<a href="#updates">Get the guide by email</a>':band?'<a href="#artists">Browse local artists →</a>':""}</div>
       </header>
       ${band?spotlight():""}
-      ${desk().episodes?.[id]?.title?'<section class="ed-spot"><h2>'+esc(desk().episodes[id].title)+'</h2>'+reel(desk().episodes[id].url,desk().episodes[id].title)+'</section>':""}
+      ${desk().episodes?.[id]?.title&&!program.groups.some(g=>g.picks.some(p=>desk().episodes[id].url?.includes("/"+p.code+"/")))?'<section class="ed-spot"><h2>'+esc(desk().episodes[id].title)+'</h2>'+reel(desk().episodes[id].url,desk().episodes[id].title)+'</section>':""}
+      ${orderedGroups(program.groups).map((g,i)=>tvSection(g,catalog,i,id)).join("")}
       ${band?`<section class="tv-send"><h2>What to send</h2>
         <ol><li><b>The band</b> Name the act and link to its official site or social profile.</li>
         <li><b>The sound</b> Add a track or a live clip in the Listen link field. Tell us where you caught the band in the short bio.</li>
         <li><b>The photo</b> If you have permission, include a shot of the band and the photographer’s name.</li></ol>
         <p>Jaime reviews submissions before anything appears on GRL.</p></section>`:
-        orderedGroups(program.groups).map((g,i)=>tvSection(g,catalog,i)).join("")}
+        ""}
       <nav class="tv-more" aria-label="Explore more GRL TV"><h2>${next?"Also live from Grapevine":"More GRL TV"}</h2>
         ${related.map(other=>`<a href="#series/${other}">${esc(series.find(o=>o.id===other).name.replace("Grapevine Rocks Live: ",""))} →</a>`).join("")}
         <a href="#tv">All series →</a>${archive}

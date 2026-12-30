@@ -1,6 +1,39 @@
 (() => {
   "use strict";
   const posts = window.GRLPostIndex;
+  // One entry per reel. Reuse the same frame across series without replacing
+  // curated titles, venue links, groupings or dates.
+  const clips=new Map((window.GRLTVPosts||[]).map(row=>[row.code,row]));
+  const known=new Set(posts.map(row=>row[0]));
+  const programs=window.GRLSocial.programs;
+  for(const clip of clips.values()){
+    if(!clip.series)continue;
+    const {code,title,date,artist,venue,published}=clip;
+    for(const {id,extra} of clip.series){
+      const program=programs[id];
+      if(!program||program.groups.some(group=>group.picks.some(p=>p.code===code)))continue;
+      const flagship=id==="real-bartenders"||id==="late-night-lauren";
+      const key=flagship&&extra?"Clips and previews":id==="band-of-the-month"?"Featured bands":"Latest coverage";
+      let group=flagship&&!extra?program.groups[0]:program.groups.find(g=>g.name===key);
+      if(!group){
+        group={name:key,picks:[]};
+        if(flagship)program.groups.push(group);
+        else program.groups.unshift(group);
+      }
+      group.picks.push({code,title,artist,venue,published,note:clip.note,added:clip.added});
+    }
+    if(!known.has(code)){
+      posts.push([code,date,"Video",venue==="tolberts"?"Tolbert’s":"Grapevine, Texas",clip.series.map(s=>programs[s.id].title.join(" "))]);
+      known.add(code);
+    }
+  }
+  posts.sort((a,b)=>b[1].localeCompare(a[1])||(clips.get(b[0])?.published||0)-(clips.get(a[0])?.published||0));
+  for(const program of Object.values(programs)){
+    for(const pick of program.groups.flatMap(g=>g.picks)){
+      const frame=clips.get(pick.code);
+      if(frame&&!pick.still)Object.assign(pick,{still:"series/tv/"+pick.code+".jpg",runtime:frame.runtime,y:frame.y});
+    }
+  }
   const esc = (s) =>
     String(s).replace(
       /[&<>"']/g,
@@ -140,7 +173,7 @@
   const seriesTerms = new Map([
     ["party-like-kelly", "Kelly Wheeler"], ["garys-rock-run", "Gary’s Rock Run"],
     ["melissa-on-main", "Melissa On Main"], ["late-night-lauren", "Late Night Lauren"],
-    ["live-music-guide", "Live music guide"], ["real-bartenders", "The Real Bartenders of Grapevine"],
+    ["band-of-the-month", "Band of the Month"], ["live-music-guide", "Live music guide"], ["real-bartenders", "The Real Bartenders of Grapevine"],
   ]);
   // Keep curated features searchable even when the original post lacks a hashtag.
   const keys = new Map(posts.map(([code, date, kind, place, tags]) => [

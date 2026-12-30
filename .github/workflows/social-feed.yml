@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
+  # A second opportunity to catch posts when the scheduled queue is delayed.
+  workflow_run:
+    workflows: ["Mirror published catalog"]
+    types: [completed]
+    branches: [main]
   repository_dispatch:
     types: [grl-post-published]
 
@@ -18,7 +23,9 @@ jobs:
   read-posts:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 14
+    outputs:
+      posters: ${{ steps.frames.outputs.count }}
     defaults:
       run:
         working-directory: scripts/scout
@@ -40,10 +47,58 @@ jobs:
           GRL_THREADS_TOKEN: ${{ secrets.GRL_THREADS_TOKEN }}
           GRL_TIKTOK_TOKEN: ${{ secrets.GRL_TIKTOK_TOKEN }}
           GRL_INSTAGRAM_TOKEN: ${{ secrets.GRL_INSTAGRAM_TOKEN }}
-        run: node post-feed.cjs read "$RUNNER_TEMP/posts.json" "$RUNNER_TEMP/grl-account.json"
+        run: node post-feed.cjs read "$RUNNER_TEMP/posts.json" "$RUNNER_TEMP/grl-account.json" "$RUNNER_TEMP/tv-input.json"
       - name: Update the website
         env:
           GRL_SCHEDULE_KEY: ${{ secrets.GRL_SCHEDULE_KEY }}
         run: node post-feed.cjs publish "$RUNNER_TEMP/posts.json"
+      - name: Check GRL TV episodes and select new frames
+        id: frames
+        run: |
+          npm ci --prefix tv --ignore-scripts --no-fund --no-audit
+          node tv/test.cjs
+          node tv/scan.cjs "$RUNNER_TEMP/grl-tv" "$RUNNER_TEMP/tv-input.json"
+      - uses: actions/upload-artifact@v4
+        if: steps.frames.outputs.count > 0
+        with:
+          name: tv-posters
+          path: ${{ runner.temp }}/grl-tv/
+          retention-days: 1
+          if-no-files-found: error
       - if: always()
-        run: rm -f "$RUNNER_TEMP/posts.json" "$RUNNER_TEMP/grl-account.json"
+        run: rm -f "$RUNNER_TEMP/posts.json" "$RUNNER_TEMP/grl-account.json" "$RUNNER_TEMP/tv-input.json"
+
+  publish-tv:
+    needs: read-posts
+    if: needs.read-posts.outputs.posters > 0 && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: tv-posters
+          path: ${{ runner.temp }}/grl-tv
+      - name: Add verified episode frames and publish GRL TV
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/scout/tv/apply.cjs "$RUNNER_TEMP/grl-tv"
+          git add -- index.html tv-posts.js assets/series/tv
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish the latest GRL TV episodes and stills"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
