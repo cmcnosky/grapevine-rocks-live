@@ -90,6 +90,7 @@ async function verify(file){
   }
   if(a.flyer){
     summary.push("",a.flyer.listings+" listings and "+a.flyer.exceptions+" notices checked against the printed GRL guide. Differences: "+a.flyer.differences.length+".");
+    for(const d of a.flyer.corrections)summary.push("Confirmed time correction: "+d);
     for(const d of a.flyer.differences)console.warn("::warning::Check schedule change against GRL guide: "+d);
   }
   if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary.join("\n")+"\n");

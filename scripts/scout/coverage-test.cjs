@@ -68,7 +68,19 @@ assert.equal(localMatch({...nap,venue:{...nap.venue,name:"Historic Grapevine nea
       else calendar.edition.notices.push({date,venueId,title:time});
     }
   }
-  assert.deepEqual(compareGuide(calendar,today),{listings:42,exceptions:7,differences:[]});
+  assert.equal(compareGuide(calendar,today).differences.length,3);
+  for(const fix of ref.corrections){
+    const row=calendar.shows.find(e=>e.date===fix.date&&e.venueId===fix.venueId&&e.time===fix.printed);
+    Object.assign(row,{time:fix.time,endTime:fix.endTime,sources:[{url:fix.source}]});
+  }
+  const checked=compareGuide(calendar,today);
+  assert.deepEqual(checked.differences,[]);
+  assert.deepEqual([checked.listings,checked.exceptions,checked.corrections.length],[42,7,3]);
+  for(const changes of [{status:"cancelled"},{title:"Unrelated show"},{time:"21:00"},{endTime:"23:00"},{sources:[]}]){
+    const copy=structuredClone(calendar);
+    Object.assign(copy.shows.find(e=>e.venueId==="willhoites"&&e.date==="2026-12-30"),changes);
+    assert.equal(compareGuide(copy,today).differences.length,1);
+  }
   calendar.shows[0].endTime="";
   calendar.shows[1].time="23:00";
   calendar.shows[2].status="cancelled";

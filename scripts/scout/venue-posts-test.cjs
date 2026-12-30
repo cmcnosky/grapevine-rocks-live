@@ -37,6 +37,11 @@ for(const [date,rows] of Object.entries(ref.days))for(const [venueId,time,endTim
   if(time.includes(":"))proof.shows.push({venueId,date,time,endTime,title:w.join(" ")});
   else proof.edition.notices.push({venueId,date,title:time});
 }
+// The printed guide has since been corrected at other venues.
+for(const fix of ref.corrections){
+  const event=proof.shows.find(e=>e.date===fix.date&&e.venueId===fix.venueId&&e.time===fix.printed);
+  Object.assign(event,{time:fix.time,endTime:fix.endTime,sources:[{url:fix.source}]});
+}
 const status=confirmed=>{
   const v={name:venue.name,status:"review",message:"No venue dates."};
   venueCoverage({items:[],checks:[v,{url:ref.url,status:"ok",posterVerified:confirmed}]},proof,date,compareGuide(proof,date));

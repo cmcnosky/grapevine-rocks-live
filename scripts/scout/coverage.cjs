@@ -176,7 +176,7 @@ async function extend(report,catalog,today,get=read){
         const post=socials.find(p=>Math.abs(p.timestamp*1000-Date.parse(x.date))<31*86400000&&p.caption.text.includes(date)&&safe(p.caption.text)&&p.caption.text.toLowerCase().includes(x.artist.toLowerCase()+" live at "));
         const match=post?.caption.text.toLowerCase().split(x.artist.toLowerCase()+" live at ")[1]?.match(/^(\d{1,2}(?::\d\d)?\s*(?:am|pm))\b/);
         if(match){x.time=normalizeClock(match[1]);x.supportURL=post.sourceURL;x.notes="";}
-        if(x.date==="2026-12-30"&&/^Tom Loris$/i.test(x.artist)&&/Tom Loris at Willhoite.s Schedule Wed, 30 Dec, 2026 at 08:00 pm/i.test(text(await get(willListing)))){
+        if(!x.time&&x.date==="2026-12-30"&&/^Tom Loris$/i.test(x.artist)&&/Tom Loris at Willhoite.s Schedule Wed, 30 Dec, 2026 at 08:00 pm/i.test(text(await get(willListing)))){
           x.time="20:00";x.artist=x.title="Tom Loris";x.supportURL=willListing;x.notes="";
         }
       }

@@ -99,7 +99,8 @@ async function run(out){
       status:guide.differences.length?"review":"ok",
       message:guide.differences.length
         ? "Calendar differs from the printed guide. Check for subsequent changes: "+guide.differences.slice(0,6).join(", ")
-        : guide.listings+" listings and "+guide.exceptions+" notices match the guide from today onward."
+        : guide.listings+" listings and "+guide.exceptions+" notices checked against the guide."+
+          (guide.corrections.length?" Confirmed time corrections: "+guide.corrections.join(", "):"")
     });
     fs.writeFileSync(out,JSON.stringify(data),{mode:0o600});
     console.log("Checks completed: %d. Findings: %d. Source alerts: %d.",data.checks.length,data.items.length,data.checks.filter(c=>c.status!=="ok").length);

@@ -5,6 +5,11 @@
     "c0c0f952eb1a6398763b644a48392986eed52bf20ef979f9a964cc5dc02f6c90",
     "dd13ad1a5ee39cc9d7de89b29c1dd7612ad6439a64466e63de70e8d6152248c8"
   ],
+  "corrections": [
+    {"date":"2026-12-30","venueId":"willhoites","printed":"21:00","time":"20:00","endTime":"","source":"https://happeningnext.com/event/tom-loris-at-willhoites-eid3a0edlwkgg"},
+    {"date":"2026-12-31","venueId":"piaf","printed":"19:00","time":"19:30","endTime":"21:30","source":"https://piafkitchen.com/events/sylvester-jones-296/"},
+    {"date":"2026-12-31","venueId":"chez-fabien","printed":"19:00","time":"19:30","endTime":"21:30","source":"https://chezfabienbistro.com/events/george-miadis-15/"}
+  ],
   "days": {
     "2026-12-28": [
       ["tolberts","20:00","22:30","Jerry Don Branch","Mike Morgan"],

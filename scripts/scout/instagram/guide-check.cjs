@@ -9,7 +9,7 @@ function compareGuide(catalog,today) {
   const {guideURL,guideThrough,posterHash,notices=[]}=catalog.edition||{};
   if(today>reference.through||reference.url!==guideURL||reference.through!==guideThrough||
       !reference.hashes.includes(posterHash))return null;
-  const differences=[];
+  const differences=[],corrections=[];
   let listings=0,exceptions=0;
   for(const [date,rows] of Object.entries(reference.days)){
     if(date<today)continue;
@@ -22,15 +22,23 @@ function compareGuide(catalog,today) {
           differences.push(date+" "+venueId+" notice");
       }else{
         listings++;
-        const slots=events.filter(e=>e.time===start);
+        // Preserve the printed times. Count an editorial correction only when the
+        // named act, date, performance interval and evidence all still match.
+        const fix=reference.corrections?.find(x=>matches(x)&&x.printed===start);
+        const slots=events.filter(e=>e.time===start||e.time===fix?.time);
         const entry=slots[0];
         const copy=entry&&clean([entry.title,entry.cover,entry.summary].join(" "));
-        if(slots.length!==1||(end&&entry.endTime!==end)||!words.every(w=>copy.includes(clean(w))))
-          differences.push(date+" "+venueId+" "+start);
+        const key=date+" "+venueId+" "+start;
+        if(slots.length!==1||!words.every(w=>copy.includes(clean(w))))differences.push(key);
+        else if(fix){
+          if(entry.time===fix.time&&(entry.endTime||"")===fix.endTime&&entry.sources?.some(s=>s.url===fix.source))
+            corrections.push(key+" → "+fix.time);
+          else differences.push(key+" → "+fix.time);
+        }else if(end&&entry.endTime!==end)differences.push(key);
       }
     }
   }
-  return {differences,listings,exceptions};
+  return {differences,listings,exceptions,corrections};
 }
 
 // Instagram serves separate resolutions of the same artwork. Accept only
