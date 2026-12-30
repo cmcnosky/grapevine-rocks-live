@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 18,
+  "revision": 20,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -3173,24 +3173,19 @@
       "date": "2026-12-31",
       "title": "George Miadis",
       "artist": "George Miadis",
-      "time": "19:00",
-      "endTime": "",
+      "time": "19:30",
+      "endTime": "21:30",
       "genres": "Live music",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
-          "label": "GRL • December 28 – January 3",
-          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
-        },
-        {
-          "label": "Chez Fabien official events",
+          "label": "Chez Fabien · performance schedule",
           "url": "https://chezfabienbistro.com/events/george-miadis-15/"
         }
       ],
-      "sourceStatus": "Times differ — recheck",
-      "verifiedAt": "2026-12-29",
-      "sourceNote": "GRL lists 7 PM. Chez Fabien lists the performance from 7:30 to 9:30 PM."
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-30"
     },
     {
       "id": "grl-piaf-2026-12-31-1930",
@@ -3198,24 +3193,23 @@
       "date": "2026-12-31",
       "title": "Sylvester Jones Jr.",
       "artist": "Sylvester Jones Jr.",
-      "time": "19:00",
-      "endTime": "",
+      "time": "19:30",
+      "endTime": "21:30",
       "genres": "Live music",
       "cover": "Not listed",
-      "summary": "",
+      "summary": "PIAF’s New Year’s Eve party starts at 7 PM. Sylvester Jones Jr. plays from 7:30 to 9:30 PM.",
       "sources": [
         {
-          "label": "GRL • December 28 – January 3",
-          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+          "label": "PIAF · performance schedule",
+          "url": "https://piafkitchen.com/events/sylvester-jones-296/"
         },
         {
-          "label": "PIAF official events",
-          "url": "https://piafkitchen.com/events/sylvester-jones-296/"
+          "label": "PIAF · New Year’s Eve party",
+          "url": "https://piafkitchen.com/events/new-years-eve-at-piaf-007-casino-night/"
         }
       ],
-      "sourceStatus": "Times differ — recheck",
-      "verifiedAt": "2026-12-29",
-      "sourceNote": "GRL lists 7 PM. PIAF lists the performance from 7:30 to 9:30 PM."
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-30"
     },
     {
       "id": "grl-rock-and-brews-2026-12-31-2000",
@@ -4986,28 +4980,27 @@
       "date": "2026-12-30",
       "title": "DJ Tom Loris",
       "artist": "DJ Tom Loris",
-      "time": "21:00",
+      "time": "20:00",
       "endTime": "",
       "genres": "DJ",
       "cover": "Not listed",
       "summary": "",
       "sources": [
         {
-          "label": "GRL • December 28 – January 3",
-          "url": "https://www.instagram.com/p/DhgdbJXtkS1/"
+          "label": "KenRan Productions · Dec 30 show time",
+          "url": "https://happeningnext.com/event/tom-loris-at-willhoites-eid3a0edlwkgg"
         },
         {
           "label": "Official calendar",
           "url": "https://www.willhoites.com/wp-content/uploads/2026/12/Willhoites-Dec-2026-posts.jpg"
         },
         {
-          "label": "Performance time",
-          "url": "https://happeningnext.com/event/tom-loris-at-willhoites-eid3a0edlwkgg"
+          "label": "Willhoite’s · this week’s lineup",
+          "url": "https://www.instagram.com/p/DhlCAcvBudV/"
         }
       ],
-      "sourceStatus": "Times differ — recheck",
-      "verifiedAt": "2026-12-29",
-      "sourceNote": "GRL lists DJ Tom Loris at 9 PM. A separate event listing says 8 PM. Willhoite’s confirms the date but gives no start time on its poster."
+      "sourceStatus": "Booking agency",
+      "verifiedAt": "2026-12-30"
     },
     {
       "id": "grl-grapevine-elks-2026-12-31-2030",
@@ -6572,6 +6565,26 @@
         {
           "label": "Official calendar",
           "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Venue calendar",
+      "verifiedAt": "2026-12-30"
+    },
+    {
+      "id": "grl-hop-and-sting-2027-01-01-1600",
+      "venueId": "hop-and-sting",
+      "date": "2027-01-01",
+      "title": "Live Music:  Tyler Curtis Rougeux",
+      "artist": "Tyler Curtis Rougeux",
+      "time": "16:00",
+      "endTime": "18:00",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://hopandsting.myshopify.com/pages/food-truck-schedule"
         }
       ],
       "sourceStatus": "Venue calendar",
