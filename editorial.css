@@ -418,7 +418,7 @@ html body #main .bill-day .grl-day-count{font:700 .9rem/1.1 var(--ed-body)!impor
 html body #main article.grl-event-row.bill-show{
   position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center;
   gap:0 .85rem!important;padding:.57rem .45rem .57rem .72rem!important;cursor:pointer;
-  border:0!important;border-bottom:1px solid #36363a!important;background:#101012!important;overflow:visible
+  border:0!important;border-bottom:2px solid #85858e!important;background:#101012!important;overflow:visible
 }
 html body #main article.bill-show:is(:hover,:focus-within,.is-expanded){background:#1b1b1e!important}
 html body #main article.grl-event-row.bill-show .grl-event-copy{
