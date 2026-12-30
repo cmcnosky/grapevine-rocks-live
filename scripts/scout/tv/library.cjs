@@ -7,8 +7,8 @@ const names={
   "real-bartenders":/\b(?:the)?realbartenders(?:ofgrapevine)?\b|\breal bartenders(?: of grapevine)?\b/,
   "late-night-lauren":/\blate\s*night\s*lauren\b/,
   "garys-rock-run":/\bgary(?:s)?\s*rock\s*run\b|\bshots\s*from\s*gary\b|\bgary(?:s)? (?:was there|captured|filmed|caught|shared|behind the camera)\b/,
-  "melissa-on-main":/\bmelissa\s*(?:on\s*main|rocks)\b|\bmelissa bass\b|\bmelissa (?:was there|captured|filmed|caught|shared)\b/,
-  "party-like-kelly":/\bparty\s*like\s*kel(?:ly)?\b|\bkelly\s*wheeler\b/,
+  "melissa-on-main":/\bmelissa\s*(?:on\s*main|rocks)\b|\bmelissa\s*bass2?\b|\bmelissa (?:was there|captured|filmed|caught|shared)\b/,
+  "party-like-kelly":/\bparty\s*like\s*kel(?:ly)?\b|\bkelly\s*wheeler\b|\bwheelerkelly\b/,
   "band-of-the-month":/\b(?:grl)?band\s*of\s*the\s*month\b/,
 };
 const codes=/^[\w-]{5,20}$/;

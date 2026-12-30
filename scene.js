@@ -53,7 +53,7 @@
     "De6BpFxxIuU","Df9QrXalj_6"
   ]);
   const nonPerformers = new Set([
-    "Gary","Melissa","Kelly Wheeler","Lauren","Gary’s Rock Run",
+    "Gary","Melissa","Kelly Wheeler","Lauren","Elexis","Jaime Paxton","Gary’s Rock Run",
     "Melissa On Main","Late Night Lauren","The Real Bartenders of Grapevine",
     "Live music guide","Live music","Music Bingo","Karaoke","Open jam","Carol of Lights",
     "Parade of Lights","GrapeFest"
@@ -82,14 +82,16 @@
       melissa:["melissa","melissaonmain"],
       kelly:["kellywheeler"],
       lauren:["lauren","latenightlauren"],
-      jaime:["jaime"],
-      chris:["chris"],
+      jaime:["jaime","jaimepaxton"],
+      elexis:["elexis","elexisrice"],
+      chris:["chrismcnosky"],
     };
     const wordKey = n=>String(n||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
     const matchCrew = n=> {
       if(!crew)return false;
       const crewKey=key(crew), valueKey=key(n), aliases=crewAliases[crewKey]||[crewKey];
       if(aliases.includes(valueKey))return true;
+      if(crewKey==="chris")return false;
       const words=" "+wordKey(n)+" ", needle=crewKey==="kelly"?"kelly":wordKey(crew);
       return Boolean(needle && words.includes(" "+needle+" "));
     };

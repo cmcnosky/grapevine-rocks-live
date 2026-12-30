@@ -1,0 +1,71 @@
+/* Crew directory and field reports */
+#main .tv-show .gary-tagline {display:block;color:#ffbb77;font-weight:800;margin-bottom:.2rem}
+#main .tv-show .tv-actions button:not(:first-child):is(:hover,:focus-visible),#main .team-follow a:is(:hover,:focus-visible){color:var(--grl-hover)}
+#main .team-follow {display:flex;align-items:center;gap:0 1.3rem;flex-wrap:wrap;padding:.4rem 0;border-bottom:1px solid var(--ed-rule)}
+#main .team-follow strong {color:#ffbc7a;font:700 1.5rem/1 var(--display);text-transform:uppercase}
+#main .team-follow a {display:inline-flex;align-items:center;min-height:44px;font:750 1rem/1.22 var(--body);color:#fff}
+#main .team-follow a:last-child {margin-left:auto}
+#main .team-news .tv-section-line {margin-top:.72rem}
+#main .team-news .tv-section-line h2 {font-size:clamp(1.6rem,3vw,2.1rem)}
+#main .team-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.65rem,1.4vw,1.14rem);background:transparent}
+#main .team-grid article {min-width:0;display:flex;flex-direction:column}
+#main .team-grid article .team-copy {display:flex;flex-direction:column;flex:auto;min-width:0;padding:.9rem 1rem .72rem}
+html body #main .team-grid article a.portrait {max-width:100%;width:100%;position:relative;display:block;aspect-ratio:1.66;margin:0;filter:none;overflow:hidden;background:#121216}
+html body #main .team-grid article a.portrait::after {display:none}
+#main .team-grid article .portrait:is(:focus-visible,:hover){outline:3px solid #ff97b8;outline-offset:-3px;z-index:2}
+html body #main .team-grid article .portrait img {object-position:50% 39%;filter:grayscale(1)}
+html body #main .team-grid article .team-face-1 img {object-position:50% 52%}
+html body #main .team-grid article .team-face-2 img {object-position:50% 35%}
+html body #main .team-grid article .team-face-4 img {object-position:50% 56%}
+html body #main .team-grid article .team-face-3 img {object-position:50% 6%}
+html body #main .team-grid article .team-face-5 img {object-position:50% 39%}
+html body #main .team-grid article[data-member=chris] a.portrait img,html body #main [data-member=chris] .tv-print img {padding:.5rem;object-fit:contain;object-position:center;filter:none;background:#080809}
+html body #main .team-grid .scene-label {font:780 .86rem/1.3 var(--body);text-transform:uppercase;letter-spacing:.055em}
+#main .team-grid article h2 {margin:.22rem 0 .3rem;font-size:clamp(1.9rem,3vw,2.6rem)}
+#main .team-grid article p {margin:0 0 .48rem;max-width:57ch;font:520 1.02rem/1.38 var(--body)}
+#main .team-grid .crew-credit,#main .crew-feature .crew-credit {position:absolute;left:0;bottom:0;max-width:100%;background:#111e;color:#fff;padding:.32rem .6rem;font:750 .81rem/1.18 var(--body);white-space:normal}
+#main .team-grid .crew-actions {margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:0 .7rem;flex-wrap:wrap}
+html body #main .team-grid .crew-primary {display:inline-flex;min-height:44px;align-items:center;color:#ffadd0;font:800 1.02rem/1.2 var(--body);margin:0}
+html body #main .team-grid .ed-play {width:auto;min-height:44px;background:none;border:0;color:white;padding:.1rem;font:750 .94rem/1.18 var(--body)}
+#main .team-grid .crew-latest {border-top:1px solid #59565d;margin-top:.2rem}
+html body #main .crew-latest a {display:grid;align-content:start;gap:.24rem;text-decoration:none;margin:0;padding:.57rem 0 .12rem}
+#main .crew-latest a span {color:#ddcbeb;font:700 .86rem/1.1 var(--body)}
+#main .crew-latest b {font:690 .98rem/1.28 var(--body);overflow-wrap:anywhere}
+html body #main .team-grid :is(a,button):is(:hover,:focus-visible),html body #main .crew-latest a:is(:hover,:focus-visible) b{color:var(--grl-hover)}
+#main .team-grid article:first-child {grid-column:1/-1;display:grid;grid-template-columns:minmax(12rem,30%) 1fr;align-items:stretch}
+html body #main .team-grid article:first-child .portrait {height:100%;aspect-ratio:auto;min-height:12rem}
+#main .team-grid article:first-child .team-copy {justify-content:center;padding:1rem clamp(1rem,3vw,2.7rem)}
+#main .team-grid article:first-child .crew-actions {margin-top:.25rem;justify-content:flex-start;gap:1.35rem}
+#main .crew-tools {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.67rem;margin:1rem 0}
+#main .crew-tools a {padding:.7rem .95rem;display:grid;align-content:start;gap:.35rem;border-left:3px solid #a976ce;background:#1e1d22;color:#f9f8f5;text-decoration:none;font-weight:550}
+#main .crew-tools b {font:700 1.56rem/1 var(--display);color:#ff98b9;text-transform:uppercase}
+#main .crew-tools a:is(:hover,:focus-visible) b{color:var(--grl-hover)}
+#main .crew-library>summary{cursor:pointer;color:#ffadd0;font:750 1.14rem/1.4 var(--body);padding:.86rem 0}
+#main .crew-library>summary:is(:hover,:focus-visible){color:var(--grl-hover)}
+#main .crew-feature .tv-print {background:#100f11;overflow:hidden}
+#main .crew-feature .tv-print img {object-position:center 36%}
+#main .crew-feature[data-member=chris] .tv-print .crew-credit {display:none}
+#main .crew-feature .tv-poster .ed-play{width:auto}
+#main .team-grid article[data-member=chris] .crew-credit {display:none}
+@media(max-width:61rem){
+ #main .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .team-grid article:first-child {grid-template-columns:35% 1fr}
+}
+@media(max-width:46rem){
+ #main .tv-late-night-lauren .tv-poster h1{font-size:clamp(1.78rem,9.4vw,3.9rem)}
+ #main .crew-feature .tv-solo .primary{width:89%;left:5%;transform:rotate(4deg)}
+ #main .crew-feature .tv-print .crew-credit {font-size:.73rem;padding:.19rem .3rem}
+}
+@media(max-width:40rem){
+ #main .team-grid,#main .crew-tools{grid-template-columns:1fr}
+ #main .team-grid article:first-child {display:flex}
+ html body #main .team-grid article:first-child .portrait{height:auto;aspect-ratio:1.44;min-height:0}
+ html body #main .team-grid article .team-face-0 img{object-position:50% 39%}
+ #main .team-grid article .team-copy,#main .team-grid article:first-child .team-copy {padding:.8rem .9rem}
+ #main .team-grid article:first-child .crew-actions {margin-top:0;justify-content:space-between;gap:0 .6rem}
+ #main .team-follow {gap:0 .6rem;padding-bottom:.12rem}
+ #main .team-follow strong {flex:1 0 100%;margin-top:.4rem;font-size:1.32rem}
+ #main .team-follow a {font-size:.94rem}
+ #main .tv-show .tv-actions {gap:.1rem .86rem}
+ #main .tv-show .tv-actions :is(button,a){font-size:.94rem}
+}

@@ -79,3 +79,13 @@ The Gary’s music posts workflow checks @shotsfromgary on Instagram and the Sho
 The reader accepts dated public posts from those accounts, skips profile and cover changes and links to the original. It cannot see every post behind a login. The publisher merges into `gary-posts.json` only. Existing posts survive source outages. The page filters out Instagram links already featured as episodes and lists the latest shows from the guide. Jaime’s catalog and the GRL TV episode importer stay independent.
 
 Run `node scripts/scout/gary-test.cjs` to check source matching, link validation, repeat scans and concurrent updates. To preview links without publishing, run `node scripts/scout/gary.cjs collect /tmp/gary-preview.json` with Chrome and the scout dependencies installed. Use a fresh output path.
+
+### Crew profiles and updates
+
+The GRL crew posts workflow runs at minutes 11, 26, 41 and 56 each hour. It also listens for the repository events `grl-post-published` and `crew-post-published`. The optional Mac backup runs `scripts/scout/crew-backup.cjs` every 900 seconds. Both publish through the same file-specific merge and retry logic. Only `crew-posts.json` is written. The owner catalog, show times and curated bios remain independent.
+
+The reader looks for public mentions, bylines and collaborations on GRL’s social feed and checks public Instagram embeds for GRL, Melissa, Lauren and Kelly. Individual accounts must post a GRL or series reference to qualify. The newest six GRL Instagram captions get another pass for edited credits and older unread captions rotate through the queue. If a source is inaccessible, the last working links stay visible. A private, uncredited or inaccessible post may never appear. The schedule is a polling target and delivery depends on the networks and GitHub Pages.
+
+The site puts the contributor’s newest available link on their card. Videos already present in a collection take priority over duplicated links. Gary’s dedicated source list and the existing GRL TV poster workflow continue independently.
+
+Run `node scripts/scout/crew-test.cjs` for source and publication checks. To inspect an unpublished batch, use `node scripts/scout/crew.cjs /tmp/grl-preview.json crew-posts.json` with a new output filename.

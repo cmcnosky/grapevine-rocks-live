@@ -1,0 +1,52 @@
+name: GRL crew posts
+on:
+  schedule:
+    - cron: "11,26,41,56 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [grl-post-published, crew-post-published]
+permissions:
+  contents: read
+concurrency:
+  group: crew-music-posts
+  cancel-in-progress: false
+jobs:
+  read:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node scripts/scout/crew-test.cjs
+      - run: node scripts/scout/crew.cjs "$RUNNER_TEMP/public-links.json" crew-posts.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crew-links
+          path: ${{ runner.temp }}/public-links.json
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: crew-links
+          path: ${{ runner.temp }}/incoming
+      - name: Publish only new verified links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/scout/gary-publish.cjs "$RUNNER_TEMP/incoming/public-links.json" --crew

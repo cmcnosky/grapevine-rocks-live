@@ -190,7 +190,7 @@ window.GRLSocial.programs = {
   },
   "melissa-on-main": {
     title: ["Melissa", "on Main"],
-    intro: "Melissa Bass went from cheering for her favorite bands to filming them for GRL when Gary headed to Terlingua. Follow her from the patio at AJ’s to the dance floor at Tolbert’s.",
+    intro: "When Gary headed to Terlingua for the chili cookoff, Melissa Bass picked up the camera. She already knew the bands by heart. Ask her about Ashmore or 90 Proof Country and you’ll see why.",
     groups: [
       { name: "Christmas weekend coverage", picks: [
         { code: "DhckgOotrXd", artist: "90 Proof Country", venue: "tolberts", note: "Melissa and Elexis capture 90 Proof Country bringing the party to Tolbert’s." },
@@ -199,7 +199,7 @@ window.GRLSocial.programs = {
       { name: "At Tolbert’s", picks: [
         littleQueenAtTolberts,
       ] },
-      { name: "Saturday on Main", night: "2026-12-12", picks: [
+      { name: "Saturday with Melissa", night: "2026-12-12", sequence: true, picks: [
         { code: "Dg4CDT4tPpG", artist: "Graceland Ninjaz", venue: "third-rail", note: "Melissa starts at Harvest Hall with mashups and a little Elvis swagger." },
         { code: "Dg4IY07NEBe", image: "series/Dg4IY07NEBe.webp", artist: "Brendon Preece", venue: "ajs-on-main", note: "A patio set with a little camera help from Lauren and Cody." },
         { code: "Dg4OYoKNBLS", artist: "Incognito", venue: "tolberts", note: "Melissa covers the stage while Elexis gets the view from the dance floor." },
@@ -217,7 +217,7 @@ window.GRLSocial.programs = {
   },
   "party-like-kelly": {
     title: ["Party Like", "Kelly"],
-    intro: "Kelly Wheeler takes the GRL microphone to the parade route, the lake, and the crowd on Main Street. Look for her interviews, local celebrations, and the occasional ride-home reminder.",
+    intro: "Kelly Wheeler was the subject of GRL’s first mini rock documentary. Now she’s the one with the mic, whether she’s out on the lake with four bands or hosting an ugly sweater contest at Willhoite’s.",
     groups: [
       { name: "Kelly on location", picks: [
         { code: "DhTYZFlt_Cc", title: "Willhoite’s Christmas bash", venue: "willhoites", note: "Kelly Wheeler hosts the ugly sweater contest during karaoke with DJ Mike Wilson, with birthday wishes for Laura and a send-off for Sarah’s last shift." },
@@ -247,7 +247,7 @@ window.GRLSocial.programs = {
   },
   "late-night-lauren": {
     title: ["Late Night", "Lauren"],
-    intro: "Lauren Jackson is a Grapevine mom, business owner, and live music fan. She takes the mic into the crowd to find out who’s singing, who’s dancing, and who’s giving back.",
+    intro: "Lauren Jackson hands the microphone to the people who came to see the show. Start at AJ’s karaoke night, then meet the neighbors raising money to pay off students’ lunch debt.",
     groups: [
       { name: "Episodes and features", picks: [
         // GRL original, 00:03.69.

@@ -1,6 +1,7 @@
 // Public post references from the GRL Instagram profile. Dec 14 snapshot with selected Dec 21–27, 2026 posts.
 // Generated from the first-party profile metadata. Tags use exact, curated artist, series, event and contributor matches.
 window.GRLPostIndex = [
+["DheQi5KNTVV", "2026-12-27", "Video", "Bohemian Bull", ["Mister Fantastic Blues Band", "Marcy Rodsky", "Elexis", "Blues at the Bull"]],
 ["DhdogQLtTjL", "2026-12-27", "Video", "Willhoite’s", ["Not That Band", "Late Night Lauren", "Lauren", "Live music"]],
 ["Dhdkr1gtEaL", "2026-12-27", "Video", "PIAF Kitchen + Wine + Bar", ["Sylvester Jones Jr.", "Late Night Lauren", "Lauren", "Live music"]],
 ["DhckgOotrXd", "2026-12-27", "Video", "Tolbert’s", ["90 Proof Country", "Melissa On Main", "Melissa", "Elexis", "Live music"]],
@@ -19,7 +20,7 @@ window.GRLPostIndex = [
 ["DhHK0E8tnaf", "2026-12-18", "Video", "Hop & Sting", ["Jacob Furr", "Gary’s Rock Run", "Gary", "Live music"]],
 ["Dg5pIB1NNqy", "2026-12-13", "Video", "Grapevine Elks Lodge", ["Live music", "DJ Mike Wilson", "Red Solo Cup Texas", "Karaoke", "Kelly Wheeler"]],
 ["Dg4eKPfNcqV", "2026-12-13", "Video", "Willhoite’s", ["One Last Remedy", "Melissa On Main", "Melissa", "Kelly Wheeler"]],
-["Dg4OYoKNBLS", "2026-12-13", "Video", "Tolbert’s", ["Incognito", "Melissa On Main", "Melissa"]],
+["Dg4OYoKNBLS", "2026-12-13", "Video", "Tolbert’s", ["Incognito", "Melissa On Main", "Melissa", "Elexis"]],
 ["Dg4IY07NEBe", "2026-12-13", "Video", "AJ’s on Main", ["Brendon Preece", "Live music", "Melissa On Main", "Melissa", "Lauren"]],
 ["Dg4CDT4tPpG", "2026-12-13", "Video", "Third Rail", ["Graceland Ninjaz", "Melissa On Main", "Melissa"]],
 ["Dg3oFsxNaBj", "2026-12-13", "Photo", "Grapevine Elks Lodge", ["Red Solo Cup Texas"]],
@@ -162,7 +163,7 @@ window.GRLPostIndex = [
 ["DfZAc2rN_B3", "2026-11-06", "Video", "AJ’s on Main", ["Karaoke"]],
 ["DfY65JnxmSU", "2026-11-06", "Video", "Tolbert’s", []],
 ["DfY3V3mkVA0", "2026-11-05", "Carousel", "Grapevine, Texas", []],
-["DfX5C0ItDbp", "2026-11-05", "Video", "Grapevine, Texas", ["Ashmore", "The 8 Tracks", "Darron Williams"]],
+["DfX5C0ItDbp", "2026-11-05", "Video", "Grapevine, Texas", ["Melissa On Main", "Melissa", "Ashmore", "The 8 Tracks", "Darron Williams"]],
 ["DfXYcTJNT7W", "2026-11-05", "Video", "Airport Cities VFW", ["Karaoke", "Alister King"]],
 ["DfWcwVbtLhl", "2026-11-05", "Video", "Tolbert’s", ["Ashmore"]],
 ["DfWQdXkxr_t", "2026-11-04", "Video", "Tolbert’s", ["Texas Flood"]],
@@ -476,7 +477,7 @@ window.GRLPostIndex = [
 ["DcxGv7Rt2yB", "2026-09-01", "Video", "Bohemian Bull", []],
 ["DcwY3QlFBMd", "2026-09-01", "Carousel", "Grapevine, Texas", ["Live music guide"]],
 ["DctiPLmNcus", "2026-08-31", "Photo", "Grapevine, Texas", []],
-["DcsJi0btzxQ", "2026-08-30", "Video", "Grapevine, Texas", []],
+["DcsJi0btzxQ", "2026-08-30", "Video", "Grapevine, Texas", ["Jaime Paxton"]],
 ["Dcq-xmDFHJf", "2026-08-30", "Carousel", "Willhoite’s", ["Strangle Love"]],
 ["DcpmMWDje-a", "2026-08-29", "Carousel", "Tolbert’s", []],
 ["DcnR3zfuMo3", "2026-08-29", "Video", "Willhoite’s", ["Strangle Love"]],
@@ -565,7 +566,7 @@ window.GRLPostIndex = [
 ["DbnqFaMhmhh", "2026-08-04", "Video", "Tolbert’s", []],
 ["DbnCDBNlnlY", "2026-08-04", "Carousel", "Grapevine, Texas", ["Open jam", "The Country Dead", "Dathan Martin"]],
 ["Dbl8c6eNBLj", "2026-08-03", "Photo", "Grapevine, Texas", []],
-["DbjkgazNVc4", "2026-08-02", "Video", "Grapevine Historic Main Street District", []],
+["DbjkgazNVc4", "2026-08-02", "Video", "Grapevine Historic Main Street District", ["Kelly Wheeler"]],
 ["DbhkE8xtwY7", "2026-08-01", "Video", "Tolbert’s", []],
 ["Dbe9UrMjfV_", "2026-07-31", "Carousel", "Willhoite’s", []],
 ["Dbe4YgRjbOs", "2026-07-31", "Carousel", "Tolbert’s", []],

@@ -53,6 +53,7 @@ async function run() {
       const { origin, pathname } = new URL(req.url());
       const method = req.method();
       if (origin === site && method === "GET") {
+        if (pathname === "/crew-posts.json" || pathname === "/gary-posts.json") return route.fulfill({json:[]});
         const file = path.resolve(root, "." + pathname + (pathname.endsWith("/") ? "index.html" : ""));
         if (file.startsWith(root + path.sep) && /\.(html|css|js|png|webp|jpe?g|svg|woff2?|ico)$/i.test(file)
             && fs.existsSync(file)) return route.fulfill({ path: file });

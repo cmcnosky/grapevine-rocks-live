@@ -286,6 +286,11 @@
         <path d="M33 193Q160 170 297 191Q163 181 33 202Z" fill="#76f7df"/>
         <text x="164" y="251" class="tv-block" font-size="67" letter-spacing="4" textLength="228" lengthAdjust="spacingAndGlyphs" fill="#fff6df">ON MAIN</text>
       </g>`,
+      "elexis":`<g transform="rotate(-5 160 164)" text-anchor="middle">
+        <text x="160" y="111" class="tv-block" font-size="56" letter-spacing="2" fill="#ffbb72">THROUGH</text>
+        <text x="160" y="208" class="tv-script" font-size="113" textLength="263" lengthAdjust="spacingAndGlyphs" fill="#ff93be">Elexis’s</text>
+        <text x="160" y="283" class="tv-block" font-size="79" letter-spacing="5" fill="#fff6df">LENS</text>
+      </g>`,
       "party-like-kelly":`<g transform="rotate(-7 162 150)" text-anchor="middle">
         <path fill="#ffc551" d="M246 38h6v26h-6zM267 69l13-24 6 4-14 23zM284 80l22-11 3 6-23 11z"/>
         <text x="154" y="114" class="tv-block" font-size="63" textLength="232" lengthAdjust="spacingAndGlyphs" fill="#fff4df" letter-spacing="2">PARTY LIKE</text>
@@ -438,10 +443,10 @@
     if(e.target.closest("[data-reload-feed]")){e.target.blur();syncFeed()}
   });
   setInterval(syncFeed,120000);document.addEventListener("visibilitychange",syncFeed);window.addEventListener("online",syncFeed);
-  function reel(url,title,cover){
+  function reel(url,title,cover,action="Play video"){
     if(!/^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]{5,24}\/?$/.test(url))return "";
     const label=cover?cover.name+" · "+title:title;
-    const face=cover?coverArt(cover,true):"▶ Play video";
+    const face=cover?coverArt(cover,true):"▶ "+esc(action);
     return `<button type="button" data-reel="${esc(url)}" data-caption="${esc(title)}" class="ed-play${cover?" has-art tv-cover":""}" aria-label="Play ${esc(label)}">${face}</button>`;
   }
   function coverArt(cover,playable){
@@ -500,21 +505,77 @@
     heading?.scrollIntoView({ block: "start" });
   });
 
-  function crew(){
-    const people=[
-      ["Jaime Paxton","Founder","Jaime brings more than 20 years in television production and creative development to GRL. She puts the guide together and tells the stories behind Grapevine’s stages.",shot("DcsJi0btzxQ","Jaime Paxton"),"https://www.instagram.com/reel/DcsJi0btzxQ/","Meet Jaime"],
-      ["Kelly Wheeler","Party Like Kelly","From a lakeside concert to a Halloween dispatch, Kelly takes the mic wherever Grapevine is celebrating.",shot("DeXfdHstnIH","Kelly Wheeler reporting from the lake"),"#series/party-like-kelly","Party Like Kelly"],
-      ["Lauren Jackson","Late Night Lauren","Lauren’s first stops with GRL included Willhoite’s and Chill. Her beat starts when the lights go down.",shot("DeV2YqUtEEp","Lauren Jackson’s introduction on GRL"),"#series/late-night-lauren","Late Night Lauren"],
-      ["Gary","Gary’s Rock Run","Gary welcomes you at the door at Tolbert’s. On a Rock Run, he takes his camera from stage to stage so you can catch the bands you missed.",seriesImage(series.find(s=>s.id==="garys-rock-run"),"crew"),"#series/garys-rock-run","Gary’s Rock Run"],
-      ["Melissa","Melissa on Main","Melissa takes us into the crowd, from Mission 5 at Willhoite’s to Ashmore at Tolbert’s.",seriesImage(series.find(s=>s.id==="melissa-on-main"),"crew"),"#series/melissa-on-main","Melissa on Main"],
-      ["Elexis Rice","Live music coverage","Elexis brings us into the crowd for Blues at the Bull and the bands playing around town.",'<span class="ed-initial">E</span>',"https://www.instagram.com/reel/DheQi5KNTVV/","Blues at the Bull"],
-      ["Chris McNosky","Web designer","Chris designed the GRL site so you can find tonight’s band, see the room, and get directions before the first song.",'<span class="ed-initial">CM</span>',"#guide","Explore the guide"]
-    ];
+  const team = {
+    jaime:{name:"Jaime Paxton",role:"Founder",title:"Meet Jaime",intro:"DcsJi0btzxQ",photo:"dispatch/DcsJi0btzxQ.jpg",
+      bio:"Jaime brings more than 20 years in television production and creative development to Grapevine. She puts the music guide together and tells the stories behind Grapevine’s stages.",tag:"It started with the bands.",link:"Jaime’s story"},
+    kelly:{name:"Kelly Wheeler",role:"Party Like Kelly",series:"party-like-kelly",intro:"DbjkgazNVc4",photo:"dispatch/DeXfdHstnIH.jpg",
+      bio:"A four-band show on the lake. A parade on Main. An ugly sweater contest at Willhoite’s. Kelly’s there with a microphone.",tag:"Meet the people who make the party.",link:"Party Like Kelly"},
+    lauren:{name:"Lauren Jackson",role:"Late Night Lauren",series:"late-night-lauren",intro:"DeV2YqUtEEp",photo:"series/lauren-main-street-DhRZGXNt2tD.jpg",
+      bio:"Lauren’s first night with the GRL mic took her from Willhoite’s to Chill. Now she puts the people in the crowd on camera, too.",tag:"The crowd gets the mic.",link:"Late Night Lauren"},
+    gary:{name:"Gary",role:"Gary’s Rock Run",series:"garys-rock-run",intro:"DcHfKxExSq5",
+      bio:"Gary welcomes you at the door at Tolbert’s. On a Rock Run, he takes his camera from stage to stage so you can catch the bands you missed.",tag:"From the front door to the front row.",link:"Gary’s Rock Run"},
+    melissa:{name:"Melissa Bass",role:"Melissa on Main",series:"melissa-on-main",intro:"DfX5C0ItDbp",
+      bio:"Melissa was cheering for Grapevine bands long before she started filming them. Follow her from the patio at AJ’s to the dance floor at Tolbert’s.",tag:"Four stops. One Saturday on Main.",link:"Melissa on Main"},
+    elexis:{name:"Elexis Rice",role:"Live music coverage",photo:"series/tv/DheQi5KNTVV.jpg",caption:"Blues at the Bull · Filmed by Elexis",
+      bio:"At Bohemian Bull, Elexis caught Marcy Rodsky with the Mister Fantastic Blues Band. At Tolbert’s, she filmed Incognito from the dance floor while Melissa covered the stage.",tag:"The view from the dance floor.",link:"Through Elexis’s lens"},
+    chris:{name:"Chris McNosky",role:"Web designer",photo:"grl-pick-neon.svg",caption:"Grapevine Rocks Live",
+      bio:"Chris designed the GRL site so you can find tonight’s band, save a show and get directions to the next stop, all from your phone.",tag:"Pick a show. Plan your night.",link:"Explore the site"}
+  };
+  const personFor=id=>Object.keys(team).find(k=>team[k].series===id);
+  const teamPath=key=>team[key].series?"#series/"+team[key].series:"#crew/"+key;
+  function crewImage(key){
+    const p=team[key];
+    if(!p.photo)return seriesImage(series.find(s=>s.id===p.series),"crew");
+    const alt=p.caption?"":p.name;
+    return '<img loading="lazy" alt="'+esc(alt)+'" src="assets/'+p.photo+'">'+(p.caption?'<span class="crew-credit">'+esc(p.caption)+'</span>':"");
+  }
+  function crew(id){
+    if(id&&Object.hasOwn(team,id))return team[id].series?seriesView(team[id].series):crewProfile(id);
+    const keys=Object.keys(team);
     const shows=window.GRLGuide.getCatalog().shows;
+    const rails=keys.map(k=>{
+      const crew=team[k].name.split(" ")[0];
+      return window.GRLScene.rail({crew,shows,title:"From "+crew});
+    }).join("");
     return `<div class="wrap crew-page"><div class="scene-line"><h1>Meet the GRL Crew</h1><a href="#tv">Watch GRL TV →</a></div>
-      <div class="jump-links crew-index">${people.map(([name], i) => `<button type="button" data-jump="crew-${i}">${name.split(" ")[0]}</button>`).join("")}</div><div class="crew-grid">${people.map(([name,role,bio,image,href,link],i)=>`<article id="crew-${i}" tabindex="-1"><div class="portrait portrait-${i}">${image}</div><div><span class="scene-label">${role}</span><h2>${name}</h2><p>${bio}</p><a href="${href}">${link} →</a></div></article>`).join("")}</div>
-      <section class="ed-thanks"><h2>Behind the coverage</h2><p>Thanks to the musicians, venues and regular contributors who send in set times, photos and last-minute changes.</p></section>
-      ${["Gary","Melissa","Kelly","Lauren","Jaime","Chris"].map(crew=>window.GRLScene.rail({crew,shows,title:"From "+crew})).join("")}</div>`;
+      <nav aria-label="Find a crew member" class="jump-links crew-index">${keys.map((key,i)=>`<button type="button" data-jump="crew-${i}">${team[key].name.split(" ")[0]}</button>`).join("")}</nav>
+      <div class="crew-grid team-grid">${keys.map((key,i)=>{
+        const p=team[key];
+        return `<article data-member="${key}" id="crew-${i}" tabindex="-1">
+          <a class="portrait team-face-${i}" href="${teamPath(key)}" aria-label="${esc(p.link)}">${crewImage(key)}</a>
+          <div class="team-copy"><span class="scene-label">${p.role}</span><h2>${p.name}</h2><p>${p.bio}</p>
+          <div class="crew-actions"><a class="crew-primary" href="${teamPath(key)}">${p.link} →</a>${p.intro?reel("https://www.instagram.com/reel/"+p.intro+"/","Meet "+p.name,null,"Meet "+p.name.split(" ")[0]):""}</div>
+          <div class="crew-latest" data-crew-recent="${key}" hidden></div></div></article>`;
+      }).join("")}</div>
+      ${rails?`<details class="crew-library"><summary>More from the crew archive</summary>${rails}</details>`:""}
+      <section class="ed-thanks"><h2>Behind the coverage</h2><p>Thanks to the musicians, venues and regular contributors who send in set times, photos and last-minute changes.</p><a href="#social">Search recent posts →</a> · <a href="#archive">Browse the archive →</a></section></div>`;
+  }
+  const crewStops=[
+    {code:"DheQi5KNTVV",title:"Blues at the Bull",artist:"Mister Fantastic Blues Band",venue:"bohemian-bull",note:"Elexis catches Marcy Rodsky on a Sunday night at Bohemian Bull."},
+    {code:"DhckgOotrXd",artist:"90 Proof Country",venue:"tolberts",note:"Two cameras in the crowd with Elexis and Melissa."},
+    {code:"Dg4OYoKNBLS",artist:"Incognito",venue:"tolberts",note:"Melissa covers the stage while Elexis catches the dance floor."}
+  ].map(p=>{
+    const f=window.GRLTVPosts?.find(c=>c.code===p.code);
+    return f?{...p,still:"series/tv/"+f.code+".jpg",runtime:f.runtime,y:f.y}:p;
+  });
+  function crewProfile(key){
+    const p=team[key],founder=key==="jaime",music=key==="elexis";
+
+    const tools=founder?[["guide","Live Music Guide","Find a show by date, artist or venue."],["tv","GRL TV","Watch The Real Bartenders of Grapevine and Late Night Lauren."],["partners","Work with GRL","Talk with the team about telling your story."]]:
+      [["guide","Find a show","Filter by date or venue and tap the star to save a show."],["saved","Saved shows","Keep your picks together on this device."],["map","Venue map","Find the room and open directions."]];
+    return `<div class="tv-show wrap crew-feature" data-member="${key}">
+      <nav class="tv-trail"><a href="#crew" class="trail">Meet the crew</a><a href="#tv">GRL TV →</a></nav>
+      <header class="tv-poster"><div class="tv-id"><a href="#crew">${tvBadge.replace("<b>TV</b>","<b>Crew</b>")}</a><span>${p.role}</span></div>
+        <h1>${p.name.split(" ")[0]} <em>${p.name.split(" ")[1]}</em></h1><div class="tv-art tv-solo"><div class="tv-print primary">${crewImage(key)}</div></div>
+        <p><strong class="gary-tagline">${p.tag}</strong>${p.bio}</p>
+        <div class="tv-actions">${founder?reel("https://www.instagram.com/reel/"+p.intro+"/","Meet Jaime",null,"Meet Jaime"):music?'<button type="button" data-jump="crew-films">Watch clips ↓</button>':'<a href="#guide">Live Music Guide →</a>'}
+        ${founder?'<a href="#about">About GRL →</a>':music?'<a href="#series/melissa-on-main">Melissa on Main →</a>':'<a href="#inquiry">Contact GRL →</a>'}</div></header>
+      ${crewStream(key)}
+      ${music?`<section><div class="tv-section-line"><h2 tabindex="-1" id="crew-films">Through Elexis’s lens</h2></div>
+        <div class="tv-cuts">${crewStops.map(p=>tvPick(p,tvCatalog(),"elexis")).join("")}</div></section>${crewRooms(key)}`:
+        `<nav class="crew-tools" aria-label="Explore GRL">${tools.map(([path,title,copy])=>`<a href="#${path}"><b>${title} →</b><span>${copy}</span></a>`).join("")}</nav>
+        ${founder?'<section class="ed-dispatch" data-dispatch hidden></section>':'<section class="crew-now"><div class="tv-section-line"><h2>Coming up</h2><a href="#guide">Full guide →</a></div><div class="gary-dates" data-rooms="chris">${crewDates(key)}</div></section>'}`}
+      <div class="tv-social"><strong>Like, share, follow &amp; rock on!</strong>${profileLinks()}</div></div>`;
   }
   function audienceSnapshot() {
     const { date, followers } = social.audience || {};
@@ -535,7 +596,7 @@
   const tvPosts = new Map(window.GRLPostIndex.map(row => [row[0],row]));
   const tvCurated = new Map(social.episodes.map(e => [e.url.split("/").filter(Boolean).at(-1),e]));
   const roomLabels = {
-    tolberts: "Tolbert’s", "ajs-on-main": "AJ’s on Main", willhoites: "Willhoite’s",
+    tolberts: "Tolbert’s", "ajs-on-main": "AJ’s on Main", willhoites: "Willhoite’s", "bohemian-bull":"Bohemian Bull",
     "airport-cities-vfw": "VFW Post 10454", "grapevine-elks": "Elks Lodge",
     "chez-fabien": "Chez Fabien", piaf: "PIAF",
     "hop-and-sting": "Hop & Sting", "hotel-vin-lobby": "Hotel Vin", "third-rail": "Third Rail", chill: "Chill",
@@ -579,10 +640,11 @@
     const groups = social.programs?.[id]?.groups;
     if (!groups) return;
     const catalog = tvCatalog();
-    if (id==="garys-rock-run") updateGaryRooms();
+    if(personFor(id))updateCrewRooms();
     const picks = new Map(groups.flatMap(group => group.picks).map(p => [p.code,p]));
     for (const card of main.querySelectorAll(".tv-cut[data-post]")) {
       const target = card.querySelector(".tv-related");
+      if(!picks.has(card.dataset.post))continue;
       const html = tvLinks(picks.get(card.dataset.post), catalog);
       if (target.innerHTML !== html) target.innerHTML = html;
     }
@@ -663,7 +725,7 @@
 
   let garyChecked=0, garySaved=[];
   async function refreshGary(){
-    const target=main.querySelector(".gary-posts");
+    const target=main.querySelector(".gary-follow .gary-posts");
     if(!target||!window.GRLGary||document.hidden)return;
     function paint(){
       const shown=new Set(social.programs["garys-rock-run"].groups.flatMap(g=>g.picks.map(p=>p.code)));
@@ -689,11 +751,11 @@
       const rows=window.GRLGary.merge([],await res.json());
       if(rows.length)garySaved=rows;
       if(target.isConnected)paint();
-      else if(main.querySelector(".gary-posts"))refreshGary();
+      else if(main.querySelector(".gary-follow .gary-posts"))refreshGary();
     }catch{ /* Keep the last working links and the three direct profiles. */ }
   }
 
-  function garyNight(section,catalog){
+  function filmedNight(section,catalog,key){
     const when=displayDate(section.night,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
     const stops=section.picks.map((pick,i)=>{
       const {artist,code,still,y,runtime,venue}=pick;
@@ -708,36 +770,95 @@
         <a class="tv-original" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(artist)} on Instagram">Instagram ↗</a></div>
       </article>`;
     });
-    return `<section aria-labelledby="gary-night">
-      <div class="tv-section-line"><h2 tabindex="-1" id="gary-night">${section.name}</h2><time datetime="${section.night}">${when}</time></div>
+    return `<section aria-labelledby="${key}-night">
+      <div class="tv-section-line"><h2 tabindex="-1" id="${key}-night">${section.name}</h2><time datetime="${section.night}">${when}</time></div>
       <div class="gary-stops">${stops.join("")}</div></section>`;
   }
-  function garyDates(){
+  function crewHandle(key){
+    const handle=window.GRLCrew?.accounts[key];
+    const first=team[key].name.split(" ")[0];
+    return handle?`<nav class="team-follow" aria-label="Follow ${first}"><strong>${team[key].name}</strong>
+      <a href="https://www.instagram.com/${handle}/" target="_blank" rel="noopener noreferrer">@${handle} ↗</a><a href="#social">GRL posts →</a></nav>`:"";
+  }
+  function crewStream(key){
+    const first=team[key].name.split(" ")[0];
+    return `<section class="team-news" hidden><div class="tv-section-line"><h2>More with ${first}</h2></div><div class="gary-posts" data-crew-posts="${key}"></div></section>`;
+  }
+  let crewRows=[],crewCheck=0,crewLoading=false;
+  function showCredits(){
+    const source=window.GRLCrew;
+    if(!source)return;
+    for(const target of main.querySelectorAll("[data-crew-posts],[data-crew-recent]")){
+      if(target.contains(document.activeElement)||target.querySelector("details[open]"))continue;
+      const card=target.hasAttribute("data-crew-recent");
+      const key=target.dataset.crewPosts||target.dataset.crewRecent;
+      const shown=card?[]:[...main.querySelectorAll(".tv-cut[data-post]")].map(a=>a.dataset.post);
+      if(!card&&team[key].intro)shown.push(team[key].intro);
+      const posts=source.stories(crewRows,key,shown);
+      const links=posts.slice(0,card?1:12).map(row=>{
+        const network=source.platform(row.url);
+        const code=network==="Instagram"&&row.url.split("/").filter(Boolean).at(-1);
+        const pick=(key==="elexis"?crewStops:social.programs[team[key].series]?.groups.flatMap(g=>g.picks))?.find(p=>p.code===code);
+        const text=pick?.title||pick?.artist||row.title;
+        const where=pick?.venue&&roomLabels[pick.venue];
+        const date=code?(new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",month:"short",day:"numeric",year:"numeric"})).format(row.published*1000):"";
+        return `<a href="${esc(row.url)}" target="_blank" rel="noopener noreferrer"><span data-social-slot>${network}${date?" · "+date:""}</span><b>${esc(text)}${where?" · "+esc(where):""} ↗</b></a>`;
+      });
+      const html=links.slice(0,2).join("")+(links.length>2?`<details><summary>More posts</summary>${links.slice(2).join("")}</details>`:"");
+      if(html===target._view)continue;
+      target._view=html;
+      target.innerHTML=html;
+      (card?target:target.closest("section")).hidden=!html;
+    }
+  }
+  async function refreshCredits(){
+    if(!window.GRLCrew||document.hidden||!main.querySelector("[data-crew-posts],[data-crew-recent]"))return;
+    showCredits();
+    if(crewLoading||Date.now()-crewCheck<55000)return;
+    crewLoading=true;
+    crewCheck=Date.now();
+    try{
+      const res=await fetch("crew-posts.json",{cache:"no-cache",signal:AbortSignal.timeout(10000)});
+      if(!res.ok)throw Error();
+      const next=window.GRLCrew.merge([],await res.json());
+      if(next.length){crewRows=next;showCredits()}
+    }catch{ /* Curated coverage and the most recent successful read remain on screen. */ }
+    finally{crewLoading=false}
+  }
+  function crewDates(key){
     const places=new Set();
-    for(const g of social.programs["garys-rock-run"].groups)
-      for(const p of g.picks)if(p.venue&&roomLabels[p.venue])places.add(p.venue);
-    return [...places].map(id=>{
-      const next=window.GRLGuide.upcomingForVenue(id).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+    const groups=social.programs[team[key].series]?.groups||[];
+    const first=key==="melissa"&&groups.find(g=>g.sequence);
+    const picks=key==="elexis"?crewStops:[...(first?.picks||[]),...groups.flatMap(g=>g.picks)];
+    for(const p of picks)for(const id of [p.venue,p.also,p.additional])if(id&&roomLabels[id])places.add(id);
+    const upcoming=id=>window.GRLGuide.upcomingForVenue(id).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0];
+    const venues=key==="chris"?window.GRLGuide.getVenues():[...places].map(id=>({id,name:roomLabels[id]}));
+    const items=venues.map(v=>({...v,next:upcoming(v.id)}));
+    const rows=key==="chris"?items.filter(v=>v.next)
+      .sort((a,b)=>(a.next.date+a.next.time).localeCompare(b.next.date+b.next.time)).slice(0,3):items;
+    return rows.map(({id,name,next})=>{
       const act=next?.artist||next?.title;
-      return `<div><a href="#venue/${id}">${esc(roomLabels[id])} →</a>${next?
+      return `<div><a href="#venue/${encodeURIComponent(id)}">${esc(name)} →</a>${next?
         `<a href="#show/${encodeURIComponent(next.id)}"><time datetime="${esc(next.date)}">${displayDate(next.date,{month:"short",day:"numeric"})}</time> ${esc(act)}</a>`:
         `<span>See venue profile</span>`}</div>`;
-    }).join("");
+    }).join("")||'<a href="#venues">Browse venue schedules →</a>';
   }
-  function garyRooms(){
-    return `<section aria-labelledby="gary-venues"><div class="tv-section-line"><h2 id="gary-venues" tabindex="-1">Where Gary’s been</h2><span class="gary-next">Next shows</span></div>
-      <div class="gary-dates">${garyDates()}</div></section>
-      <section class="gary-follow" hidden aria-labelledby="gary-originals"><div class="tv-section-line"><h2 id="gary-originals">From Gary’s pages</h2></div><div class="gary-posts"></div></section>`;
+  function crewRooms(key){
+    const title=key==="gary"?"Where Gary’s been":key==="melissa"?"Melissa’s stops":key==="lauren"?"Lauren’s nights out":key==="kelly"?"Where Kelly’s been":"Through the crowd";
+    return `<section aria-labelledby="${key}-venues"><div class="tv-section-line"><h2 id="${key}-venues" tabindex="-1">${key==="elexis"?"Where to catch the music":title}</h2><span class="gary-next">Next shows</span></div>
+      <div class="gary-dates" data-rooms="${key}">${crewDates(key)}</div></section>
+      ${key==="gary"?'<section class="gary-follow" hidden aria-labelledby="gary-originals"><div class="tv-section-line"><h2 id="gary-originals">From Gary’s pages</h2></div><div class="gary-posts"></div></section>':""}`;
   }
-  function updateGaryRooms(){
-    const list=main.querySelector(".gary-dates");
+  function updateCrewRooms(){
+    const list=main.querySelector("[data-rooms]");
     if(!list||list.contains(document.activeElement))return;
-    const html=garyDates();
-    if(list.innerHTML!==html)list.innerHTML=html;
+    const html=crewDates(list.dataset.rooms);
+    if(list._shown!==html){list.innerHTML=html;list._shown=html}
   }
   main.addEventListener("click",event=>{
-    if(!event.target.closest("[data-meet-gary]"))return;
-    const details=main.querySelector('.tv-cut[data-post="DcHfKxExSq5"] .post-reader');
+    const control=event.target.closest("[data-intro]");
+    if(!control)return;
+    const details=main.querySelector('.tv-cut[data-post="'+control.dataset.intro+'"] .post-reader');
     if(!details)return;
     details.open=true;
     details.querySelector("summary").focus({preventScroll:true});
@@ -745,7 +866,7 @@
   });
 
   function tvSection(section, catalog, number,id) {
-    if (section.sequence && id==="garys-rock-run") return garyNight(section,catalog);
+    if (section.sequence && personFor(id)) return filmedNight(section,catalog,personFor(id));
     const when = section.night ? displayDate(section.night,{weekday:"short",month:"short",day:"numeric",year:"numeric"}) : "";
     return `<section class="tv-collection" aria-labelledby="collection-${number}">
       <div class="tv-section-line"><h2 tabindex="-1" id="collection-${number}">${esc(section.name)}</h2>${when?`<time datetime="${section.night}">${when}</time>`:""}</div>
@@ -759,7 +880,7 @@
   function seriesView(id) {
     const s = series.find(item=>item.id===id);
     const program = social.programs?.[id];
-    const gary = id==="garys-rock-run";
+    const gary = id==="garys-rock-run",key=personFor(id),host=team[key];
     if (!s || !program) return missing();
     const guide = id==="live-music-guide", band = id==="band-of-the-month";
     const manual=desk().episodes?.[id];
@@ -769,7 +890,7 @@
     const count = window.GRLArchive.count(id);
     const category = s.broadcast ? "Live From Grapevine" : guide ? "Guide editions" : "GRL Originals";
     const archive = count ? `<a href="#archive/${id}">Archive · ${count} posts <span aria-hidden="true">→</span></a>` : "";
-    const action = gary ? '<button type="button" data-jump="gary-night">One night ↓</button>' : band ? '<a href="#submit-band">Send a band profile →</a>' : guide ? '<a href="#guide">Current music guide →</a>' :
+    const action = gary||key==="melissa" ? `<button type="button" data-jump="${key}-night">${gary?"One night":"Saturday on Main"} ↓</button>` : band ? '<a href="#submit-band">Send a band profile →</a>' : guide ? '<a href="#guide">Current music guide →</a>' :
       `<button type="button" data-jump="collection-0">${s.broadcast?"See stops":"Browse videos"} ↓</button>`;
     const next = s.broadcast ? (id==="garys-rock-run"?"melissa-on-main":"garys-rock-run") : null;
     const related = next ? [next] : [...flagships,...originals].filter(n=>n!==id);
@@ -779,13 +900,14 @@
         <div class="tv-id"><a href="#tv" aria-label="All GRL TV series">${tvBadge}</a><span>${category}</span></div>
         <h1>${band?'<small>Grapevine Rocks Live: </small>':""}${program.title[0]} <em>${program.title[1]}</em></h1>
         ${tvArtwork(s)}
-        <p>${gary?'<strong class="gary-tagline">From the front door to the front row.</strong>':""}${esc(program.intro)}</p>
-        <div class="tv-actions">${action}${gary?'<button type="button" data-meet-gary>Meet Gary ▸</button><button type="button" data-jump="gary-venues">Venues ↓</button>':""}${archive}${guide || band ? "" : pitch("sponsorship","Sponsor an episode or series",id)}${guide?'<a href="#updates">Get the guide by email</a>':band?'<a href="#artists">Browse local artists →</a>':""}</div>
+        <p>${host?`<strong class="gary-tagline">${host.tag}</strong>`:""}${esc(program.intro)}</p>
+        <div class="tv-actions">${action}${host?`<button type="button" data-intro="${host.intro}" ${gary?"data-meet-gary":""}>Meet ${host.name.split(" ")[0]} ▸</button><button type="button" data-jump="${key}-venues">Venues ↓</button>`:""}${archive}${guide || band ? "" : pitch("sponsorship","Sponsor an episode or series",id)}${guide?'<a href="#updates">Get the guide by email</a>':band?'<a href="#artists">Browse local artists →</a>':""}</div>
       </header>
       ${gary?garyLinks():""}
       ${band?spotlight():""}
       ${unlisted?'<section class="ed-spot"><h2>'+esc(manual.title)+'</h2>'+reel(manual.url,manual.title)+'</section>':""}
-      ${orderedGroups(program.groups).map((g,i)=>tvSection(g,catalog,i,id)+(gary&&g.sequence?garyRooms():"")).join("")}
+      ${host&&!gary?crewHandle(key):""}
+      ${orderedGroups(program.groups).map((g,i)=>tvSection(g,catalog,i,id)+(host&&(g.sequence||(!gary&&key!=="melissa"&&i===0))?crewRooms(key):"")+(i===0&&host&&!gary?crewStream(key):"")).join("")}
       ${band?`<section class="tv-send"><h2>What to send</h2>
         <ol><li><b>The band</b> Name the act and link to its official site or social profile.</li>
         <li><b>The sound</b> Add a track or a live clip in the Listen link field. Tell us where you caught the band in the short bio.</li>
@@ -1720,7 +1842,8 @@
         bindShowSubmission(id);
         bindBandSubmission();
         bindReaders();
-        if (route==="series" && id==="garys-rock-run") refreshGary();
+        if (main.querySelector(".tv-garys-rock-run")) refreshGary();
+        refreshCredits();
         window.GRLArchive.bind(id);
       }
     } else {
@@ -1733,6 +1856,10 @@
       back.href = origin.from || "#home";
       back.textContent = "Back to " + origin.name;
       back.dataset.returnToList = "";
+      const other=back.closest(".tv-trail")?.querySelector('a[href="#crew"]:not(.trail)');
+      if(other && other.hash===back.hash){
+        other.href="#tv";other.textContent="All GRL TV →";
+      }
     }
     window.GRLShop?.connect();
     syncFeed();
@@ -1786,7 +1913,7 @@
   catalogNote.append(noteCopy, retry);
   main.before(catalogNote);
   let stale = false, guideClockKey = "";
-  const scheduleRoute = () => location.hash==="#series/garys-rock-run" || /^(?:home|guide|venues?|artists?|saved|show|shows-archive|map|updates)$/.test(location.hash.slice(1).split("/")[0] || "home");
+  const scheduleRoute = () => Boolean(main.querySelector("[data-rooms],[data-crew-posts],[data-crew-recent]")) || /^(?:home|guide|venues?|artists?|saved|show|shows-archive|map|updates)$/.test(location.hash.slice(1).split("/")[0] || "home");
   function showCatalogStatus(result) {
     stale = Boolean(result.stale);
     noteCopy.textContent = result.source === "embedded" ? "The latest guide is unavailable. Check with the venue before heading out." : "Showing the last available schedule. Recent changes may be missing.";
@@ -1803,7 +1930,7 @@
       if (guideClockKey && guideClockKey !== key) refreshPublicGuide();
       guideClockKey = key;
     }
-    if (route==="series") { updateGaryRooms(); refreshGary(); }
+    if (route==="series"||route==="crew") { updateCrewRooms(); refreshCredits(); refreshGary(); }
     await window.GRLGuide.refresh(force);
   }
   retry.addEventListener("click", async () => {
@@ -1833,6 +1960,9 @@
   function refreshPublicGuide(event) {
     const hash = location.hash;
     const route = hash.slice(1).split("/")[0];
+    if ((route==="series"||route==="crew") && main.querySelector(".post-reader[open], [data-crew-posts] details[open]")) {
+      syncSeriesLinks();updateCrewRooms();return;
+    }
     if (route === "series" && !["band-of-the-month","late-night-lauren","real-bartenders"].includes(hash.split("/")[1])) {
       if (event?.type === "grl:catalog-ready") syncSeriesLinks();
       return;
