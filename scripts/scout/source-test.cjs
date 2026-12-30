@@ -12,6 +12,8 @@ const html='<script type="application/ld+json">'+JSON.stringify(metadata)+'</scr
 const empty=html+" Nothing is listed right now";
 const slot="BEGIN:VEVENT\nSUMMARY:Local Band LIVE at Napoli's\nDTSTART:20270103T013000Z\nDTEND:20270103T033000Z\nSTATUS:CONFIRMED\nLOCATION:309 S Main St.\\, Grapevine\\, TX\\, 76051\nURL:https://suumer.com/events?test#outing-listing-test-2027-01-02\nEND:VEVENT\n";
 const ics=s=>"BEGIN:VCALENDAR\nVERSION:2.0\nX-WR-CALNAME:Napolis Italian Kitchen & Market\n"+s+"END:VCALENDAR";
+assert.deepEqual(calendar(ics(slot.replace("suumer.com","suumer.dev")),html.replace("suumer.com","suumer.dev"),date),calendar(ics(slot),html,date));
+assert(!calendar(ics(slot.replace("suumer.com","suumer.dev.example.org")),html,date)[0].evidence);
 assert.throws(()=>calendar(ics(""),html,date));
 assert.throws(()=>calendar(ics(slot),html.replace("309","310"),date));
 assert.throws(()=>calendar(ics(slot.replace("309","310")),html,date));

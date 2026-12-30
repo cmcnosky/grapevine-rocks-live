@@ -118,7 +118,10 @@ const clean=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
       list.sort((a,b)=>weight[b.kind]-weight[a.kind]||compare(b.stamp,a.stamp)||
         Number(b.saved)-Number(a.saved)||compare(a.url,b.url)||compare(a.x.title,b.x.title)||compare(a.x.artist,b.x.artist));
       const best=list[0];
-      picks.push({time,best,count:new Set(list.map(r=>r.family)).size,list});
+      // A stored result breaks ties. It is never an additional independent
+      // vote alongside the current readings, even when its old URL differs.
+      const count=Math.max(1,new Set(list.filter(r=>!r.saved).map(r=>r.family)).size);
+      picks.push({time,best,count,list});
     }
     picks.sort((a,b)=>weight[b.best.kind]-weight[a.best.kind]||compare(b.best.stamp,a.best.stamp)||
       b.count-a.count||Number(b.time===existing)-Number(a.time===existing)||compare(a.time,b.time));
@@ -247,7 +250,7 @@ async function run(){
       const {added,updated,revision,stale,decided}=await res.json();
       if(stale){console.warn("A newer publication superseded this scan. Checking the published calendar.");return;}
       if(![added,updated,revision].every(Number.isSafeInteger))throw Error("No receipt");
-      const msg="Public guide revision "+revision+" · "+added+" added · "+updated+" updated · "+(decided||0)+" time decisions.";
+      const msg="Public guide revision "+revision+" · "+added+" added · "+updated+" updated · "+(decided||0)+" time decision"+(decided===1?"":"s")+".";
       console.log(msg);if(socialError)process.exitCode=1;
       if(process.env.GITHUB_STEP_SUMMARY)fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"\n"+msg+"\n");
       return;

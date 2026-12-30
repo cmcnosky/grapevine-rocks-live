@@ -18,7 +18,9 @@ async function read(url,depth=0){
   const r=await fetch(url,{redirect:"manual",signal:AbortSignal.timeout(16000),headers:{"user-agent":"GRLCalendarScout/1.0 (+https://cmcnosky.github.io/grapevine-rocks-live/)"}});
   if(depth<2&&r.status>=300&&r.status<400&&r.headers.get("location")){
     const next=new URL(r.headers.get("location"),url);
-    if(next.origin===new URL(url).origin&&!next.username&&!next.password)return read(next.href,depth+1);
+    const {place}=require("./napolis.cjs");
+    const moved=(url===place||url===place+"/calendar.ics")&&next.href===url.replace("https://suumer.com/","https://suumer.dev/");
+    if((moved||next.origin===new URL(url).origin)&&!next.username&&!next.password)return read(next.href,depth+1);
   }
   if(!r.ok||+r.headers.get("content-length")>4000000)throw Error("Source unavailable");
   const s=await r.text();

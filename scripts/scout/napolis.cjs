@@ -28,7 +28,7 @@ function calendar(ics,html,today){
     if(!s||s.isDate||s.zone!==ICAL.Timezone.utcTimezone||!/^309 S(?:outh)?\.? Main St(?:reet)?\.?(?: #100)?, Grapevine, TX,? 76051$/i.test(loc))throw Error("Incomplete venue or time");
     const [date,time]=local.format(s.toJSDate()).split(" ");
     if(date<today)continue;
-    const link=String(field("url")||"").match(/^https:\/\/suumer\.com\/events\?[^#]*#outing-([a-z0-9_-]+)$/i);
+    const link=String(field("url")||"").match(/^https:\/\/suumer\.(?:com|dev)\/events\?[^#]*#outing-([a-z0-9_-]+)$/i);
     const exact=link&&link[1].endsWith("-"+date)&&field("status")==="CONFIRMED"&&!field("rrule")&&
        music.test(title)&&!/\bcancel|postpon|closed|private|reschedul|tba\b/i.test(title+" "+description);
     const endTime=end&&!end.isDate&&end.zone===ICAL.Timezone.utcTimezone&&end.toJSDate()>s.toJSDate()&&end.toJSDate()-s.toJSDate()<12*3600000?local.format(end.toJSDate()).split(" ")[1]:"";

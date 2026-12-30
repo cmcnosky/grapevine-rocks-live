@@ -58,3 +58,9 @@ console.log("Time choices passed all 24 input orders, stale posts, editor locks,
 const earlier={...venue,time:"13:00",endTime:"15:00",sourceURL:"https://www.willhoites.com/events/early"};
 assert.equal(resolve([earlier,venue]).shows.length,2);
 assert.equal(resolve([{...tickets,time:"19:45"}],resolve([tickets])).shows[0].time,"19:45");
+// Counting yesterday's copy as a new vote flipped the choice on a second pass.
+const previous=resolve([{...social,time:"18:00",endTime:""}]);
+const samePage=[{...social,time:"19:30"},{...venue,time:"19:30",endTime:""},{...venue,time:"18:00",endTime:"23:59"}];
+const selected=resolve(samePage,previous);
+assert.equal(selected.shows[0].time,"19:30");
+assert.equal(resolve(samePage,selected),null);
