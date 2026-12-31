@@ -386,13 +386,21 @@
       '<nav class="ed-footer wrap"><a href="#local">Around town</a><a href="shop/">GRL merch</a><a href="#partners">Work with GRL</a></nav>';
   }
 
-  const socialSites=["instagram.com","facebook.com","youtube.com","threads.com","tiktok.com"];
+  const socialSites=new Map(social.profiles.map(({label,url})=>
+    [label,new URL(url).hostname.replace(/^www\./,"")]));
+  function isSocialPost(post){
+    try{
+      const u=new URL(post.url);
+      return u.protocol==="https:"&&!u.username&&!u.password&&!u.port&&
+        socialSites.get(post.platform)===u.hostname.replace(/^www\./,"");
+    }catch{return false}
+  }
   let stream=[],moreFeed=false,readingFeed;
   function socialPage(){
     return '<div class="wrap ed-social-page"><div class="scene-line"><h1>From the crew</h1><a href="#archive">Post archive</a></div>'+
       '<div class="ed-social-controls"><label>Search posts<input type="search" id="ed-search" placeholder="Artist, venue or topic"></label>'+
       '<label>Network<select id="ed-network"><option value="">All networks</option>'+
-      ["Instagram","Facebook","Threads","TikTok","YouTube"].map(n=>'<option>'+n+'</option>').join("")+
+      [...socialSites.keys()].map(n=>'<option>'+esc(n)+'</option>').join("")+
       '</select></label></div><section data-dispatch="all" aria-label="Recent social posts"><p role="status">Loading the latest posts…</p></section>'+
       '<div class="ed-quick"><a href="#tv">GRL TV</a><a href="#guide">Live Music Guide</a></div></div>';
   }
@@ -402,15 +410,10 @@
     const all=section.dataset.dispatch==="all";
     const filter=document.getElementById("ed-network")?.value;
     const query=document.getElementById("ed-search")?.value.trim().toLowerCase()||"";
-    const list=stream.filter(p=>{
-      try{
-        const u=new URL(p.url);
-        return u.protocol==="https:"&&socialSites.includes(u.hostname.replace(/^www\./,""))&&
-          (!filter||filter===p.platform)&&(!query||(p.label||"").toLowerCase().includes(query));
-      }catch{return false}
-    }).sort((a,b)=>b.published-a.published);
+    const list=stream.filter(p=>(!filter||filter===p.platform)&&
+      (!query||(p.label||"").toLowerCase().includes(query))).sort((a,b)=>b.published-a.published);
     if(!list.length){
-      if(all&&stream.length)section.innerHTML='<p role="status">No recent posts match. Try another network or search term.</p>';
+      if(all&&stream.length){section.lastView=null;section.innerHTML='<p role="status">No recent posts match. Try another network or search term.</p>';}
       return;
     }
     // One story can be posted to multiple networks. Keep all originals in
@@ -431,7 +434,7 @@
     if(document.hidden||!main.querySelector("[data-dispatch]"))return;
     setFeed();if(readingFeed)return;
     readingFeed=fetch(new URL("dispatch.json",window.GRL_CATALOG_URL),{credentials:"omit",cache:"no-store",signal:AbortSignal.timeout(12000)})
-      .then(r=>r.ok?r.json():null).then(data=>{if(data?.posts?.length){stream=data.posts;setFeed()}}).catch(()=>{}).finally(()=>{
+      .then(r=>r.ok?r.json():null).then(data=>{if(Array.isArray(data?.posts)){stream=data.posts.filter(isSocialPost);setFeed()}}).catch(()=>{}).finally(()=>{
         readingFeed=null;
         const el=main.querySelector('[data-dispatch="all"]');
         if(el&&!stream.length)el.innerHTML='<p>Recent posts are unavailable. <a href="#archive">Browse the GRL archive</a> or <button type="button" class="ed-more" data-reload-feed>retry</button>.</p>';

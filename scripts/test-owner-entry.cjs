@@ -40,7 +40,7 @@ async function run() {
     let saved = { version: 2, draft: null };
     const fixtures = {
       "/public/dispatch.json": {posts:[]}, "/public/catalog.json": catalog, "/public/monetization.json": commerce, "/public/storefront.json": storefront,
-      "/owner/catalog": { revision: catalog.revision, catalog }, "/owner/scout": scout, "/owner/channels": {channels:[{platform:"Instagram",state:"public",checked:scannedAt}]}, "/owner/proposals": {proposals:[]},
+      "/owner/catalog": { revision: catalog.revision, catalog }, "/owner/scout": scout, "/owner/channels": {channels:[{platform:"Threads",state:"public",checked:scannedAt},{platform:"Instagram",state:"public",checked:scannedAt}]}, "/owner/proposals": {proposals:[]},
       "/owner/submissions": { submissions: [] }, "/owner/commerce-requests": { requests: [] },
       "/owner/commerce": commerce, "/owner/storefront": storefront,
     };
@@ -153,6 +153,7 @@ async function run() {
     for(const [name,copy] of [["Homepage & TV","Homepage feature"],["Social feeds","Public feed"],["Private packages","Package title"],["Quick start","Change a show"]]){
       await page.getByRole("button",{name,exact:true}).click();
       await find(".ed-desk").getByText(copy,{exact:false}).first().waitFor();
+      if(name==="Social feeds")assert.doesNotMatch(await find(".ed-desk").innerText(),/threads/i);
       await find(".ed-desk").getByRole("button",{name:"Close"}).click();
     }
     assert.ok(await find("#publish").isDisabled());

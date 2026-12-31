@@ -5,8 +5,8 @@ const fs=require("node:fs");
 const {accountMedia,readEmbed,merged}=require("./instagram/feed.cjs");
 const {readPublicPosts,recheckPublic}=require("./instagram/index.cjs");
 const {networks,format,post,publish}=require("./social.cjs");
-const account="grapevinerockslive";
 async function api(platform,token,read=fetch){
+ if(platform!=="TikTok"&&platform!=="Facebook")throw Error("Unsupported channel");
  const result=[];
  const readPage=async (endpoint,body)=>{
    const response=await read(endpoint,{redirect:"error",signal:AbortSignal.timeout(15000),
@@ -26,23 +26,19 @@ async function api(platform,token,read=fetch){
      rows=data.videos;
      after=data.has_more?data.cursor:null;
    }else{
-     const base=platform==="Threads"?"https://graph.threads.net/v1.0/me/threads":"https://graph.facebook.com/v27.0/me/posts";
-     const url=new URL(base);
-     url.search=new URLSearchParams({limit:"50",fields:platform==="Threads"?"username,permalink,text,timestamp":"permalink_url,message,created_time",...(after?{after}:{})});
+     const url=new URL("https://graph.facebook.com/v27.0/me/posts");
+     url.search=new URLSearchParams({limit:"50",fields:"permalink_url,message,created_time",...(after?{after}:{})});
      const data=await readPage(url);
      rows=data.data;after=data.paging?.next?data.paging?.cursors?.after:null;
    }
    if(!Array.isArray(rows))throw Error("No timeline");
    for(const row of rows){
-     if(platform==="Threads"&&row.username?.toLowerCase()!==account)continue;
-     let u;try{u=new URL(row.permalink||row.permalink_url||row.share_url)}catch{continue}
+     let u;try{u=new URL(row.permalink_url||row.share_url)}catch{continue}
      if(u.protocol!=="https:"||u.username||u.password||u.port)continue;
      const source=u.hostname.toLowerCase().replace(/^www\./,"");
      const path=u.pathname.replace(/\/$/,"");
      if(platform==="TikTok"&&source==="tiktok.com"&&/^\/@grapevinerockslive\/video\/\d{10,24}$/.test(path))
        result.push(post("https://www.tiktok.com"+path,row.video_description,row.create_time));
-     if(platform==="Threads"&&["threads.net","threads.com"].includes(source)&&/^\/@grapevinerockslive\/post\/[\w-]{5,24}$/.test(path))
-       result.push(post("https://www.threads.com"+path,row.text,Date.parse(row.timestamp)/1000));
      if(platform==="Facebook"&&source==="facebook.com"&&/^\/GrapevineRocksLive\/(?:posts|videos)\/[\w-]{5,180}$/.test(path))
        result.push(post("https://www.facebook.com"+path,row.message,Date.parse(row.created_time)/1000));
    }
@@ -66,7 +62,7 @@ async function readInstagram(batch){
 }
 async function collect(batch,tvFile){
  const accounts={};
- const provided=[["Facebook","GRL_FACEBOOK_PAGE_TOKEN"],["Threads","GRL_THREADS_TOKEN"],["TikTok","GRL_TIKTOK_TOKEN"]].filter(([,key])=>process.env[key]);
+ const provided=[["Facebook","GRL_FACEBOOK_PAGE_TOKEN"],["TikTok","GRL_TIKTOK_TOKEN"]].filter(([,key])=>process.env[key]);
  const [ig,other]=await Promise.all([readInstagram(batch),networks(),
    ...provided.map(async([platform,key])=>{
      try{accounts[platform]=await api(platform,process.env[key])}catch{console.warn("::warning::"+platform+" account could not be read. Checking public posts.")}

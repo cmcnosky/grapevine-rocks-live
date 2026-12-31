@@ -46,7 +46,6 @@ svg.grl-social-mark[data-platform="snapchat"] { background:#fffc00 }
 .grl-social-icon > svg[data-platform="instagram"] { padding: 4px }
 .grl-social-icon > svg[data-platform="facebook"] { padding: 0 }
 .grl-social-icon > svg[data-platform="tiktok"] { padding: 4px }
-.grl-social-icon > svg[data-platform="threads"] { background: #000; fill: #fff; padding: 4px }
 .grl-social-icon > svg[data-platform="youtube"] {
   --mark-size: 30px;
   padding: 0;

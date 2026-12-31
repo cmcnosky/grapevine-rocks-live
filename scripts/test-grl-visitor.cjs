@@ -50,7 +50,12 @@ const previews = process.env.GRL_PREVIEW_DIR;
       }
       if (url.origin + "/" === base && /^\/assets\/series\/tv\/Demo/.test(url.pathname))
         return route.fulfill({path:path.join(root,"assets/series/lauren-main-street-DhRZGXNt2tD.jpg")});
-      if (url.origin === api && url.pathname === "/public/dispatch.json") return route.fulfill({json:{posts:[]}});
+      if (url.origin === api && url.pathname === "/public/dispatch.json") return route.fulfill({json:{posts:[
+        {platform:"Threads",url:"https://www.threads.com/@grapevinerockslive/post/Old123",label:"Retired post"},
+        {platform:"Instagram",url:"https://www.threads.net/@grapevinerockslive/post/Old123",label:"Wrong host"},
+        {platform:"Threads",url:"https://www.instagram.com/p/Old123/",label:"Wrong label"},
+        {platform:"Instagram",url:"https://www.instagram.com/p/New123/",label:"Active post"},
+      ]}});
       if (url.origin === api && url.pathname === "/public/catalog.json") return route.fulfill({json: catalog});
       if (url.origin === api && url.pathname === "/public/monetization.json") {
         return route.fulfill({json: {version:0, sponsor:null, features:[], venues:[], tickets:[], intake:{}}});
@@ -191,7 +196,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
     const counts = await find(".grl-audience a").evaluateAll(links =>
       links.map(a => [a.hostname, a.querySelector("strong").textContent]));
     assert.deepEqual(counts, [["www.instagram.com","1,818"],["www.facebook.com","4,495"],
-      ["www.tiktok.com","1,447"],["www.threads.com","45"]]);
+      ["www.tiktok.com","1,447"]]);
     assert.equal(await find("a[href*='stripe.com']").count(), 0);
     await page.evaluate(() => { window.GRLSocial.audience.date = ""; });
     await open("tv", ".tv-page");
@@ -211,6 +216,16 @@ const previews = process.env.GRL_PREVIEW_DIR;
         await layout(hash.replace("series/",""));
       }
     }
+    await open("social","#ed-network");
+    await find(".ed-wire a").first().waitFor();
+    assert.deepEqual(await find("#ed-network option").allTextContents(),["All networks","Instagram","Facebook","TikTok","YouTube"]);
+    assert.deepEqual(await find(".ed-wire strong").allTextContents(),["Active post"]);
+    await find("#ed-network").selectOption("Facebook");
+    await find('[data-dispatch="all"] [role="status"]').waitFor();
+    await find("#ed-network").selectOption("Instagram");
+    await find(".ed-wire a").first().waitFor();
+    assert.equal(await find(".ed-wire a").count(),1);
+    console.log("PASS Social filter, legacy records, host checks and empty-state recovery.");
     simulateEpisode=true;
     await page.reload();
     await open("tv",".tv-page");

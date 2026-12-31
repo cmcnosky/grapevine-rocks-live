@@ -31,7 +31,7 @@ const { chromium } = require("playwright-core");
 
     const cases = {
       "www.instagram.com": "instagram", "www.facebook.com": "facebook", "youtu.be": "youtube",
-      "youtube.com": "youtube", "threads.com": "threads", "tiktok.com": "tiktok",
+      "youtube.com": "youtube", "threads.com": "", "threads.net": "", "tiktok.com": "tiktok",
       "music.apple.com": "applemusic", "podcasts.apple.com": "applepodcasts", "open.spotify.com": "spotify",
       "www.linkedin.com": "linkedin", "x.com": "x", "twitter.com": "x", "linktr.ee": "linktree",
       "www.reverbnation.com": "reverbnation", "artist.bandcamp.com": "bandcamp", "bandsintown.com": "bandsintown",
@@ -50,7 +50,7 @@ const { chromium } = require("playwright-core");
     }, Object.keys(cases));
     assert.deepEqual(await icons(), Object.values(cases).map(name => name ? [name] : []));
 
-    const labels = ["Instagram", "Facebook", "TikTok", "Threads", "YouTube"];
+    const labels = ["Instagram", "Facebook", "TikTok", "YouTube"];
     await page.evaluate(labels => {
       const profiles = labels.map(label => ({ label, url: "https://" + label.toLowerCase() + ".com/" }));
       document.body.innerHTML = window.GRLProfileIcons(profiles);
@@ -66,8 +66,7 @@ const { chromium } = require("playwright-core");
     assert.match(buttons[0][4], /gradient/);
     assert.equal(buttons[1][3], "rgb(8, 102, 255)");
     assert.equal(buttons[2][5], "rgb(8, 8, 8)");
-    assert.equal(buttons[3][5], "rgb(0, 0, 0)");
-    assert.equal(buttons[4][3], "rgb(255, 0, 51)");
+    assert.equal(buttons[3][3], "rgb(255, 0, 51)");
     console.log("Social marks passed for archive links, changed destinations, dynamic panels, lookalike domains and profile buttons.");
   } finally {
     await browser.close();

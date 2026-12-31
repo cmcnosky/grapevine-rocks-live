@@ -9,7 +9,6 @@
     ["Instagram",/^https:\/\/www\.instagram\.com\/(?:p|reel)\/([\w-]{5,20})\/$/],
     ["TikTok",/^https:\/\/www\.tiktok\.com\/@grapevinerockslive\/(?:video|photo)\/(\d{10,24})$/],
     ["Facebook",/^https:\/\/www\.facebook\.com\/GrapevineRocksLive\/(?:posts|videos)\/([\w-]{5,180})\/?$/],
-    ["Threads",/^https:\/\/www\.threads\.com\/@grapevinerockslive\/post\/([\w-]{5,24})$/],
     ["YouTube",/^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})$/]
   ];
   function platform(url){
@@ -73,7 +72,7 @@
   }
   function stories(rows,key,known=[]){
     const seen=new Set(known),titles=new Set(),out=[];
-    const priority=["Instagram","Facebook","TikTok","Threads","YouTube"];
+    const priority=["Instagram","Facebook","TikTok","YouTube"];
     for(const p of [...rows].sort((a,b)=>priority.indexOf(platform(a.url))-priority.indexOf(platform(b.url)))){
       if(!p.by.includes(key))continue;
       const title=normal(p.title).slice(0,46);

@@ -48,7 +48,7 @@ The **GRL social feed** GitHub workflow and the installed Mac backup both reques
 
 Check **Social feeds** after logging in. A public read can miss posts. Each scan keeps links from earlier successful reads, including during outages. The publishing service retains the latest 500 links. It stores short captions and permalinks, with a sorting hint or first-seen time when the platform does not provide a posting time. Removing a post at its source does not automatically remove its link.
 
-Use **Run workflow** on **GRL social feed** for a manual retry. Check individual channel warnings in the last step even when the job passes. Confirm the expected link on the live page. For account access, use the publishing service’s Instagram connection or the optional GitHub Actions secrets `GRL_INSTAGRAM_TOKEN`, `GRL_FACEBOOK_PAGE_TOKEN`, `GRL_THREADS_TOKEN` and `GRL_TIKTOK_TOKEN`. Keep credentials out of website files. YouTube uses the channel’s public feed.
+Use **Run workflow** on **GRL social feed** for a manual retry. Check individual channel warnings in the last step even when the job passes. Confirm the expected link on the live page. For account access, use the publishing service’s Instagram connection or the optional GitHub Actions secrets `GRL_INSTAGRAM_TOKEN`, `GRL_FACEBOOK_PAGE_TOKEN` and `GRL_TIKTOK_TOKEN`. Keep credentials out of website files. YouTube uses the channel’s public feed.
 
 After changing the collector, run `node scripts/scout/social-test.cjs` and `node scripts/scout/backup-test.cjs`. Keep the private installation of the reader and sender in sync with the repository. A run with `--inbox-only` never invokes a publishing step.
 

@@ -118,14 +118,15 @@
     const target=el("div");body.append(target);
     target.append(el("p","The site checks these accounts every 15 minutes. Public feeds can show only some posts. A failed check keeps the previous links on the site."));
     const data=await api.request("/channels");
-    for(const c of data.channels){
+    const channels=data.channels.filter(c=>["Instagram","Facebook","TikTok","YouTube"].includes(c.platform));
+    for(const c of channels){
       const row=el("p"),state={public:c.platform==="Instagram"?"Public posts only":"Public feed",connected:"Connected",unavailable:"Could not read"}[c.state];
       row.append(el("strong",c.platform+" · "+state),el("br"),el("small","Checked "+date(c.checked)));target.append(row);
     }
-    if(!data.channels.length)target.append(el("p","No checks recorded yet."));
-    if(!data.instagramConfigured&&!data.channels.some(c=>c.platform==="Instagram"&&c.state==="connected"))
+    if(!channels.length)target.append(el("p","No checks recorded yet."));
+    if(!data.instagramConfigured&&!channels.some(c=>c.platform==="Instagram"&&c.state==="connected"))
       target.append(el("p","Instagram can limit which public posts appear. The site also rechecks recent post links and the current guide. Full access needs the Instagram app set up on the publishing service, then a one-time sign-in with @grapevinerockslive."));
-    if(data.instagramConfigured&&!data.channels.some(c=>c.platform==="Instagram"&&c.state==="connected"))
+    if(data.instagramConfigured&&!channels.some(c=>c.platform==="Instagram"&&c.state==="connected"))
       target.append(link("Connect Instagram","https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site/instagram/connect"));
     target.append(el("p","Use the public post link in GRL TV to feature a specific episode."),link("See the feed","../#social"));
   }

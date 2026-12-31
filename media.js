@@ -18,11 +18,6 @@ window.GRLSocial = {
       url: "https://www.tiktok.com/@grapevinerockslive",
     },
     {
-      label: "Threads",
-      handle: "@grapevinerockslive",
-      url: "https://www.threads.com/@grapevinerockslive",
-    },
-    {
       label: "YouTube",
       handle: "@GrapevineRocksLive",
       url: "https://www.youtube.com/@GrapevineRocksLive",
@@ -32,7 +27,7 @@ window.GRLSocial = {
   // platform counts its own followers, and some people follow several.
   audience: {
     date: "2026-12-27",
-    followers: { Facebook: 4495, Instagram: 1818, TikTok: 1447, Threads: 45 },
+    followers: { Facebook: 4495, Instagram: 1818, TikTok: 1447 },
   },
   episodes: [
     {

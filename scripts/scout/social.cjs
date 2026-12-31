@@ -3,7 +3,6 @@ const {chromium}=require("playwright-core"),os=require("node:os");
 const yt="UCgSZBdknZBX3cTA2IKJLRig";
 const profiles={
  Facebook:"https://www.facebook.com/GrapevineRocksLive/",
- Threads:"https://www.threads.com/@grapevinerockslive",
  TikTok:"https://www.tiktok.com/@grapevinerockslive"
 };
 function post(url,label,published){
@@ -58,27 +57,17 @@ async function timeline(browser,platform){
  try{
    page.setDefaultTimeout(11000);
    await page.goto(profiles[platform],{waitUntil:"commit",timeout:28000});
-   const selector={Facebook:'a[href*="/GrapevineRocksLive/posts/"], a[href*="/GrapevineRocksLive/videos/"]',TikTok:'a[href*="/@grapevinerockslive/video/"], a[href*="/@grapevinerockslive/photo/"]',Threads:'a[href*="/@grapevinerockslive/post/"]'}[platform];
+   const selector={Facebook:'a[href*="/GrapevineRocksLive/posts/"], a[href*="/GrapevineRocksLive/videos/"]',TikTok:'a[href*="/@grapevinerockslive/video/"], a[href*="/@grapevinerockslive/photo/"]'}[platform];
    await page.locator(selector).first().waitFor({state:"attached",timeout:13000});
    if(page.url().split("?")[0].replace(/\/$/,"")!==profiles[platform].replace(/\/$/,""))return [];
    const entries=await page.locator(selector).evaluateAll((list,platform)=>list.map(a=>{
      const u=new URL(a.href);
      const parent=a.closest('[role=article],article,[data-e2e="user-post-item"]');
      let label=platform==="TikTok"?a.querySelector("img")?.alt:platform==="Facebook"?parent?.querySelector('[data-ad-preview=message],[data-ad-comet-preview=message]')?.textContent:"";
-     if(platform==="Threads"&&a.querySelector("time")){
-       let card=a;
-       for(let i=0;i<9&&card;i++,card=card.parentElement){
-         if(card.querySelectorAll("time").length!==1)break;
-         const spans=[...card.querySelectorAll('span[dir=auto]')];
-         if(spans[0]?.textContent!=="grapevinerockslive"||!spans[1]?.contains(a))continue;
-         const caption=spans[2]?.textContent?.trim();
-         if(caption&&caption.length>=10){label=caption;break}
-       }
-     }
      if(label==="play-button")label="";
      return {url:u.origin+u.pathname,label,time:Date.parse(a.querySelector("time")?.dateTime||"")/1000}
    }),platform);
-   const valid={Facebook:/^https:\/\/www\.facebook\.com\/GrapevineRocksLive\/(posts|videos)\/[\w-]{5,180}\/?$/,TikTok:/^https:\/\/www\.tiktok\.com\/@grapevinerockslive\/(video|photo)\/\d{10,24}$/,Threads:/^https:\/\/www\.threads\.com\/@grapevinerockslive\/post\/[\w-]{5,24}\/?$/};
+   const valid={Facebook:/^https:\/\/www\.facebook\.com\/GrapevineRocksLive\/(posts|videos)\/[\w-]{5,180}\/?$/,TikTok:/^https:\/\/www\.tiktok\.com\/@grapevinerockslive\/(video|photo)\/\d{10,24}$/};
    return entries.filter(x=>valid[platform].test(x.url)).map(x=>post(x.url.replace(/\/$/,""),x.label,x.time));
  }finally{await page.close().catch(()=>{})}
 }
