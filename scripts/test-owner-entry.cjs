@@ -29,6 +29,34 @@ const scout = { scannedAt, checks: [{ name: "Test scan", status: "ok", message: 
 const commerce = { version: 1, sponsor: null, features: [], venues: [], tickets: [], intake: {} };
 const storefront = { version: 1, partnerships: { customQuote: true }, merch: { storeUrl: "", products: [] } };
 
+// Check the rendered foreground against its nearest painted surface, since a
+// shared theme can change an ancestor's background without changing the text.
+async function expectLegible(page, selectors) {
+  const results = await page.evaluate(selectors => {
+    function luminance(rgb) {
+      const channels = rgb.match(/[\d.]+/g).map(Number);
+      if (channels.length !== 3) throw new Error("Expected opaque RGB, got " + rgb);
+      const [r, g, b] = channels.map(c => c / 255).map(c =>
+        c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+      return .2126 * r + .7152 * g + .0722 * b;
+    }
+    return selectors.map(selector => {
+      const element = document.querySelector(selector);
+      if (!element?.getClientRects().length) throw new Error("Missing visible " + selector);
+      let surface = element;
+      while (surface && getComputedStyle(surface).backgroundColor === "rgba(0, 0, 0, 0)") {
+        surface = surface.parentElement;
+      }
+      const text = luminance(getComputedStyle(element).color);
+      const paper = surface ? luminance(getComputedStyle(surface).backgroundColor) : 1;
+      return [selector, (Math.max(text, paper) + .05) / (Math.min(text, paper) + .05)];
+    });
+  }, selectors);
+  for (const [selector, ratio] of results) {
+    assert.ok(ratio >= 4.5, selector + " has text contrast " + ratio.toFixed(2) + ":1");
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({
     headless: true, executablePath: process.env.GRL_CHROME_EXECUTABLE || undefined,
@@ -150,6 +178,19 @@ async function run() {
       assert.equal(await find("#password").inputValue(), "");
     }
     await signIn();
+    for (const width of [1260, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expectLegible(page, [
+        "#workspace-title", "#change-state", "#shows-tab", ".desk-agenda h2", ".agenda-date",
+        ".desk-show-time", ".desk-show-name strong", ".desk-show-name span", "[data-desk-edit]",
+        ".desk-cancellation-link", ".desk-add h2", "#desk-review-status",
+      ]);
+    }
+    await find("[data-desk-edit]").first().click();
+    await find("#editor-save").waitFor();
+    await expectLegible(page, ["#editor-save", "#editor-action-note"]);
+    await find("#editor-cancel").click();
+    console.log("PASS Schedule, tabs, editing actions and sidebar meet text contrast requirements.");
     for(const [name,copy] of [["Homepage & TV","Homepage feature"],["Social feeds","Public feed"],["Private packages","Package title"],["Quick start","Change a show"]]){
       await page.getByRole("button",{name,exact:true}).click();
       await find(".ed-desk").getByText(copy,{exact:false}).first().waitFor();
@@ -165,6 +206,8 @@ async function run() {
     await page.getByRole("button", { name: "Site settings" }).click();
     const approval = find('.rev-settings input[name="confirmApproved"]');
     await approval.waitFor();
+    await expectLegible(page, [".rev-controls [aria-pressed=true]", ".rev-settings h3",
+      ".rev-settings .rev-help", ".rev-settings .primary-button"]);
     assert.equal(await approval.isChecked(), false);
     await find(".rev-dialog").getByRole("button", { name: "Close" }).click();
     assert.deepEqual(writes, ["POST /owner/login"]);
@@ -187,7 +230,10 @@ async function run() {
     await find(".grl-guide-readiness:not(.is-checking)").waitFor();
     assert.match(await find(".grl-guide-readiness-state").innerText(), /Manual check before sharing/);
     assert.match(await find(".grl-guide-readiness-copy").innerText(), /Sat, Dec 12.*Sun, Dec 13/);
-    await find(".grl-guide-slides figure").first().waitFor();
+    // Encoding the full 2x guide PNG can take longer than an ordinary UI action.
+    const preview = find(".grl-guide-slides figure img").first();
+    await preview.waitFor({ timeout: 15000 });
+    await preview.evaluate(image => image.decode());
     assert.ok(await page.getByRole("button", { name: "Download all PNGs" }).isEnabled());
     await find("#grl-guide-tab-caption").click();
     const caption = await find("#grl-guide-caption").inputValue();

@@ -18,8 +18,7 @@ body:has(#login-view:not([hidden])){background:#1a0e21}
 #workspace #owner-guide-export-trigger:hover{background:#762661}
 #workspace .desk-brand .grl-pick{width:3.9rem;height:3.9rem}
 
-/* Compact GRL desk
-   Inherit the public paper and ink palette for the desk and login. */
+/* Compact GRL desk */
 :root{
   --grl-page-ink:#191119;
   --grl-media-background:#191119;
@@ -46,7 +45,15 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #login-view .guide-link{margin-top:.45rem}
 
 /* Global desk shell */
-#workspace{padding-bottom:1.5rem;font-size:clamp(1rem,.96rem + .22vw,1.15rem)}
+/* Pair the desk's dark ink with its own paper, including the sticky tabs.
+   The public theme sets a dark canvas on body. */
+#workspace{
+  --grl-canvas:var(--grl-panel);
+  background:var(--grl-canvas);
+  min-height:100dvh;
+  padding-bottom:1.5rem;
+  font-size:clamp(1rem,.96rem + .22vw,1.15rem)
+}
 #workspace .desk-body,#workspace .desk-mast-inner{width:min(95%,88rem)}
 #workspace .desk-mast{border-bottom-color:#ff3d8b}
 #workspace .desk-mast-inner{padding-block:.4rem}
@@ -71,11 +78,20 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #workspace .desk-tabs button[aria-selected=true]::after{height:4px;background:#ff3d8b}
 #workspace .desk-tabs button:hover{color:var(--grl-page-ink);background:var(--grl-hover)}
 #workspace .primary-button,#workspace .secondary-button,.desk-review-dialog button{min-height:44px;padding:.45rem .72rem;font-size:1rem}
-#workspace .primary-button,.desk-review-dialog .primary-button{color:white;background:var(--grl-purple)}
-#workspace .primary-button:hover:not(:disabled),.desk-review-dialog .primary-button:hover{color:var(--grl-page-ink);background:var(--grl-hover)}
+#workspace .primary-button,
+:is(.modal,.operations-dialog) .primary-button{color:white;background:var(--grl-purple)}
+#workspace .primary-button:hover:not(:disabled),
+:is(.modal,.operations-dialog) .primary-button:hover:not(:disabled){color:var(--grl-page-ink);background:var(--grl-hover)}
 #workspace .secondary-button{border-color:var(--grl-purple);background:var(--grl-panel)}
 #workspace .secondary-button:hover:not(:disabled){color:var(--grl-page-ink);background:var(--grl-hover)}
 #workspace .status-bar:not(:empty),#workspace .alert-bar{margin-bottom:.5rem;padding:.45rem .7rem}
+
+/* Keep keyboard focus visible on both paper panels and dark headers. */
+#workspace :focus-visible,dialog[open] :focus-visible{
+  outline:3px solid var(--grl-purple)!important;
+  outline-offset:2px!important;
+  box-shadow:0 0 0 6px var(--grl-panel)!important
+}
 
 /* Overview */
 #workspace .edition-poster{grid-template-columns:minmax(0,1.5fr) minmax(14rem,.72fr);border-color:var(--grl-purple-dark)}
@@ -154,7 +170,12 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
 #workspace .edition-explainer ul{margin-top:.6rem}
 #workspace .edition-actions{margin-top:.6rem;padding-top:.55rem}
 
-.editor-modal,.operations-dialog,.owner-import-dialog,.desk-review-dialog,.rev-dialog,.grl-report{background:var(--grl-panel)}
+.editor-modal,.operations-dialog,.owner-import-dialog,.desk-review-dialog,.grl-report{background:var(--grl-panel)}
+/* Revenue controls use light labels and hints, including inside expanded groups. */
+.rev-dialog{background:#211b20;color:#faf1dd}
+.rev-controls button[aria-pressed=true],.rev-dialog .primary-button{
+  background:#ffd590;color:var(--grl-page-ink);border-color:#ffd590
+}
 .editor-modal .modal-header,.operations-dialog-head,.owner-import-head{background:var(--grl-purple-dark)}
 .editor-modal .modal-header{padding:.7rem 1rem .6rem}
 .editor-modal .modal-header h2{font-size:clamp(2rem,4vw,3.25rem)}
