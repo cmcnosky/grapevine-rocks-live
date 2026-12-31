@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 21,
+  "revision": 22,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -6591,6 +6591,28 @@
       ],
       "sourceStatus": "Venue calendar",
       "verifiedAt": "2026-12-30"
+    },
+    {
+      "id": "grl-chill-2027-02-03-2200",
+      "venueId": "chill",
+      "date": "2027-02-03",
+      "title": "Karaoke Night",
+      "artist": "Karaoke",
+      "time": "22:00",
+      "endTime": "",
+      "verifiedAt": "2026-12-31",
+      "timeBasis": "repeat",
+      "timePosted": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
     }
   ]
 }
