@@ -1,0 +1,86 @@
+"use strict";
+// Offline. No production writes, owner account, subscriber list or live clock.
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const {tmpdir} = require("node:os");
+const {lineup, launch, metadata, publish, render} = require("./share-calendar.cjs");
+const homepage = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
+const today = Date.parse("2027-01-01T20:00:00Z");
+const fixture = {
+  schemaVersion:1, revision:99,
+  edition:{startDate:"2027-01-01", endDate:"2027-01-12", label:"Test", sourceCheckedDate:"2027-01-01"},
+  venues:["chill","other","willhoites","ajs-on-main","tolberts"].map(id => ({
+    id, name:id, address:"Main Street", url:"https://example.org/", features:[], description:"Test"
+  }))
+};
+function show(id, fields = {}) {
+  return {id, venueId:"other", title:id, artist:id, time:"18:30", endTime:"21:00",
+    date:"2027-01-01", genres:"Live", cover:"Free", sources:[{url:"https://example.org/",label:"Test"}], ...fields};
+}
+function card(shows, instant = today) {
+  return lineup({...fixture, shows}, instant);
+}
+async function test() {
+  const five = fixture.venues.map(({id}) => show(id,{venueId:id}));
+  const sample = await card([...five, show("cancel",{status:"Canceled"}), show("changed",{status:"cancelled"}),
+    show("unverified",{verifiedAt:"2027-01-02"}), show("draft",{draft:true}), show("pending",{approved:false}),
+    show("hidden",{published:false}), show("ended",{time:"11:00",endTime:"14:00"})]);
+  assert.deepEqual([...sample.rows].map(s=>s.venue), ["tolberts","ajs-on-main","willhoites","other","chill"]);
+  assert.equal(sample.rows[0].time,"6:30 PM");
+  const overnight = show("late",{time:"23:00",endTime:"01:15"});
+  const future = show("next",{date:"2027-01-03", time:"12:00"});
+  const shows = [overnight, future, show("later",{date:"2027-01-04"})];
+  assert.equal((await card(shows,Date.parse("2027-01-02T05:59Z"))).date,"2027-01-01");
+  const midnight = await card(shows, Date.parse("2027-01-02T06:00Z"));
+  assert.equal(midnight.date,"2027-01-02");
+  assert.equal(midnight.rows[0].time,"Until 1:15 AM");
+  const next = await card(shows,Date.parse("2027-01-02T07:15Z"));
+  assert.equal(next.date,"2027-01-03");
+  assert.equal(next.rows.length,1);
+  assert.equal(next.rows[0].time,"12:00 PM");
+  const summer = show("summer",{date:"2027-07-01",time:"23:00",endTime:"01:30"});
+  assert.equal((await card([summer],Date.parse("2027-07-02T05:10Z"))).date,"2027-07-02");
+  const empty = await card([]);
+  assert.equal(empty.rows.length,0);
+  assert.equal(empty.date,undefined);
+  const crowded = await card(Array.from({length:14},(_,i)=>show("band-"+i,{title:"Band & Friends ".repeat(8),time:"11:55"})));
+  assert.equal(crowded.rows.length,6);
+  assert.equal(crowded.more,8);
+  const html = metadata(homepage, sample);
+  assert.equal(metadata(html,sample), html);
+  assert.equal((html.match(/grl-live-calendar\.jpg\?v=2027-01-01-/g)||[]).length,3);
+  assert.doesNotMatch(html,/property="og:video/);
+  assert.equal(html.split("</head>")[1],homepage.split("</head>")[1]);
+  const text = await card([show("symbols",{title:'A & "B" <encore> $1'})]);
+  assert.match(metadata(homepage,text),/A &amp; &quot;B&quot; &lt;encore&gt; \$1/);
+
+  // Exercise the same generator twice in a throwaway tree. No clock-only
+  // publication, no stale time after an edit and no draft replacing a good card.
+  const dir = fs.mkdtempSync(path.join(tmpdir(),"grl-preview-"));
+  try {
+    fs.mkdirSync(path.join(dir,"assets"));
+    const index = path.join(dir,"index.html"), jpg = path.join(dir,"assets/grl-live-calendar.jpg");
+    fs.writeFileSync(index,homepage);
+    const input = {...fixture,shows:five};
+    assert.equal(await publish(input,today,dir),true);
+    const firstImage = fs.readFileSync(jpg);
+    assert.equal(await publish({...input,revision:100},today+60000,dir),false);
+    input.shows[0].time = "19:15";
+    assert.equal(await publish(input,today,dir),true);
+    const edited = fs.readFileSync(index,"utf8");
+    assert.match(edited,/7:15 PM/);
+    assert.notDeepEqual(fs.readFileSync(jpg),firstImage);
+    await assert.rejects(publish({...input,shows:null},today,dir));
+    assert.equal(fs.readFileSync(index,"utf8"),edited);
+  } finally { fs.rmSync(dir,{recursive:true,force:true}); }
+  const browser = await launch();
+  try {
+    for(const model of [empty,midnight,crowded,await card([show("one",{title:"A very long title ".repeat(20)}),show("two",{title:"B".repeat(220)})])]) {
+      const jpeg = await render(browser,model);
+      assert.equal(jpeg.readUInt16BE(),0xffd8);
+    }
+  } finally { await browser.close(); }
+  console.log("Calendar share checks passed.");
+}
+test().catch(e=>{console.error(e.message);process.exitCode=1;});
