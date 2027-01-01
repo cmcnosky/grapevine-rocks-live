@@ -47,5 +47,6 @@ window.GRLTVPosts = [
   {"code":"DhjyfGZN4WL","at":6.06,"y":18,"runtime":"0:47","series":[{"id":"garys-rock-run","extra":false}],"title":"Honcho","date":"2026-12-29","published":1798604917,"venue":"tolberts","artist":"Honcho","note":"Gary caught Honcho mixing classic rock and country at Tolbert’s."},
   {"code":"DhWHe66tsPY","at":3.1,"y":67,"runtime":"0:12","title":"Merry Christmas from Grapevine Rocks Live!","series":[{"id":"party-like-kelly","extra":false}],"published":1798145963,"date":"2026-12-24"},
   {"code":"DhmUwTbNG6I","at":47.39,"y":38,"runtime":"0:59","title":"Always a good night when Incognito is in town!","series":[{"id":"garys-rock-run","extra":false}],"published":1798689872,"date":"2026-12-30"},
-  {"code":"Dhm0A3ONrmP","at":2.9,"y":38,"runtime":"0:22","title":"The fog machine was rolling, the beats were pumping, and DJ Tom Loris had the dance floor…","series":[{"id":"party-like-kelly","extra":false}],"published":1798706367,"date":"2026-12-31"}
+  {"code":"Dhm0A3ONrmP","at":2.9,"y":38,"runtime":"0:22","title":"The fog machine was rolling, the beats were pumping, and DJ Tom Loris had the dance floor…","series":[{"id":"party-like-kelly","extra":false}],"published":1798706367,"date":"2026-12-31"},
+  {"code":"DhpfFfKtnVM","at":81.49,"y":38,"runtime":"1:41","title":"Big Mike’s Box of Rock cranked it up at Tolbert’s tonight and rang in 2027 with some rock…","series":[{"id":"melissa-on-main","extra":false}],"published":1798795977,"date":"2027-01-01"}
 ];
