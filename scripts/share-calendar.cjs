@@ -10,6 +10,7 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const template = path.join(__dirname, "share-calendar.html");
 const imagePath = "assets/grl-live-calendar.jpg";
+const videoPath = "assets/grl-live-calendar.mp4";
 const maxRows = 6;
 
 function clock(time) {
@@ -66,8 +67,39 @@ function dateLabel(date, year = false) {
   }).format(new Date(date + "T12:00:00Z"));
 }
 
-async function render(browser, model) {
-  const page = await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
+// Only animate the lettering. The photograph, times, rows and date are held
+// fixed. Mirror the second half of the symmetric four-second CSS cycle.
+async function encodePulse(page) {
+  const fps = 24, frames = 4 * fps;
+  const temp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "grl-glow-"));
+  const frame = n => path.join(temp, String(n).padStart(3, "0") + ".png");
+  const video = path.join(temp, "preview.mp4");
+  try {
+    for (let n = 0; n <= frames / 2; n++) {
+      await page.evaluate(ms => {
+        for (const a of document.getAnimations()) if (a.animationName === "grl-live") a.currentTime = ms;
+      }, n * 1000 / fps);
+      await page.screenshot({path:frame(n)});
+      if (n > 0 && n < frames / 2) fs.linkSync(frame(n),frame(frames - n));
+    }
+    // Some preview clients play just once. Keep four beats in a single
+    // compact silent clip, with no duplicated audio or independent timelines.
+    require("node:child_process").execFileSync(process.env.FFMPEG || "ffmpeg", [
+      "-nostdin","-loglevel","error","-framerate",String(fps),"-i",path.join(temp,"%03d.png"),
+      "-vf","loop=loop=3:size=" + frames + ":start=0,scale=out_color_matrix=bt709,format=yuv420p",
+      "-an","-c:v","libx264","-threads","3","-preset","veryfast","-crf","16",
+      "-g",String(frames*4),"-colorspace","bt709","-color_trc","bt709","-color_primaries","bt709",
+      "-movflags","+faststart",video
+    ], {timeout:60000});
+    const bytes = fs.readFileSync(video);
+    if (bytes.length < 10000 || bytes.length > 2000000 || bytes.toString("ascii",4,8) !== "ftyp")
+      throw Error("Invalid calendar animation");
+    return bytes;
+  } finally { fs.rmSync(temp, {recursive:true, force:true}); }
+}
+
+async function render(browser, model, animated = false) {
+  const page = await browser.newPage({reducedMotion:"no-preference",viewport:{width:1200,height:630},deviceScaleFactor:1});
   try {
     await page.goto(pathToFileURL(template).href);
     await page.evaluate(async ({rows, more, date}) => {
@@ -81,7 +113,7 @@ async function render(browser, model) {
         select("aside").hidden = false;
       } else {
         select("header div").textContent = date;
-        if (more) select("header b").textContent = rows.length + " of " + (rows.length + more) + " shows";
+        if (more) select(".edition").textContent = "· " + rows.length + " of " + (rows.length + more);
       }
       for (const item of rows) {
         const row = select("template").content.firstElementChild.cloneNode(true);
@@ -100,9 +132,13 @@ async function render(browser, model) {
           el.style.fontSize = --size + "px";
       }
       const overflow = [...document.querySelectorAll("h1, header, time")].some(el => el.scrollWidth > el.clientWidth);
+      const pulses = document.getAnimations().filter(a => a.animationName === "grl-live");
+      if (pulses.length !== 2) throw Error("Both Live labels must be present");
+      for (const a of pulses) { a.pause(); a.currentTime = 0; }
       if (select("main").scrollHeight > innerHeight || overflow) throw Error("Calendar overflows link image");
     }, {...model, date:model.date && dateLabel(model.date)});
-    return await page.screenshot({type:"jpeg",quality:95});
+    const still = await page.screenshot({type:"jpeg",quality:95});
+    return animated ? {still, clip:await encodePulse(page)} : still;
   } finally { await page.close(); }
 }
 
@@ -123,7 +159,7 @@ function altText({date, rows, more}) {
 // changes, so bots can fetch a fresh card without committing a new file per day.
 function metadata(html, model) {
   const digest = createHash("sha256").update(JSON.stringify(model));
-  for (const file of [__filename, template, "assets/photos/artists/jordan-whitmore.webp",
+  for (const file of [__filename, template, "live-glow.css", "assets/photos/artists/jordan-whitmore.webp",
     "assets/grl-pick-mark.svg", "assets/barlow-condensed-bold.woff2", "assets/dm-sans.woff2"]) {
     digest.update(fs.readFileSync(path.resolve(root, file)));
   }
@@ -131,12 +167,14 @@ function metadata(html, model) {
   const base = html.match(/<link rel="canonical" href="(https:[^"]+\/)">/)?.[1];
   if (!base) throw new Error("Missing canonical homepage URL");
   const url = new URL(imagePath + "?v=" + key, base).href;
+  const video = new URL(videoPath + "?v=" + key, base).href;
   const alt = altText(model).replaceAll("&","&amp;").replaceAll('"',"&quot;")
     .replaceAll("<","&lt;").replaceAll(">","&gt;").replace(/\s+/g, " ");
-  for (const tag of ["og:image","og:image:secure_url","twitter:image","og:image:alt","twitter:image:alt"]) {
+  for (const tag of ["og:image","og:image:secure_url","twitter:image","og:image:alt","twitter:image:alt","og:video","og:video:secure_url"]) {
     const pattern = new RegExp('(<meta (?:property|name)="' + tag + '" content=")[^"]*(">)',"g");
     if (html.match(pattern)?.length !== 1) throw new Error("Missing or duplicate " + tag);
-    html = html.replace(pattern, (_, start, end) => start + (tag.endsWith(":alt") ? alt : url) + end);
+    const value = tag.endsWith(":alt") ? alt : tag.startsWith("og:video") ? video : url;
+    html = html.replace(pattern, (_, start, end) => start + value + end);
   }
   return html;
 }
@@ -145,14 +183,16 @@ async function publish(catalog, instant = Date.now(), dir = root) {
   const model = await lineup(catalog, instant);
   const file = path.join(dir,"index.html");
   const image = path.join(dir,imagePath);
+  const video = path.join(dir,videoPath);
   const before = fs.readFileSync(file, "utf8");
   const after = metadata(before, model);
-  if (before === after && fs.existsSync(image) && fs.statSync(image).size > 10000) return false;
+  if (before === after && [image, video].every(f => fs.existsSync(f) && fs.statSync(f).size > 10000)) return false;
   const browser = await launch();
   try {
-    const bytes = await render(browser, model);
+    const {still:bytes, clip} = await render(browser, model, true);
     if (bytes.length < 10000 || bytes.length > 1000000) throw Error("Unexpected preview file size");
     fs.writeFileSync(image, bytes);
+    fs.writeFileSync(video, clip);
     fs.writeFileSync(file, after);
     return true;
   } finally { await browser.close(); }

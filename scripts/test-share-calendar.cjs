@@ -50,7 +50,8 @@ async function test() {
   const html = metadata(homepage, sample);
   assert.equal(metadata(html,sample), html);
   assert.equal((html.match(/grl-live-calendar\.jpg\?v=2027-01-01-/g)||[]).length,3);
-  assert.doesNotMatch(html,/property="og:video/);
+  assert.equal((html.match(/grl-live-calendar\.mp4\?v=2027-01-01-/g)||[]).length,2);
+  assert.doesNotMatch(html,/cherry-bomb-poster/);
   assert.equal(html.split("</head>")[1],homepage.split("</head>")[1]);
   const text = await card([show("symbols",{title:'A & "B" <encore> $1'})]);
   assert.match(metadata(homepage,text),/A &amp; &quot;B&quot; &lt;encore&gt; \$1/);
@@ -65,12 +66,15 @@ async function test() {
     const input = {...fixture,shows:five};
     assert.equal(await publish(input,today,dir),true);
     const firstImage = fs.readFileSync(jpg);
+    const clip = path.join(dir,"assets/grl-live-calendar.mp4");
+    const firstClip = fs.readFileSync(clip);
     assert.equal(await publish({...input,revision:100},today+60000,dir),false);
     input.shows[0].time = "19:15";
     assert.equal(await publish(input,today,dir),true);
     const edited = fs.readFileSync(index,"utf8");
     assert.match(edited,/7:15 PM/);
     assert.notDeepEqual(fs.readFileSync(jpg),firstImage);
+    assert.notDeepEqual(fs.readFileSync(clip),firstClip);
     await assert.rejects(publish({...input,shows:null},today,dir));
     assert.equal(fs.readFileSync(index,"utf8"),edited);
   } finally { fs.rmSync(dir,{recursive:true,force:true}); }

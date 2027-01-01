@@ -1,0 +1,44 @@
+/* One gentle beat for the GRL wordmark and the music calendar. The letter
+   shapes stay solid while the light spills softly beyond their edges. */
+.ed-name b, .ed-live {
+  --lit-a: #ff6594;
+  --lit-b: #ff6594;
+  --halo-a: #ff2677;
+  --halo-b: #ff2677;
+  display: inline-block;
+  color: var(--lit-a);
+  filter: drop-shadow(0 0 .13em var(--halo-a));
+}
+.ed-live {
+  --lit-a: #ff993e;
+  --lit-b: #86ff50;
+  --halo-a: #ff690a;
+  --halo-b: #53ff25;
+  letter-spacing: inherit;
+}
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .ed-name b, .ed-live {
+    animation: grl-live 4s ease-in-out infinite;
+  }
+}
+@keyframes grl-live {
+  0%, 100% {
+    color: var(--lit-a);
+    filter: drop-shadow(0 0 .035em var(--halo-a)) drop-shadow(0 0 .24em var(--halo-a));
+  }
+  21%, 79% {
+    color: var(--lit-a);
+    filter: drop-shadow(0 0 .015em transparent) drop-shadow(0 0 .035em transparent);
+  }
+  29%, 71% {
+    color: var(--lit-b);
+    filter: drop-shadow(0 0 .015em transparent) drop-shadow(0 0 .035em transparent);
+  }
+  50% {
+    color: var(--lit-b);
+    filter: drop-shadow(0 0 .035em var(--halo-b)) drop-shadow(0 0 .24em var(--halo-b));
+  }
+}
+@media print, (forced-colors: active) {
+  .ed-name b, .ed-live { color: inherit; filter: none }
+}

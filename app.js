@@ -353,7 +353,7 @@
   function frontHeader(schedule){
     const date=schedule.local.date;
     return '<p class="ed-kicker"><time datetime="'+date+'">'+displayDate(date,{weekday:"short",month:"short",day:"numeric"})+'</time> <span>Grapevine, TX</span></p>'+
-      '<h1>Live <em>music</em></h1><div class="ed-tabs" role="group" aria-label="Show dates">'+
+      '<h1><span class="ed-live">Live</span> <em>music</em></h1><div class="ed-tabs" role="group" aria-label="Show dates">'+
       [["tonight","Tonight"],["week","This week"],["weekend","This weekend"]].map(([key,label])=>'<button type="button" aria-pressed="'+(frontMode===key)+'" data-front-mode="'+key+'">'+label+'</button>').join("")+'</div>';
   }
   function leadPhoto(schedule){

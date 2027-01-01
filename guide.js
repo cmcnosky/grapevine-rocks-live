@@ -2140,13 +2140,14 @@
         escapeHTML(GRL_WEEKEND_URL) +
         '" target="_blank" rel="noreferrer">Weekend source</a>'
       : "";
+    const musicHeading = '<span class="ed-live">Live</span> music guide';
     const headings = {
-      week: "Live music guide",
+      week: musicHeading,
       now: "Playing now",
       tonight: "Tonight’s shows",
       tomorrow: "Tomorrow’s shows",
       weekend: "This weekend",
-      upcoming: "Live music guide",
+      upcoming: musicHeading,
     };
     let intro = mode==="week"?"This week · "+formatDate(local.date)+" – "+formatDate(weekEnd(local.date)) : mode === "now" ? "Based on scheduled times. Shows without a listed end time appear here for up to an hour." :
       mode === "tonight" ? "Grapevine, Texas · " + formatDate(chicagoDateKey()) :
