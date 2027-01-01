@@ -1,0 +1,32 @@
+name: GRL approved email queue
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "8,23,38,53 * * * *"
+permissions: {}
+concurrency:
+  group: grl-mail
+  cancel-in-progress: false
+jobs:
+  retry:
+    # Enable only after the sender, opt-in and the exact welcome copy are signed off.
+    if: github.ref == 'refs/heads/main' && vars.GRL_MAIL_PUMP == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Process pending deliveries only
+        env:
+          SCHEDULE_KEY: ${{ secrets.GRL_SCHEDULE_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          if (!process.env.SCHEDULE_KEY) throw Error("Missing scheduler configuration");
+          for (let batch=0;batch<140;batch++){
+            const response=await fetch("https://grapevine-rocks-live-publishing.cmcnosky.chatgpt.site/imports/mail",{
+              method:"POST", redirect:"error", signal:AbortSignal.timeout(30000),
+              headers:{Authorization:"Bearer "+process.env.SCHEDULE_KEY}
+            });
+            if (!response.ok) throw Error("Queue status "+response.status);
+            if (!(await response.json()).more) break;
+            await new Promise(resolve=>setTimeout(resolve,1100));
+          }
+          JS
