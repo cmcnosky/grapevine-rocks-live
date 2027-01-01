@@ -386,7 +386,8 @@
       '<nav class="ed-footer wrap"><a href="#local">Around town</a><a href="shop/">GRL merch</a><a href="#partners">Work with GRL</a></nav>';
   }
 
-  const socialSites=new Map(social.profiles.map(({label,url})=>
+  // The recent feed is separate from the GRL TV and YouTube library.
+  const socialSites=new Map(social.profiles.filter(p=>["Instagram","Facebook","TikTok"].includes(p.label)).map(({label,url})=>
     [label,new URL(url).hostname.replace(/^www\./,"")]));
   function isSocialPost(post){
     try{
@@ -397,7 +398,7 @@
   }
   let stream=[],moreFeed=false,readingFeed;
   function socialPage(){
-    return '<div class="wrap ed-social-page"><div class="scene-line"><h1>From the crew</h1><a href="#archive">Post archive</a></div>'+
+    return '<div class="wrap ed-social-page"><div class="scene-line"><h1>Recent Posts</h1><a href="#archive">Post archive</a></div>'+
       '<div class="ed-social-controls"><label>Search posts<input type="search" id="ed-search" placeholder="Artist, venue or topic"></label>'+
       '<label>Network<select id="ed-network"><option value="">All networks</option>'+
       [...socialSites.keys()].map(n=>'<option>'+esc(n)+'</option>').join("")+
@@ -424,7 +425,7 @@
       if(seen.has(key))return false;
       seen.add(key);return true;
     }).slice(0,3);
-    const html=(all?'':'<div class="scene-line"><h2>From the crew</h2><a href="#social">Search recent posts →</a></div>')+
+    const html=(all?'':'<div class="scene-line"><h2>Recent Posts</h2><a href="#social">Search recent posts →</a></div>')+
       '<div class="ed-wire">'+records.map(p=>'<a href="'+esc(p.url)+'" rel="noreferrer" target="_blank"><small data-social-slot>'+esc(p.platform)+'</small><strong>'+esc(p.label||"View GRL on "+p.platform+" ↗")+'</strong></a>').join("")+'</div>'+
       (!all&&(moreFeed||list.length>records.length)?'<button type="button" class="ed-more" data-more-feed aria-expanded="'+moreFeed+'">'+(moreFeed?"Show fewer posts":"More posts")+'</button>':"");
     if(section.lastView!==html){section.innerHTML=html;section.lastView=html}

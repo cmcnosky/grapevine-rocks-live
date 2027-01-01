@@ -1559,23 +1559,46 @@
 
   // A shared program name (for example, "Karaoke") cannot identify its host.
   // Match those bookings by room and bill, and keep approved uploads first.
-  function showMedia(event) {
+  function showMedia(event, historical = false) {
     const library = window.GRLShowMedia;
     const name = artistKey(event.artist);
     const performer = library?.artists?.[library?.aliases?.[name] || name];
     const billing = library?.programs?.[event.venueId + "/" + artistKey(event.title)];
-    const selected = billing || performer;
-    const entry = selected?.eventId && selected.eventId !== event.id ? null : selected;
+    // Recurring programs often show a crowd or a room. Only use identified
+    // performers in the archive, even if an event has its own program artwork.
+    const matches = entry => entry?.eventId && entry.eventId !== event.id ? null : entry;
+    const program = matches(billing);
+    const act = matches(performer);
+    const identified = act && !act.artwork && !act.venuePhoto ? act : null;
+    const host = program?.performerPhoto || program?.archive ? program : null;
+    const entry = historical ? identified || host : matches(billing || performer);
     const local = entry?.venuePhoto ? listingPhoto("venues", getVenue(event.venueId))
       : entry?.photo || window.GRLPhotos?.artists?.[entry?.archive];
-    const photo = listingPhoto("artists", event) || local;
+    const room = historical && getVenue(event.venueId);
+    const venueImage = room && listingPhoto("venues", room);
+    const photo = [listingPhoto("artists", event), local].find(image =>
+      image && image.src !== venueImage?.src && image.src !== venueImage?.thumb);
     const profile = getBandProfile(event.artist);
-    const links = {
-      ...entry?.links,
+    let links = {
+      ...(historical ? { ...program?.links, ...act?.links } : entry?.links),
       ...(profile?.siteUrl || profile?.officialUrl ? { Website: profile.siteUrl || profile.officialUrl } : {}),
     };
     const listen = artistWebURL(event.listenUrl || event.artistListenUrl || profile?.listenUrl);
     if (listen) links[/instagram\.com\/.+reel\/|instagram\.com\/reel\//i.test(listen) ? "Live clip" : "Listen"] = listen;
+    if (historical && !photo) {
+      links = Object.fromEntries(Object.entries(links).filter(([label]) => !/^Venue/i.test(label)));
+      // Prefer an attached clip or an artist's own page. An edition is a
+      // source for a listing, never evidence of a performance by this act.
+      const instagramPost = value => /^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(?:p|reel)\/[\w-]+\/?(?:[?#].*)?$/i.test(artistWebURL(value));
+      const attached = [event.coverageUrl, ...(Array.isArray(event.mediaLinks) ? event.mediaLinks.map(m => m?.url) : [])];
+      const post = attached.find(instagramPost);
+      if (post) links = { "View post on Instagram": post, ...links };
+      else if (!Object.values(links).some(url => artistWebURL(url))) {
+        const source = eventSources(event).find(item => instagramPost(item.url));
+        if (source) links["Listing on Instagram"] = source.url;
+        else links["GRL on Instagram"] = GRL_INSTAGRAM_URL;
+      }
+    }
     return { photo, venuePhoto: Boolean(entry?.venuePhoto && photo === local), caption: photo === local ? entry?.caption : "", links };
   }
 
@@ -1624,8 +1647,9 @@
   function inlineEventDetails(event, venue, href, options, local) {
     const sources = eventSources(event);
     const profile = getBandProfile(event.artist);
-    const media = showMedia(event);
-    if (!media.photo && venue) {
+    const historical = options.historical || hasEnded(event, local);
+    const media = showMedia(event, historical);
+    if (!historical && !media.photo && venue) {
       media.photo = listingPhoto("venues", venue);
       media.caption = "Venue photo";
       if (venue.url && !Object.keys(media.links).length) media.links["Venue website"] = venue.url;
@@ -1634,6 +1658,7 @@
     const links = performerLinks(media.links);
     const linkCount = Object.keys(media.links).length;
     const portrait = media.photo && media.photo.height > media.photo.width && linkCount >= 3 && linkCount <= 6;
+    const linksFirst = portrait || (historical && !media.photo);
     const panelId = "grl-inline-details-" + event.id;
     const venueLink = venue ? '<a href="#venue/' + encodeURIComponent(venue.id) + '">Venue profile</a>' : "";
     const sourceLinks = sources.map(function (source) {
@@ -1642,7 +1667,7 @@
     }).join(' <span aria-hidden="true">·</span> ');
     return '<div class="grl-inline-details' + (portrait ? ' grl-portrait' : '') + '" id="' + escapeHTML(panelId) + '" role="region" aria-label="Details for ' +
       escapeHTML(event.title) + '" hidden>' +
-      showPhoto(media) + '<div class="grl-detail-copy">' + (portrait ? links : '') + (venue ? mapAddress(venue, "grl-row-address") : "") +
+      showPhoto(media) + '<div class="grl-detail-copy">' + (linksFirst ? links : '') + (venue ? mapAddress(venue, "grl-row-address") : "") +
       (cancelled(event) ? '<p class="grl-inline-note"><strong>Cancelled.</strong>' +
         (event.statusNote ? ' ' + escapeHTML(event.statusNote) : '') + '</p>' : '') +
       (event.sourceNote ? '<p class="grl-inline-note"><strong>Check before you go.</strong> ' +
@@ -1656,7 +1681,7 @@
         (event.verifiedAt ? ' <small class="grl-inline-checked"><span aria-hidden="true">·</span> Checked <time datetime="' + escapeHTML(event.verifiedAt) + '">' +
           escapeHTML(formatDate(event.verifiedAt, true)) + '</time></small>' : '') +
         '</dd></div>' : '') +
-      '</dl>' + (portrait ? '' : links) + showShortcuts(event, venue, local) +
+      '</dl>' + (linksFirst ? '' : links) + showShortcuts(event, venue, local) +
       '<div class="grl-inline-actions">' + favoriteButton("show", event.id, event.title, true) + ticketAction(event) +
       '<a class="grl-inline-primary" href="' + href + '">Full show page</a>' +
       (options.omitProfile || !isArtistDirectoryEvent(event) || !event.artist ? '' : '<a href="' + escapeHTML(artistRoute(profile?.artist || event.artist)) + '">Artist profile</a>') +
@@ -2864,11 +2889,11 @@
     }
     const venue = getVenue(event.venueId);
     const sources = eventSources(event);
-    const media = showMedia(event);
+    const local = chicagoTimeKey();
+    const media = showMedia(event, hasEnded(event, local));
     // A room-only photo belongs with the address below, never in the performer slot.
     const artistPhoto = media.venuePhoto ? null : media.photo;
     const profile = getBandProfile(event.artist);
-    const local = chicagoTimeKey();
     const showTime = formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");
 
     const status = cancelled(event)

@@ -246,6 +246,7 @@ window.GRLShowMedia = {
       }
     },
     "live band karaoke": {
+      "artwork": true,
       "photo": {
         "alt": "Official Live Band Karaoke: Sing for the Win event artwork for Third Rail.",
         "source": "https://www.harvesthall.com/events/tarrant-county/grapevine-live-band-karaoke-at-third-rail-prizes-for-best-singers",
@@ -714,6 +715,7 @@ window.GRLShowMedia = {
   },
   "programs": {
     "chill/karaoke with dan castiel": {
+      "performerPhoto": true,
       "links": {
         "Host agency": "https://www.jlgentertainment.com/",
         "Karaoke video": "https://www.instagram.com/p/DciFRsbNQFA/"

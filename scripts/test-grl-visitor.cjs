@@ -15,7 +15,12 @@ catalog.edition = {startDate:"2026-12-18", endDate:"2026-12-23", sourceCheckedDa
 const past = {id:"fixture", title:"Live band", artist:"Live band", date:"2026-12-20", time:"19:00",
   venueId:"willhoites", genres:"Rock", cover:"Free", verifiedAt:"2026-12-18",
   sources:[{label:"Venue",url:"https://example.org/lineup"}]};
-catalog.shows = [past, {...past, id:"called-off", date:"2026-12-21", status:"cancelled"}];
+catalog.shows = [
+  {...past, sources:[{label:"GRL weekend guide",url:"https://www.instagram.com/p/Guide123/"}]},
+  {...past, id:"called-off", date:"2026-12-21", status:"cancelled", artist:"Ashmore", title:"Ashmore"},
+  {...past, id:"karaoke", venueId:"chill", artist:"Karaoke", title:"Karaoke",
+    mediaLinks:[{url:"https://www.instagram.com/reel/Show123/", label:"Coverage"}]},
+];
 const posts = [
   ["late-night-lauren", "DhdogQLtTjL", "willhoites", "2026-12-27"],
   ["late-night-lauren", "Dhdkr1gtEaL", "piaf", "2026-12-27"],
@@ -51,6 +56,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
       if (url.origin + "/" === base && /^\/assets\/series\/tv\/Demo/.test(url.pathname))
         return route.fulfill({path:path.join(root,"assets/series/lauren-main-street-DhRZGXNt2tD.jpg")});
       if (url.origin === api && url.pathname === "/public/dispatch.json") return route.fulfill({json:{posts:[
+        {platform:"YouTube",url:"https://www.youtube.com/watch?v=Old123",label:"TV library only"},
         {platform:"Threads",url:"https://www.threads.com/@grapevinerockslive/post/Old123",label:"Retired post"},
         {platform:"Instagram",url:"https://www.threads.net/@grapevinerockslive/post/Old123",label:"Wrong host"},
         {platform:"Threads",url:"https://www.instagram.com/p/Old123/",label:"Wrong label"},
@@ -216,9 +222,32 @@ const previews = process.env.GRL_PREVIEW_DIR;
         await layout(hash.replace("series/",""));
       }
     }
+    for (const width of [390,1280]) {
+      await page.setViewportSize({width,height:920});
+      await open("shows-archive","#grl-archive-title");
+      for (const [id, href] of [["fixture","https://www.instagram.com/p/Guide123/"],["karaoke","https://www.instagram.com/reel/Show123/"],["called-off",null]]) {
+        const row = find('article[data-event-id="' + id + '"]');
+        await row.locator(".grl-details-toggle").click();
+        await row.locator(".grl-inline-details").waitFor();
+        const image = row.locator(".grl-detail-shot img");
+        if (href) {
+          assert.equal(await image.count(),0);
+          assert.equal(await row.locator('.grl-artist-links a[href="' + href + '"]').count(),1);
+        } else {
+          assert.match(await row.innerText(),/cancelled/i);
+          assert.match(await image.getAttribute("alt"),/Ashmore/i);
+          await image.evaluate(img => img.decode());
+        }
+        await layout("archive-"+id);
+        await row.locator(".grl-details-toggle").click();
+      }
+      await open("tv",".tv-page");
+    }
+    console.log("PASS Past Shows uses identified artists or the linked Instagram source, including cancelled listings.");
     await open("social","#ed-network");
+    assert.equal(await find(".ed-social-page h1").textContent(),"Recent Posts");
     await find(".ed-wire a").first().waitFor();
-    assert.deepEqual(await find("#ed-network option").allTextContents(),["All networks","Instagram","Facebook","TikTok","YouTube"]);
+    assert.deepEqual(await find("#ed-network option").allTextContents(),["All networks","Instagram","Facebook","TikTok"]);
     assert.deepEqual(await find(".ed-wire strong").allTextContents(),["Active post"]);
     await find("#ed-network").selectOption("Facebook");
     await find('[data-dispatch="all"] [role="status"]').waitFor();
