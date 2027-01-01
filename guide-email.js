@@ -42,10 +42,11 @@
     const settings = typeof options === "string" ? { source: options } : options;
     const id = `grl-guide-email-${++sequence}`;
     const source = sourceFor(settings?.source);
-    const record = saved();
+    const record = settings?.renew ? null : saved();
     const management = record ? `
       <div class="grl-email-manage" data-grl-email-manage>
-        <p><strong>Already signed up on this browser.</strong> Remove the saved address at any time.</p>
+        <p><strong>Signup request made on this browser.</strong> Use the original browser to withdraw.</p>
+        <button class="grl-email-text-button" type="button" data-grl-email-renew>Sign up again</button>
         <button class="grl-email-text-button" type="button" data-grl-email-withdraw>Remove my email</button>
       </div>` : "";
     return `
@@ -81,13 +82,13 @@
       </section>`;
   }
 
-  function successPanel(formNode, email) {
+  function successPanel(formNode, enabled) {
     const panel = document.createElement("div");
     panel.className = "grl-email-success";
     const title = document.createElement("strong");
-    title.textContent = "Subscription request saved.";
+    title.textContent = "Thanks for your request.";
     const copy = document.createElement("p");
-    copy.textContent = `GRL has ${email} for the twice-weekly guide.`;
+    copy.textContent = enabled ? "New signup? Check your inbox and confirm within 48 hours. A repeat request won’t undo an opt-out." : "Email delivery hasn’t started yet. A repeat request won’t undo an opt-out.";
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "grl-email-text-button";
@@ -137,9 +138,10 @@
         }),
       });
       if (!response.ok || payload.status !== "requested" || !/^[a-f0-9]{64}$/.test(payload.token || "")) throw new Error(payload.error || "Reload the page to start a new subscription request.");
-      sessionRecord = {email, token: payload.token};
-      try { localStorage.setItem(storageKey, JSON.stringify({ email, token: payload.token })); } catch (_error) { /* The request is still stored privately on the server. */ }
-      successPanel(formNode, email);
+      const original = saved();
+      sessionRecord = original?.email === email ? original : {email, token: payload.token};
+      try { localStorage.setItem(storageKey, JSON.stringify(sessionRecord)); } catch (_error) { /* The request is still stored privately on the server. */ }
+      successPanel(formNode, payload.confirmationEnabled === true);
     } catch (error) {
       status.textContent = error.message || "The request could not be saved. Try again.";
       status.dataset.error = "true";
@@ -192,6 +194,14 @@
     submitSignup(formNode);
   });
   document.addEventListener("click", (event) => {
+    const renew=event.target.closest?.("[data-grl-email-renew]");
+    if(renew){
+      const host=renew.closest(".grl-email");
+      const replacement=document.createElement("div");
+      replacement.innerHTML=form({renew:true,source:"other"});
+      host.replaceWith(replacement.firstElementChild);
+      return;
+    }
     const button = event.target.closest?.("[data-grl-email-withdraw]");
     if (button) withdraw(button);
   });

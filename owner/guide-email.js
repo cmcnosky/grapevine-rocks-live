@@ -50,7 +50,7 @@
     const heading = make("h3", "operations-card-title");
     heading.append(summaryCopy, toggle);
     summary.append(heading);
-    const copy = make("p", "operations-card-copy", "Use the separate subscriber key to review private guide requests, export a CSV, or remove an address.");
+    const copy = make("p", "operations-card-copy", "Use the separate subscriber key to view requests, export a CSV or remove an address. The export includes unconfirmed requests. Only confirmed addresses are eligible for guide delivery.");
     const status = make("p", "operations-status", "Subscriber list locked");
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
@@ -104,7 +104,7 @@
       list.replaceChildren();
       for (const record of records.slice(0, 50)) {
         const item = make("li");
-        const details = make("span", "", record.email);
+        const details = make("span", "", record.email + " · " + (record.mailStatus || "Unconfirmed"));
         const requested = new Date(record.requestedAt);
         if (!Number.isNaN(requested.valueOf())) details.append(document.createTextNode(" · " + requested.toLocaleDateString()));
         const remove = make("button", "secondary-button", "Remove");
@@ -180,7 +180,7 @@
         return;
       }
       if (!records.length) return;
-      const rows = [["Email", "Source", "Consent recorded", "Requested", "Last updated"], ...records.map((record) => [record.email, record.source, record.consentAt, record.requestedAt, record.updatedAt])];
+      const rows = [["Email", "Source", "Consent recorded", "Requested", "Last updated", "Email status", "Confirmed at"], ...records.map((record) => [record.email, record.source, record.consentAt, record.requestedAt, record.updatedAt, record.mailStatus || "Unconfirmed", record.confirmedAt || ""])];
       const csv = rows.map((row) => row.map(csvValue).join(",")).join("\r\n") + "\r\n";
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
       const link = document.createElement("a");

@@ -171,6 +171,90 @@
     };
     await reload();
   }
+  async function newsletters(){
+    const response=await api.request("/newsletters");
+    if(!dialog.open||title.textContent!=="Email drafts")return;
+    const off=response.delivery==="disabled";
+    const trial=response.delivery==="trial";
+    body.append(el("p",off?"Delivery is off. You can edit and approve drafts here without sending email.":
+      (trial?"Test mode. Only the test address can receive messages.":"Live delivery. Only confirmed subscribers can receive a guide.")+" Approval alone does not send a guide."));
+    if(!off)body.append(el("p",response.ready+" confirmed · "+response.summary.map(x=>x.n+" "+x.state).join(" · ")));
+    const add=el("form");
+    const source=field(add,"permalink","Missing an issue? Paste the Instagram post or reel link.","","url",true);
+    source.placeholder="https://www.instagram.com/p/…";
+    const create=action("Open or create draft",null);
+    create.type="submit";
+    const feedback=el("p","",{role:"status"});
+    add.append(create,feedback);
+    add.onsubmit=async e=>{
+      e.preventDefault();create.disabled=true;
+      try{
+        const result=await api.request("/newsletters",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"create",url:source.value})});
+        let panel=Array.from(body.querySelectorAll("details")).find(x=>x.dataset.issue===result.issue.url);
+        if(!panel){panel=renderPanel(result.issue);welcome.after(panel)}
+        panel.open=true;panel.scrollIntoView({block:"start"});source.value="";
+        feedback.textContent="Draft opened. Check the original before approving.";
+        empty.hidden=true;
+      }catch{feedback.textContent="Couldn’t open that link. Paste a direct Instagram post or reel URL and try again."}
+      finally{create.disabled=false}
+    };
+    body.append(add);
+    const w=response.welcome;
+    const welcome=section(body,"Welcome email · "+w.held+" held");
+    const proof=(box,text)=>{
+      const preview=el("p",text);preview.style.whiteSpace="pre-wrap";preview.style.overflowWrap="anywhere";box.append(preview);
+    };
+    welcome.append(el("h3",w.subject));proof(welcome,w.preview);
+    const empty=el("p","No imported guides yet.",{hidden:!!response.issues.length});body.append(empty);
+    function renderPanel(entry){
+      const panel=section(body,entry.subject);
+      panel.dataset.issue=entry.url;
+      const render=(item)=>{
+        panel.replaceChildren(el("summary",date(item.published)+" · "+item.subject));
+        if(item.released){
+          panel.append(el("p","Released "+date(item.released)+". This version is locked."));proof(panel,item.preview);return;
+        }
+        panel.append(link("Check original on Instagram",item.url));
+        const subject=field(panel,"subject","Subject",item.subject,"text",true);
+        const content=field(panel,"content","Message",item.content,"textarea",true);
+        subject.maxLength=120;content.maxLength=8000;content.rows=6;
+        const note=el("p","",{role:"status"});
+        let release,key;
+        const write=async(actionName)=>{
+          if(actionName==="release" && (!key?.value.trim()||!window.confirm("Send this exact version to "+response.ready+" confirmed "+(trial?"test ":"")+"recipient(s)? This cannot be undone.")))return;
+          save.disabled=approve.disabled=subject.disabled=content.disabled=true;
+          if(release)release.disabled=true;
+          try{
+            const reply=await api.request("/newsletters",{method:"POST",headers:{"Content-Type":"application/json"},
+              body:JSON.stringify({action:actionName,url:item.url,revision:item.revision,subject:subject.value,content:content.value,...(actionName==="release"?{confirm:true,accessKey:key.value.trim()}:{} )})});
+            if(panel.isConnected)render(reply.issue);
+          }catch{
+            subject.disabled=content.disabled=false;if(key)key.value="";
+            note.textContent="Couldn’t confirm the change. Copy any edits, then reopen Email drafts to check the latest version.";
+          }
+        };
+        const save=action("Save draft",()=>write("save"));
+        const approve=action("Approve this version",()=>write("approve"));
+        const update=()=>{
+          const dirty=subject.value!==item.subject||content.value!==item.content;
+          save.disabled=!dirty||!subject.value.trim()||!content.value.trim();
+          approve.disabled=dirty||!!item.approved&&!item.expired;
+          if(release)release.disabled=dirty||!response.ready;
+          note.textContent=dirty?"Save to preview changes. Editing clears approval.":item.expired?"Approval expired. Review this copy before approving again.":item.approved?(off?"Approved · delivery off":"Approved for 24 hours. No email sent yet."):"Draft · review the saved copy below";
+        };
+        subject.oninput=content.oninput=update;update();
+        panel.append(save,note,el("h3","Saved preview"),el("strong",item.subject));
+        proof(panel,item.preview);panel.append(approve);
+        if(!off && item.approved && !item.expired){
+          key=field(panel,"subscriberKey","Subscriber access key","","password");key.autocomplete="off";
+          release=action(trial?"Send test guide":"Send approved guide",()=>write("release"));
+          panel.append(release);update();
+        }
+      };
+      render(entry);return panel;
+    }
+    response.issues.forEach(renderPanel);
+  }
   function help(){
     for(const [name,text] of [
       ["Change a show","Open Shows and select the date or artist. Edit the time or cancel the listing. Review changes, then publish. Check the public guide."],
@@ -182,7 +266,7 @@
       body.append(el("h3",name),el("p",text));
     }
   }
-  for(const [name,fn] of [["Homepage & TV",editorial],["Social feeds",channels],["Private packages",proposals],["Quick start",help]]){
+  for(const [name,fn] of [["Homepage & TV",editorial],["Social feeds",channels],["Email drafts",newsletters],["Private packages",proposals],["Quick start",help]]){
     anchor.append(action(name,async()=>{
       if(!api.isSignedIn())return;
       title.textContent=name;status.textContent="";body.replaceChildren();dialog.showModal();dialog.scrollTop=0;
