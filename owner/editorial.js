@@ -12,6 +12,12 @@
   const action=(label,fn)=>el("button",label,{className:"secondary-button",type:"button",onclick:fn});
   const anchor=el("div",null,{className:"ed-desk-links"});
   mount.after(anchor);
+  const content = document.getElementById("desk-content");
+  const shortcuts = el("div",null,{className:"ed-desk-links"});
+  if (content) {
+    content.append(shortcuts);
+    content.hidden = false;
+  }
   const dialog=el("dialog",null,{className:"ed-desk"});
   const close=action("Close",()=>dialog.close());
   const head=el("div",null,{className:"ed-bar"}),title=el("h2",null,{id:"ed-desk-heading"});
@@ -267,7 +273,7 @@
     }
   }
   for(const [name,fn] of [["Homepage & TV",editorial],["Social feeds",channels],["Email drafts",newsletters],["Private packages",proposals],["Quick start",help]]){
-    anchor.append(action(name,async()=>{
+    (fn === proposals || !content ? anchor : shortcuts).append(action(name,async()=>{
       if(!api.isSignedIn())return;
       title.textContent=name;status.textContent="";body.replaceChildren();dialog.showModal();dialog.scrollTop=0;
       try{await fn()}catch{status.textContent="This section could not load. Close it and try again."}

@@ -396,18 +396,51 @@
         socialSites.get(post.platform)===u.hostname.replace(/^www\./,"");
     }catch{return false}
   }
-  let stream=[],moreFeed=false,readingFeed;
+  let stream=[],moreFeed=false,readingFeed,feedLimit=9;
+  const postDate = new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"America/Chicago"});
+  function socialStories(list) {
+    // Pair simultaneous cross-posts only. Keep each original URL, even if a
+    // caption is reused on the same channel or at a later show.
+    const stories=[], latest=new Map(), urls=new Set();
+    for (const post of list) {
+      if(urls.has(post.url))continue;
+      urls.add(post.url);
+      const key=(post.label||"").trim().replace(/\s+/g," ").toLowerCase();
+      const group=latest.get(key);
+      if(key && group && post.published>0 && group[0].published-post.published<21600 &&
+         group.every(other=>other.platform!==post.platform)){
+        group.push(post);
+      }else{
+        const story=[post];
+        latest.set(key,story);
+        stories.push(story);
+      }
+    }
+    return stories;
+  }
+  function socialStory(posts) {
+    const first=posts[0];
+    const headline=esc(first.label||"View GRL on "+first.platform+" ↗");
+    const when=new Date(Number(first.published)*1000);
+    const stamp=first.published>0 && !Number.isNaN(+when) ?
+      '<time datetime="'+when.toISOString()+'">'+postDate.format(when)+'</time>' : "";
+    const links=posts.map(p=>'<a href="'+esc(p.url)+'" target="_blank" rel="noreferrer"'+
+      ' aria-label="Open on '+esc(p.platform)+': '+headline+'"><small data-social-slot>'+esc(p.platform)+
+      '</small></a>').join("");
+    return '<article class="ed-story">'+links+stamp+'<strong>'+headline+'</strong></article>';
+  }
   function socialPage(){
+    feedLimit=9;
     return '<div class="wrap ed-social-page"><div class="scene-line"><h1>Recent Posts</h1><a href="#archive">Post archive</a></div>'+
-      '<div class="ed-social-controls"><label>Search posts<input type="search" id="ed-search" placeholder="Artist, venue or topic"></label>'+
+      '<div class="ed-social-controls"><label>Search posts<input type="search" id="ed-search" placeholder="Search…"></label>'+
       '<label>Network<select id="ed-network"><option value="">All networks</option>'+
       [...socialSites.keys()].map(n=>'<option>'+esc(n)+'</option>').join("")+
       '</select></label></div><section data-dispatch="all" aria-label="Recent social posts"><p role="status">Loading the latest posts…</p></section>'+
       '<div class="ed-quick"><a href="#tv">GRL TV</a><a href="#guide">Live Music Guide</a></div></div>';
   }
-  function setFeed(){
+  function setFeed(requested=false){
     const section=main.querySelector("[data-dispatch]");
-    if(!section||section.contains(document.activeElement))return;
+    if(!section||(!requested&&section.contains(document.activeElement)))return;
     const all=section.dataset.dispatch==="all";
     const filter=document.getElementById("ed-network")?.value;
     const query=document.getElementById("ed-search")?.value.trim().toLowerCase()||"";
@@ -417,17 +450,13 @@
       if(all&&stream.length){section.lastView=null;section.innerHTML='<p role="status">No recent posts match. Try another network or search term.</p>';}
       return;
     }
-    // One story can be posted to multiple networks. Keep all originals in
-    // the archive and expanded view, but give each headline one front slot.
-    const seen=new Set();
-    const records=(moreFeed||all)?list:list.filter(p=>{
-      const key=(p.label||"").toLowerCase().replace(/[^\p{L}\p{N}]+/gu,"").slice(0,56)||p.url;
-      if(seen.has(key))return false;
-      seen.add(key);return true;
-    }).slice(0,3);
+    const stories=socialStories(list);
+    const records=stories.slice(0,all?feedLimit:moreFeed?9:3);
+    const more=stories.length-records.length;
     const html=(all?'':'<div class="scene-line"><h2>Recent Posts</h2><a href="#social">Search recent posts →</a></div>')+
-      '<div class="ed-wire">'+records.map(p=>'<a href="'+esc(p.url)+'" rel="noreferrer" target="_blank"><small data-social-slot>'+esc(p.platform)+'</small><strong>'+esc(p.label||"View GRL on "+p.platform+" ↗")+'</strong></a>').join("")+'</div>'+
-      (!all&&(moreFeed||list.length>records.length)?'<button type="button" class="ed-more" data-more-feed aria-expanded="'+moreFeed+'">'+(moreFeed?"Show fewer posts":"More posts")+'</button>':"");
+      '<div class="ed-wire">'+records.map(socialStory).join("")+'</div>'+
+      (all ? (more?'<button type="button" class="ed-more" data-next-posts>Show '+Math.min(9,more)+' more posts ↓</button>':'') :
+        (moreFeed||more?'<button type="button" class="ed-more" data-more-feed aria-expanded="'+moreFeed+'">'+(moreFeed?"Show fewer posts":"More posts")+'</button>':""));
     if(section.lastView!==html){section.innerHTML=html;section.lastView=html}
     section.hidden=false;
   }
@@ -441,9 +470,22 @@
         if(el&&!stream.length)el.innerHTML='<p>Recent posts are unavailable. <a href="#archive">Browse the GRL archive</a> or <button type="button" class="ed-more" data-reload-feed>retry</button>.</p>';
       });
   }
-  main.addEventListener("input",e=>{if(e.target.matches("#ed-network,#ed-search")){const el=main.querySelector("[data-dispatch]");if(el)el.lastView=null;setFeed()}});
+  main.addEventListener("input", e => {
+    if(!e.target.matches("#ed-network,#ed-search"))return;
+    feedLimit=9;
+    setFeed(true);
+  });
   main.addEventListener("click",e=>{
-    if(e.target.closest("[data-more-feed]")){moreFeed=!moreFeed;e.target.blur();setFeed();main.querySelector("[data-more-feed]")?.focus({preventScroll:true})}
+    if(e.target.closest("[data-next-posts],[data-more-feed]")){
+      const all=e.target.closest("[data-next-posts]");
+      const addedAt=all?feedLimit:moreFeed?0:3;
+      if(all)feedLimit+=9;
+      else moreFeed=!moreFeed;
+      setFeed(true);
+      const first=main.querySelectorAll(".ed-story")[addedAt]?.querySelector("a");
+      first?.focus({preventScroll:true});
+      first?.scrollIntoView({block:"nearest"});
+    }
     if(e.target.closest("[data-reload-feed]")){e.target.blur();syncFeed()}
   });
   setInterval(syncFeed,120000);document.addEventListener("visibilitychange",syncFeed);window.addEventListener("online",syncFeed);
@@ -1680,6 +1722,15 @@
   syncSavedCount();
   window.addEventListener("grl:favorites-change", syncSavedCount);
   window.addEventListener("storage", syncSavedCount);
+  const footerToggle = document.querySelector(".foot-more");
+  if (footerToggle) {
+    footerToggle.hidden = false;
+    footerToggle.addEventListener("click", () => {
+      const expand = footerToggle.getAttribute("aria-expanded") !== "true";
+      footerToggle.setAttribute("aria-expanded", String(expand));
+      footerToggle.textContent = expand ? "Fewer links −" : "More links +";
+    });
+  }
   document.querySelector(".return-top").addEventListener("click", () => {
     document.querySelector(".mast .brand").focus({ preventScroll: true });
     window.scrollTo(0, 0);

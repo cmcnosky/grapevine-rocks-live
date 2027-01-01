@@ -74,9 +74,9 @@
               <input type="email" name="confirmEmail" autocomplete="off" inputmode="email" maxlength="254" required>
             </label>
             <label class="grl-email-trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            <label class="grl-email-consent"><input type="checkbox" name="permission" required> Email me the GRL Live Music Guide and related GRL updates. I can withdraw at any time.</label>
             <button type="submit">Join the list</button>
           </div>
-          <label class="grl-email-consent"><input type="checkbox" name="permission" required> Email me the GRL Live Music Guide and related GRL updates. I can withdraw at any time.</label>
           <p class="grl-email-status" role="status" aria-live="polite"></p>
         </form>`}
       </section>`;
@@ -88,7 +88,7 @@
     const title = document.createElement("strong");
     title.textContent = "Thanks for your request.";
     const copy = document.createElement("p");
-    copy.textContent = enabled ? "New signup? Check your inbox and confirm within 48 hours. A repeat request won’t undo an opt-out." : "Email delivery hasn’t started yet. A repeat request won’t undo an opt-out.";
+    copy.textContent = enabled ? "New signup? Check your inbox and confirm within 48 hours. A repeat request won’t undo an opt-out." : "Delivery is paused. Once it starts, sign up again to get a confirmation link. A repeat request won’t undo an opt-out.";
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "grl-email-text-button";
@@ -110,6 +110,7 @@
       return;
     }
     if (email !== confirmEmail) {
+      formNode.elements.confirmEmail.focus();
       status.textContent = "Enter the same email address twice.";
       status.dataset.error = "true";
       return;

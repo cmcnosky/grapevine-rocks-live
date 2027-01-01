@@ -247,12 +247,15 @@ html body .booking-brand .ed-name b{font:inherit!important}
 html body .mast .mast-in .grl-music-guide-button,html body #login-form .grl-music-guide-button{border:0!important;background:#17171a!important;color:#fff!important;box-shadow:none!important}
 html body .login-view{background:#0e0e0f!important}
 html body .login-card{border:0!important;border-radius:.3rem}
-.ed-social-page{padding-block:2rem 4rem}
+.ed-social-page{padding-block:clamp(1rem,2vw,2rem) 1.5rem}
 .ed-social-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem}
 .ed-social-controls label{font-weight:700;color:white}
 .ed-social-controls :is(input,select){background:#242427;color:white;border:1px solid #66666b;min-height:48px;width:100%;border-radius:.3rem;display:block;font-size:1rem;padding:.6rem;margin-top:.4rem}
-.ed-social-controls input::placeholder{color:#b9b9be}
-@media(max-width:600px){.ed-social-controls{grid-template-columns:1fr}}
+#main .ed-social-controls input::placeholder{color:#ceccd4}
+@media(max-width:600px){
+  .ed-social-controls{grid-template-columns:minmax(0,1fr) minmax(8.25rem,40%);gap:.55rem}
+  .ed-social-controls :is(input,select){padding:.45rem;min-width:0}
+}
 
 /* A single lockup. The hand and star are from the GRL pick. */
 html body :is(.mast,.footer,.login-view,.booking-brand,.error-brand) .ed-name::before{
@@ -400,7 +403,7 @@ html body #main .tv-cut.has-poster .tv-cover:is(:hover,:focus-visible){outline:2
   html body #main .tv-cut.has-poster{grid-template-columns:minmax(0,1fr);grid-template-areas:"shot" "info" "note" "play"}
   html body #main .tv-cut.has-poster .post-reader{grid-row:5}
 }
-html body #main .ed-dispatch .ed-wire a{display:flex;flex-direction:column;gap:.14rem;padding-top:1rem;border-top:1px solid var(--ed-rule)!important}
+
 html body #main .ed-dispatch .ed-wire{margin-bottom:.2rem}
 html body #main .ed-dispatch .ed-wire a small{font-size:.86rem;gap:.55rem}
 html body #main .ed-dispatch .ed-wire strong{font-weight:550;line-height:1.45}
@@ -417,7 +420,7 @@ html body #main .ed-dispatch button.ed-more{padding:.35rem 0}
   html body .mast .mast-shortcuts a{font-size:.95rem}
   html body .mast .brand .ed-name{font-size:clamp(1.31rem,6vw,1.8rem)}
   html body .mast .menu-toggle{font-size:.97rem;padding:.4rem .65rem!important}
-  html body #main .ed-opening{display:grid;grid-template-columns:minmax(0,1fr) 55%;grid-template-areas:"date photo" "heading photo" "feature feature" "tabs tabs" "bill bill" "tools tools";gap:0;padding-block:1rem 1.5rem;align-items:center}
+  html body #main .ed-opening{display:grid;grid-template-columns:minmax(0,1fr) 55%;grid-template-areas:"date photo" "heading photo" "tabs tabs" "bill bill" "tools tools" "feature feature";gap:0;padding-block:1rem 1.5rem;align-items:center}
   .ed-bill,.ed-bill header,.ed-lead{display:contents}
   html body #main .ed-opening h1{grid-area:heading;align-self:start;font-size:clamp(3rem,13vw,5.4rem);margin:.45rem 0;line-height:.89}
   html body #main .ed-opening h1 em{display:block}
@@ -425,12 +428,12 @@ html body #main .ed-dispatch button.ed-more{padding:.35rem 0}
   html body #main .ed-bill header .ed-kicker{grid-area:date;align-self:end;display:block;font-size:clamp(.8rem,3.32vw,1rem);margin:.25rem 0;line-height:1.38}
   .ed-bill header .ed-kicker span{display:block}
   .ed-bill header .ed-kicker span:before{content:none}
-  html body #main .ed-lead .ed-shot{grid-area:photo;align-self:stretch;min-height:46vw}
+  html body #main .ed-lead .ed-shot{grid-area:photo;align-self:stretch;min-height:clamp(9.5rem,40vw,15rem)}
   html body #main .ed-lead .ed-shot img{position:absolute;height:100%;width:100%;inset:0;object-position:left center}
   html body #main .ed-lead .ed-shot .grl-social-icon,html body #main .ed-lead .ed-shot>svg{top:.35rem;right:.32rem}
   html body #main .ed-lead .ed-shot>span:last-child{font-size:.78rem;padding:.22rem .4rem;background:#08080ae8}
   html body #main .ed-lead .ed-shot>span i{display:none}
-  html body #main .ed-lead figcaption{grid-area:feature}
+  html body #main .ed-lead figcaption{grid-area:feature;border-top:1px solid var(--ed-rule);margin-top:.5rem}
   html body #main .ed-lead figcaption a{display:flex;flex-wrap:wrap;padding:.7rem 0;min-height:48px;gap:.32rem .8rem;background:none}
   html body #main .ed-lead figcaption a span{margin-left:auto;font-size:1.4rem;line-height:1}
   html body #main .ed-lead figcaption small{margin:0;font-size:.87rem;letter-spacing:.045em;text-transform:none}
@@ -814,4 +817,130 @@ html body #main article.bill-show.grl-event-row p.grl-event-venue a[data-sign="a
       width:5.52rem;height:2.52rem;
     }
   }
+}
+
+/* Put tonight's listing first and keep its photo proportional on short nights. */
+@media (max-width:870px) {
+  html body #main .ed-opening .ed-tabs { margin-top:.6rem }
+  html body #main .ed-opening .ed-bill article.bill-show.grl-event-row { padding-block:.38rem!important }
+}
+@media (min-width:871px) {
+  html body #main .ed-opening:not(:has(.ed-list article.bill-show:nth-of-type(4))) .ed-lead .ed-shot img {
+    height:clamp(18rem,29vw,25rem); object-position:15% 20%
+  }
+}
+@media (max-width:600px) {
+  html body #main .channels.four .channel {
+    display:grid; grid-template-columns:36% minmax(0,1fr); gap:.8rem;
+    border-top:1px solid var(--ed-rule)!important; padding-top:.85rem; align-items:start
+  }
+  html body #main .channels.four .channel .channel-info { padding:0; margin:0 }
+  html body #main .channels.four .channel .channel-info h3 { font-size:1.4rem; margin:0 }
+  html body #main .channels.four .channel .channel-info :is(p,b,.tv-latest) { font-size:.95rem; margin:.25rem 0 0; line-height:1.3 }
+}
+
+/* Directory controls and archive ranges share one keyboard and touch layout. */
+html body #main .grl-page:is(.grl-artists-page,[aria-labelledby="venues-title"])>.grl-page-head {
+  display:flex!important; align-items:center; justify-content:space-between; gap:.4rem .8rem; flex-wrap:wrap;
+  padding:0!important; margin:0 0 .8rem!important; background:none!important; border:0!important
+}
+html body #main .grl-page:is(.grl-artists-page,[aria-labelledby="venues-title"])>.grl-page-head :is(h1,p) {
+  margin:0!important; padding:0!important; flex:0 1 auto; width:auto
+}
+html body #main .grl-page:is(.grl-artists-page,[aria-labelledby="venues-title"])>.grl-page-head h1 {
+  font-size:clamp(1.8rem,7.8vw,2.7rem)!important
+}
+#main .guide-pager {
+  display:grid; align-items:center; gap:.45rem; grid-template-columns:44px minmax(0,1fr) 44px;
+  scroll-margin-top:1rem; margin-block:.7rem; min-width:0; color:var(--ed-note)
+}
+#main .guide-pager:last-child {grid-template-columns:1fr auto 1fr; text-align:center; margin-bottom:0}
+html body #main .guide-pager :is(button,select) {
+  width:100%; min-width:0; min-height:44px; padding:.32rem .46rem!important; border-radius:.42rem;
+  border:1px solid #737379!important; font:700 1rem/1.22 var(--ed-body)!important; text-transform:none;
+  color:white!important; background:#242427!important; text-align:center; cursor:pointer
+}
+html body #main .guide-pager select {appearance:auto; text-overflow:ellipsis}
+html body #main .guide-pager button:disabled { opacity:.5; cursor:default }
+html body #main .guide-pager button:enabled:is(:hover,:focus-visible) {background:#8aff54!important;color:#0d0c0f!important}
+html body #main .guide-pager :focus-visible { outline:2px solid #8aff54; outline-offset:2px }
+#main .grl-venue-card .grl-directory-image { aspect-ratio:2.32; overflow:hidden }
+#main .grl-venue-card .grl-directory-image img { height:100%; object-fit:cover }
+
+/* Keep the date and original destinations together above a single caption. */
+html body #main .ed-wire { row-gap:0; margin:1rem 0 .45rem }
+#main .ed-story { position:relative; display:flex; align-items:center; flex-wrap:wrap; gap:.05rem .72rem; min-width:0;
+  align-content:start; border-top:1px solid #5a565e; padding:.25rem 0 .88rem }
+#main .ed-story time { order:3; margin-left:auto; font-size:.88rem; font-weight:650; color:var(--ed-note) }
+#main .ed-story a { text-decoration:none }
+#main .ed-story a:first-of-type:after {content:""; position:absolute; inset:0}
+#main .ed-story a+a { position:relative; z-index:1 }
+#main .ed-story a:first-of-type:is(:hover,:focus-visible) ~strong {color:var(--ed-pink)}
+html body #main .ed-story small {
+  font-size:.86rem; margin:0; letter-spacing:.02em; min-height:44px; text-transform:none
+}
+html body #main .ed-story strong {
+  flex:1 0 100%; min-width:0; overflow-wrap:anywhere; order:4; font-size:1rem; line-height:1.38
+}
+#main .ed-story a:is(:hover,:focus-visible) small {text-decoration:underline;text-underline-offset:.2em}
+#main .ed-story a:focus-visible small {outline:2px solid #8aff54;outline-offset:2px}
+
+/* Directory names open profiles. Only show extra actions when available. */
+#main .grl-artist-card .grl-card-actions:empty {display:none}
+#main .grl-artist-card .grl-card-actions {gap:.1rem .65rem}
+#main .grl-artist-card h2 a {text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.13em}
+#main .grl-artist-card-copy {padding-bottom:.65rem}
+#main .grl-artist-card-copy .grl-artist-next {display:flex; align-items:center; flex-wrap:wrap; gap:.3rem .55rem}
+#main .grl-artist-card-copy .grl-artist-next>a:last-child:not(:first-of-type) {flex-basis:100%}
+#main .grl-artist-card .grl-card-actions a {padding-inline:0}
+#main .grl-venue-card .room-heading {display:grid; gap:.32rem; margin-top:.45rem; min-width:0}
+#main .grl-venue-card .grl-card-actions {justify-content:space-between; align-items:center; padding:0; border:0; gap:.2rem .5rem}
+#main .grl-venue-card .grl-card-actions a {padding-inline:0}
+#main .grl-venue-card .room-info {border-top:1px solid #b8a7c4; margin-bottom:-.42rem}
+#main .room-info summary {font-weight:750; line-height:1.35; cursor:pointer; padding:.68rem 0; min-height:44px}
+#main .room-info[open] summary {color:#672351}
+#main .room-info .grl-chip-list {margin:.45rem 0}
+#main .grl-venue-card:has(.room-info[open]) {align-self:start}
+@media (max-width:46rem) {
+  #main .room-overview:has(img):not(:has(.grl-partner-badge)) {display:grid;grid-template-columns:30% minmax(0,1fr);gap:.65rem;align-items:center}
+  #main .room-overview:not(:has(.grl-partner-badge)) .grl-directory-image {aspect-ratio:1}
+  #main .room-overview:not(:has(.grl-partner-badge)) .room-heading {margin:0}
+}
+@media (max-width:23rem) {
+  html body #main .guide-pager select {font-size:.9rem!important;padding-inline:.1rem!important}
+  #main .grl-venue-card .grl-card-actions a {font-size:.92rem}
+}
+
+.footer .foot-inner .foot-more {display:none}
+@media(max-width:40rem) {
+  .footer .foot-inner nav .foot-more:not([hidden]) {
+    display:flex; align-items:center; min-height:44px; background:none; border:0;
+    font:700 1rem/1.2 var(--ed-body); padding:0; cursor:pointer; color:var(--ed-pink)
+  }
+  .footer .foot-inner nav .foot-more:not([hidden])[aria-expanded=false]~a {display:none}
+  #main .ed-footer {padding-block:.6rem; margin-top:.25rem}
+}
+
+/* Keep the partner photographs and original wordmarks side by side on phones. */
+html body #main :is(.scene-partners,.ed-dispatch,.transmission) {padding-block:clamp(1.15rem,2.4vw,2.25rem)}
+html body #main :is(.scene-partners,.ed-dispatch,.ed-social-page,.transmission) .scene-line {
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.2rem .65rem; margin-bottom:.68rem
+}
+#main .ed-dispatch .ed-wire {margin-top:.35rem}
+@media(max-width:40rem) {
+  html body #main :is(.ed-dispatch,.scene-partners,.ed-social-page,.transmission) .scene-line :is(h1,h2) {
+    margin:0; font-size:clamp(1.52rem,6.75vw,2.05rem)
+  }
+  html body #main .scene-line a {min-height:44px; display:inline-flex; align-items:center}
+  html body #main .scene-trio {grid-template-columns:1fr;gap:.7rem}
+  #main .scene-trio a:has(>img) {display:grid;grid-template-columns:43% minmax(0,1fr);min-height:6.9rem;overflow:clip}
+  #main .scene-trio a>img {height:100%;object-position:50% 45%;transform:none}
+  #main .scene-trio a>strong {
+    --cap:1.2rem; --mark-height:clamp(3.85rem,17.5vw,6rem);
+    gap:.25rem; padding:.5rem .4rem; box-shadow:inset 2px 0 var(--sign-trim)
+  }
+  #main .scene-trio .venue-star {font-size:1rem}
+}
+@media(min-width:72rem){
+  .footer .foot-inner {grid-template-columns:14rem minmax(0,1fr)}
 }

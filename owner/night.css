@@ -296,3 +296,36 @@ body{color:var(--grl-page-ink);background:var(--grl-canvas)}
   #workspace .desk-quick-filters { gap:.3rem; margin: .4rem 0 .65rem }
   #workspace .owner-import-buttons { gap: .32rem }
 }
+
+/* Keep the edition, navigation and editing tools close to the schedule. */
+#workspace .edition-poster-copy { display:flex; flex-wrap:wrap; align-items:center; padding:.7rem 1rem .45rem; gap:0 1rem }
+#workspace .edition-poster-copy .desk-eyebrow { width:100%; margin:0 0 .2rem; font-size:.84rem }
+#workspace .edition-poster h2 { width:100%; margin:0; font-size:clamp(1.85rem,3.2vw,2.8rem); overflow-wrap:anywhere }
+#workspace .edition-numbers { margin:0; gap:0 .75rem }
+#workspace .edition-numbers button { align-items:center }
+#workspace .desk-art { position:relative; overflow:hidden }
+#workspace .desk-art img { position:absolute; inset:0; width:100%; max-height:none }
+#workspace .ed-desk-links { gap:.36rem; margin-top:.4rem }
+@media(max-width:48rem){
+  #workspace .desk-side {display:contents}
+  #workspace .desk-add {grid-row:1}
+  #workspace .desk-agenda {grid-row:2}
+  #workspace .desk-side>.desk-review {grid-row:auto}
+  #workspace .desk-add {padding:.4rem 0 0}
+}
+@media(max-width:34rem){
+  #workspace .desk-title {align-items:center; gap:.2rem .45rem;flex-wrap:nowrap}
+  #workspace:not(.has-unpublished) .publish-controls {flex:0 0 auto;flex-direction:column-reverse;align-items:end;gap:.17rem}
+  #workspace .desk-title #publish {padding:.35rem .5rem}
+  #workspace #change-state {font-size:.9rem;max-width:9.5rem}
+  #workspace .desk-actions button {flex:1 1 auto}
+  #workspace .desk-title h1 {font-size:1.85rem;line-height:1}
+  #workspace .publish-controls {gap:.35rem;flex-wrap:wrap}
+  #workspace .edition-poster-copy {padding:.54rem .6rem .2rem; gap:0 .6rem}
+  #workspace .edition-numbers button,#workspace .desk-edition-action {font-size:.95rem}
+}
+@media(max-width:720px){
+  #login-view:not([hidden]) {display:flex; align-items:center; padding:.9rem 0; position:relative}
+  #login-view .login-panel {width:min(92%,28rem); margin:auto; min-height:auto; background:transparent; padding:0}
+  #login-view .login-art {display:block; position:absolute; inset:0; opacity:.26}
+}

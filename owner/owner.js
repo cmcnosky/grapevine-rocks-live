@@ -1351,6 +1351,8 @@
     desk("desk-edition").textContent = state.catalog.edition.label || "Guide edition";
     desk("desk-shows").textContent = shows().length;
     desk("desk-venues").textContent = venues().length;
+    desk("desk-shows-label").textContent = shows().length === 1 ? "Show" : "Shows";
+    desk("desk-venues-label").textContent = venues().length === 1 ? "Venue" : "Venues";
     const dates = [...new Set(shows().map(record => record.date))].sort();
     const picker = desk("desk-agenda-date");
     const preferred = picker.value;

@@ -44,14 +44,14 @@
     <script defer src="../owner/scout.js?v=064d537d90"></script>
     <script defer src="../archive-data.js?v=28ef510cae"></script>
     <script defer src="../owner/coverage-picker.js?v=c911557b9b"></script>
-    <script defer src="../owner/owner.js?v=a7715a46f8"></script>
+    <script defer src="../owner/owner.js?v=717020b480"></script>
     <link rel="stylesheet" href="../music-guide-cta.css?v=c946edcd08">
-  <link rel="stylesheet" href="../owner/night.css?v=bf03147f73">
+  <link rel="stylesheet" href="../owner/night.css?v=cbb7a7842d">
     <link rel="stylesheet" href="../partner-badge.css?v=7069ae5c62">
     <script defer src="../social-icons.js?v=69287c0cc6"></script>
     <link rel="stylesheet" href="../social-brand.css?v=20df2caf2a">
-  <link rel="stylesheet" href="../editorial.css?v=872f219f5a">
-<script defer src="../owner/editorial.js?v=c942dc22db"></script></head>
+  <link rel="stylesheet" href="../editorial.css?v=ffdaae6083">
+<script defer src="../owner/editorial.js?v=532a339d72"></script></head>
   <body>
     <a class="skip-link" href="#owner-main">Skip to content</a>
 
@@ -206,8 +206,8 @@
               <p class="desk-eyebrow">Guide edition</p>
               <h2 id="desk-edition"></h2>
               <div class="edition-numbers">
-                <button type="button" data-desk-tab="shows"><strong id="desk-shows">0</strong> Shows</button>
-                <button type="button" data-desk-tab="venues"><strong id="desk-venues">0</strong> Venues</button>
+                <button type="button" data-desk-tab="shows"><strong id="desk-shows">0</strong> <span id="desk-shows-label">Shows</span></button>
+                <button type="button" data-desk-tab="venues"><strong id="desk-venues">0</strong> <span id="desk-venues-label">Venues</span></button>
               </div>
               <button class="desk-edition-action" type="button" data-desk-tab="edition">Edit guide edition</button>
             </div>
@@ -222,6 +222,9 @@
                   <button id="desk-add-show" class="primary-button" type="button">Add show</button>
                   <button id="desk-add-venue" class="secondary-button" type="button">Add venue</button>
                 </div>
+              </section>
+              <section id="desk-content" class="desk-review" hidden>
+                <h2>Content &amp; email</h2>
               </section>
               <section class="desk-review">
                 <h2>Revenue &amp; bookings</h2>

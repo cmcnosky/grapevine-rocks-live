@@ -38,7 +38,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
       serviceWorkers: "block", timezoneId: "Asia/Tokyo", viewport: {width: 390, height: 844},
     });
     const errors = [], frames = [];
-    let simulateEpisode=false;
+    let simulateEpisode=false, extraPosts=[];
     page.on("pageerror", error => errors.push(error.message));
     page.setDefaultTimeout(6000);
     await page.route("**/*", route => {
@@ -56,6 +56,7 @@ const previews = process.env.GRL_PREVIEW_DIR;
       if (url.origin + "/" === base && /^\/assets\/series\/tv\/Demo/.test(url.pathname))
         return route.fulfill({path:path.join(root,"assets/series/lauren-main-street-DhRZGXNt2tD.jpg")});
       if (url.origin === api && url.pathname === "/public/dispatch.json") return route.fulfill({json:{posts:[
+        ...extraPosts,
         {platform:"YouTube",url:"https://www.youtube.com/watch?v=Old123",label:"TV library only"},
         {platform:"Threads",url:"https://www.threads.com/@grapevinerockslive/post/Old123",label:"Retired post"},
         {platform:"Instagram",url:"https://www.threads.net/@grapevinerockslive/post/Old123",label:"Wrong host"},
@@ -268,6 +269,52 @@ const previews = process.env.GRL_PREVIEW_DIR;
     assert.equal(await find('#archive-rows a[href="'+reel("DemoLatest1")+'"]').count(),1);
     assert.deepEqual(errors,[]);
     console.log("PASS Fresh episode leads, later clips retained, archive updated.");
+    // Cover long results with a fixed catalog, including days with two shows.
+    await page.setViewportSize({width:320,height:710});
+    catalog.shows = Array.from({length:14},(_,i)=>({
+      ...past, id:"demo-"+i, artist:"Fixture Artist "+(i+10), title:"Set "+(i+10),
+      date:"2026-12-"+(10+Math.floor(i/2)), time:i%2?"20:00":"17:00"
+    }));
+    await page.goto("about:blank");
+    await page.goto(base+"#artists");
+    await page.evaluate(()=>window.GRLGuide.ready);
+    const pages = find(".guide-pager select");
+    await pages.waitFor();
+    await find("#grl-artist-search").fill("Fixture Artist");
+    assert.equal(await find(".grl-artist-card").count(),12);
+    await find(".guide-pager").last().getByRole("button",{name:"Next"}).press("Enter");
+    assert.equal(await find(".grl-artist-card").count(),2);
+    await find("#grl-artist-search").fill("Fixture Artist 10");
+    assert.equal(await find(".grl-artist-card").count(),1);
+    assert.equal(await pages.count(),0);
+    await open("shows-archive",".grl-day");
+    assert.equal(await find(".grl-day").count(),5);
+    assert.equal(await find(".bill-show").count(),10);
+    await pages.selectOption("1");
+    assert.equal(await find(".bill-show").count(),4);
+    await find("#grl-filter-query").fill("Fixture Artist 23");
+    assert.equal(await find(".bill-show").count(),1);
+    assert.equal(await pages.count(),0);
+    console.log("PASS Complete nights and full-list searches across directory and archive pages.");
+
+    extraPosts=Array.from({length:10},(_,i)=>({
+      platform:"Instagram",label:"Story "+i,url:reel("Story"+i),published:1799010000-i
+    }));
+    extraPosts.push({...extraPosts[0],platform:"Facebook",url:"https://www.facebook.com/GRL/posts/Story0"});
+    await page.goto("about:blank");
+    await page.goto(base+"#social");
+    await find("[data-next-posts]").click();
+    assert.equal(await find(".ed-story").count(),11);
+    assert.equal(await find(".ed-story a").count(),12);
+    await find("#ed-network").selectOption("Facebook");
+    assert.equal(await find(".ed-story").count(),1);
+    assert.equal(await find(".ed-story a").getAttribute("href"),extraPosts.at(-1).url);
+    await find("#ed-network").selectOption("");
+    assert.equal(await find(".ed-story").count(),9);
+    await find(".foot-more").click();
+    assert(await find('footer a[href="#about"]').isVisible());
+    assert.deepEqual(errors,[]);
+    console.log("PASS Grouped originals, network changes after load-more and compact navigation.");
     console.log("PASS Ten views at six widths (320–1536 px), loadable art, no unexpected requests or script errors.");
   } finally {await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
