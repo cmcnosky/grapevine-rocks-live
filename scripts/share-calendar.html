@@ -26,6 +26,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;
   margin:13px 0 0;padding:0 0 14px;border-bottom:4px solid var(--pink);
   text-transform:uppercase;font:850 31px/1.1 DM;white-space:nowrap;letter-spacing:.02em}
 header b{font-weight:850;color:var(--pink)}
+html body header .ed-live{margin-inline:.22em .16em}
+header .ed-live::after{inset-inline:-.22em;height:1.2em}
 section{flex:1;display:flex;flex-direction:column}
 article{display:grid;grid-template-columns:174px minmax(0,1fr);flex:1;align-items:center}
 article+article{border-top:2px solid #656469}
@@ -55,7 +57,7 @@ aside em{font-style:normal;color:var(--pink)}
   <figcaption><span>Artist spotlight</span>Jordan Whitmore</figcaption>
 </figure>
 <main>
-  <h1><img src="../assets/grl-pick-mark.svg" alt=""><strong class="ed-name">Grapevine Rocks <b>Live</b></strong></h1>
+  <h1><img class="ed-pick" src="../assets/grl-pick-mark.svg" alt=""><strong class="ed-name">Grapevine Rocks <b>Live</b></strong></h1>
   <header><b><span class="ed-live">Live</span> music <span class="edition">guide</span></b><div></div></header>
   <section></section>
   <aside hidden><span class="ed-live">Live</span> music<br>in <em>Grapevine, TX</em></aside>

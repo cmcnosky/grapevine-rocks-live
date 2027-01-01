@@ -1,44 +1,74 @@
-/* One gentle beat for the GRL wordmark and the music calendar. The letter
-   shapes stay solid while the light spills softly beyond their edges. */
-.ed-name b, .ed-live {
-  --lit-a: #ff6594;
-  --lit-b: #ff6594;
-  --halo-a: #ff2677;
-  --halo-b: #ff2677;
-  display: inline-block;
-  color: var(--lit-a);
-  filter: drop-shadow(0 0 .13em var(--halo-a));
+/* The heading can be replaced during navigation. Its light must follow the
+   same clock as the permanent masthead, even on the first frame. */
+@property --grl-beam {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
 }
-.ed-live {
-  --lit-a: #ff993e;
-  --lit-b: #86ff50;
-  --halo-a: #ff690a;
-  --halo-b: #53ff25;
-  letter-spacing: inherit;
+@property --grl-orange {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
 }
+:root { --grl-beam: 1; --grl-orange: 1 }
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .ed-name b, .ed-live {
-    animation: grl-live 4s ease-in-out infinite;
-  }
+  .ed-name, .ed-live, .ed-pick { animation: grl-live 4s ease-in-out infinite }
 }
 @keyframes grl-live {
-  0%, 100% {
-    color: var(--lit-a);
-    filter: drop-shadow(0 0 .035em var(--halo-a)) drop-shadow(0 0 .24em var(--halo-a));
-  }
-  21%, 79% {
-    color: var(--lit-a);
-    filter: drop-shadow(0 0 .015em transparent) drop-shadow(0 0 .035em transparent);
-  }
-  29%, 71% {
-    color: var(--lit-b);
-    filter: drop-shadow(0 0 .015em transparent) drop-shadow(0 0 .035em transparent);
-  }
-  50% {
-    color: var(--lit-b);
-    filter: drop-shadow(0 0 .035em var(--halo-b)) drop-shadow(0 0 .24em var(--halo-b));
-  }
+  0%, 100% { --grl-beam: 1; --grl-orange: 1 }
+  21%, 79% { --grl-beam: 0; --grl-orange: 1 }
+  29%, 71% { --grl-beam: 0; --grl-orange: 0 }
+  50% { --grl-beam: 1; --grl-orange: 0 }
+}
+
+/* The light is painted behind the unfiltered type. Keep a fine dark edge
+   between the letter face and the bright core so small counters stay open. */
+html body .ed-name b, html body .ed-live {
+  display: inline-block;
+  --grl-halo: #ff126e;
+  --grl-light: color-mix(in srgb, var(--grl-halo) calc(10% + 90% * var(--grl-beam)), transparent);
+  color: #ff6594;
+  paint-order: stroke fill;
+  -webkit-text-stroke: clamp(1px, .038em, 1.6px) #120712aa !important;
+  text-shadow: 0 0 .035em #100711, 0 0 .055em var(--grl-light),
+    0 0 .14em var(--grl-light), 0 0 .28em var(--grl-light), 0 0 .5em var(--grl-light) !important;
+}
+html body .ed-live {
+  --mix: calc(100% * var(--grl-orange));
+  --grl-halo: color-mix(in srgb, #ff6400 var(--mix), #49ff0c);
+  color: #ff9b41;
+  color: color-mix(in srgb, #ff9b41 var(--mix), #86ff50);
+  letter-spacing: inherit;
+  position: relative;
+  margin-inline: .13em .11em;
+}
+.ed-live::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 50% -.13em auto;
+  height: 1em;
+  transform: translateY(-50%);
+  border-radius: .12em;
+  box-sizing: border-box;
+  border: max(2px, .046em) solid #86ff50;
+  box-shadow: 0 0 .055em #071704, 0 0 .12em #59ff2b77 !important;
+  opacity: var(--grl-orange);
+}
+/* Allow for the guide title's slanted cap heights. */
+#guide-title .ed-live { margin-inline: .14em .25em }
+#guide-title .ed-live::after { inset-inline: -.15em -.26em; height: 1.08em }
+.ed-name::before, .ed-pick {
+  --pink-light: rgb(255 18 108 / calc(.15 + .85 * var(--grl-beam)));
+  filter: drop-shadow(0 0 .055em var(--pink-light))
+          drop-shadow(0 0 .14em var(--pink-light))
+          drop-shadow(0 0 .32em var(--pink-light));
+}
+@media (max-width: 870px) {
+  html body #main .ed-opening h1 em { margin-top: .15em }
 }
 @media print, (forced-colors: active) {
-  .ed-name b, .ed-live { color: inherit; filter: none }
+  html body .ed-name b, html body .ed-live { color: inherit; -webkit-text-stroke: 0 !important; text-shadow: none !important }
+  .ed-name::before, .ed-pick { filter: none }
+  .ed-live::after { display: none }
 }

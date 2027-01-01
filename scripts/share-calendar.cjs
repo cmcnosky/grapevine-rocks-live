@@ -67,7 +67,7 @@ function dateLabel(date, year = false) {
   }).format(new Date(date + "T12:00:00Z"));
 }
 
-// Only animate the lettering. The photograph, times, rows and date are held
+// Animate the pick and both Live labels. The photograph, times, rows and date are held
 // fixed. Mirror the second half of the symmetric four-second CSS cycle.
 async function encodePulse(page) {
   const fps = 24, frames = 4 * fps;
@@ -133,7 +133,8 @@ async function render(browser, model, animated = false) {
       }
       const overflow = [...document.querySelectorAll("h1, header, time")].some(el => el.scrollWidth > el.clientWidth);
       const pulses = document.getAnimations().filter(a => a.animationName === "grl-live");
-      if (pulses.length !== 2) throw Error("Both Live labels must be present");
+      if (pulses.length !== 3 || !select(".ed-pick") || !select(".ed-name b") || !select(".ed-live"))
+        throw Error("Missing calendar mark, Live label or shared clock");
       for (const a of pulses) { a.pause(); a.currentTime = 0; }
       if (select("main").scrollHeight > innerHeight || overflow) throw Error("Calendar overflows link image");
     }, {...model, date:model.date && dateLabel(model.date)});

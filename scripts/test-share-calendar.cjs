@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const {pathToFileURL} = require("node:url");
 const {tmpdir} = require("node:os");
 const {lineup, launch, metadata, publish, render} = require("./share-calendar.cjs");
 const homepage = fs.readFileSync(path.join(__dirname, "../index.html"), "utf8");
@@ -80,6 +81,40 @@ async function test() {
   } finally { fs.rmSync(dir,{recursive:true,force:true}); }
   const browser = await launch();
   try {
+    // Sample the frames the video encoder uses, including the dim transition.
+    const page = await browser.newPage({reducedMotion:"no-preference"});
+    await page.goto(pathToFileURL(path.join(__dirname,"share-calendar.html")).href);
+    const frames = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const word = document.querySelector("header .ed-live");
+      const pink = document.querySelector(".ed-name b");
+      const logo = document.querySelector(".ed-pick");
+      const pulses = document.getAnimations().filter(a => a.animationName === "grl-live");
+      return [0,1000,2000,4000].map(time => {
+        for (const pulse of pulses) { pulse.pause(); pulse.currentTime = time; }
+        return {
+          box:getComputedStyle(word,"::after").opacity, color:getComputedStyle(word).color,
+          pink:getComputedStyle(pink).color, pick:getComputedStyle(logo).filter,
+          light:getComputedStyle(word).textShadow, halo:getComputedStyle(pink).textShadow,
+          filters:[getComputedStyle(word).filter, getComputedStyle(pink).filter],
+          bounds:word.getBoundingClientRect().toJSON()
+        };
+      });
+    });
+    const [orange, dim, green, repeat] = frames;
+    assert.deepEqual(orange,repeat);
+    assert.deepEqual(orange.bounds,green.bounds);
+    assert.equal(orange.pink,green.pink);
+    assert.notEqual(orange.color,green.color);
+    assert.equal(orange.box,"1");
+    assert.equal(green.box,"0");
+    for (const peak of [orange,green]) {
+      assert.deepEqual(peak.filters,["none","none"]);
+      for (const key of ["light","halo","pick"]) assert.notEqual(peak[key],dim[key]);
+    }
+    await page.emulateMedia({reducedMotion:"reduce"});
+    assert.equal(await page.evaluate(() => document.getAnimations().length),0);
+    await page.close();
     for(const model of [empty,midnight,crowded,await card([show("one",{title:"A very long title ".repeat(20)}),show("two",{title:"B".repeat(220)})])]) {
       const jpeg = await render(browser,model);
       assert.equal(jpeg.readUInt16BE(),0xffd8);

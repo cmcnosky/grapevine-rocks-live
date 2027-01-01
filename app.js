@@ -7,6 +7,19 @@
     !Array.isArray(window.GRLPostIndex)
   )
     return;
+  // Align new headings with the masthead on the document timeline. Keep
+  // animation local so a pulse never restyles the whole list of shows.
+  function syncLiveGlow(element) {
+    for (const pulse of element.getAnimations?.() || []) {
+      if (pulse.animationName === "grl-live" && pulse.playState === "running")
+        pulse.startTime = 0;
+    }
+  }
+  document.addEventListener("animationstart", (event) => {
+    if (event.animationName === "grl-live") syncLiveGlow(event.target);
+  });
+  document.querySelectorAll(".ed-name, .ed-live").forEach(syncLiveGlow);
+
   const main = document.getElementById("main");
   const nav = document.getElementById("primary");
   const menu = document.querySelector(".menu-toggle");
