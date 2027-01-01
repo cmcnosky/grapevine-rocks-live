@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 26,
+  "revision": 29,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -6924,6 +6924,358 @@
         {
           "label": "Official calendar",
           "url": "https://piafkitchen.com/events/sylvester-jones-303/"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-01-02-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-01-02",
+      "title": "LIVE MUSIC - Gary McGrath",
+      "artist": "Gary McGrath",
+      "time": "19:00",
+      "endTime": "21:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/1/2/live-music-gary-mcgrath"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-01-07-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-01-07",
+      "title": "GAME NIGHT - Bingo!",
+      "artist": "GAME NIGHT - Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/1/7/game-night-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-01-09-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-01-09",
+      "title": "LIVE MUSIC - Devin Leigh",
+      "artist": "Devin Leigh",
+      "time": "19:00",
+      "endTime": "21:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/1/9/live-music-devin-leigh"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-01-14-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-01-14",
+      "title": "GAME NIGHT - Banned Book Bingo!",
+      "artist": "GAME NIGHT - Banned Book Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/1/14/game-night-banned-book-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-01-21-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-01-21",
+      "title": "GAME NIGHT - Bingo!",
+      "artist": "GAME NIGHT - Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/1/21/game-night-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-01-23-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-01-23",
+      "title": "LIVE MUSIC - 2 Lukes",
+      "artist": "2 Lukes",
+      "time": "19:00",
+      "endTime": "21:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/1/23/live-music-2-lukes"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-02-04-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-02-04",
+      "title": "GAME NIGHT - Bingo!",
+      "artist": "GAME NIGHT - Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/2/4/game-night-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-02-13-1100",
+      "venueId": "grape-vine-springs",
+      "date": "2027-02-13",
+      "title": "ValenWine Trail 2027",
+      "artist": "ValenWine Trail 2027",
+      "time": "11:00",
+      "endTime": "18:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/2/13/valenwine-trail-2027"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-02-18-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-02-18",
+      "title": "GAME NIGHT - Bingo!",
+      "artist": "GAME NIGHT - Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/2/18/game-night-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-02-20-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-02-20",
+      "title": "LIVE MUSIC - Devin Leigh",
+      "artist": "Devin Leigh",
+      "time": "19:00",
+      "endTime": "21:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/2/20/live-music-devin-leigh"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-02-25-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-02-25",
+      "title": "GAME NIGHT - Family Feud!",
+      "artist": "GAME NIGHT - Family Feud!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/2/25/game-night-family-feud"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-02-27-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-02-27",
+      "title": "LIVE MUSIC - Gary McGrath",
+      "artist": "Gary McGrath",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/2/27/live-music-gary-mcgrath"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-03-04-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-03-04",
+      "title": "GAME NIGHT - Bingo!",
+      "artist": "GAME NIGHT - Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/3/4/game-night-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-03-11-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-03-11",
+      "title": "GAME NIGHT - Music Bingo!",
+      "artist": "GAME NIGHT - Music Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/3/11/game-night-music-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-03-18-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-03-18",
+      "title": "GAME NIGHT - Bingo!",
+      "artist": "GAME NIGHT - Bingo!",
+      "time": "19:00",
+      "endTime": "20:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Music bingo",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/3/18/game-night-bingo"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grape-vine-springs-2027-03-20-1900",
+      "venueId": "grape-vine-springs",
+      "date": "2027-03-20",
+      "title": "LIVE MUSIC - 2 Lukes",
+      "artist": "2 Lukes",
+      "time": "19:00",
+      "endTime": "21:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "performance",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.grapevinespringswinery.com/events/2027/3/20/live-music-2-lukes"
         }
       ],
       "sourceStatus": "Venue calendar"
