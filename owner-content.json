@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 29,
+  "revision": 31,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -7276,6 +7276,50 @@
         {
           "label": "Official calendar",
           "url": "https://www.grapevinespringswinery.com/events/2027/3/20/live-music-2-lukes"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-third-rail-2027-02-26-1900",
+      "venueId": "third-rail",
+      "date": "2027-02-26",
+      "title": "The Zeppelin Project: A Tribute to Led Zeppelin | Third Rail - HarvestHall | Grapevine,TX",
+      "artist": "The Zeppelin Project: A Tribute to Led Zeppelin | Third Rail - HarvestHall | Grapevine,TX",
+      "time": "19:00",
+      "endTime": "21:00",
+      "verifiedAt": "2027-01-01",
+      "timeBasis": "regional",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "HappeningNext · Grapevine",
+          "url": "https://happeningnext.com/event/the-zeppelin-project-a-tribute-to-led-zeppelin-third-rail-harvesthall-grapevinetx-eid3a0ej7su11"
+        }
+      ],
+      "sourceStatus": "Published schedule"
+    },
+    {
+      "id": "grl-chill-2027-02-05-2200",
+      "venueId": "chill",
+      "date": "2027-02-05",
+      "title": "Friday DJ Night",
+      "artist": "DJ Night",
+      "time": "22:00",
+      "endTime": "",
+      "verifiedAt": "2027-01-02",
+      "timeBasis": "repeat",
+      "timePosted": "",
+      "genres": "DJ",
+      "cover": "Not listed",
+      "summary": "",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://chilldfw.com/google-business"
         }
       ],
       "sourceStatus": "Venue calendar"
