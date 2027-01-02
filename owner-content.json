@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 31,
+  "revision": 32,
   "edition": {
     "startDate": "2026-12-28",
     "endDate": "2027-04-03",
@@ -7320,6 +7320,136 @@
         {
           "label": "Official calendar",
           "url": "https://chilldfw.com/google-business"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-03-04-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-03-04",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "verifiedAt": "2027-01-02",
+      "timeBasis": "venue",
+      "timePosted": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-03-05-1930",
+      "venueId": "grapevine-elks",
+      "date": "2027-03-05",
+      "title": "USO Blue Star Mothers Event",
+      "artist": "USO Blue Star Mothers Event",
+      "time": "19:30",
+      "endTime": "23:00",
+      "verifiedAt": "2027-01-02",
+      "timeBasis": "venue",
+      "timePosted": "",
+      "genres": "Live music",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/lodgefacilities.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-03-11-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-03-11",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "verifiedAt": "2027-01-02",
+      "timeBasis": "venue",
+      "timePosted": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-03-18-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-03-18",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "verifiedAt": "2027-01-02",
+      "timeBasis": "venue",
+      "timePosted": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
+        }
+      ],
+      "sourceStatus": "Venue calendar"
+    },
+    {
+      "id": "grl-grapevine-elks-2027-03-25-1900",
+      "venueId": "grapevine-elks",
+      "date": "2027-03-25",
+      "title": "Karaoke w/ Scott Moore",
+      "artist": "Scott Moore",
+      "time": "19:00",
+      "endTime": "",
+      "verifiedAt": "2027-01-02",
+      "timeBasis": "venue",
+      "timePosted": "",
+      "genres": "Karaoke",
+      "cover": "Not listed",
+      "summary": "Check with the lodge for guest access and reservations.",
+      "sources": [
+        {
+          "label": "Official calendar",
+          "url": "https://www.elks.org/SharedElksOrg/lodges/files/2483_GrapevineCalendars.pdf"
+        },
+        {
+          "label": "Lodge hours",
+          "url": "https://www.elks.org/lodges/home.cfm?LodgeNumber=2483"
         }
       ],
       "sourceStatus": "Venue calendar"
