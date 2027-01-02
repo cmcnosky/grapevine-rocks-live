@@ -530,11 +530,6 @@ html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-na
   color:var(--ed-show-venue)!important;text-decoration-color:#ac6383;text-underline-offset:.16em
 }
 html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-name:is(:hover,:focus-visible){color:white!important;text-decoration-color:var(--ed-pink)}
-html body #main article.bill-show .grl-event-venue .grl-partner-badge{
-  display:inline-flex;align-items:center;gap:.24rem;padding:0!important;border:none!important;background:none!important;
-  font:800 .76rem/1.2 var(--ed-body)!important;letter-spacing:.014em;color:#ffcc66!important;margin:0;white-space:nowrap
-}
-html body #main article.bill-show .grl-event-venue .grl-partner-badge::before{background:none!important;color:inherit!important;width:auto;font-size:1em}
 html body #main article.bill-show.grl-event-row .grl-listing-tools .grl-details-toggle{
   width:auto!important;height:44px;min-width:44px!important;min-height:44px!important;border:0!important;
   padding:0 .54rem!important;gap:.68rem;display:flex!important;align-items:center;justify-content:center;
@@ -579,7 +574,6 @@ html body #main .bill-day .ed-notes>span{padding:0!important;line-height:1.35}
   html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-name{font-size:.95rem!important}
   html body #main article.bill-show.grl-event-row .grl-event-copy p.grl-event-venue{gap:.13rem .34rem}
   html body #main article.bill-show.grl-event-row .grl-listing-tools .grl-details-toggle{background:transparent!important}
-  html body #main article.bill-show .grl-event-venue .grl-partner-badge{font-size:.7rem!important}
   html body #main .grl-day.bill-day .grl-day-heading{padding:.44rem .46rem!important}
   html body #main .grl-day.bill-day .grl-day-count{font-size:.86rem!important}
 }
@@ -743,7 +737,7 @@ html body #main .ed-services article h2{margin:.32rem 0 .55rem}
 
 /* Venue lettering is local to the compact schedule. Keep names selectable
    and use the same two typefaces as the guide, including in fallback text. */
-html body #main article.bill-show.grl-event-row p.grl-event-venue a.venue-sign {
+html body #main article.bill-show.grl-event-row p.grl-event-venue :is(a,span).venue-sign {
   display:inline-flex;flex-direction:column;justify-content:center;align-items:center;
   width:fit-content;min-height:2.4rem;position:relative;text-decoration:none!important;
   line-height:1;text-align:center;gap:.13rem;overflow-wrap:normal;
@@ -795,7 +789,7 @@ html body #main article.bill-show.grl-event-row p.grl-event-venue a.venue-sign {
 
 /* Reveal the single-color partner artwork only after the local file loads. */
 .sign-ready-tolberts .venue-sign[data-sign="tolberts"]{--sign-art:url("assets/venue-marks/tolberts.png")}
-html body #main article.bill-show.grl-event-row p.grl-event-venue a[data-sign="ajs-on-main"]{
+html body #main article.bill-show.grl-event-row p.grl-event-venue :is(a,span)[data-sign="ajs-on-main"]{
   flex-direction:row;align-items:flex-end;gap:0
 }
 #main .bill-show [data-sign="ajs-on-main"] .sign-face{position:relative}

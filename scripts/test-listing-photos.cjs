@@ -47,6 +47,23 @@ async function audit(browser,width) {
   assert.equal(requests.includes("www.gigsalad.com"),false,"Collapsed rows must not load photos");
   assert.equal(await p.locator(".ed-shot").getAttribute("data-artist"),"The Alternatives");
   await p.evaluate(()=>document.fonts.ready);
+  // Only catalog partners get a pass. Logo and action share a single focus
+  // target, independent of the adjacent show details toggle.
+  const passes=await home.locator('.grl-partner-link').evaluateAll(links=>links.map(link=>{
+    const article=link.closest('article');
+    const badge=link.querySelector('.grl-partner-badge').getBoundingClientRect();
+    const mark=link.querySelector('.venue-sign,.partner-text-name').getBoundingClientRect();
+    return {id:article.dataset.venueId,hash:link.hash,links:link.parentElement.querySelectorAll('a').length,
+      label:link.getAttribute('aria-label'),height:badge.height,inline:Math.abs(badge.y-mark.y)<12,
+      right:badge.right,details:article.querySelector('.grl-details-toggle').getBoundingClientRect().left};
+  }));
+  assert.deepEqual(passes.map(x=>x.id).sort(),venues.filter(v=>v.partner===true).map(v=>v.id).sort());
+  for(const pass of passes){
+    assert.equal(pass.hash,'#venue/'+encodeURIComponent(pass.id));
+    assert.equal(pass.links,1);
+    assert.match(pass.label,/GRL partner.*Venue info/);
+    assert.ok(pass.height>=44 && pass.inline && pass.right<=pass.details,pass.id+' pass at '+width);
+  }
   const inks=await home.locator(".venue-sign").evaluateAll(signs=>signs.map(link=>({
     name:link.dataset.sign, background:getComputedStyle(link).backgroundColor,
     colors:[...link.children].map(el=>getComputedStyle(el).color)

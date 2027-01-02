@@ -1,40 +1,134 @@
-/* One venue designation for the public listings, map, and guide editor. */
+/* The gold partner ticket also appears as a simple label on the map,
+   venue profiles and the guide editor. Only listings add a call to action. */
 .grl-partner-badge {
-  --partner-yellow: #ffda50;
-  --partner-black: #130c19;
+  --foil: #ffd66c;
+  --ink: #211503;
   display: inline-flex;
   align-items: center;
   align-self: center;
   justify-self: start;
-  gap: .42em;
+  gap: .35em;
   width: max-content;
   margin-block: .14em;
-  padding: 0 .52em 0 0;
-  border: 2px solid var(--partner-black);
-  border-radius: .34rem;
-  background: var(--partner-yellow);
-  color: var(--partner-black);
-  font: 900 .9rem/1.06 "DM Sans", Arial, sans-serif;
-  letter-spacing: .035em;
+  padding: .24em .54em;
+  border: 1px solid var(--foil);
+  border-radius: .28rem;
+  background: linear-gradient(107deg,#ffba42,#ffe79a 50%,#ffc044);
+  color: var(--ink);
+  font: 900 .88rem/1.1 "DM Sans", Arial, sans-serif;
+  letter-spacing: .015em;
   text-transform: uppercase;
   white-space: nowrap;
   vertical-align: middle;
   text-shadow: none;
 }
-.grl-partner-badge::before {
-  content: "★";
-  content: "★" / "";
-  display: grid;
-  place-items: center;
-  align-self: stretch;
-  padding: .18em .24em .18em .16em;
-  background: var(--partner-black);
-  color: var(--partner-yellow);
-  font: 1.27em/1 "DM Sans", Arial, sans-serif;
+.grl-partner-badge::before,
+.grl-partner-badge .partner-stamp::before {
+  content: "";
+  width: .96em;
+  height: .96em;
+  background: currentColor;
+  clip-path: polygon(50% 0,64% 34%,100% 38%,72% 62%,80% 99%,50% 79%,20% 99%,28% 62%,0 38%,36% 34%);
 }
-@media (max-width: 30rem) {
-  .grl-partner-badge {
-    font-size: .8rem;
-    letter-spacing: .02em;
+html body #main article.bill-show p.grl-event-venue a.grl-partner-link {
+  display: inline-flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .42rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0 !important;
+  border-radius: .34rem;
+  text-decoration: none !important;
+}
+#main .grl-partner-link .partner-text-name {
+  font-weight: 800;
+  text-decoration: underline;
+}
+#main .grl-partner-link .grl-partner-badge {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  justify-items: stretch;
+  align-items: stretch;
+  flex: 0 0 auto;
+  align-self: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  min-height: 2.82rem;
+  border-radius: .36rem;
+  background: #251d10;
+  color: var(--foil);
+  box-shadow: 0 0 .55rem #ffac1e24;
+  letter-spacing: normal;
+  overflow: hidden;
+}
+#main .grl-partner-link .grl-partner-badge::before { display: none }
+#main .grl-partner-badge :is(.partner-stamp,.partner-info) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .25rem;
+  padding-inline: .45rem;
+}
+#main .grl-partner-badge .partner-stamp {
+  font: 800 .96rem/1.12 var(--ed-display) !important;
+  letter-spacing: .024em;
+  background: linear-gradient(110deg,#ffb32c,#ffe79c 54%,#ffba35);
+  color: var(--ink);
+}
+#main .grl-partner-badge .partner-info {
+  font: 750 .84rem/1.14 var(--ed-body);
+  text-transform: none;
+  color: #ffdfa0;
+}
+#main .grl-partner-badge .partner-info svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+}
+#main .grl-partner-link:is(:hover,:focus-visible,:active) .grl-partner-badge {
+  background: #92ff62;
+  border-color: #92ff62;
+  box-shadow: 0 0 12px #86ff5040;
+}
+#main .grl-partner-link:is(:hover,:focus-visible,:active) .partner-info { color: #10180b }
+#main .grl-partner-link:focus-visible { outline-offset: 3px !important }
+@media (forced-colors: active) {
+  #main .grl-partner-link .partner-info { border-top:1px solid LinkText }
+}
+
+/* Keep both halves together where the time column leaves less room. */
+#main .grl-event-venue:has(.grl-partner-link) { container: venue-pass / inline-size }
+@container lineup (width > 56rem) {
+  #main .grl-partner-link .partner-stamp { font-size: 1.04rem !important }
+  #main .grl-partner-link .partner-info { font-size: .91rem }
+}
+@container venue-pass (max-width: 15.5rem) {
+  #main .grl-partner-link .grl-partner-badge :is(.partner-stamp,.partner-info) {
+    padding-inline: .24rem;
+    gap: .17rem;
+  }
+  #main .grl-partner-link .grl-partner-badge .partner-stamp { font-size: .9rem !important }
+  #main .grl-partner-link .grl-partner-badge .partner-info { font-size: .81rem }
+}
+@container venue-pass (max-width: 13.4rem) {
+  #main .grl-partner-link .venue-sign:is([data-sign="willhoites"],[data-sign="tolberts"]) .sign-face {
+    width: min(5.5rem, 100cqi - 7.55rem);
+    min-width: 4.28rem;
+  }
+  #main .grl-partner-link .venue-sign[data-sign="ajs-on-main"] .aj-initials {
+    width: 2.46rem;
+  }
+}
+@container lineup (max-width: 21.5rem) {
+  html body #main article.bill-show.grl-event-row:has(.grl-partner-link) .grl-event-copy .grl-listing-schedule {
+    grid-area: 1 / 1 !important;
+  }
+  html body #main article.bill-show.grl-event-row .grl-event-copy p.grl-event-venue:has(.grl-partner-link) {
+    grid-area: 2 / 1 / 3 / 3 !important;
+    margin-block-start: .15rem;
   }
 }

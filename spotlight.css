@@ -19,7 +19,7 @@
 [data-sign="hop-and-sting"]        { --sign-ink:#f6be48; --sign-accent:#fff2da }
 [data-sign="grapevine-elks"]       { --sign-ink:#c8a4fc; --sign-accent:#f3c660 }
 [data-sign="airport-cities-vfw"]   { --sign-ink:#fff7e1; --sign-accent:#ff8079 }
-html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-name.venue-sign[data-sign] {
+html body #main article.grl-event-row.bill-show p.grl-event-venue .venue-sign[data-sign] {
   color:var(--sign-ink,var(--ed-show-venue))!important
 }
 #main .bill-show .venue-sign[data-sign] .sign-detail { color:var(--sign-accent,inherit) }

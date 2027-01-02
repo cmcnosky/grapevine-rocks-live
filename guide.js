@@ -1750,7 +1750,7 @@
       escapeHTML(event.venueId) + '">' +
       '<div class="grl-event-copy">' + schedule +
       '<div class="grl-listing-heading">' + title + '</div>' +
-      (options.atVenue ? '' : '<p class="grl-event-venue">' + venueLink + partnerBadge(venue) + '</p>') + '</div>' +
+      (options.atVenue ? '' : '<p class="grl-event-venue">' + venueLink + '</p>') + '</div>' +
       '<div class="grl-listing-tools"><button class="grl-details-toggle" id="grl-details-toggle-' + escapeHTML(event.id) +
           '" type="button" aria-expanded="false" aria-controls="grl-inline-details-' +
           escapeHTML(event.id) + '" aria-label="Show details for ' + escapeHTML(event.title) +
@@ -1875,8 +1875,18 @@
     const name = venue ? compactVenueName(venue.name) : "Venue TBA";
     const sign = listingSigns.get(id);
     const url = "#venue/" + encodeURIComponent(id);
-    if (!sign || sign.join(" ") !== name)
-      return '<a class="grl-venue-name" href="' + url + '">' + escapeHTML(name) + '</a>';
+    // The venue mark and its pass share one destination and one tab stop.
+    const partner = venue?.partner === true;
+    const link = (content, signed = false) => {
+      if (!partner) return '<a class="grl-venue-name" href="' + url + '">' + content + '</a>';
+      return '<a class="grl-venue-name grl-partner-link" href="' + url + '" aria-label="' +
+        escapeHTML(name) + ', GRL partner. Venue info and upcoming shows">' +
+        (signed ? content : '<span class="partner-text-name">' + content + '</span>') +
+        '<span class="grl-partner-badge"><span class="partner-stamp">GRL Partner</span>' +
+        '<span class="partner-info">Venue info <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+        '<path d="M1 8H14M8 2L14 8L8 14"/></svg></span></span></a>';
+    };
+    if (!sign || sign.join(" ") !== name) return link(escapeHTML(name));
 
     if (id === "tolberts" || id === "willhoites") loadListingSign(id);
     // AJ’s multicolor badge loses its counters when reduced to a silhouette.
@@ -1888,9 +1898,11 @@
       '<path d="M45 9H50Q50 16 45 16L47 12H45Z"/></svg>' +
       '<span class="aj-name">AJ’</span><span class="aj-s">s</span>' :
       escapeHTML(sign[0]).replace(" &amp; ", ' <i>&amp;</i> ');
+    const lettering = '<span class="sign-face">' + type + '</span>' +
+      (sign[1] ? ' <span class="sign-detail">' + escapeHTML(sign[1]) + '</span>' : '');
+    if (partner) return link('<span class="venue-sign" data-sign="' + id + '">' + lettering + '</span>', true);
     return '<a class="grl-venue-name venue-sign" data-sign="' + id + '" href="' + url +
-      '" aria-label="' + escapeHTML(name) + '"><span class="sign-face">' + type + '</span>' +
-      (sign[1] ? ' <span class="sign-detail">' + escapeHTML(sign[1]) + '</span>' : '') + '</a>';
+      '" aria-label="' + escapeHTML(name) + '">' + lettering + '</a>';
   }
 
 
