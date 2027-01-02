@@ -16,6 +16,8 @@ concurrency:
 jobs:
   mirror:
     name: Mirror owner publication
+    outputs:
+      changed: ${{ steps.mirror.outputs.changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -83,3 +85,9 @@ jobs:
           else
             echo "Pages already covers $branch_head with status $latest_status."
           fi
+
+  # The mirror uses GITHUB_TOKEN, so its commits do not emit another push run.
+  photos:
+    needs: mirror
+    if: needs.mirror.outputs.changed == 'true'
+    uses: ./.github/workflows/performer-photos.yml

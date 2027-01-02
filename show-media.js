@@ -724,6 +724,235 @@ window.GRLShowMedia = {
   },
   // Source-hosted promotional photos. Require both venue and act to match.
   "eventPhotos": {
+    "cross-timbers/teeter twins": {
+      "src": "https://d3e6ckxkrs5ntg.cloudfront.net/artists/images/3370695/original/crop:x0y0w720h463/hash:1562949614/IMG_0076.JPG?1562949614",
+      "source": "https://www.reverbnation.com/teetertwins",
+      "credit": "Teeter Twins · ReverbNation",
+      "alt": "The Teeter Twins playing acoustic guitars side by side under blue lights.",
+      "width": 720,
+      "height": 463,
+      "grade": "stage-clear"
+    },
+    "hotel-vin-lobby/the hattons": {
+      "src": "https://wherethemusicsplaying.com/api/artists/6acebf9c10592acb1bc5d55c/avatar?v=0244f9435e05",
+      "source": "https://wherethemusicsplaying.com/artists/the-hattons",
+      "credit": "The Hattons · Where the Music’s Playing",
+      "alt": "The Hattons standing back to back with an acoustic guitar at sunset.",
+      "width": 1080,
+      "height": 1080,
+      "grade": "band-daylight"
+    },
+    "willhoites/douglas woodlane": {
+      "src": "https://wherethemusicsplaying.com/api/artists/6ac04bae10592acb1bc40b74/banner?v=4c7f78b1ccaa&w=1024",
+      "source": "https://wherethemusicsplaying.com/artists/douglas-woodlane",
+      "credit": "Douglas Woodlane · Where the Music’s Playing",
+      "alt": "Douglas Woodlane against a mountain backdrop.",
+      "width": 1024,
+      "height": 768,
+      "grade": "band-daylight"
+    },
+    "tolberts/chicago tribute authority": {
+      "src": "https://chicagotributeband.com/wp-content/uploads/elementor/thumbs/waco05102024-scaled-qo0eppm27qmxyij128iu6tf5z9hb3yj44s75xk8u16.jpg",
+      "source": "https://chicagotributeband.com/",
+      "credit": "Chicago Tribute Authority Texas",
+      "alt": "Chicago Tribute Authority Texas performing onstage with its horn section.",
+      "width": 1920,
+      "height": 1281,
+      "grade": "stage-clear"
+    },
+    "willhoites/haworth band": {
+      "src": "https://haworthband.com/wp-content/uploads/2023/09/20230415_230212-scaled.jpg",
+      "source": "https://haworthband.com/",
+      "credit": "Haworth",
+      "alt": "Haworth musicians gathered behind the drum kit.",
+      "width": 2560,
+      "height": 1920,
+      "grade": "band-texture"
+    },
+    "hotel-vin-lobby/little queen": {
+      "src": "https://images.zoogletools.com/s:bzglfiles/u/1257935/074550a55f02aa38a73f42638bac2fb912b86663/original/img-7155.jpeg/!!/b%3AW1siZXh0cmFjdCIseyJsZWZ0IjowLCJ0b3AiOjEwNSwid2lkdGgiOjE2NjIsImhlaWdodCI6OTMzfV0sWyJyZXNpemUiLDEwMDBdLFsibWF4Il0sWyJ3ZSJdXQ%3D%3D/meta%3AeyJzcmNCdWNrZXQiOiJiemdsZmlsZXMifQ%3D%3D.jpg",
+      "source": "https://dmmanageteam.com/little-queen-epk",
+      "credit": "Little Queen · DM Management",
+      "alt": "Little Queen performing under red and blue stage lights.",
+      "width": 1000,
+      "height": 561,
+      "grade": "stage-clear"
+    },
+    "third-rail/chasing texas band": {
+      "src": "https://media-api.xogrp.com/images/21ffbdb0-387b-4dd6-b30a-6dc6bad0d7ca~cr_185.85.1095.769",
+      "source": "https://www.thebash.com/country-band/chasing-texas",
+      "credit": "Chasing Texas · The Bash",
+      "alt": "Chasing Texas Band posing with their guitars.",
+      "width": 910,
+      "height": 684,
+      "grade": "band-texture"
+    },
+    "tolberts/escape": {
+      "src": "https://showentertainer.com/web/entertainer-photo/1411494802_Escape.png",
+      "source": "https://showentertainer.com/entertainer/413/Escape-%2BJourney%2BTribute%2BBand/d",
+      "credit": "Escape · Encore Productions",
+      "alt": "Dallas Journey tribute band Escape in a group portrait.",
+      "width": 851,
+      "height": 315,
+      "grade": "band-bright"
+    },
+    "third-rail/seven river day": {
+      "src": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199634188%252F484758840819%252F1%252Foriginal.20261211-180652%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D1880%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.5%26fp-y%3D0.5%26s%3Da3e693128787eba8c8e7c1c1df820f70&w=1880&q=75",
+      "source": "https://www.eventbrite.com/e/seven-river-day-live-in-third-rail-tickets-2006553688096",
+      "credit": "Seven River Day · Third Rail",
+      "alt": "Seven River Day posing with their instruments.",
+      "width": 1880,
+      "height": 940,
+      "grade": "band-texture",
+      "crop": "round",
+      "eventId": "grl-third-rail-2027-01-09-1900"
+    },
+    "tolberts/jerry don branch": {
+      "src": "https://wherethemusicsplaying.com/api/shows/6b304bb2b79717b698589c59/artwork",
+      "source": "https://wherethemusicsplaying.com/artists/jerry-don-branch",
+      "credit": "Where the Music’s Playing",
+      "alt": "Jerry Don Branch playing guitar under purple stage lights.",
+      "width": 400,
+      "height": 400,
+      "grade": "dim-stage"
+    },
+    "willhoites/chloe & terry": {
+      "src": "https://cdn.happeningnext.com/events4/banners/b401ceee44328f75c4e10be3f9086f2934f67a4390a836fe3addd12ee3a1708a-rimg-w1200-h675-dc080808-gmir?v=1798632805",
+      "source": "https://happeningnext.com/event/chloe-andamp-terry-live-at-willhoites-eid3a0egktrx5",
+      "credit": "Chloe & Terry · Willhoite’s listing",
+      "alt": "Chloe and Terry posing with a microphone and guitar.",
+      "width": 1200,
+      "height": 675,
+      "grade": "stage-clear"
+    },
+    "hotel-vin-lobby/van chapman": {
+      "src": "https://assets.milestoneinternet.com/cdn-cgi/image/f=auto/coury-hospitality/van-chapman-dalga.png",
+      "source": "https://www.hotelvin.com/events/grapevine/van-chapman--live-in-the-living-room-13864716",
+      "credit": "Van Chapman · Hotel Vin",
+      "alt": "Van Chapman playing acoustic guitar at the microphone.",
+      "width": 2160,
+      "height": 1080,
+      "grade": "band-texture",
+      "crop": "round",
+      "eventId": "grl-hotel-vin-lobby-2027-01-15-1900"
+    },
+    "hotel-vin-lobby/zack king unplugged": {
+      "src": "https://static.wixstatic.com/media/831b9d_66d07eeec7124fe8a6158795dc973f19.jpg",
+      "source": "https://www.zackking.com/gallery",
+      "credit": "Zack King Band",
+      "alt": "Zack King Band performing onstage.",
+      "width": 960,
+      "height": 637,
+      "grade": "band-texture"
+    },
+    "third-rail/the coppertones": {
+      "src": "https://static.wixstatic.com/media/1b7cc4_cdb8b7a1d8ff41cf976a2b3834ffd37a~mv2_d_2048_1366_s_2.jpg",
+      "source": "https://www.coppertonesband.com/",
+      "credit": "The Coppertones",
+      "alt": "The Coppertones’ vocalist Sheran singing in front of gold drapes.",
+      "width": 2048,
+      "height": 1366,
+      "grade": "band-bright"
+    },
+    "hotel-vin-lobby/the blue fiddles": {
+      "src": "https://images.squarespace-cdn.com/content/v1/66a127a4e8382c6bba3a02d7/b700d85e-f6c9-41ca-b96c-27a03e17969f/2025-6-13-Victor-Vas24534-retouched.jpg",
+      "source": "https://thebluefiddles.com/about",
+      "credit": "The Blue Fiddles",
+      "alt": "Victor Vas of The Blue Fiddles posing with a blue violin.",
+      "width": 2500,
+      "height": 2000,
+      "grade": "band-bright"
+    },
+    "rock-and-brews/texas flood": {
+      "src": "https://img.evbuc.com/https%3A%2F%2Fcdn.evbuc.com%2Fimages%2F1199444194%2F238437766128%2F1%2Foriginal.20261208-224419?h=740&w=1200&auto=format%2Ccompress&q=75&sharp=10&s=dece1ff41cb8f40d3c4976ef63884783",
+      "source": "https://www.madlifestageandstudios.com/shows/2006228536559",
+      "credit": "Texas Flood · MadLife",
+      "alt": "Texas Flood performing under violet lights.",
+      "width": 740,
+      "height": 740,
+      "grade": "stage-clear"
+    },
+    "willhoites/colin boyd": {
+      "src": "https://static1.squarespace.com/static/64da30a21cf84d376893502c/6525b2e52027fb7d4f6edad6/68a89f73e2f98e3c3ebf5c67/1796303535413/Colin-Boyd-best.jpg?format=1500w",
+      "source": "https://www.harvesttx.com/upcoming-shows/colin-boyd/may15-jwkta-d9r7n-ncg4z-g2e2l-jktyr-n5sk7",
+      "credit": "Colin Boyd · Harvest",
+      "alt": "Colin Boyd in a white hat with his guitar.",
+      "width": 1080,
+      "height": 1080,
+      "grade": "band-daylight"
+    },
+    "third-rail/texan fool": {
+      "src": "https://wherethemusicsplaying.com/api/artists/6abf790a10592acb1bc3fc66/banner?v=aae74e5da6ef&w=1024",
+      "source": "https://wherethemusicsplaying.com/artists/texan-fool",
+      "credit": "Texan Fool · Where the Music’s Playing",
+      "alt": "Black-and-white group portrait of Texan Fool.",
+      "width": 1024,
+      "height": 792,
+      "grade": "band-bright"
+    },
+    "third-rail/super kilo": {
+      "src": "https://images.squarespace-cdn.com/content/v1/60a553cfa42a161bf6924bd3/b5fd2027-f3c6-49f2-b377-00d9e672c3ca/DSC05493.jpg",
+      "source": "https://www.superkiloband.com/",
+      "credit": "Super Kilo",
+      "alt": "The three members of Super Kilo seated together.",
+      "width": 1619,
+      "height": 1080,
+      "grade": "band-daylight"
+    },
+    "palace-theatre/super trouper": {
+      "src": "https://www.supertrouperdfw.com/uploads/6/4/2/0/64205271/bjorn-frida-agnetha.jpg",
+      "source": "https://www.supertrouperdfw.com/",
+      "credit": "Super Trouper",
+      "alt": "The performers of Super Trouper in colorful stage costumes.",
+      "width": 800,
+      "height": 532,
+      "grade": "band-bright"
+    },
+    "grapevine-elks/killing pearce band": {
+      "src": "https://wherethemusicsplaying.com/api/artists/6aee3a79b79717b698557814/banner?v=d00bab1e1a1d&w=1024",
+      "source": "https://wherethemusicsplaying.com/artists/killing-pearce",
+      "credit": "Killing Pearce · Where the Music’s Playing",
+      "alt": "Killing Pearce performing live under the band’s gold lettering.",
+      "width": 1024,
+      "height": 768,
+      "grade": "dim-stage"
+    },
+    "third-rail/the zeppelin project: a tribute to led zeppelin | third rail - harvesthall | grapevine,tx": {
+      "src": "https://www.farwesttalenttx.com/uploads/artists/20261201-6963-the-zeppelin-project.jpg",
+      "source": "https://www.farwesttalenttx.com/artist-profile.php?slug=the-zeppelin-project",
+      "credit": "The Zeppelin Project · Far West Talent",
+      "alt": "The Zeppelin Project onstage under blue and violet concert lights.",
+      "width": 1600,
+      "height": 1066,
+      "grade": "stage-clear"
+    },
+    "palace-theatre/bennie wheels": {
+      "src": "https://mztributebands.com/band-media/workingbandsusa/45a016e4-8071-4679-ab4a-0581700f261c/improved-cae9dc1d-ae72-4501-a5c3-7f1d4c286ce0.jpg?variant=profile-gallery-thumb",
+      "source": "https://mztributebands.com/epk/walkin-the-line",
+      "credit": "Bennie Wheels · MZ Tribute Bands",
+      "alt": "Bennie Wheels at the microphone performing his Johnny Cash tribute.",
+      "width": 640,
+      "height": 360,
+      "grade": "band-texture"
+    },
+    "palace-theatre/refugee: tribute to tom petty & the heartbreakers": {
+      "src": "https://www.farwesttalenttx.com/uploads/artists/20261201-6965-refugee-promo-purple.jpg",
+      "source": "https://farwesttalenttx.com/artist-profile.php?slug=refugee-a-tribute-to-tom-petty-and-the-heartbreakers",
+      "credit": "Refugee · Far West Talent",
+      "alt": "The five members of Refugee, a Tom Petty and the Heartbreakers tribute.",
+      "width": 1600,
+      "height": 1376,
+      "grade": "band-texture"
+    },
+    "third-rail/hotel macdoobie": {
+      "src": "https://www.farwesttalenttx.com/uploads/artists/20261230-10446-hotel-macdoobie.jpg",
+      "source": "https://www.farwesttalenttx.com/artist-profile.php?slug=hotel-macdoobie",
+      "credit": "Hotel MacDoobie · Far West Talent",
+      "alt": "Hotel MacDoobie playing a live set under pink and purple lights.",
+      "width": 1195,
+      "height": 569,
+      "grade": "stage-clear"
+    },
     "willhoites/division 80": {
       "src": "https://www.gigsalad.com/cdn-cgi/image/fit%3Dcontain%2Cformat%3Dauto%2Cheight%3D516%2Cwidth%3D917/s3/d/division_80_dallas/642b0ea497a12.jpg",
       "source": "https://www.gigsalad.com/division_80_dallas",
@@ -771,31 +1000,31 @@ window.GRLShowMedia = {
       "grade": "band-soft"
     },
     "tolberts/david carr jr.": {
-      "src": "https://tolbertscms.com/wp-content/uploads/2022/01/DavidCarrJr.jpg",
-      "source": "https://tolbertsrestaurant.com/calendar/",
-      "credit": "Tolbert’s music calendar",
+      "src": "https://wherethemusicsplaying.com/api/artists/6ac1a42d10592acb1bc41a99/banner?v=15fc0ec32eaa&w=1024",
+      "source": "https://wherethemusicsplaying.com/artists/david-carr-jr",
+      "credit": "Where the Music’s Playing",
       "alt": "David Carr Jr. in a white jacket in his concert portrait.",
       "width": 1000,
       "height": 1000,
       "grade": "band-bright"
     },
     "tolberts/jet poets": {
-      "src": "https://tolbertscms.com/wp-content/uploads/2024/07/JetPoets.jpg",
-      "source": "https://tolbertsrestaurant.com/calendar/",
-      "credit": "Tolbert’s music calendar",
+      "src": "https://wherethemusicsplaying.com/api/artists/6b304ba7b79717b698589c4e/banner?v=d301006c2043&w=1024",
+      "source": "https://wherethemusicsplaying.com/artists/jet-poets",
+      "credit": "Where the Music’s Playing",
       "alt": "Jet Poets performing with acoustic guitars on stage.",
-      "width": 1224,
-      "height": 1080,
+      "width": 1024,
+      "height": 904,
       "grade": "stage-clear"
     },
     "tolberts/the brad thompson band": {
-      "src": "https://tolbertscms.com/wp-content/uploads/2026/12/BTB.webp",
-      "source": "https://tolbertsrestaurant.com/calendar/",
-      "credit": "Tolbert’s music calendar",
-      "alt": "Vocalist with The Brad Thompson Band under blue stage lighting.",
-      "width": 900,
-      "height": 900,
-      "grade": "stage-clear"
+      "src": "https://bradthompson.com/wp-content/uploads/2022/08/Brad-blue-jacket.jpg",
+      "source": "https://bradthompson.com/booking/",
+      "credit": "Brad Thompson Band",
+      "alt": "Brad Thompson in a blue jacket leaning into a guitar solo.",
+      "width": 2048,
+      "height": 1582,
+      "grade": "band-bright"
     },
     "grape-vine-springs/gary mcgrath": {
       "src": "https://images.squarespace-cdn.com/content/v1/56bbb27ec2ea5161d84385e2/1794402155193-SMQX447ODWZCISEUJ50T/Gary+McGrath.jpeg",

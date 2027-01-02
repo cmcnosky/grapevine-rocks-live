@@ -77,3 +77,15 @@ html body #main article.grl-event-row.bill-show p.grl-event-venue .venue-sign[da
 #main .grl-detail-shot img[src$="/strangle-love.webp"] {
   aspect-ratio:2.16; object-fit:cover; object-position:50% 0%!important
 }
+
+/* These two venue features use the same wide card with a round photo inset.
+   Frame just the portrait in the list. The viewer retains the complete source. */
+#main .grl-detail-shot[data-round-portrait] { width:min(100%,13rem) }
+#main .grl-detail-shot[data-round-portrait] .grl-full-photo {
+  width:100%; aspect-ratio:1; border-radius:50%; isolation:isolate
+}
+#main .grl-detail-shot[data-round-portrait] img {
+  position:absolute; width:510%; max-width:none; max-height:none; height:auto;
+  left:-205%; top:-21%;
+}
+#main .grl-detail-shot[data-round-portrait] .grl-full-photo span { bottom:10%; right:18% }

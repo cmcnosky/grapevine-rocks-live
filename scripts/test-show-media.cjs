@@ -49,7 +49,8 @@ const styles = fs.readFileSync(path.join(__dirname,"..","photo-finish.css"),"utf
 for (const [key, photo] of Object.entries(window.GRLShowMedia.eventPhotos)) {
   const [venue, artist] = key.split("/");
   assert.ok(window.GRLPhotos.venues[venue] && artist && normalize(key) === key, key);
-  assert.ok(photo.alt && photo.credit && photo.width >= 400 && photo.height >= 400, key);
+  assert.ok(photo.alt && photo.credit && photo.width >= 400 && (photo.height >= 400 || (photo.width >= 640 && photo.height >= 300)), key);
+  if (photo.crop) assert.ok(photo.crop === "round" && photo.eventId && photo.width >= 1800 && photo.width === photo.height * 2);
   assert.ok(styles.includes('data-photo-grade="' + photo.grade + '"'), key);
   publicLink(photo.source);
   publicLink(photo.src);

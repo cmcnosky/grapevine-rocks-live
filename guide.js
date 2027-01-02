@@ -1584,9 +1584,14 @@
     const venueImage = room && listingPhoto("venues", room);
     const roomPhoto = window.GRLPhotos?.venues?.[event.venueId];
     const approved = listingPhoto("artists", event);
-    const promo = library?.eventPhotos?.[event.venueId + "/" + name];
+    // The scout can only fill a gap for this exact booking. IDs may be reused
+    // when a venue changes the performer. Never carry a match across edits.
+    const found = window.GRLPerformerMatches?.[event.id];
+    const discovered = found && found.artist === name && found.venueId === event.venueId &&
+      found.date === event.date && found.time === event.time ? found.photo : null;
+    const promo = matches(library?.eventPhotos?.[event.venueId + "/" + name]);
     const choices = [approved, identified?.photo, window.GRLPhotos?.artists?.[identified?.archive],
-      host?.photo, window.GRLPhotos?.artists?.[host?.archive], promo];
+      host?.photo, window.GRLPhotos?.artists?.[host?.archive], promo, discovered];
     const photo = choices.find(image => image?.src && ![venueImage, roomPhoto].some(v =>
       v && (image.src === v.src || image.src === v.thumb)) &&
       !(image.width && image.height && Math.max(image.width, image.height) < 400));
@@ -1611,7 +1616,7 @@
         else links["GRL on Instagram"] = GRL_INSTAGRAM_URL;
       }
     }
-    const caption = photo && photo !== approved && photo !== promo
+    const caption = photo && photo !== approved && photo !== promo && photo !== discovered
       ? (photo === host?.photo ? host?.caption : identified?.caption) : "";
     return { photo, caption, links };
   }
@@ -1641,12 +1646,13 @@
       ? (media.venuePhoto ? "texture" : "band-texture") : photo.grade;
     const kind = media.venuePhoto ? "venue" : "performer";
     const crop = !media.venuePhoto && photo.height > photo.width * 1.12;
+    const inset = photo.crop === "round" ? " data-round-portrait" : "";
     const backup = venue ? ' data-room-backup="' + escapeHTML(venue.id) + '"' : "";
     const credit = escapeHTML(photo.credit || "");
     const attribution = photo.source && safeURL(photo.source)
       ? '<a href="' + escapeHTML(safeURL(photo.source)) + '" target="_blank" rel="noopener noreferrer">' + credit + '</a>'
       : credit;
-    return '<figure class="grl-detail-shot" data-kind="' + kind + '"' + backup + (crop ? ' data-portrait' : '') + '>' +
+    return '<figure class="grl-detail-shot" data-kind="' + kind + '"' + backup + inset + (crop ? ' data-portrait' : '') + '>' +
       '<a class="grl-full-photo" href="' + escapeHTML(photo.src) + '" target="_blank" rel="noopener" aria-label="Enlarge photo: ' +
       escapeHTML(photo.alt) + '">' + photoImage({...photo, grade}, false, "panel") +
       '<span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a>' +
@@ -2292,7 +2298,10 @@
     row?.classList.toggle("is-expanded", opening);
     if (opening) {
       const template = panel.querySelector(".grl-photo-template");
-      if (template) template.replaceWith(template.content);
+      if (template) {
+        template.replaceWith(template.content);
+        watchPhoto(panel);
+      }
     }
     panel.hidden = !opening;
     if (!opening) {
@@ -3430,38 +3439,59 @@
   }
   const catalogReady = refreshCatalog(true);
 
-  if (typeof document !== "undefined") {
-    function replaceFailedImage(event) {
-      if (event.target.tagName !== "IMG") return;
-      const holder = event.target.closest(".grl-detail-shot, .grl-photo, .grl-listing-images figure, .grl-directory-image, .grl-tonight-photo");
-      if (!holder) return;
-      const parent = holder.parentElement;
-      if (holder.dataset.roomBackup) {
-        const venue = getVenue(holder.dataset.roomBackup);
-        // Replace the entire figure, including its zoom link, alt and credit.
-        // A broken owner-supplied room photo can still use the local original.
-        const original = window.GRLPhotos?.venues?.[venue?.id];
-        const src = event.target.getAttribute("src");
-        const room = holder.dataset.kind === "performer" ? listingPhoto("venues", venue)
-          : src === original?.src ? original.backup : original;
-        if (room && room.src !== src) {
-          parent.classList.remove("grl-portrait");
-          holder.outerHTML = showPhoto(venueShot(venue, room), room === original?.backup ? null : venue);
-          return;
-        }
+  function watchPhoto(panel) {
+    const image = panel.querySelector('.grl-detail-shot[data-room-backup] img[src^="https://"]');
+    if (!image || image.complete) return;
+    window.setTimeout(() => {
+      if (image.isConnected && !image.complete) {
+        // Keep the performer request alive. Busy connections can queue it
+        // behind other images, so a late success should reclaim its own card.
+        const frame = image.closest("figure");
+        const portrait = panel.classList.contains("grl-portrait");
+        replaceFailedImage({target:image});
+        const temporary = panel.querySelector('.grl-detail-shot[data-kind="venue"]');
+        if (!temporary || !frame || frame.dataset.kind !== "performer") return;
+        image.addEventListener("load", () => {
+          if (!temporary.isConnected || Math.max(image.naturalWidth, image.naturalHeight) < 400) return;
+          temporary.replaceWith(frame);
+          panel.classList.toggle("grl-portrait", portrait);
+        }, {once:true});
       }
-      holder.remove();
-      if (holder.classList.contains("grl-detail-shot")) return;
-      if (parent.classList.contains("grl-listing-images")) {
-        parent.classList.remove("paired");
-        if (!parent.children.length) {
-          parent.closest(".grl-event-row")?.classList.remove("with-media");
-          parent.remove();
-        }
-      } else {
-        parent.classList.remove("with-photo");
+    }, 6500);
+  }
+
+  function replaceFailedImage(event) {
+    if (event.target.tagName !== "IMG") return;
+    const holder = event.target.closest(".grl-detail-shot, .grl-photo, .grl-listing-images figure, .grl-directory-image, .grl-tonight-photo");
+    if (!holder) return;
+    const parent = holder.parentElement;
+    if (holder.dataset.roomBackup) {
+      const venue = getVenue(holder.dataset.roomBackup);
+      // Replace the entire figure, including its zoom link, alt and credit.
+      // A broken owner-supplied room photo can still use the local original.
+      const original = window.GRLPhotos?.venues?.[venue?.id];
+      const src = event.target.getAttribute("src");
+      const room = holder.dataset.kind === "performer" ? listingPhoto("venues", venue)
+        : src === original?.src ? original.backup : original;
+      if (room && room.src !== src) {
+        parent.classList.remove("grl-portrait");
+        holder.outerHTML = showPhoto(venueShot(venue, room), room === original?.backup ? null : venue);
+        return;
       }
     }
+    holder.remove();
+    if (holder.classList.contains("grl-detail-shot")) return;
+    if (parent.classList.contains("grl-listing-images")) {
+      parent.classList.remove("paired");
+      if (!parent.children.length) {
+        parent.closest(".grl-event-row")?.classList.remove("with-media");
+        parent.remove();
+      }
+    } else {
+      parent.classList.remove("with-photo");
+    }
+  }
+  if (typeof document !== "undefined") {
     document.addEventListener("error", replaceFailedImage, true);
     document.addEventListener("load", event => {
       const img = event.target;

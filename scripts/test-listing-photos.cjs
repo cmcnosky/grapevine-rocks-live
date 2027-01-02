@@ -33,6 +33,15 @@ async function audit(browser,width) {
     const u=new URL(r.request().url());
     if (u.pathname==="/public/catalog.json" || u.pathname==="/owner-content.json")
       return r.fulfill({json:catalog,headers:{"access-control-allow-origin":"*"}});
+    if (u.pathname==="/performer-matches.js") {
+      const photo={src:"assets/photos/artists/the-alternatives.webp",source:"https://example.org/",
+        credit:"Fixture",alt:"Matched photo",width:800,height:600,grade:"band-texture"};
+      const match={date:day,time:"19:00",artist:"unmatched act",venueId:"piaf",photo};
+      const data={"check-piaf":match,
+        "check-ajs-on-main":{...match,venueId:"ajs-on-main",artist:"replaced artist"},
+        "check-chill":{...match,venueId:"chill",artist:"aautumn"}};
+      return r.fulfill({contentType:"application/javascript",body:require("./scout/performer-photos.cjs").serialize(data)});
+    }
     if (r.request().resourceType()==="image") requests.push(u.host);
     if (u.host!=="grl.test") return r.abort();
     const file=path.resolve(root,u.pathname==="/"?"index.html":u.pathname.slice(1));
@@ -74,6 +83,7 @@ async function audit(browser,width) {
     for(const color of sign.colors) assert.ok((luminance(color)+.05)/(bg+.05)>=4.5,sign.name+" "+color);
   }
   for(const [id,kind,match] of [
+    ["piaf","performer",/the-alternatives/], ["ajs-on-main","venue",/ajs-on-main/],
     ["chill","performer",/aautumn/], ["tolberts","performer",/the-alternatives/],
     ["third-rail","venue",/third-rail/], ["bohemian-bull","venue",/bohemian-bull/],
     ["willhoites","venue",/willhoites/]
