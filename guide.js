@@ -3495,7 +3495,9 @@
       const local=chicagoTimeKey();
       const fallback=mode==="tonight"&&!items.length?(discoveryEvents("upcoming").length?"":'<p>'+escapeHTML(lastListingNote(local))+'</p>')+postedGuideLink(local.date):"";
       const hasMore = items.length > visible.length;
-      const notes = scheduleNotes(mode).filter(n => !hasMore || n.date <= visible.at(-1)?.date);
+      // Leave routine closures in the full guide and venue profiles.
+      const notes = scheduleNotes(mode).filter(n =>
+        !/^\s*closed[.!]?\s*$/i.test(n.title) && (!hasMore || n.date <= visible.at(-1)?.date));
       const html = mode === "tonight" && visible.length
         ? '<div class="bill-grid">'+visible.map(e=>eventRow(e,{homeLocal:local,grouped:true})).join("")+'</div>'+renderNotes(notes,true)
         : daySections(visible,{notes});

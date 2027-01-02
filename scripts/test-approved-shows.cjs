@@ -21,6 +21,10 @@ function listing(id, extra = {}) {
     ...extra,
   };
 }
+catalog.edition.notices = [
+  { date: "2026-12-15", venueId: "fixture-venue", title: "No open jam" },
+  { date: "2026-12-16", venueId: "fixture-venue", title: "Closed" },
+];
 catalog.shows = [
   listing("legacy"), listing("current", { status: "scheduled", cover: "VIP tickets required · 21+" }),
   listing("called-off", { status: "cancelled" }), listing("previous", { date: "2026-12-14" }),
@@ -82,8 +86,11 @@ function checkFeed(calendar) {
       assert.doesNotMatch(await main.innerHTML(), /private-/);
     }
     await checkView(".ed-list article.grl-event-row");
+    await main.locator('[data-front-mode="week"]').click();
+    assert.deepEqual(await main.locator(".home-guide .ed-notes b").allTextContents(), ["No open jam"]);
     await main.locator('a[href="#guide"]:visible').first().click();
     await checkView('#grl-guide-results [data-event-id="legacy"]');
+    assert.deepEqual(await main.locator("#grl-guide-results .ed-notes b").allTextContents(), ["No open jam", "Closed"]);
     const query = main.locator("#grl-filter-query");
     assert.ok(await query.isVisible(), "Search stays available with mobile filters collapsed");
     assert.ok(await main.locator("#grl-filter-date").isHidden());
