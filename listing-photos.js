@@ -337,6 +337,7 @@ window.GRLPhotos = {
       "width": 1080
     },
     "The Alternatives": {
+      "framing": {"panel":{"position":"50% 30%"}},
       "alt": "The Alternatives performing together under red stage lights at Tolbert’s",
       "credit": "Grapevine Rocks Live / Gary",
       "grade": "stage-clear",
@@ -367,6 +368,24 @@ window.GRLPhotos = {
     }
   },
   "venues": {
+    "cross-timbers": {
+      "backup": {
+        "alt": "Wood beams and string lights in the event space at Cross Timbers Winery.",
+        "credit": "Cross Timbers Winery · The Vendry",
+        "grade": "interior",
+        "height": 2000,
+        "source": "https://thevendry.com/venue/166309/cross-timbers-winery-grapevine-tx",
+        "src": "https://s3.us-east-1.amazonaws.com/uploads.thevendry.co/24986/1668611149318_2017-09-08.jpg",
+        "width": 3000
+      },
+      "alt": "The red barn and balcony at Cross Timbers Winery in Grapevine.",
+      "credit": "Grapevine Convention & Visitors Bureau",
+      "grade": "daylight",
+      "height": 1281,
+      "source": "https://www.grapevinetexasusa.com/listing/cross-timbers-winery/123/",
+      "src": "https://assets.simpleviewinc.com/simpleview/image/upload/crm/grapevine/Wine_Main_82_41E7BFBA-5056-A36A-07B88CC18E3D2688-41e7bbae5056a36_41e7c728-5056-a36a-077c3805f6334180.jpg",
+      "width": 1920
+    },
     "airport-cities-vfw": {
       "alt": "Airport Cities VFW Post 10454 sign outside the Grapevine post.",
       "credit": "Airport Cities VFW Post 10454",

@@ -38,6 +38,22 @@ async function test() {
   assert.equal(midnight.rows[0].time,"Until 1:15 AM");
   const next = await card(shows,Date.parse("2027-01-02T07:15Z"));
   assert.equal(next.date,"2027-01-03");
+  assert.equal(next.spotlight.src,midnight.spotlight.src,"Looking ahead must not advance the daily photo");
+  assert.notEqual(midnight.spotlight.src,sample.spotlight.src,"Change at Grapevine midnight");
+  const days=[];
+  for (let i=0;i<9;i++) days.push(await card([],today+i*86400000));
+  assert.equal(new Set(days.slice(0,8).map(d=>d.spotlight.src)).size,8);
+  assert.equal(days[0].spotlight.src,days[8].spotlight.src);
+  for (const day of days) {
+    const page = metadata(homepage,day);
+    assert.ok(page.includes("Artist spotlight: " + day.spotlight.alt));
+    assert.equal(metadata(page,day),page);
+  }
+  assert.notEqual(metadata(homepage,days[0]),metadata(homepage,days[1]),"Rotate even on an empty calendar");
+  assert.equal((await card([],Date.parse("2027-07-02T04:59Z"))).spotlight.src,
+    (await card([],Date.parse("2027-07-01T05:00Z"))).spotlight.src);
+  assert.notEqual((await card([],Date.parse("2027-07-02T05:00Z"))).spotlight.src,
+    (await card([],Date.parse("2027-07-02T04:59Z"))).spotlight.src);
   assert.equal(next.rows.length,1);
   assert.equal(next.rows[0].time,"12:00 PM");
   const summer = show("summer",{date:"2027-07-01",time:"23:00",endTime:"01:30"});
@@ -115,7 +131,7 @@ async function test() {
     await page.emulateMedia({reducedMotion:"reduce"});
     assert.equal(await page.evaluate(() => document.getAnimations().length),0);
     await page.close();
-    for(const model of [empty,midnight,crowded,await card([show("one",{title:"A very long title ".repeat(20)}),show("two",{title:"B".repeat(220)})])]) {
+    for(const model of [...days.slice(0,8),midnight,crowded,await card([show("one",{title:"A very long title ".repeat(20)}),show("two",{title:"B".repeat(220)})])]) {
       const jpeg = await render(browser,model);
       assert.equal(jpeg.readUInt16BE(),0xffd8);
     }

@@ -51,10 +51,18 @@ p{font:750 28px/1.15 DM;color:#ff92bc;margin-top:2px}
 .sparse h2{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 aside{font:700 86px/.98 Barlow;text-transform:uppercase;padding-top:14px}
 aside em{font-style:normal;color:var(--pink)}
+p[data-sign]{color:var(--sign-accent,var(--sign-ink,#ff92bc))}
+p[data-sign="tolberts"]{color:#ff8774}
+p[data-sign="willhoites"]{color:#79dfbb}
+p[data-sign="bohemian-bull"],p[data-sign="chill"]{color:var(--sign-ink)}
+figure.stage-shot::after{z-index:1}
+figcaption .subject{font-weight:750}
 </style>
-<figure>
-  <img src="../assets/photos/artists/jordan-whitmore.webp" alt="Jordan Whitmore singing and playing guitar">
-  <figcaption><span>Artist spotlight</span>Jordan Whitmore</figcaption>
+<link rel="stylesheet" href="../spotlight.css">
+<script src="../photo-finish.js" defer></script>
+<figure class="stage-shot">
+  <img alt="">
+  <figcaption><span>Artist spotlight</span><b class="subject"></b></figcaption>
 </figure>
 <main>
   <h1><img class="ed-pick" src="../assets/grl-pick-mark.svg" alt=""><strong class="ed-name">Grapevine Rocks <b>Live</b></strong></h1>

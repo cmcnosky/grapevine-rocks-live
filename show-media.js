@@ -22,6 +22,7 @@ window.GRLShowMedia = {
         "credit": "Jackie Don Loe / ReverbNation",
         "grade": "original",
         "src": "assets/photos/shows/jackie-don-loe-ceb95311.webp",
+        "position": "50% 66%",
         "width": 753,
         "height": 1125
       },
@@ -90,6 +91,7 @@ window.GRLShowMedia = {
         "credit": "Jimmy Cole Unplugged event listing",
         "grade": "original",
         "src": "assets/photos/shows/jimmy-cole-duo-with-steve-gentry-3b19c96a.webp",
+        "position": "50% 0%",
         "width": 1200,
         "height": 1572
       },
@@ -100,6 +102,7 @@ window.GRLShowMedia = {
       }
     },
     "the hit squad": {
+      "artwork": true,
       "photo": {
         "alt": "The Hit Squad's silver, black, and red lightning-bolt band logo.",
         "source": "https://happeningnext.com/event/the-hit-squad-live-at-willhoites-eid3a0edlwjc4",
@@ -140,6 +143,7 @@ window.GRLShowMedia = {
         "credit": "Grapevine Rocks Live / Shots From Gary",
         "grade": "stage",
         "src": "assets/photos/shows/darron-williams-5641ce36.webp",
+        "position": "50% 13%",
         "width": 720,
         "height": 1280
       },
@@ -416,6 +420,7 @@ window.GRLShowMedia = {
         "credit": "Grapevine Rocks Live",
         "grade": "stage",
         "src": "assets/photos/shows/sleigher-502552da.webp",
+        "position": "50% 44%",
         "width": 720,
         "height": 1280
       },
@@ -431,6 +436,7 @@ window.GRLShowMedia = {
         "credit": "Grapevine Rocks Live / Gary",
         "grade": "dim-stage",
         "src": "assets/photos/shows/marisela-96cb1626.webp",
+        "position": "50% 38%",
         "width": 720,
         "height": 1280
       },
@@ -445,6 +451,7 @@ window.GRLShowMedia = {
         "credit": "Grapevine Rocks Live",
         "grade": "stage",
         "src": "assets/photos/shows/tijuana-yacht-club-fc248ee7.webp",
+        "position": "50% 8%",
         "width": 720,
         "height": 960
       },
@@ -587,6 +594,7 @@ window.GRLShowMedia = {
         "credit": "Grapevine Rocks Live",
         "grade": "stage",
         "src": "assets/photos/shows/triple-lindy-2238d7f7.webp",
+        "position": "50% 26%",
         "width": 720,
         "height": 1280
       },
@@ -615,6 +623,7 @@ window.GRLShowMedia = {
         "credit": "Grapevine Rocks Live",
         "grade": "stage",
         "src": "assets/photos/shows/red-solo-cup-tx-36da2a5f.webp",
+        "position": "50% 38%",
         "width": 720,
         "height": 1280
       },
@@ -711,6 +720,147 @@ window.GRLShowMedia = {
       "links": {
         "Instagram": "https://www.instagram.com/tx.djmike817/"
       }
+    }
+  },
+  // Source-hosted promotional photos. Require both venue and act to match.
+  "eventPhotos": {
+    "willhoites/division 80": {
+      "src": "https://www.gigsalad.com/cdn-cgi/image/fit%3Dcontain%2Cformat%3Dauto%2Cheight%3D516%2Cwidth%3D917/s3/d/division_80_dallas/642b0ea497a12.jpg",
+      "source": "https://www.gigsalad.com/division_80_dallas",
+      "credit": "Division 80 · GigSalad",
+      "alt": "Division 80 at the microphones on an outdoor stage with bass, drums and keyboards.",
+      "width": 818,
+      "height": 516,
+      "grade": "band-bright"
+    },
+    "willhoites/big daddy band": {
+      "src": "https://cdn.happeningnext.com/events5/banners/e99976b9d733d2d8cacbd34ccb2ea8806f410199e947de5c7c390b3ed68e3eae-rimg-w1200-h1099-dce8e8e8-gmir",
+      "source": "https://happeningnext.com/event/big-daddy-band-live-at-willhoites-eid3a0egi6a9c",
+      "credit": "Show listing · HappeningNext",
+      "alt": "Big Daddy Band in a studio group portrait.",
+      "width": 1200,
+      "height": 1099,
+      "grade": "band-bright"
+    },
+    "willhoites/no apologies": {
+      "src": "https://cdn.happeningnext.com/events3/banners/eae12d8cbc0c3a7882c45efdd909dadb191c9ea15af1b1f00e881fc3a447773b-rimg-w960-h595-dc080808-gmir",
+      "source": "https://happeningnext.com/event/no-apologies-live-at-willhoites-eid3a0eif0k85",
+      "credit": "Show listing · HappeningNext",
+      "alt": "No Apologies together in red stage light.",
+      "width": 960,
+      "height": 595,
+      "grade": "stage-clear"
+    },
+    "willhoites/michael sprabary": {
+      "src": "https://cdn.happeningnext.com/events7/banners/338ae35d74ca2da900c1043c72b108be9c30f51e79be0b6a8da19e5ddf711faf-rimg-w960-h843-dc98c8f8-gmir",
+      "source": "https://happeningnext.com/event/michael-sprabary-live-at-willhoites-eid3a0egivdt9",
+      "credit": "Show listing · HappeningNext",
+      "alt": "Michael Sprabary playing acoustic guitar outdoors.",
+      "width": 960,
+      "height": 843,
+      "grade": "band-daylight"
+    },
+    "willhoites/texas turmoil": {
+      "position": "50% 25%",
+      "src": "https://cdn.happeningnext.com/events1/banners/4ef38742b20b405922080bbb44e1856b916f1f243b8e846d0e79b8878aef9081-rimg-w693-h960-dc080808-gmir",
+      "source": "https://happeningnext.com/event/texas-turmoil-live-at-willhoites-eid3a0egktq7w",
+      "credit": "Show listing · HappeningNext",
+      "alt": "Texas Turmoil in a group portrait against a brick wall.",
+      "width": 693,
+      "height": 960,
+      "grade": "band-soft"
+    },
+    "tolberts/david carr jr.": {
+      "src": "https://tolbertscms.com/wp-content/uploads/2022/01/DavidCarrJr.jpg",
+      "source": "https://tolbertsrestaurant.com/calendar/",
+      "credit": "Tolbert’s music calendar",
+      "alt": "David Carr Jr. in a white jacket in his concert portrait.",
+      "width": 1000,
+      "height": 1000,
+      "grade": "band-bright"
+    },
+    "tolberts/jet poets": {
+      "src": "https://tolbertscms.com/wp-content/uploads/2024/07/JetPoets.jpg",
+      "source": "https://tolbertsrestaurant.com/calendar/",
+      "credit": "Tolbert’s music calendar",
+      "alt": "Jet Poets performing with acoustic guitars on stage.",
+      "width": 1224,
+      "height": 1080,
+      "grade": "stage-clear"
+    },
+    "tolberts/the brad thompson band": {
+      "src": "https://tolbertscms.com/wp-content/uploads/2026/12/BTB.webp",
+      "source": "https://tolbertsrestaurant.com/calendar/",
+      "credit": "Tolbert’s music calendar",
+      "alt": "Vocalist with The Brad Thompson Band under blue stage lighting.",
+      "width": 900,
+      "height": 900,
+      "grade": "stage-clear"
+    },
+    "grape-vine-springs/gary mcgrath": {
+      "src": "https://images.squarespace-cdn.com/content/v1/56bbb27ec2ea5161d84385e2/1794402155193-SMQX447ODWZCISEUJ50T/Gary+McGrath.jpeg",
+      "source": "https://www.grapevinespringswinery.com/events/2027/1/2/live-music-gary-mcgrath",
+      "credit": "Grape Vine Springs Winery",
+      "alt": "The promotional portrait for the Gary McGrath show at Grape Vine Springs Winery.",
+      "width": 1080,
+      "height": 913,
+      "grade": "band-soft"
+    },
+    "grape-vine-springs/2 lukes": {
+      "src": "https://images.squarespace-cdn.com/content/v1/56bbb27ec2ea5161d84385e2/1798834239988-DEHC46OK4J98P8UJ5OT2/2+Lukes.jpeg",
+      "source": "https://www.grapevinespringswinery.com/events/2027/1/23/live-music-2-lukes",
+      "credit": "Grape Vine Springs Winery",
+      "alt": "2 Lukes with electric and acoustic guitars in front of a brick wall.",
+      "width": 2500,
+      "height": 1786,
+      "grade": "band-daylight"
+    },
+    "tolberts/zuriel merek": {
+      "position": "50% 0%",
+      "src": "https://images.zoogletools.com/s:bzglfiles/u/255676/efa670b66697cb2d5c63c97255f8ae60ddc5d36f/original/zuriel-merek-6-compressed.jpg",
+      "source": "https://zurielmerek.com/",
+      "credit": "Zuriel Merek",
+      "alt": "Black-and-white portrait of Zuriel Merek smiling.",
+      "width": 974,
+      "height": 1461,
+      "grade": "band-bright"
+    },
+    "palace-theatre/bill griese sings james taylor": {
+      "src": "https://billgriese.com/wp-content/uploads/2024/06/Website-Header-Bill-Griese-6-7-24.jpg",
+      "source": "https://www.billgriese.com/",
+      "credit": "Bill Griese",
+      "alt": "Bill Griese in a blue shirt and cap.",
+      "width": 2000,
+      "height": 1200,
+      "grade": "band-texture"
+    },
+    "palace-theatre/larry gatlin — songs & stories": {
+      "src": "https://images.squarespace-cdn.com/content/v1/6a045c934abdee173a6c745e/064a093e-c836-4848-b7d7-c6b134763862/Larry-Cropped-Hero.jpg",
+      "source": "https://www.larrygatlin.com/",
+      "credit": "Larry Gatlin",
+      "alt": "Larry Gatlin wearing a cowboy hat outdoors.",
+      "width": 2500,
+      "height": 2158,
+      "grade": "band-soft"
+    },
+    "tolberts/trenton page & the helm of awe": {
+      "position": "50% 0%",
+      "src": "https://trentonpage.com/wp-content/uploads/2026/12/grid1.jpg",
+      "source": "https://www.trentonpage.com/",
+      "credit": "Trenton Page",
+      "alt": "Trenton Page playing guitar on stage.",
+      "width": 900,
+      "height": 1200,
+      "grade": "stage-clear"
+    },
+    "grapevine-elks/sweatin' bullets": {
+      "src": "https://www.sweatinbullets.com/Images/SweatinBulletsAUG2023%20band%20pic.jpg",
+      "source": "https://www.sweatinbullets.com/",
+      "credit": "Sweatin’ Bullets",
+      "alt": "The members of Sweatin’ Bullets with their instruments outdoors.",
+      "width": 887,
+      "height": 469,
+      "grade": "band-daylight"
     }
   },
   "programs": {
@@ -924,6 +1074,11 @@ window.GRLShowMedia = {
     }
   },
   "aliases": {
+    "jimmy cole duo": "jimmy cole duo with steve gentry",
+    "jackie don loe band": "jackie don loe",
+    "the tijuana yacht club": "tijuana yacht club",
+    "tijuana yacht club duo": "tijuana yacht club",
+    "rsc tx": "red solo cup tx.",
     "sylvester jones jr.": "sylvester jones",
     "open blues jam hosted by mister fantastic blues band": "blues at the bull"
   }

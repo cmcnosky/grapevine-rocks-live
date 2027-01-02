@@ -1498,7 +1498,16 @@
     }
     const collection = window.GRLPhotos?.[kind];
     const key = kind === "artists" ? record.artist : record.id;
-    return collection && Object.hasOwn(collection, key) ? collection[key] : null;
+    if (collection && Object.hasOwn(collection, key)) return collection[key];
+    if (kind === "artists" && collection && record.artist) {
+      // Calendar feeds vary capitalization and "and" versus "&". Require
+      // an exact match after that normalization. Never match a partial name.
+      const indexKey = artist => artistKey(artist).replace(/ & /g, " and ");
+      const lookup = indexKey(record.artist);
+      const match = Object.keys(collection).find(artist => indexKey(artist) === lookup);
+      if (match) return collection[match];
+    }
+    return null;
   }
 
   function photoHeader(baseClass, photo) {
@@ -1514,7 +1523,7 @@
   function photoImage(photo, small, surface = "detail", altOverride) {
     const frame = photo.framing?.[surface] || {};
     const position = frame.position || photo.position;
-    const customFocus = small && /^\d{1,3}% \d{1,3}%$/.test(position || "")
+    const customFocus = (small || surface === "panel") && /^\d{1,3}% \d{1,3}%$/.test(position || "")
       ? ' style="object-position:' + position + '"' : "";
     const fitClass = small && (frame.fit === "contain" || !photo.thumb)
       ? ' class="grl-photo-fit-contain"' : "";
@@ -1528,7 +1537,7 @@
     const candidates = hasSmallerFile
       ? ' srcset="' + escapeHTML(photo.thumb) + ' ' + photo.thumbWidth + 'w, ' +
         escapeHTML(photo.src) + ' ' + width + 'w" sizes="' + sizes + '"' : "";
-    return '<img loading="' + (surface === "detail" ? "eager" : "lazy") +
+    return '<img loading="' + (surface === "detail" || surface === "panel" ? "eager" : "lazy") +
       '" decoding="async" referrerpolicy="no-referrer" src="' +
       escapeHTML(hasSmallerFile ? photo.thumb : photo.src) + '" alt="' +
       escapeHTML(typeof altOverride === "string" ? altOverride : photo.alt) +
@@ -1564,23 +1573,26 @@
     const name = artistKey(event.artist);
     const performer = library?.artists?.[library?.aliases?.[name] || name];
     const billing = library?.programs?.[event.venueId + "/" + artistKey(event.title)];
-    // Recurring programs often show a crowd or a room. Only use identified
-    // performers in the archive, even if an event has its own program artwork.
+    // A recurring show's flyer or audience is not a performer portrait.
+    // Keep the program's links even if another source supplies the image.
     const matches = entry => entry?.eventId && entry.eventId !== event.id ? null : entry;
     const program = matches(billing);
     const act = matches(performer);
     const identified = act && !act.artwork && !act.venuePhoto ? act : null;
     const host = program?.performerPhoto || program?.archive ? program : null;
-    const entry = historical ? identified || host : matches(billing || performer);
-    const local = entry?.venuePhoto ? listingPhoto("venues", getVenue(event.venueId))
-      : entry?.photo || window.GRLPhotos?.artists?.[entry?.archive];
-    const room = historical && getVenue(event.venueId);
+    const room = event.venueId && getVenue(event.venueId);
     const venueImage = room && listingPhoto("venues", room);
-    const photo = [listingPhoto("artists", event), local].find(image =>
-      image && image.src !== venueImage?.src && image.src !== venueImage?.thumb);
+    const roomPhoto = window.GRLPhotos?.venues?.[event.venueId];
+    const approved = listingPhoto("artists", event);
+    const promo = library?.eventPhotos?.[event.venueId + "/" + name];
+    const choices = [approved, identified?.photo, window.GRLPhotos?.artists?.[identified?.archive],
+      host?.photo, window.GRLPhotos?.artists?.[host?.archive], promo];
+    const photo = choices.find(image => image?.src && ![venueImage, roomPhoto].some(v =>
+      v && (image.src === v.src || image.src === v.thumb)) &&
+      !(image.width && image.height && Math.max(image.width, image.height) < 400));
     const profile = getBandProfile(event.artist);
     let links = {
-      ...(historical ? { ...program?.links, ...act?.links } : entry?.links),
+      ...program?.links, ...act?.links,
       ...(profile?.siteUrl || profile?.officialUrl ? { Website: profile.siteUrl || profile.officialUrl } : {}),
     };
     const listen = artistWebURL(event.listenUrl || event.artistListenUrl || profile?.listenUrl);
@@ -1599,7 +1611,9 @@
         else links["GRL on Instagram"] = GRL_INSTAGRAM_URL;
       }
     }
-    return { photo, venuePhoto: Boolean(entry?.venuePhoto && photo === local), caption: photo === local ? entry?.caption : "", links };
+    const caption = photo && photo !== approved && photo !== promo
+      ? (photo === host?.photo ? host?.caption : identified?.caption) : "";
+    return { photo, caption, links };
   }
 
   function performerLinks(links) {
@@ -1614,20 +1628,30 @@
     return buttons ? '<div class="grl-artist-links">' + buttons + '</div>' : "";
   }
 
-  function showPhoto(media) {
+  function venueShot(venue, photo = listingPhoto("venues", venue)) {
+    return {photo, venuePhoto:true, caption:compactVenueName(venue.name) + " · Venue"};
+  }
+
+  function showPhoto(media, venue) {
     const photo = media.photo;
     if (!photo) return "";
+    // Some older full-size files and dashboard uploads lack a correction.
+    // Apply a restrained detail pass before display and in the zoom dialog.
+    const grade = !photo.grade || ["none","original"].includes(photo.grade)
+      ? (media.venuePhoto ? "texture" : "band-texture") : photo.grade;
+    const kind = media.venuePhoto ? "venue" : "performer";
+    const crop = !media.venuePhoto && photo.height > photo.width * 1.12;
+    const backup = venue ? ' data-room-backup="' + escapeHTML(venue.id) + '"' : "";
     const credit = escapeHTML(photo.credit || "");
     const attribution = photo.source && safeURL(photo.source)
       ? '<a href="' + escapeHTML(safeURL(photo.source)) + '" target="_blank" rel="noopener noreferrer">' + credit + '</a>'
       : credit;
-    // Templates keep full photos off the network until a particular row is opened.
-    return '<template class="grl-photo-template"><figure class="grl-detail-shot">' +
+    return '<figure class="grl-detail-shot" data-kind="' + kind + '"' + backup + (crop ? ' data-portrait' : '') + '>' +
       '<a class="grl-full-photo" href="' + escapeHTML(photo.src) + '" target="_blank" rel="noopener" aria-label="Enlarge photo: ' +
-      escapeHTML(photo.alt) + '">' + photoImage(photo, false) +
+      escapeHTML(photo.alt) + '">' + photoImage({...photo, grade}, false, "panel") +
       '<span aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg></span></a>' +
       (media.caption || credit ? '<figcaption>' + (media.caption ? '<strong>' + escapeHTML(media.caption) + '</strong> ' : '') +
-      attribution + '</figcaption>' : '') + '</figure></template>';
+      attribution + '</figcaption>' : '') + '</figure>';
   }
 
   function showShortcuts(event, venue, local) {
@@ -1650,8 +1674,7 @@
     const historical = options.historical || hasEnded(event, local);
     const media = showMedia(event, historical);
     if (!historical && !media.photo && venue) {
-      media.photo = listingPhoto("venues", venue);
-      media.caption = "Venue photo";
+      Object.assign(media, venueShot(venue));
       if (venue.url && !Object.keys(media.links).length) media.links["Venue website"] = venue.url;
     }
     const admission = admissionText(event);
@@ -1667,7 +1690,9 @@
     }).join(' <span aria-hidden="true">·</span> ');
     return '<div class="grl-inline-details' + (portrait ? ' grl-portrait' : '') + '" id="' + escapeHTML(panelId) + '" role="region" aria-label="Details for ' +
       escapeHTML(event.title) + '" hidden>' +
-      showPhoto(media) + '<div class="grl-detail-copy">' + (linksFirst ? links : '') + (venue ? mapAddress(venue, "grl-row-address") : "") +
+      // Fetch full-size images only when someone opens the listing.
+      (media.photo ? '<template class="grl-photo-template">' + showPhoto(media, historical ? null : venue) + '</template>' : '') +
+      '<div class="grl-detail-copy">' + (linksFirst ? links : '') + (venue ? mapAddress(venue, "grl-row-address") : "") +
       (cancelled(event) ? '<p class="grl-inline-note"><strong>Cancelled.</strong>' +
         (event.statusNote ? ' ' + escapeHTML(event.statusNote) : '') + '</p>' : '') +
       (event.sourceNote ? '<p class="grl-inline-note"><strong>Check before you go.</strong> ' +
@@ -2956,8 +2981,7 @@
     const sources = eventSources(event);
     const local = chicagoTimeKey();
     const media = showMedia(event, hasEnded(event, local));
-    // A room-only photo belongs with the address below, never in the performer slot.
-    const artistPhoto = media.venuePhoto ? null : media.photo;
+    const artistPhoto = media.photo;
     const profile = getBandProfile(event.artist);
     const showTime = formatTime(event.time) + (event.endTime ? "–" + formatTime(event.endTime) : "");
 
@@ -3395,11 +3419,25 @@
   const catalogReady = refreshCatalog(true);
 
   if (typeof document !== "undefined") {
-    document.addEventListener("error", function (event) {
+    function replaceFailedImage(event) {
       if (event.target.tagName !== "IMG") return;
       const holder = event.target.closest(".grl-detail-shot, .grl-photo, .grl-listing-images figure, .grl-directory-image, .grl-tonight-photo");
       if (!holder) return;
       const parent = holder.parentElement;
+      if (holder.dataset.roomBackup) {
+        const venue = getVenue(holder.dataset.roomBackup);
+        // Replace the entire figure, including its zoom link, alt and credit.
+        // A broken owner-supplied room photo can still use the local original.
+        const original = window.GRLPhotos?.venues?.[venue?.id];
+        const src = event.target.getAttribute("src");
+        const room = holder.dataset.kind === "performer" ? listingPhoto("venues", venue)
+          : src === original?.src ? original.backup : original;
+        if (room && room.src !== src) {
+          parent.classList.remove("grl-portrait");
+          holder.outerHTML = showPhoto(venueShot(venue, room), room === original?.backup ? null : venue);
+          return;
+        }
+      }
       holder.remove();
       if (holder.classList.contains("grl-detail-shot")) return;
       if (parent.classList.contains("grl-listing-images")) {
@@ -3411,6 +3449,12 @@
       } else {
         parent.classList.remove("with-photo");
       }
+    }
+    document.addEventListener("error", replaceFailedImage, true);
+    document.addEventListener("load", event => {
+      const img = event.target;
+      if (img.tagName === "IMG" && img.closest(".grl-detail-shot[data-room-backup]") &&
+          Math.max(img.naturalWidth, img.naturalHeight) < 400) replaceFailedImage(event);
     }, true);
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;

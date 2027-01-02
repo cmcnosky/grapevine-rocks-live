@@ -40,6 +40,10 @@ async function lineup(catalog, instant = Date.now()) {
   if (result.source !== "packaged" || result.revision !== catalog.revision)
     throw new Error("Guide could not load the selected public schedule", {cause:validationError});
   const {tonight, next, local} = guide.homeSchedule();
+  for (const file of ["listing-photos.js", "show-media.js", "spotlight.js"]) {
+    vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8"), {window}, {filename:file});
+  }
+  const spotlight = window.GRLSpotlight(local.date);
   const venues = guide.getVenues();
   const date = tonight.length ? local.date : next[0]?.date;
   const shows = tonight.length ? tonight : next.filter(s => s.date === date);
@@ -53,11 +57,11 @@ async function lineup(catalog, instant = Date.now()) {
     const artist = s.title.replace(/^live music\s*[:-]\s*/i, "").replace(/\s+[·|]\s+live (in|at) .+$/i, "");
     return {
       name: artist === s.artist ? artist : s.title,
-      venue: venue.name.replace(/^(Tolbert’s|Willhoite’s) Restaurant(?: & Chili Parlor)?$/, "$1"),
+      venueId:s.venueId, venue: venue.name.replace(/^(Tolbert’s|Willhoite’s) Restaurant(?: & Chili Parlor)?$/, "$1"),
       time: s.date < local.date ? "Until " + clock(s.endTime) : clock(s.time)
     };
   });
-  return {date, rows:rows.slice(0,maxRows), more:Math.max(0,rows.length - maxRows)};
+  return {date, spotlight, rows:rows.slice(0,maxRows), more:Math.max(0,rows.length - maxRows)};
 }
 
 function dateLabel(date, year = false) {
@@ -102,9 +106,13 @@ async function render(browser, model, animated = false) {
   const page = await browser.newPage({reducedMotion:"no-preference",viewport:{width:1200,height:630},deviceScaleFactor:1});
   try {
     await page.goto(pathToFileURL(template).href);
-    await page.evaluate(async ({rows, more, date}) => {
+    await page.evaluate(async ({rows, more, date, spotlight}) => {
       const select = q => document.querySelector(q);
       const body = document.body;
+      select("figure").dataset.artist = spotlight.artist;
+      select("figure img").src = "../" + spotlight.src;
+      select("figure img").alt = spotlight.alt;
+      select(".subject").textContent = spotlight.artist;
       body.classList.add("count-" + rows.length);
       body.classList.toggle("few", rows.length <= 3);
       body.classList.toggle("sparse", rows.length <= 2);
@@ -119,6 +127,7 @@ async function render(browser, model, animated = false) {
         const row = select("template").content.firstElementChild.cloneNode(true);
         row.querySelector("time").textContent = item.time;
         row.querySelector("h2").textContent = item.name;
+        row.querySelector("p").dataset.sign = item.venueId;
         row.querySelector("p").textContent = item.venue;
         select("section").append(row);
       }
@@ -149,18 +158,18 @@ async function launch() {
     {executablePath:process.env.GRL_CHROME_EXECUTABLE} : {channel:"chrome"});
 }
 
-function altText({date, rows, more}) {
+function altText({date, rows, more, spotlight}) {
   const listing = date ? dateLabel(date, true) + ". " +
     rows.map(r => r.time + " " + r.name + " at " + r.venue.replace(/\.$/, "")).join(". ") +
     (more ? ". Plus " + more + " more" : "") + ". " : "";
-  return "Grapevine Rocks Live music guide. " + listing + "Artist spotlight: Jordan Whitmore singing and playing guitar.";
+  return "Grapevine Rocks Live music guide. " + listing + "Artist spotlight: " + spotlight.alt;
 }
 
 // Keep a stable asset path for old shares. Change the URL only for visible
 // changes, so bots can fetch a fresh card without committing a new file per day.
 function metadata(html, model) {
   const digest = createHash("sha256").update(JSON.stringify(model));
-  for (const file of [__filename, template, "live-glow.css", "assets/photos/artists/jordan-whitmore.webp",
+  for (const file of [__filename, template, "live-glow.css", "spotlight.css", "photo-finish.js", model.spotlight.src.split("?")[0],
     "assets/grl-pick-mark.svg", "assets/barlow-condensed-bold.woff2", "assets/dm-sans.woff2"]) {
     digest.update(fs.readFileSync(path.resolve(root, file)));
   }

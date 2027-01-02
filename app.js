@@ -344,7 +344,6 @@
   const featuredShows = () => `<div class="tv-spotlights">${flagships.map(featuredSeries).join("")}</div>`;
   const edition=()=>window.GRLGuide.getCatalog().edition;
   const desk=()=>edition().editorial||{};
-  const concert="assets/photos/artists/jordan-whitmore.webp";
   let firstLoaded=false;
   window.GRLGuide.ready.then(()=>{firstLoaded=true;const panel=main.querySelector(".home-guide");if(panel?.querySelector("[role=status]"))panel.innerHTML=frontRows()});
   let frontMode="tonight",frontExpanded=false;
@@ -371,7 +370,14 @@
   }
   function leadPhoto(schedule){
     const [label,title,href]=feature(schedule.local.date);
-    return '<figure class="ed-lead"><a class="ed-shot" href="#artist/Jordan%20Whitmore" aria-label="Jordan Whitmore · Artist profile" title="Jordan Whitmore · Photo from her press kit"><img src="'+concert+'" width="1024" height="683" alt="Jordan Whitmore in a white cowboy hat singing and playing acoustic guitar" fetchpriority="high"><span>Jordan Whitmore <i>· Artist profile</i> →</span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
+    const photo=window.GRLSpotlight(schedule.local.date);
+    const name=esc(photo.artist);
+    const hasProfile=window.GRLGuide.getShows().some(show=>show.artist===photo.artist);
+    const target=hasProfile ? "#artist/"+encodeURIComponent(photo.artist) : photo.source;
+    const action=hasProfile ? "Artist profile" : "Photo source";
+    return '<figure class="ed-lead" data-day="'+esc(schedule.local.date)+'"><a class="ed-shot stage-shot" data-artist="'+name+'" href="'+esc(target)+'" aria-label="'+name+' · '+action+'" title="'+name+' · '+esc(photo.credit)+'">'+
+      '<img src="'+esc(photo.src)+'" width="'+photo.width+'" height="'+photo.height+'" alt="'+esc(photo.alt)+'" fetchpriority="high">'+
+      '<span>'+name+' <i>· '+action+'</i> →</span></a><figcaption><a href="'+esc(href)+'"><small>'+esc(label)+'</small><strong>'+esc(title)+'</strong><span aria-hidden="true">↗</span></a></figcaption></figure>';
   }
   main.addEventListener("click",e=>{
     const choice=e.target.closest("[data-front-mode]"),more=e.target.closest("[data-more-shows]");
@@ -1961,11 +1967,14 @@
     const panel=main.querySelector(".home-guide");
     if(!panel)return;
     const schedule=window.GRLGuide.homeSchedule(),key=homeClockSignature(schedule);
-    if(key===homeClockKey||panel.contains(document.activeElement))return;
+    if(key===homeClockKey)return;
+    const lead=main.querySelector(".ed-lead");
+    // A focused schedule control should not hold yesterday's photo in place.
+    if(lead.dataset.day!==schedule.local.date) lead.outerHTML=leadPhoto(schedule);
+    if(panel.contains(document.activeElement))return;
     const expanded=window.GRLGuide.openShows(panel);
     panel.innerHTML=frontRows();
     main.querySelector(".ed-bill header").innerHTML=frontHeader(schedule);
-    main.querySelector(".ed-lead").outerHTML=leadPhoto(schedule);
     window.GRLGuide.restoreOpenShows(expanded);
     homeClockKey=key;
   }

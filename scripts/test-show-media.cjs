@@ -42,3 +42,15 @@ for (const file of fs.readdirSync(path.join(__dirname, "..", imageDir))) {
   if (file.endsWith(".webp")) assert.ok(published.has(file), "Unused photo " + file);
 }
 console.log("Verified", published.size, "show images and local artist and program references.");
+
+// Externally hosted promo shots are scoped to the billing venue. Only allow
+// full-size HTTPS references with a credit and an active detail treatment.
+const styles = fs.readFileSync(path.join(__dirname,"..","photo-finish.css"),"utf8");
+for (const [key, photo] of Object.entries(window.GRLShowMedia.eventPhotos)) {
+  const [venue, artist] = key.split("/");
+  assert.ok(window.GRLPhotos.venues[venue] && artist && normalize(key) === key, key);
+  assert.ok(photo.alt && photo.credit && photo.width >= 400 && photo.height >= 400, key);
+  assert.ok(styles.includes('data-photo-grade="' + photo.grade + '"'), key);
+  publicLink(photo.source);
+  publicLink(photo.src);
+}

@@ -1,0 +1,79 @@
+/* Light-on-dark versions of the local signs. Keep the dark logo grounds
+   behind the white marks and the small lettering light enough for phones. */
+[data-sign="tolberts"]             { --sign-ink:#fff6e8; --sign-ground:#8b0d0f; --sign-edge:#e27647 }
+[data-sign="willhoites"]           { --sign-ink:#fffdf2; --sign-ground:#005638; --sign-edge:#c39651 }
+[data-sign="ajs-on-main"]          { --sign-ink:#c6e0ff; --sign-accent:#ff7884 }
+[data-sign="bohemian-bull"]        { --sign-ink:#ffba27; --sign-accent:#e9e0cd }
+[data-sign="chez-fabien"]          { --sign-ink:#fffaf1; --sign-accent:#e8bd62 }
+[data-sign="cross-timbers"]        { --sign-ink:#eb8997; --sign-accent:#f0ddc9 }
+[data-sign="grape-vine-springs"]   { --sign-ink:#fff6ff; --sign-accent:#cfadee }
+[data-sign="hotel-vin-lobby"]      { --sign-ink:#e9a292; --sign-accent:#f8dfc4 }
+[data-sign="piaf"]                 { --sign-ink:#dfbf8c; --sign-accent:#63cefc }
+[data-sign="third-rail"]           { --sign-ink:#e7c38a; --sign-accent:#fff8e0 }
+[data-sign="glass-cactus"]         { --sign-ink:#eed8aa }
+[data-sign="chill"]                { --sign-ink:#ff6965; --sign-accent:#fff7ee }
+[data-sign="randjs-bar-and-grill"] { --sign-ink:#fff; --sign-accent:#ee8ae2 }
+[data-sign="napolis"]              { --sign-ink:#8edb99; --sign-accent:#ff8277 }
+[data-sign="palace-theatre"]       { --sign-ink:#ff7365; --sign-accent:#fff4c5 }
+[data-sign="rock-and-brews"]       { --sign-ink:#ff7868; --sign-accent:#ffd644 }
+[data-sign="hop-and-sting"]        { --sign-ink:#f6be48; --sign-accent:#fff2da }
+[data-sign="grapevine-elks"]       { --sign-ink:#c8a4fc; --sign-accent:#f3c660 }
+[data-sign="airport-cities-vfw"]   { --sign-ink:#fff7e1; --sign-accent:#ff8079 }
+html body #main article.grl-event-row.bill-show p.grl-event-venue a.grl-venue-name.venue-sign[data-sign] {
+  color:var(--sign-ink,var(--ed-show-venue))!important
+}
+#main .bill-show .venue-sign[data-sign] .sign-detail { color:var(--sign-accent,inherit) }
+#main .bill-show [data-sign="ajs-on-main"] .aj-initials { filter:drop-shadow(1px 1px #05275f) }
+#main .bill-show :is(.sign-ready-tolberts [data-sign="tolberts"],.sign-ready-willhoites [data-sign="willhoites"]) {
+  background:var(--sign-ground)!important;
+  border-radius:.32rem;
+  box-shadow:0 0 0 1px var(--sign-edge)!important;
+  padding:.12rem .35rem;
+}
+#main .bill-show .venue-sign:is(:hover,:focus-visible) { filter:brightness(1.16) }
+
+/* Shared stage lighting for the homepage and the calendar's photo column.
+   Keep illuminated skin tones and instruments clear of the shadow at the edge. */
+.stage-shot { isolation:isolate; overflow:hidden }
+.stage-shot[data-artist="The Alternatives"]  { --focus:50% 31%; --light:1.055; --color:.92 }
+.stage-shot[data-artist="Aautumn"]           { --focus:50% 23%; --light:1.14; --color:1.03 }
+.stage-shot[data-artist="Willie Lain"]        { --focus:66% 24%; --light:1.07; --color:1 }
+.stage-shot[data-artist="Jordan Whitmore"]   { --focus:4% 30%; --light:1.015; --color:1.025 }
+.stage-shot[data-artist="The Halftones"]     { --focus:68% 45%; --light:1.15; --color:.94 }
+.stage-shot[data-artist="Sylvester Jones Jr."] { --focus:43% 4%; --light:1.12; --color:1.04 }
+.stage-shot[data-artist="Zoe Cimino Band"]     { --focus:50% 12%; --light:1.015; --color:1.06 }
+.stage-shot[data-artist="Silent Rumor"]        { --focus:48% 42%; --light:1.12; --color:.98 }
+.photo-finish-ready .stage-shot { --detail-pass:url("#photo-finish-texture") }
+.stage-shot > img {
+  object-position:var(--focus,center)!important;
+  filter:var(--detail-pass,brightness(1)) brightness(var(--light,1)) contrast(1.03) saturate(var(--color,1))!important
+}
+.stage-shot::before {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:radial-gradient(ellipse 80% 78% at 50% 37%,transparent 45%,#0b041538 89%,#09070fc4),
+    linear-gradient(113deg,#61176438,transparent 36%,transparent 72%,#e05e1419);
+}
+.stage-shot > :is(span,figcaption) { z-index:2 }
+
+/* Expand the subject in the inline view. Zoom still shows the entire original. */
+#main .grl-detail-shot[data-portrait] { width:min(40cqi,17rem) }
+#main .grl-detail-shot[data-portrait] .grl-full-photo { width:100% }
+#main .grl-detail-shot[data-portrait] img {
+  width:100%; max-height:none; aspect-ratio:1; object-fit:cover; object-position:50% 26%
+}
+#main .grl-detail-shot .grl-full-photo {
+  box-shadow:0 0 0 1px #ffffff40!important;
+  background:#141417
+}
+#main .grl-detail-shot .grl-full-photo:is(:hover,:focus-visible) { box-shadow:0 0 0 2px #86ff50!important }
+@container listing (width < 36rem) {
+  #main .grl-detail-shot[data-portrait] { width:min(100%,22rem) }
+  #main .grl-detail-shot[data-portrait] img { aspect-ratio:1.27 }
+}
+@container listing (20rem <= width < 36rem) {
+  #main .grl-portrait .grl-detail-shot[data-portrait] img { aspect-ratio:4/5 }
+}
+/* Keep the source video's lower title strip out of the performance crop. */
+#main .grl-detail-shot img[src$="/strangle-love.webp"] {
+  aspect-ratio:2.16; object-fit:cover; object-position:50% 0%!important
+}
